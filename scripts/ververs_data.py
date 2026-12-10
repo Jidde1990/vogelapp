@@ -50,6 +50,9 @@ NAMEN_BESTAND = DATA / "namen.json"
 VASTE_NAMEN = json.loads((DATA / "nederlandse_namen.json").read_text("utf-8"))["namen"] if (DATA / "nederlandse_namen.json").exists() else {}
 
 
+WETENSCHAPPELIJK = {}
+
+
 def nederlandse_naam(key, namen, wetenschappelijk=None):
     k = str(key)
     if wetenschappelijk in VASTE_NAMEN:
@@ -58,6 +61,10 @@ def nederlandse_naam(key, namen, wetenschappelijk=None):
         res = haal(f"species/{key}/vernacularNames", limit=200).get("results", [])
         nl = [v["vernacularName"] for v in res if v.get("language") in ("nld", "dut", "nl")]
         namen[k] = nl[0].capitalize() if nl else None
+        if namen[k] and namen[k].startswith("Ij"):
+            namen[k] = "IJ" + namen[k][2:]
+    if wetenschappelijk:
+        WETENSCHAPPELIJK[k] = wetenschappelijk
     return namen[k]
 
 
@@ -95,6 +102,7 @@ def meldingen(gid, g):
         s["naam"] = nederlandse_naam(key, namen, s["wetenschappelijk"])
         uit[str(key)] = s
     schrijf(NAMEN_BESTAND, namen)
+    schrijf(DATA / "wetenschappelijk.json", {**lees(DATA / "wetenschappelijk.json", {}), **WETENSCHAPPELIJK})
     schrijf(DATA / gid / "meldingen.json", {"bijgewerkt": vandaag.isoformat(), "van": van.isoformat(),
                                        "bron": "Observation.org via GBIF, CC BY-NC 4.0", "soorten": uit})
     print(f"{gid} meldingen: {len(uit)} soorten, {sum(s['gezien'] for s in uit.values())} meldingen")
@@ -126,6 +134,7 @@ def kansen(gid, g):
             nederlandse_naam(k, namen, wet.get(k))
         print(f"{gid} maand {maand}: {len(lang)} lijsten, {len(telling)} soorten")
     schrijf(NAMEN_BESTAND, namen)
+    schrijf(DATA / "wetenschappelijk.json", {**lees(DATA / "wetenschappelijk.json", {}), **WETENSCHAPPELIJK})
     schrijf(DATA / gid / "kansen.json", {"bijgewerkt": datetime.date.today().isoformat(), "jaren": JAREN_KANSEN,
                                    "min_soorten_per_lijst": MIN_SOORTEN_PER_LIJST,
                                    "bron": "eBird (EOD) via GBIF, CC BY 4.0", "maanden": per_maand})
