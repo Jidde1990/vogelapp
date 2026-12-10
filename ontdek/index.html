@@ -437,12 +437,12 @@ function rond(ring, keer) {
 const glad = (ring, tol) => { const v = vereenvoudig(ring, tol); return v.length < 4 ? ring : rond(v, 1); };
 // Kleur = aantal soorten dat nieuw is voor jou. Vijf duidelijke stappen, verdeeld over jouw eigen spreiding
 // (kwantielen over alle gebieden), zodat er ook met een ingeladen export goed verschil te zien is (Jidde 10 dec).
-// Kleurschaal 'nieuw voor jou' op de kaart. Proef 10 dec: paarsblauw (huisstijl) i.p.v. oranje; terugzetten = PALET 'oranje'.
+// Kleurschaal 'nieuw voor jou' op de kaart. Jidde koos 10 dec oranje (paarsblauw geprobeerd, staat er nog als ?palet=blauw).
 const PALETTEN = {
   oranje: { stap: ['#E4E7FA', '#FBD3B2', '#F5A468', '#E2702C', '#B23D0A'], rand: '#5466E8', stip: '#5466E8', tekst: '#7A3410', gekozen: '#F28C47' },
   blauw: { stap: ['#F1F2FC', '#D3D7FA', '#9EA6F3', '#5466E8', '#26309A'], rand: '#3445C4', stip: '#FFFFFF', tekst: '#1E2670', gekozen: '#161A3A' }
 };
-const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'blauw'] || PALETTEN.blauw;
+const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'oranje'] || PALETTEN.oranje;
 const NW_KLEUREN = PALET.stap;
 document.documentElement.style.setProperty('--nwtekst', PALET.tekst); document.documentElement.style.setProperty('--nwrand', PALET.stap[3]); document.documentElement.style.setProperty('--nwmid', PALET.stap[2]); document.documentElement.style.setProperty('--nwstip', PALET.rand);
 let NW_GRENS = [5, 15, 30, 60];
