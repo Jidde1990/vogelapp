@@ -16,6 +16,7 @@ const tijd = ms => new Date(ms).toLocaleTimeString('nl-NL', { hour: '2-digit', m
 const datumKort = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }).replace('.', '') : '';
 const woord = p => p >= 50 ? 'grote kans' : p >= 20 ? 'goede kans' : p >= 5 ? 'met wat geluk' : 'bijzonder';
 const ICON = {
+  plek: '<svg class="plek-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   pijl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   terug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   zoek: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
@@ -115,6 +116,61 @@ function plek(stempel, naam) {
   }, () => { localStorage.setItem('vogelapp.geenplek', '1'); }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 });
 }
 
+// ---------- plek van de daglijst ----------
+// Knop "Plek opnieuw bepalen": nauwkeurige plek, vult tikken van vandaag zonder plek aan,
+// en zoekt het vogelgebied (Ontdek) waar je nu bent.
+const PLEK = 'vogelapp.plek';
+function huidigePlek() { try { const p = JSON.parse(localStorage.getItem(PLEK) || 'null'); return p && p.dag === vandaagStr() ? p : null; } catch (e) { return null; } }
+function bepaalPlek() {
+  if (!('geolocation' in navigator)) { UI.plekMelding = 'Deze telefoon kan geen plek bepalen.'; teken(false); return; }
+  UI.plekBezig = true; UI.plekMelding = ''; teken(false);
+  navigator.geolocation.getCurrentPosition(pos => {
+    const p = { dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
+    localStorage.setItem(PLEK, JSON.stringify(p)); localStorage.removeItem('vogelapp.geenplek');
+    const l = lijsten(); const dag = l[vandaagStr()] || {};
+    Object.values(dag).forEach(r => r.tikken.forEach(t => { if (t.lat == null) { t.lat = p.lat; t.lon = p.lon; t.nauwkeurig = p.nauwkeurig; } }));
+    bewaar(l);
+    UI.plekBezig = false; laadGebieden().then(() => teken(false));
+  }, () => { UI.plekBezig = false; UI.plekMelding = 'Plek bepalen lukte niet. Sta locatie toe voor deze site en probeer het opnieuw.'; localStorage.setItem('vogelapp.geenplek', '1'); teken(false); },
+  { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+// Vogelgebieden uit Ontdek, met hun soorten deze maand
+let GEB = null;
+function laadGebieden() {
+  if (GEB) return Promise.resolve(GEB);
+  return fetch('ontdek/data.json').then(r => r.json()).then(d => {
+    const ontcijfer = s => { const pts = []; let i = 0, la = 0, lo = 0; while (i < s.length) { for (let w = 0; w < 2; w++) { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const dd = (r & 1) ? ~(r >> 1) : (r >> 1); if (w === 0) la += dd; else lo += dd; } pts.push([lo / 1e4, la / 1e4]); } return pts; };
+    GEB = d.gebieden.map(g => ({ id: g.id, naam: g.naam, punt: g.punt, soorten: g.soorten || [], vorm: (g.ringen || []).map(ontcijfer) }));
+    return GEB;
+  }).catch(() => (GEB = []));
+}
+function binnenRing(x, y, ring) { let ins = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [x1, y1] = ring[i], [x2, y2] = ring[j]; if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ins = !ins; } return ins; }
+function gebiedBijPlek(p) {
+  if (!p || !GEB) return null;
+  const binnen = GEB.filter(g => g.soorten.length && g.vorm.some(r => binnenRing(p.lon, p.lat, r)));
+  if (binnen.length) return binnen.sort((a, b) => b.soorten.length - a.soorten.length)[0];
+  const km = g => Math.hypot((g.punt[0] - p.lon) * 68, (g.punt[1] - p.lat) * 111);
+  const dichtst = GEB.filter(g => g.soorten.length).sort((a, b) => km(a) - km(b))[0];
+  return dichtst && km(dichtst) < 5 ? dichtst : null;
+}
+function plekBlok() {
+  const p = huidigePlek();
+  const g = gebiedBijPlek(p);
+  let tekst;
+  if (UI.plekBezig) tekst = 'Plek bepalen…';
+  else if (!p) tekst = 'Bepaal je plek, dan zie je wat hier deze maand vliegt.';
+  else if (!GEB) { laadGebieden().then(() => teken(false)); tekst = 'Gebied zoeken…'; }
+  else tekst = g ? `Je bent in <b>${esc(g.naam)}</b>` : 'Geen bekend vogelgebied op deze plek.';
+  const nieuw = g ? g.soorten.filter(n => !ooitGezien(n)).length : 0;
+  return `<div class="plekblok">
+    <div class="plekrij"><span class="plektekst">${ICON.plek || ''}<span>${tekst}${p && !UI.plekBezig ? ` <span class="plekacc">± ${p.nauwkeurig} m</span>` : ''}</span></span>
+      <button class="knop-wit-rand klein" data-actie="plek">${p ? 'Opnieuw bepalen' : 'Bepaal plek'}</button></div>
+    ${g ? `<div class="duo plekduo"><div class="tegel licht"><div class="tegel-getal">${g.soorten.length}</div><div class="tegel-klein">soorten hier in ${MAANDEN[new Date().getMonth()]}</div></div>
+      <div class="tegel oranjelicht"><div class="tegel-getal">${nieuw}</div><div class="tegel-klein"><span class="nieuw-stip"></span> nieuw voor jou</div></div></div>` : ''}
+    ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}
+  </div>`;
+}
+
 // ---------- schermen ----------
 function schermVandaag() {
   const q = UI.q.trim().toLowerCase();
@@ -193,6 +249,13 @@ function slugVan(naam) {
   return D.slugs[String(naam).toLowerCase()] || null;
 }
 
+// Alleen de lengte voor de grootte-tegel, bijv. "38 tot 43 cm".
+function korteGrootte(t) {
+  const m = String(t).match(/(?:tot |ongeveer |circa )?\d+(?:[,.]\d+)?(?:\s*(?:tot|-|–)\s*\d+(?:[,.]\d+)?)?\s*cm/i);
+  if (!m) return String(t).split(/[.:]/)[0];
+  return m[0].replace(/^(ongeveer|circa) /i, '').replace(/^Tot/, 'tot').replace(/\s*[-–]\s*/, ' tot ');
+}
+
 function schermSoort(slug) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
@@ -213,14 +276,14 @@ function schermSoort(slug) {
       <div class="duo trio">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
         <div class="tegel groen"><div class="tegel-kop">KANS HIER NU</div><div class="tegel-getal">${kans != null ? kans + '%' : '–'}</div><div class="tegel-klein">${kans != null ? woord(kans) : 'nog geen lijsten hier'}</div></div>
-        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(p.grootte.split(/[.:]/)[0].replace(/^(Ongeveer|Tot) /i, m => m.trim() === 'Tot' ? 'tot ' : ''))}</div>` : ''}</div>
+        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div>` : ''}</div>
       </div>
-      <div>
+      ${(p.feitjes || []).length ? `<div>
         <div class="streep"></div>
         <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>
+      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
@@ -277,20 +340,27 @@ function schermDaglijst() {
   const q = UI.dq.trim().toLowerCase();
   const gezien = Object.keys(dag).sort((a, b) => dag[b].eerste - dag[a].eerste);
   const totaal = gezien.reduce((t, n) => t + dag[n].tikken.length, 0);
-  const verwacht = Object.values(D.alle).filter(s => !dag[s.naam] && (s.kans ?? 0) >= 5).sort((a, b) => (b.kans ?? 0) - (a.kans ?? 0));
+  // Verwacht hier: kansen van het app-gebied; sta je in een ander vogelgebied, dan de soorten die daar het vaakst gezien worden.
+  const pg = gebiedBijPlek(huidigePlek());
+  const eigenData = !pg || ['n88', 'x2'].includes(pg.id);
+  const verwacht = eigenData
+    ? Object.values(D.alle).filter(s => !dag[s.naam] && (s.kans ?? 0) >= 5).sort((a, b) => (b.kans ?? 0) - (a.kans ?? 0))
+    : pg.soorten.filter(n => !dag[n]).map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
   let blokken;
   if (q) {
     const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
     blokken = `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rijTel(s, dag)).join('') || '<div class="infokaart">Geen soort gevonden met die naam.</div>'}`;
   } else {
     blokken = (gezien.length ? `<div class="lijstkop">GEZIEN VANDAAG</div>${gezien.map(n => rijTel(D.alle[n] || { naam: n }, dag)).join('')}` : '')
-      + `<div class="lijstkop">VERWACHT HIER</div>${verwacht.map(s => rijTel(s, dag)).join('')}`;
+      + `<div class="lijstkop">VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(10, verwacht.length)}, ${eigenData ? 'grootste kans eerst' : 'vaakst gezien eerst'}</span></div>${verwacht.slice(0, UI.alleVerwacht ? 999 : 10).map(s => rijTel(s, dag)).join('')}`
+      + (verwacht.length > 10 ? `<button class="meer-knop" data-actie="alleverwacht">${UI.alleVerwacht ? 'Alleen de top 10' : `Toon alle ${verwacht.length} verwachte soorten`}</button>` : '');
   }
   return `
   <div class="kop">
     <div class="streep"></div>
     <h1>Mijn daglijst<br><span class="accent">vandaag.</span></h1>
-    <p class="sub">${GEBIED} · plaats en tijd gaan vanzelf</p>
+    <p class="sub">${pg ? esc(pg.naam) : GEBIED} · plaats en tijd gaan vanzelf</p>
+    ${plekBlok()}
     ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke tik ook waar je was.</div>' : ''}
   </div>
   <div class="duo">
@@ -456,6 +526,8 @@ document.addEventListener('click', e => {
   const el = e.target.closest('button, [data-actie]'); if (!el) return;
   const d = el.dataset;
   if (d.actie === 'terug' && history.length > 1) { e.preventDefault(); history.back(); return; }
+  if (d.actie === 'plek') { bepaalPlek(); return; }
+  if (d.actie === 'alleverwacht') { UI.alleVerwacht = !UI.alleVerwacht; teken(false); return; }
   if (d.actie === 'sort') { UI.sortOpen = !UI.sortOpen; teken(false); }
   else if (d.sort) { UI.sort = d.sort; UI.sortOpen = false; localStorage.setItem('vogelapp.sort', d.sort); teken(false); }
   else if (d.actie === 'info') { UI.info = !UI.info; teken(false); }
