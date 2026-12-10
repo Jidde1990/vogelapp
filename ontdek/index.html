@@ -690,11 +690,11 @@ function start() {
     async function toonTreffers() {
       const q = norm(zoek.value); if (q.length < 2) { res.classList.remove('open'); return; }
       await laadPlaatsen();
-      const geb = D.gebieden.filter(g => norm(g.naam).includes(q)).slice(0, 3).map(g => ({ t: 'g', g }));
-      const pl = PL.filter(p => norm(p[0]).startsWith(q)).sort((a, b) => b[4] - a[4] || a[0].length - b[0].length).slice(0, 6 - geb.length).map(p => ({ t: 'p', p }));
+      const geb = D.gebieden.filter(g => norm(g.naam).includes(q) || (g.deel_van && norm(g.deel_van).includes(q))).slice(0, 6).map(g => ({ t: 'g', g })); // deel_van: 'Veluwe' vindt ook de Veluwe-delen
+      const pl = PL.filter(p => norm(p[0]).startsWith(q)).sort((a, b) => b[4] - a[4] || a[0].length - b[0].length).slice(0, Math.max(2, 6 - geb.length)).map(p => ({ t: 'p', p }));
       treffers = [...geb, ...pl];
       res.innerHTML = treffers.length ? treffers.map((x, i) => x.t === 'g'
-        ? `<button data-i="${i}"><i class="g">${VGL}</i><span>${esc(x.g.naam)}<small>Vogelgebied · ${esc(x.g.provincie)}</small></span></button>`
+        ? `<button data-i="${i}"><i class="g">${VGL}</i><span>${esc(x.g.naam)}<small>Vogelgebied · ${x.g.deel_van && x.g.deel_van !== x.g.naam ? esc(x.g.deel_van) + ' · ' : ''}${esc(x.g.provincie)}</small></span></button>`
         : `<button data-i="${i}"><i>${PIN}</i><span>${esc(x.p[0])}<small>Toon vogelgebieden in de buurt</small></span></button>`).join('')
         : `<button disabled><i>${PIN}</i><span>Niets gevonden<small>Probeer een plaatsnaam, zoals Zwolle</small></span></button>`;
       res.classList.add('open');
