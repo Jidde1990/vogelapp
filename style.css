@@ -267,3 +267,4 @@ body.op-soort .scherm{padding-bottom:110px}
 .tel-knoppen .tel-n{min-width:0;font-size:16px;line-height:18px}
 .tel-knoppen .tel-plus,.tel-knoppen .tel-min{width:32px;height:32px;border-radius:16px;font-size:17px}
 .tellijst .telrij.krij{margin-top:0}
+.soort-naam h1.lang{hyphens:manual;overflow-wrap:normal;word-break:normal}

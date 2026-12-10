@@ -324,6 +324,12 @@ function kansTegel(p, vanGebied) {
   return tegel('KANS OM HEM TE ZIEN', 'Nu niet', 'hij is nu niet in Nederland', false);
 }
 
+// Lange namen (Drieteenstrandloper) nooit midden in het woord afbreken: dan de letter kleiner maken.
+function naamMaat(naam) {
+  const lang = Math.max(...naam.split(/\s+/).map(w => w.length));
+  return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
+}
+
 function schermSoort(slug, vanGebied) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
@@ -338,7 +344,7 @@ function schermSoort(slug, vanGebied) {
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
-      <div class="soort-naam"><h1>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
+      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
     </div>
     <div class="soort-body">
       <div class="duo trio">

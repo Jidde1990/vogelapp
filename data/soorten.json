@@ -6282,6 +6282,10 @@
    {
     "titel": "Niet altijd de vader",
     "tekst": "In rietgorsnesten zitten vaak jongen die niet van het eigen mannetje zijn. Onderzoek laat zien dat mannetjes minder voeren in nesten met meer van die 'vreemde' jongen."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 67.000 tot 125.000 paar rietgorzen (2018-2020). In de winter zijn er 20.000 tot 40.000 (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -7984,6 +7988,10 @@
    {
     "titel": "Een hinnikend fuutje",
     "tekst": "De dodaars is onze kleinste fuut, maar in het voorjaar hoor je hem goed: hij roept met een luide, hinnikende triller, als een klein paardje. Schrikt hij, dan duikt hij weg en komt hij een flink eind verderop weer boven."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 2100 tot 3000 paar dodaarzen (2018-2020). In de winter zijn het er meer: 5800 tot 7700 (2016/17-2020/21)."
    }
   ],
   "kenmerken": {
@@ -8086,6 +8094,10 @@
    {
     "titel": "Ziek van de voertafel",
     "tekst": "Groenlingen worden de laatste jaren veel minder, door een ziekte die zich verspreidt waar veel vogels samen eten en drinken. Een schone voertafel en drinkschaal helpen om die verspreiding af te remmen."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 58.000 tot 90.000 paar groenlingen (2018-2020). De laatste jaren gaat de soort achteruit."
    }
   ],
   "kenmerken": {
@@ -10792,6 +10804,10 @@
    {
     "titel": "Een comeback in het riet",
     "tekst": "Vroeger verdween de blauwborst op veel plekken, omdat moerassen werden drooggelegd. Sinds de jaren zeventig gaat het juist spectaculair goed, dankzij nieuwe natuur zoals de Oostvaardersplassen, de Biesbosch en het Lauwersmeer: nu zijn er 13.000 tot 17.000 paar."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 13.000 tot 17.000 paar blauwborsten (2018-2020), en dat aantal groeit nog steeds."
    }
   ],
   "kenmerken": {
@@ -11202,6 +11218,10 @@
    {
     "titel": "Een snavel met tandjes",
     "tekst": "De grote zaagbek heeft een smalle snavel met kleine zaagtandjes langs de rand. Daarmee houdt hij een glibberige vis stevig vast, en daar dankt hij ook zijn naam aan."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De grote zaagbek is vooral een wintergast: 's winters verblijven er 4400 tot 9100 in Nederland (2016/17-2020/21). Sinds 1980 is dat aantal afgenomen."
    }
   ],
   "kenmerken": {
@@ -13030,6 +13050,10 @@
    {
     "titel": "Van Alaska naar Afrika",
     "tekst": "Tapuiten uit Alaska vliegen elk jaar zo'n 14.500 kilometer naar Afrika, en weer terug. Niet slecht voor een vogeltje van ongeveer 25 gram."
+   },
+   {
+    "titel": "Wonen in een konijnenhol",
+    "tekst": "De tapuit broedt het liefst in een oud konijnenhol. Waar veel konijnen zijn, vind je dan ook meer tapuiten: hun holen en kortgegraasde grasjes zijn precies wat hij zoekt."
    }
   ],
   "kenmerken": {
@@ -13148,6 +13172,11 @@
     "titel": "Van Alaska naar Afrika",
     "tekst": "Tapuiten uit Alaska vliegen elk jaar zo'n 14.500 kilometer naar Afrika, en weer terug. Niet slecht voor een vogeltje van ongeveer 25 gram.",
     "lijst": "Tapuiten uit Alaska vliegen 14.500 km naar Afrika."
+   },
+   {
+    "titel": "Wonen in een konijnenhol",
+    "tekst": "De tapuit broedt het liefst in een oud konijnenhol. Waar veel konijnen zijn, vind je dan ook meer tapuiten: hun holen en kortgegraasde grasjes zijn precies wat hij zoekt.",
+    "lijst": "Broedt het liefst in een konijnenhol."
    }
   ],
   "zo_reist": {
@@ -13184,6 +13213,10 @@
   "status_extra": "",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
+   {
+    "titel": "Een vliegende schuurdeur",
+    "tekst": "Met zijn enorme, brede en haast rechthoekige vleugels kreeg de zeearend in Engeland de bijnaam vliegende schuurdeur."
+   },
    {
     "titel": "Van één naar 45 paar",
     "tekst": "In 2006 broedde de zeearend voor het eerst weer in Nederland, in de Oostvaardersplassen. In 2025 waren het al 45 paar, en de meeste nieuwe broedvogels zijn nu in Nederland geboren."
@@ -13272,6 +13305,11 @@
   "lijkt_op_credits": "Visarend: Виктор (CC BY); Buizerd: Jeff Jones (CC BY)",
   "feitjes_pool": [
    {
+    "titel": "Een vliegende schuurdeur",
+    "tekst": "Met zijn enorme, brede en haast rechthoekige vleugels kreeg de zeearend in Engeland de bijnaam vliegende schuurdeur.",
+    "lijst": "Bijnaam: vliegende schuurdeur, door zijn enorme brede vleugels."
+   },
+   {
     "titel": "Van één naar 45 paar",
     "tekst": "In 2006 broedde de zeearend voor het eerst weer in Nederland, in de Oostvaardersplassen. In 2025 waren het al 45 paar, en de meeste nieuwe broedvogels zijn nu in Nederland geboren.",
     "lijst": "Broedt sinds 2006 weer hier, in 2025 al 45 paar."
@@ -13294,6 +13332,10 @@
    {
     "titel": "Strijd om de kleinste",
     "tekst": "De vuurgoudhaan en de goudhaan strijden om de titel kleinste vogel: allebei zijn ze maar 9 à 10 centimeter. De vuurgoudhaan is net een tikje groter."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 6500 tot 8500 paar vuurgoudhanen (2018-2020). In de winter blijven er 2500 tot 5000 (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -13421,6 +13463,10 @@
    {
     "titel": "Terug op de heide",
     "tekst": "Rond 1975 was de boomleeuwerik in Nederland flink achteruitgegaan. Sinds 1990 neemt hij weer gestaag toe, vooral op heide en stuifzand."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 5200 tot 6600 paar boomleeuweriken (2018-2020)."
    }
   ],
   "kenmerken": {
@@ -13534,6 +13580,10 @@
    {
     "titel": "Een steltloper in de boom",
     "tekst": "De meeste steltlopers broeden op de grond, maar het witgat niet. Hij legt zijn eieren in een boom, vaak in het oude nest van een lijster."
+   },
+   {
+    "titel": "Een wit achterwerk",
+    "tekst": "Vliegt een witgat op, dan springt zijn felwitte stuit meteen in het oog tegen de bijna zwarte bovenkant. Daar dankt hij zijn naam aan."
    }
   ],
   "kenmerken": {
@@ -13617,6 +13667,11 @@
     "titel": "Een steltloper in de boom",
     "tekst": "De meeste steltlopers broeden op de grond, maar het witgat niet. Hij legt zijn eieren in een boom, vaak in het oude nest van een lijster.",
     "lijst": "Broedt niet op de grond, maar in een oud lijsternest in een boom."
+   },
+   {
+    "titel": "Een wit achterwerk",
+    "tekst": "Vliegt een witgat op, dan springt zijn felwitte stuit meteen in het oog tegen de bijna zwarte bovenkant. Daar dankt hij zijn naam aan.",
+    "lijst": "Vliegt op met een felwitte stuit: vandaar de naam."
    }
   ],
   "zo_reist": {
@@ -13656,6 +13711,10 @@
    {
     "titel": "Het snelste dier ter wereld",
     "tekst": "Als een slechtvalk met dichtgeklapte vleugels naar beneden duikt, haalt hij meer dan 300 kilometer per uur. Daarmee is hij het snelste dier op aarde. In de stad jaagt hij zo op duiven."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2025 broedden er 150 tot 180 paar slechtvalken in Nederland. Sinds 1980 is dat aantal sterk gegroeid."
    }
   ],
   "kenmerken": {
@@ -14008,6 +14067,10 @@
    {
     "titel": "Een notenkraker als snavel",
     "tekst": "De appelvink heeft zo'n sterke snavel dat hij er moeiteloos kersenpitten mee kraakt. Zijn wetenschappelijke naam betekent niet voor niets 'pittenkraker'."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 16.000 tot 20.000 paar appelvinken (2018-2020), en dat aantal neemt licht toe."
    }
   ],
   "kenmerken": {
@@ -14714,6 +14777,10 @@
    {
     "titel": "Een eend die in de zomer komt",
     "tekst": "De meeste eenden zie je juist in de winter, maar de zomertaling is een zomergast. Hij overwintert in Afrika, ten zuiden van de Sahara, en komt in maart en april terug."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 1000 tot 1500 paar zomertalingen (2018-2020). Hun aantal neemt al jaren af."
    }
   ],
   "kenmerken": {
@@ -15070,6 +15137,10 @@
    {
     "titel": "Zelf een tunnel graven",
     "tekst": "Oeverzwaluwen graven zelf een diepe nestgang in een steile zandwand. Een kale zandhoop op een bouwterrein kan zomaar een hele kolonie trekken."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2023 broedden er 27.500 tot 36.500 paar oeverzwaluwen in Nederland."
    }
   ],
   "kenmerken": {
@@ -15480,6 +15551,10 @@
    {
     "titel": "Bombardement van bovenaf",
     "tekst": "Kramsvogels broeden graag in groepjes en verdedigen hun nesten samen. Komt er een rover te dichtbij, dan vallen ze aan en mikken hun poep precies op de indringer."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Als broedvogel is de kramsvogel bij ons zeldzaam: 10 tot 25 paar (2018-2020). In de winter komen er 200.000 tot 500.000 uit het noorden (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -15723,6 +15798,10 @@
    {
     "titel": "Slimmer dan het fabeltje",
     "tekst": "In een proef van Cambridge gooiden roeken steentjes in een buis met water, tot een drijvende worm binnen bereik kwam. Ze kozen na een tijdje zelfs liever grote stenen, die het water sneller laten stijgen."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2025 broedden er 57.000 tot 59.500 paar roeken in Nederland. In de winter zijn het er veel meer: 150.000 tot 175.000 (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -16294,6 +16373,10 @@
    {
     "titel": "Gevreesd in de boomgaard",
     "tekst": "In het voorjaar knabbelt de goudvink graag de verse knoppen van fruitbomen weg. In Engeland gold hij daarom vroeger als plaag, en fruittelers vingen en schoten er veel."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 9000 tot 11.000 paar goudvinken (2018-2020). In de winter zijn het er 20.000 tot 30.000 (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -20379,7 +20462,7 @@
    ],
    "credit": "Jan Ebr & Ivana Ebrová · CC BY · labels toegevoegd"
   },
-  "grootte": "1,45 tot 1,60 meter, spanwijdte meer dan 2 meter.",
+  "grootte": "145 tot 160 cm, spanwijdte meer dan 2 meter.",
   "kleden": [
    {
     "label": "Volwassen",

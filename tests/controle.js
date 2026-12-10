@@ -26,6 +26,7 @@ const fs = require('fs');
       window.scrollTo(0, document.body.scrollHeight); const tb = document.querySelector('.terug')?.getBoundingClientRect(); if (!tb || tb.top < 0 || tb.bottom > innerHeight || tb.width < 30) f.push('terugknop niet zichtbaar na scrollen'); window.scrollTo(0, 0);
       const w = document.documentElement.scrollWidth; if (w > innerWidth + 1) f.push('pagina breder dan scherm: ' + w);
       if (/(^|[^0-9,.])0 ?%/.test(document.body.innerText)) f.push('toont 0% (regel I10)');
+      { const h = document.querySelector('.soort-naam h1'); if (h) { const cs = getComputedStyle(h), cx = document.createElement('canvas').getContext('2d'); cx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const ls = parseFloat(cs.letterSpacing) || 0; h.textContent.split(/\s+/).forEach(w => { if (cx.measureText(w).width + ls * w.length > h.clientWidth + 1) f.push('naam breekt midden in een woord: ' + w); }); } }
       document.querySelectorAll('.kenmerk-label').forEach(l => { const r = l.getBoundingClientRect(), k = l.parentElement.getBoundingClientRect(); if (r.left < k.left - 1 || r.right > k.right + 1) f.push('label buiten foto: ' + l.textContent); });
       return f;
     });
