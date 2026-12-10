@@ -484,7 +484,7 @@ const ONTDEKID = { kennemerduinen: 'n88' };
 function teken(animatie = true) {
   if (!location.hash || location.hash === '#' || location.hash === '#/') { location.replace('ontdek/'); return; }
   // 'Vandaag te zien' zit nu op de gebiedspagina (besluit Jidde 10 dec)
-  if (location.hash.startsWith('#/vandaag')) { location.replace('ontdek/#g=' + (ONTDEKID[localStorage.getItem('vogelapp.gebied')] || 'n88')); return; }
+  if (location.hash.startsWith('#/vandaag')) { location.replace('ontdek/'); return; }
   const [, naam = 'vandaag', arg] = location.hash.split('/');
   $('#gebied-pill').textContent = GEBIED;
   const main = $('#scherm');

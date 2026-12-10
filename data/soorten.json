@@ -14267,6 +14267,10 @@
    {
     "titel": "Een zaag in de snavel",
     "tekst": "De snavel van de middelste zaagbek heeft langs de randen een fijne tanding, als een zaagje. Daarmee houdt hij gladde, spartelende visjes stevig vast."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Sinds 1977 broedt de middelste zaagbek elk jaar in Nederland, vooral in het Deltagebied. In 2023 waren het zo'n 40 tot 60 paar."
    }
   ],
   "kenmerken": {
@@ -14467,6 +14471,10 @@
    {
     "titel": "Een witte non op het water",
     "tekst": "Het mannetje is bijna helemaal wit met fijne zwarte lijntjes, als een non in habijt. Niet alleen bij ons heet hij nonnetje: in Engeland noemden ze hem vroeger 'white nun'."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Het nonnetje is een wintergast: 's winters verblijven er 1800 tot 5200 in Nederland (2016/17-2020/21). Sinds 1980 nemen de aantallen af."
    }
   ],
   "kenmerken": {
@@ -18334,6 +18342,10 @@
    {
     "titel": "Een nest met zestien eieren",
     "tekst": "Een patrijzenhen legt meestal 13 tot 16 eieren in één nest. De kuikens die eruit komen, leven de eerste weken van insecten."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Rond 1975 was de patrijs nog een algemene boerenlandvogel. Nu broeden er 4300 tot 5400 paar (2018-2020), na een sterke afname door het veranderde boerenland."
    }
   ],
   "kenmerken": {
@@ -18824,6 +18836,10 @@
    {
     "titel": "Een strandloper zonder strand",
     "tekst": "De paarse strandloper zoek je in de winter niet op het zand, maar op rotsige kusten. Bij ons zit hij op pieren, dijken en golfbrekers, vaak vlak bij de opspattende golven."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In de winter verblijven er maar zo'n 400 tot 600 paarse strandlopers in Nederland (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -19608,7 +19624,16 @@
   "status": "Wintergast",
   "status_extra": "",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een pieper van de rotskust",
+    "tekst": "De oeverpieper broedt langs rotsige kusten, zoals in Scandinavië en Groot-Brittannië. Bij ons is hij een wintergast, die je op kwelders, pieren en tussen de basaltblokken van dijken vindt."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In de winter verblijven er zo'n 5.000 tot 10.000 oeverpiepers in Nederland (2012/13-2014/15). Broeden doet hij hier niet."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/863",
    "foto": "fotos/942e405ebc55c5175097053499eaff25.jpg",
@@ -19665,7 +19690,13 @@
   "zo_vind_je": "Langs de kust op pieren, strekdammen, dijken van basalt en in havens, zoals in IJmuiden.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Graspieper: David F. Belmonte (CC BY); Waterpieper: Paulo Caseirito (CC0)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een pieper van de rotskust",
+    "tekst": "De oeverpieper broedt langs rotsige kusten, zoals in Scandinavië en Groot-Brittannië. Bij ons is hij een wintergast, die je op kwelders, pieren en tussen de basaltblokken van dijken vindt.",
+    "lijst": "Wintergast uit het noorden op pieren, kwelders en dijken."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/47a75eb9d5709a5c318915679f020562.png",
    "alt": "Kaart: broedt langs de kust van Scandinavië, overwintert langs de kust van Nederland tot Frankrijk",
@@ -19810,7 +19841,16 @@
   "status": "Zomergast",
   "status_extra": "april tot september",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een omweg via het oosten",
+    "tekst": "In het najaar vliegt de braamsluiper niet naar het zuidwesten, maar naar het zuidoosten. Hij gaat via de Balkan en het oosten van de Middellandse Zee naar Afrika."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden zo'n 20.000 tot 25.000 paar braamsluipers (2018-2020)."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/684",
    "foto": "fotos/1faf906b950b73044370f7a0c3dd44b4.jpg",
@@ -19872,7 +19912,13 @@
   "zo_vind_je": "In de duinen met doornstruiken en in boerenland met veel heggen. Zit verstopt, maar verraadt zich met zijn ratelende zang.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Grasmus: Paul Lewis (CC BY); Zwartkop: Diego González Dopico (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een omweg via het oosten",
+    "tekst": "In het najaar vliegt de braamsluiper niet naar het zuidwesten, maar naar het zuidoosten. Hij gaat via de Balkan en het oosten van de Middellandse Zee naar Afrika.",
+    "lijst": "Trekt via de Balkan en het oostelijk Middellandse Zeegebied naar Afrika."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/88760c79f1a05ed6a7e786da596ad6d6.png",
    "alt": "Kaart: broedt in Europa, overwintert in het oosten van de Sahel en Arabië",
@@ -20331,7 +20377,16 @@
   "status": "Trekvogel",
   "status_extra": "vooral op doortrek in voorjaar en nazomer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Fluweelzwart in de zomer",
+    "tekst": "In zijn zomerkleed is de zwarte ruiter bijna helemaal fluweelzwart, met kleine witte spikkels op zijn vleugels. Daar dankt hij ook zijn naam aan."
+   },
+   {
+    "titel": "Waar komt hij vandaan",
+    "tekst": "Zwarte ruiters broeden in het hoge noorden van Europa en Siberië, in taiga en toendra. Bij ons zie je ze vooral op doortrek, en in de nazomer het meest."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/fc5bcf6e3dcc297443f182e2350a1ccf.jpg",
@@ -20418,7 +20473,13 @@
   "zo_vind_je": "Op het wad bij de Dollard, het Lauwersmeer, de oostkant van Texel en in de Delta. In het voorjaar ook in ondiepe sloten in West-Nederland.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Tureluur: Clare Edwards (CC BY); Groenpootruiter: Сергей Грабчак (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Fluweelzwart in de zomer",
+    "tekst": "In zijn zomerkleed is de zwarte ruiter bijna helemaal fluweelzwart, met kleine witte spikkels op zijn vleugels. Daar dankt hij ook zijn naam aan.",
+    "lijst": "In de zomer bijna helemaal zwart, met witte spikkels."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/9a1a07b40f0dd90c4c5ae0428590105c.png",
    "alt": "Kaart: broedt in het hoge noorden, overwintert vooral in West-Afrika",
@@ -21543,7 +21604,12 @@
   "status": "Trekvogel",
   "status_extra": "vooral op doortrek in mei en de nazomer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Tussenstop op weg naar Afrika",
+    "tekst": "De bosruiter broedt in Noord-Europa en overwintert vooral in Afrika. Bij ons zie je hem alleen op doortocht, in het voorjaar en het najaar."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/0cca59854863f4381702428c07fb822d.jpg",
@@ -21605,7 +21671,13 @@
   "zo_vind_je": "In het voorjaar in grote natte natuurgebieden, zoals het Lauwersmeer en de Onlanden. In de nazomer vaak op ondergelopen bollenvelden in West-Nederland.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Witgat: Liubov Ilminska (CC0); Groenpootruiter: Сергей Грабчак (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Tussenstop op weg naar Afrika",
+    "tekst": "De bosruiter broedt in Noord-Europa en overwintert vooral in Afrika. Bij ons zie je hem alleen op doortocht, in het voorjaar en het najaar.",
+    "lijst": "Alleen op doortocht, op weg van Scandinavië naar Afrika."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/d4419f15f9d45263d8c27fdffcf4188f.png",
    "alt": "Kaart: broedt in Noord-Europa, overwintert in Afrika ten zuiden van de Sahara",
@@ -21735,7 +21807,12 @@
   "status": "Jaarvogel",
   "status_extra": "in de winter meer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een mees van het dennenbos",
+    "tekst": "De zwarte mees voelt zich het best thuis in bossen met naaldbomen. Toen in Nederland op grote schaal dennen en sparren werden geplant, nam hij lange tijd flink in aantal toe."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/666",
    "foto": "fotos/b669bdb8f88d1238488a920f30c4536f.jpg",
@@ -21797,7 +21874,13 @@
   "zo_vind_je": "In naaldbossen op de zandgronden, vooral bij sparren, zoals op de Veluwe. Zoekt hoog in de bomen. In de winter ook aan vetbollen in tuinen.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Koolmees: Sylvain Montagner (CC BY); Matkop: Константин Селивёрстов (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Een mees van het dennenbos",
+    "tekst": "De zwarte mees voelt zich het best thuis in bossen met naaldbomen. Toen in Nederland op grote schaal dennen en sparren werden geplant, nam hij lange tijd flink in aantal toe.",
+    "lijst": "Profiteerde van de aanplant van dennenbossen."
+   }
+  ]
  },
  "kanoet": {
   "slug": "kanoet",
@@ -21933,7 +22016,16 @@
   "status": "Trekvogel",
   "status_extra": "vooral op doortrek in de nazomer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Lemmingen beslissen mee",
+    "tekst": "Zijn er weinig lemmingen op de Siberische toendra, dan eten poolvossen meer eieren en kuikens van steltlopers. In zo'n jaar trekken er veel minder jonge krombekstrandlopers langs."
+   },
+   {
+    "titel": "Van Siberië naar West-Afrika",
+    "tekst": "Krombekstrandlopers broeden op de toendra van Noord-Siberië en overwinteren in West-Afrika. Onderweg tanken ze bij, onder meer op de Waddenzee."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/35b5dbe35079187d585fe15cd95a5407.jpg",
@@ -22010,7 +22102,18 @@
   "zo_vind_je": "In de nazomer op het wad langs de Friese kust; in juli soms duizenden bij Westhoek. Jonge vogels komen later en zitten vaak op bollenvelden in de Kop van Noord-Holland.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Bonte strandloper: Donald Davesne (CC BY); Kanoet: Yehor Yatsiuk (CC0)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Lemmingen beslissen mee",
+    "tekst": "Zijn er weinig lemmingen op de Siberische toendra, dan eten poolvossen meer eieren en kuikens van steltlopers. In zo'n jaar trekken er veel minder jonge krombekstrandlopers langs.",
+    "lijst": "Weinig lemmingen in Siberië? Dan weinig jongen."
+   },
+   {
+    "titel": "Van Siberië naar West-Afrika",
+    "tekst": "Krombekstrandlopers broeden op de toendra van Noord-Siberië en overwinteren in West-Afrika. Onderweg tanken ze bij, onder meer op de Waddenzee.",
+    "lijst": "Tussenstop op de Wadden tussen Siberië en Afrika."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/2792318e4f83dc81dfb7ea39ee1ccf6b.png",
    "alt": "Kaart: broedt op de toendra van Siberië, overwintert in West-Afrika",
@@ -23178,7 +23281,12 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een kuif voor de lente",
+    "tekst": "Aan het begin van het broedseizoen krijgt de kuifaalscholver een opgekruld kuifje op zijn voorhoofd, en glanzen zijn veren groen. De rest van het jaar heeft hij geen kuif."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/6dc9dab1dee5e8abbacea52f30cfff3b.jpg",
@@ -23255,7 +23363,13 @@
   "zo_vind_je": "Zeldzaam. De beste kans is in de winter op de pier van IJmuiden en bij Neeltje Jans.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Aalscholver: Frank Sengpiel (CC BY); IJsduiker: Thorsten Hackbarth (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Een kuif voor de lente",
+    "tekst": "Aan het begin van het broedseizoen krijgt de kuifaalscholver een opgekruld kuifje op zijn voorhoofd, en glanzen zijn veren groen. De rest van het jaar heeft hij geen kuif.",
+    "lijst": "Heeft alleen in het voorjaar een opgekruld kuifje."
+   }
+  ]
  },
  "zomertortel": {
   "slug": "zomertortel",
@@ -24016,7 +24130,20 @@
   "status": "Wintergast",
   "status_extra": "november tot maart",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een jodelende eend",
+    "tekst": "Het mannetje laat een ver dragend, jodelend geluid horen. Daarmee is de ijseend een van de luidruchtigste eenden die er zijn."
+   },
+   {
+    "titel": "Kleed in spiegelbeeld",
+    "tekst": "Een mannetje is in de winter grotendeels wit met donkere tekening. In de zomer is het juist andersom: dan zijn kop en borst zwart."
+   },
+   {
+    "titel": "Zorgen om de Oostzee",
+    "tekst": "Het grootste deel van alle ijseenden overwintert in de Oostzee. Juist daar zijn de aantallen sinds de jaren negentig sterk gedaald."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/500593abbb43ee187ceca10807f64fb7.jpg",
@@ -24099,7 +24226,23 @@
   "zo_vind_je": "In de winter op zee en zout water, vooral in de westelijke Waddenzee en de Voordelta. Op zoet water zie je ze weinig.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Brilduiker: Jon Mortin (CC BY); Nonnetje: Михаил Голомысов (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een jodelende eend",
+    "tekst": "Het mannetje laat een ver dragend, jodelend geluid horen. Daarmee is de ijseend een van de luidruchtigste eenden die er zijn.",
+    "lijst": "Het mannetje jodelt over zee."
+   },
+   {
+    "titel": "Kleed in spiegelbeeld",
+    "tekst": "Een mannetje is in de winter grotendeels wit met donkere tekening. In de zomer is het juist andersom: dan zijn kop en borst zwart.",
+    "lijst": "Winter wit, zomer zwart: zijn kleed draait om."
+   },
+   {
+    "titel": "Zorgen om de Oostzee",
+    "tekst": "Het grootste deel van alle ijseenden overwintert in de Oostzee. Juist daar zijn de aantallen sinds de jaren negentig sterk gedaald.",
+    "lijst": "Overwintert vooral in de Oostzee, en daar gaat het hard achteruit."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/6603621e870178038bd4b7596486219f.png",
    "alt": "Kaart: broedt in het hoge noorden, overwintert vooral op de Oostzee",
@@ -24265,7 +24408,16 @@
   "status": "Wintergast",
   "status_extra": "vooral oktober en november",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Wintergasten van Spitsbergen",
+    "tekst": "De kleine rietganzen die in Nederland overwinteren, broeden vrijwel allemaal op Spitsbergen. Die populatie brengt de winter door in Denemarken, Nederland en België."
+   },
+   {
+    "titel": "Een gans met een eigen plan",
+    "tekst": "Voor de Spitsbergen-populatie bestaat sinds 2012 een internationaal beheerplan. Het doel: een stabiele populatie van rond de 60.000 ganzen."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/2a29765ad8b25e24d1b703595f916133.jpg",
@@ -24342,7 +24494,18 @@
   "zo_vind_je": "In oktober en november in grote groepen in Zuidwest-Friesland. Daarna trekken de meeste door naar België.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Toendrarietgans: Валерия Ковалева (CC BY); Kolgans: Вячеслав Юсупов (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Wintergasten van Spitsbergen",
+    "tekst": "De kleine rietganzen die in Nederland overwinteren, broeden vrijwel allemaal op Spitsbergen. Die populatie brengt de winter door in Denemarken, Nederland en België.",
+    "lijst": "Broedt op Spitsbergen, overwintert bij ons."
+   },
+   {
+    "titel": "Een gans met een eigen plan",
+    "tekst": "Voor de Spitsbergen-populatie bestaat sinds 2012 een internationaal beheerplan. Het doel: een stabiele populatie van rond de 60.000 ganzen.",
+    "lijst": "Sinds 2012 met internationaal beheerplan."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/9abe1fa218756183f7612d3cbb8e0246.png",
    "alt": "Kaart: broedt op Spitsbergen, overwintert in Denemarken, Nederland en België",
@@ -24584,7 +24747,16 @@
   "status": "Jaarvogel",
   "status_extra": "zeldzaam, vooral in de winter",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Meeliften op de rug",
+    "tekst": "Kort na het uitkomen klimmen de gestreepte jongen bij hun ouders op de rug. Zo varen ze veilig mee over het water."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Sinds 1985 broedt de roodhalsfuut elk jaar in Nederland, maar heel schaars: 9 tot 10 paar in 2025. In de winter zijn er 25 tot 50 (2016/17-2020/21)."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/666",
    "foto": "fotos/d1074baed241f0273fabefe9cf16096a.jpg",
@@ -24661,7 +24833,13 @@
   "zo_vind_je": "Meestal alleen, op beschutte plekken in de Delta zoals havens. In het binnenland zie je hem zelden.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Fuut: Helen Bovill (CC BY); Kuifduiker: Christoph Moning (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Meeliften op de rug",
+    "tekst": "Kort na het uitkomen klimmen de gestreepte jongen bij hun ouders op de rug. Zo varen ze veilig mee over het water.",
+    "lijst": "De jongen varen mee op de rug van hun ouders."
+   }
+  ]
  },
  "grote-zee-eend": {
   "slug": "grote-zee-eend",
@@ -26328,7 +26506,12 @@
   "status": "Wintergast",
   "status_extra": "september tot april",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zwart masker voor de zomer",
+    "tekst": "In de broedtijd draagt het mannetje een zwarte kop en keel met een kastanjebruine nek. Bij ons zie je hem bijna altijd in het veel bruinere winterkleed."
+   }
+  ],
   "kenmerken": {
    "ratio": "900/675",
    "foto": "fotos/444803a560cec839e29488963618f14a.jpg",
@@ -26405,7 +26588,13 @@
   "zo_vind_je": "Langs de kust en op de Waddeneilanden; in de winter op stoppelvelden in de kustprovincies. Schuifelt onopvallend over de grond.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Rietgors: Roland Godon (CC BY); Sneeuwgors: Christoph Moning (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zwart masker voor de zomer",
+    "tekst": "In de broedtijd draagt het mannetje een zwarte kop en keel met een kastanjebruine nek. Bij ons zie je hem bijna altijd in het veel bruinere winterkleed.",
+    "lijst": "Zomermannetje met zwart masker, bij ons vooral bruin."
+   }
+  ]
  },
  "dwerggors": {
   "slug": "dwerggors",
@@ -26419,7 +26608,16 @@
   "status": "Doortrekker",
   "status_extra": "zeldzaam, vooral oktober",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Steeds vaker op bezoek",
+    "tekst": "De dwerggors broedt ver in het noordoosten, onder meer in Rusland. Toch duikt hij in West-Europa steeds vaker op: in Nederland zien vogelaars er inmiddels tientallen per jaar."
+   },
+   {
+    "titel": "Een rietgors in het klein",
+    "tekst": "Een dwerggors lijkt op een vrouwtje rietgors, maar dan een stuk kleiner. Een rietgors in zakformaat dus."
+   }
+  ],
   "kenmerken": {
    "ratio": "920/920",
    "foto": "fotos/e920603273ea02d911268fa54c70a585.jpg",
@@ -26481,7 +26679,18 @@
   "zo_vind_je": "Zeldzaam; vooral in de herfst langs de kust. Zoekt op de grond naar zaadjes.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Rietgors: Roland Godon (CC BY); Geelgors: Diego González Dopico (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Steeds vaker op bezoek",
+    "tekst": "De dwerggors broedt ver in het noordoosten, onder meer in Rusland. Toch duikt hij in West-Europa steeds vaker op: in Nederland zien vogelaars er inmiddels tientallen per jaar.",
+    "lijst": "Gast uit Rusland die steeds vaker bij ons opduikt."
+   },
+   {
+    "titel": "Een rietgors in het klein",
+    "tekst": "Een dwerggors lijkt op een vrouwtje rietgors, maar dan een stuk kleiner. Een rietgors in zakformaat dus.",
+    "lijst": "Lijkt op een vrouwtje rietgors, maar kleiner."
+   }
+  ]
  },
  "graszanger": {
   "slug": "graszanger",
@@ -26495,7 +26704,16 @@
   "status": "Zeldzame gast",
   "status_extra": "",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Het ene nest na het andere",
+    "tekst": "Het mannetje bouwt een peervormig nestje laag in het gras, en daarna nog een, en nog een. Zo kan hij meerdere vrouwtjes tegelijk hebben."
+   },
+   {
+    "titel": "Bang voor strenge winters",
+    "tekst": "Sinds 1972 broedt de graszanger elk jaar in Nederland. Maar na koude winters, zoals rond 1985 en 2010, stortten de aantallen telkens in."
+   }
+  ],
   "kenmerken": {
    "ratio": "476/481",
    "foto": "fotos/a51949995c1a2a15449525add5eafe4f.jpg",
@@ -26557,7 +26775,18 @@
   "zo_vind_je": "Zeldzaam, in ruig gras en zeggen in Zuidwest-Nederland. Zingt in een golvende vlucht.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Rietzanger: Сергей Неклюдов (CC BY); Sprinkhaanzanger: Daniel Seth Jackson (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Het ene nest na het andere",
+    "tekst": "Het mannetje bouwt een peervormig nestje laag in het gras, en daarna nog een, en nog een. Zo kan hij meerdere vrouwtjes tegelijk hebben.",
+    "lijst": "Het mannetje bouwt nest na nest, voor meerdere vrouwtjes."
+   },
+   {
+    "titel": "Bang voor strenge winters",
+    "tekst": "Sinds 1972 broedt de graszanger elk jaar in Nederland. Maar na koude winters, zoals rond 1985 en 2010, stortten de aantallen telkens in.",
+    "lijst": "Een paar koude winters en hij is bijna weg."
+   }
+  ]
  },
  "grijze-wouw": {
   "slug": "grijze-wouw",
@@ -26571,7 +26800,20 @@
   "status": "Zeldzame gast",
   "status_extra": "",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Op weg naar het noorden",
+    "tekst": "Lang leefde de grijze wouw in Europa alleen in Spanje en Portugal. Sinds 1990 broedt hij ook in Frankrijk, en in 2023 werd de eerste in Engeland gezien."
+   },
+   {
+    "titel": "Broeden in elk seizoen",
+    "tekst": "Een grijze wouw kan in elk seizoen broeden, zolang er genoeg muizen zijn. Zo krijgt een paar soms meerdere legsels in één jaar groot."
+   },
+   {
+    "titel": "Stil hangen als een torenvalk",
+    "tekst": "Op jacht hangt de grijze wouw vaak stil in de lucht, net als een torenvalk. Zijn favoriete prooi: woelmuizen."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/653",
    "foto": "fotos/4fc8ed075e9f4ec36cd58d1658c881bb.jpg",
@@ -26643,7 +26885,23 @@
   "zo_vind_je": "Zeldzaam; kan overal in open land opduiken.",
   "_groep": "Roofvogels",
   "lijkt_op_credits": "Blauwe kiekendief: Mikhail Nevsky (CC BY); Torenvalk: Alexis Lours (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Op weg naar het noorden",
+    "tekst": "Lang leefde de grijze wouw in Europa alleen in Spanje en Portugal. Sinds 1990 broedt hij ook in Frankrijk, en in 2023 werd de eerste in Engeland gezien.",
+    "lijst": "Rukt op vanuit Spanje, sinds 2023 zelfs in Engeland."
+   },
+   {
+    "titel": "Broeden in elk seizoen",
+    "tekst": "Een grijze wouw kan in elk seizoen broeden, zolang er genoeg muizen zijn. Zo krijgt een paar soms meerdere legsels in één jaar groot.",
+    "lijst": "Genoeg muizen? Dan broedt hij in elk seizoen."
+   },
+   {
+    "titel": "Stil hangen als een torenvalk",
+    "tekst": "Op jacht hangt de grijze wouw vaak stil in de lucht, net als een torenvalk. Zijn favoriete prooi: woelmuizen.",
+    "lijst": "Hangt stil in de lucht, net als een torenvalk."
+   }
+  ]
  },
  "morinelplevier": {
   "slug": "morinelplevier",
@@ -26661,6 +26919,14 @@
    {
     "titel": "Papa past op",
     "tekst": "Bij de morinelplevier zijn de rollen omgedraaid. Het mannetje broedt de eieren uit en zorgt voor de jongen, en juist het vrouwtje heeft het mooiste verenkleed."
+   },
+   {
+    "titel": "Bijna niet bang",
+    "tekst": "Morinelplevieren staan bekend als opvallend tam en vertrouwelijk. Met wat geluk kun je ze rustig van dichtbij bekijken."
+   },
+   {
+    "titel": "Tankstop op de akker",
+    "tekst": "Op weg naar hun broedgebied in de bergen strijken morinelplevieren in het voorjaar neer op kale akkers om bij te tanken."
    }
   ],
   "kenmerken": {
@@ -26744,6 +27010,16 @@
     "titel": "Papa past op",
     "tekst": "Bij de morinelplevier zijn de rollen omgedraaid. Het mannetje broedt de eieren uit en zorgt voor de jongen, en juist het vrouwtje heeft het mooiste verenkleed.",
     "lijst": "Het mannetje broedt, het vrouwtje is het mooist gekleurd."
+   },
+   {
+    "titel": "Bijna niet bang",
+    "tekst": "Morinelplevieren staan bekend als opvallend tam en vertrouwelijk. Met wat geluk kun je ze rustig van dichtbij bekijken.",
+    "lijst": "Opvallend tam: hij laat je vaak dichtbij komen."
+   },
+   {
+    "titel": "Tankstop op de akker",
+    "tekst": "Op weg naar hun broedgebied in de bergen strijken morinelplevieren in het voorjaar neer op kale akkers om bij te tanken.",
+    "lijst": "Tankt in het voorjaar bij op kale akkers."
    }
   ],
   "zo_reist": {
