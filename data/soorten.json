@@ -15588,7 +15588,16 @@
   "status": "Trekvogel",
   "status_extra": "het hele jaar te zien",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Gouden oortjes en een rood oog",
+    "tekst": "In de zomer waaiert achter het felrode oog van de geoorde fuut een bosje goudgele veertjes uit. Daar heeft hij zijn naam aan te danken."
+   },
+   {
+    "titel": "Samen broeden in kolonies",
+    "tekst": "Geoorde futen broeden meestal in kolonies, op drijvende nestjes van waterplanten in ondiep water."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/680",
    "foto": "fotos/80301e172e1e3b3e5d9d80a405cf66cf.jpg",
@@ -15665,7 +15674,18 @@
   "zo_vind_je": "In de broedtijd op vennen in Brabant en Drenthe. In de winter vooral in de Zeeuwse Delta, zoals op de Grevelingen en het Veerse Meer.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Dodaars: Alison JC Brown (CC0); Fuut: Helen Bovill (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Gouden oortjes en een rood oog",
+    "tekst": "In de zomer waaiert achter het felrode oog van de geoorde fuut een bosje goudgele veertjes uit. Daar heeft hij zijn naam aan te danken.",
+    "lijst": "Goudgele 'oortjes' achter een felrood oog."
+   },
+   {
+    "titel": "Samen broeden in kolonies",
+    "tekst": "Geoorde futen broeden meestal in kolonies, op drijvende nestjes van waterplanten in ondiep water.",
+    "lijst": "Broedt in kolonies, op drijvende nestjes."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/70a5c49baab562117e4e284977037728.png",
    "alt": "Kaart: broedt in Europa, overwintert op open water rond de Middellandse Zee",
@@ -18674,7 +18694,16 @@
   "status": "Wintergast",
   "status_extra": "vooral nazomer tot voorjaar",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Van de Zwarte Zee naar hier",
+    "tekst": "De pontische meeuw komt oorspronkelijk van rond de Zwarte Zee en de Kaspische Zee. Hij breidt zich naar het westen uit en broedt inmiddels zelfs in Nederland."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2023 broedden er 160 tot 170 paar pontische meeuwen in Nederland, en het aantal groeit snel. In de winter zijn er 250 tot 500 (2012/13-2014/15)."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/f94565e95e98869f9125c3929eb3dc4b.jpg",
@@ -18756,7 +18785,13 @@
   "zo_vind_je": "Lastig te herkennen; zoek tussen andere grote meeuwen langs Maas en Waal, bij vuilnisbelten en op het strand. Soms in grote steden.",
   "_groep": "Meeuwen",
   "lijkt_op_credits": "Zilvermeeuw: Donald Davesne (CC BY); Geelpootmeeuw: Gergely Nigg (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Van de Zwarte Zee naar hier",
+    "tekst": "De pontische meeuw komt oorspronkelijk van rond de Zwarte Zee en de Kaspische Zee. Hij breidt zich naar het westen uit en broedt inmiddels zelfs in Nederland.",
+    "lijst": "Van de Zwarte Zee, nu broedt hij zelfs bij ons."
+   }
+  ]
  },
  "regenwulp": {
   "slug": "regenwulp",
@@ -23596,7 +23631,16 @@
   "status": "Wintergast",
   "status_extra": "broedt ook, maar zeldzaam",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Acrobaat in de berk",
+    "tekst": "Barmsijzen eten vooral zaadjes uit berken en elzen. Om erbij te kunnen, hangen ze acrobatisch aan de dunne takjes."
+   },
+   {
+    "titel": "Rood petje",
+    "tekst": "Een barmsijs is een klein, gestreept bruin vinkje met een rood vlekje op zijn voorhoofd. Daar heeft hij in het Engels zijn naam aan te danken: redpoll, rode kruin."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/666",
    "foto": "fotos/d8a49590025a8bed3d913239f70b1b86.jpg",
@@ -23679,7 +23723,18 @@
   "zo_vind_je": "In de winter in groepjes in elzen, berken en lariksen, hangend aan dunne takjes. Er zijn twee soorten: de kleine barmsijs (bruiner) en de grote barmsijs (bleker).",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Kneu: Helen Bovill (CC BY); Sijs: Cosimo Costanzia di Costigliole (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Acrobaat in de berk",
+    "tekst": "Barmsijzen eten vooral zaadjes uit berken en elzen. Om erbij te kunnen, hangen ze acrobatisch aan de dunne takjes.",
+    "lijst": "Hangt acrobatisch aan berkentakjes voor zaadjes."
+   },
+   {
+    "titel": "Rood petje",
+    "tekst": "Een barmsijs is een klein, gestreept bruin vinkje met een rood vlekje op zijn voorhoofd. Daar heeft hij in het Engels zijn naam aan te danken: redpoll, rode kruin.",
+    "lijst": "Klein bruin vinkje met een rood petje."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/854b03cbebb728a55739de2e8c9ac117.png",
    "alt": "Kaart: broedt in Scandinavië, overwintert in Noordwest- en Midden-Europa",
