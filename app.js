@@ -275,7 +275,7 @@ function kansTegel(p, vanGebied) {
   const nb = ((D.nuBijz && D.nuBijz.soorten) || []).find(x => x.naam === p.naam);
   if (nb) {
     const [, m, d] = (nb.laatst || '').split('-').map(Number);
-    return tegel('NU GEZIEN', nb.n + '×', `${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)} · ` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}`);
+    return tegel('NU GEZIEN', `<span class="wnklik" data-waar="${esc(p.naam)}" role="button" tabindex="0">${nb.n}×</span>`, `${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)} · ` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}`);
   }
   // % van alle volledige eBird-lijsten in Nederland in december (2016-2025)
   const knl = (D.kansNL && D.kansNL.kans || {})[p.naam];
@@ -415,9 +415,8 @@ function rijTel(s, dag) {
   // Zelfde soortregel als de vogellijst op de gebiedspagina (lib/soortregel.js), met telknoppen ernaast.
   const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
   const slug = s.pagina || slugVan(s.naam);
-  const sub = rij ? `${n}× geteld · laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}`
-    : [s.status, s.gezien ? s.gezien + '× gezien' : ''].filter(Boolean).join(' · ');
-  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, feit: feitjeVanDeDag(s) });
+  const sub = rij ? `${n}× geteld · laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : null;
+  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, status: s.status, gezien: s.gezien, waar: true, feit: feitjeVanDeDag(s) });
   return `<div class="telrij krij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
     ${slug ? `<a class="krij-link tel-hoofd" href="#/soort/${slug}">${regel}</a>` : `<span class="krij-link tel-hoofd">${regel}</span>`}
     <span class="tel-knoppen">
@@ -512,6 +511,21 @@ function eersteMelder(naam) {
     <button class="knop-donker breed" data-actie="beloning-dicht">Top, verder kijken</button></div></div>`;
   el.hidden = false;
 }
+
+// ---------- waar en wanneer gezien ----------
+// Tik op '× gezien': kaartje met hokjes van ~5 km en datums (lib/waarnemingen.js). Gevoelige soorten nooit.
+function waarVan(naam) {
+  const gev = new Set((D.gevoelig && D.gevoelig.soorten) || []);
+  const b = ((D.nuBijz && D.nuBijz.soorten) || []).find(x => x.naam === naam);
+  if (b && (b.cellen || []).length) return { naam, totaal: b.n, cellen: b.cellen, dagen: 14, gevoelig: gev.has(naam) };
+  const m = Object.values((D.meldingen && D.meldingen.soorten) || {}).find(x => x.naam === naam);
+  return { naam, totaal: m ? m.gezien : null, cellen: m ? m.cellen || [] : [], dagen: 30, gevoelig: gev.has(naam) };
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest && e.target.closest('[data-waar]'); if (!w) return;
+  e.preventDefault(); e.stopPropagation(); Waarnemingen.toon(waarVan(w.dataset.waar));
+}, true);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-waar]')) { e.preventDefault(); e.target.click(); } }, true);
 
 // ---------- tekenen en schakelen ----------
 const ONTDEKID = { kennemerduinen: 'n88' };

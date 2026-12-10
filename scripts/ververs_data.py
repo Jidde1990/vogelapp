@@ -84,7 +84,7 @@ def meldingen(gid, g):
     vandaag = datetime.date.today()
     van = vandaag - datetime.timedelta(days=30)
     namen = lees(NAMEN_BESTAND, {})
-    soorten = defaultdict(lambda: {"gezien": 0, "laatst": "", "plek": None, "wetenschappelijk": None})
+    soorten = defaultdict(lambda: {"gezien": 0, "laatst": "", "plek": None, "wetenschappelijk": None, "cellen": {}})
     for r in alle_records(datasetKey=OBS_ORG, taxonKey=VOGELS, geometry=g["gebied_meldingen"],
                           eventDate=f"{van},{vandaag}", occurrenceStatus="PRESENT"):
         key = r.get("speciesKey")
@@ -97,9 +97,18 @@ def meldingen(gid, g):
         if datum >= s["laatst"]:
             s["laatst"] = datum
             s["plek"] = r.get("locality") or s["plek"]  # al grof: GBIF-kopie toont NL-meldingen per 5 km-hok
+        # waar en wanneer, per hokje van ~5 km (nooit een exact punt); gevoelige soorten worden hieronder leeggemaakt
+        la, lo = r.get("decimalLatitude"), r.get("decimalLongitude")
+        if la is not None and lo is not None:
+            c = (round(round(la / 0.045) * 0.045, 3), round(round(lo / 0.073) * 0.073, 3))
+            x = s["cellen"].setdefault(c, {"la": c[0], "lo": c[1], "n": 0, "eerste": datum, "laatst": datum,
+                                           "plek": (r.get("locality") or "").split(" - ")[-1]})
+            x["n"] += 1; x["eerste"] = min(x["eerste"], datum); x["laatst"] = max(x["laatst"], datum)
     uit = {}
+    gevoelig = set(lees(DATA / "gevoelig.json", {}).get("soorten", []))
     for key, s in soorten.items():
         s["naam"] = nederlandse_naam(key, namen, s["wetenschappelijk"])
+        s["cellen"] = [] if s["naam"] in gevoelig else sorted(s["cellen"].values(), key=lambda x: x["laatst"], reverse=True)[:40]
         uit[str(key)] = s
     schrijf(NAMEN_BESTAND, namen)
     schrijf(DATA / "wetenschappelijk.json", {**lees(DATA / "wetenschappelijk.json", {}), **WETENSCHAPPELIJK})

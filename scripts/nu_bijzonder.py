@@ -57,6 +57,14 @@ def foto_van(naam, wet):
         return None
 
 
+def cel(r):
+    """Hokje van ongeveer 5 km (GBIF-kopie van Waarneming is niet preciezer). Nooit een exact punt."""
+    la, lo = r.get('decimalLatitude'), r.get('decimalLongitude')
+    if la is None or lo is None:
+        return None
+    return (round(round(la / 0.045) * 0.045, 3), round(round(lo / 0.073) * 0.073, 3))
+
+
 def soort_van(kans, aandeel, naam):
     k, a = kans.get(naam), aandeel.get(naam)
     if (k is None or k <= 0.2) and (a is None or a <= 0.02):
@@ -89,6 +97,7 @@ def main():
     for key, naam, label, n in kandidaten:
         plekken = defaultdict(lambda: {'n': 0, 'mensen': set(), 'laatst': '', 'plek': '', 'prov': ''})
         mensen, laatst, wet = set(), '', None
+        cellen = {}
         for i, r in enumerate(alle_records(speciesKey=key, **filters)):
             if i >= 900:
                 break
@@ -100,6 +109,10 @@ def main():
             p['n'] += 1; p['mensen'].add(wie); p['plek'] = plaats; p['prov'] = r.get('stateProvince') or p['prov']
             p['laatst'] = max(p['laatst'], datum)
             mensen.add(wie); laatst = max(laatst, datum)
+            c = cel(r)
+            if c:
+                x = cellen.setdefault(c, {'la': c[0], 'lo': c[1], 'n': 0, 'eerste': datum, 'laatst': datum, 'plek': plaats})
+                x['n'] += 1; x['eerste'] = min(x['eerste'], datum); x['laatst'] = max(x['laatst'], datum)
         if not plekken:
             continue
         beste = max(plekken.values(), key=lambda p: (len(p['mensen']), p['n'], p['laatst']))
@@ -108,7 +121,8 @@ def main():
             if not (beste['n'] >= 3 and len(beste['mensen']) >= 2 and vers):
                 continue
         uit.append({'wet': wet, 'naam': naam, 'label': label, 'n': n, 'mensen': len(mensen), 'laatst': laatst,
-                    'plek': beste['plek'] + (f" ({beste['prov']})" if beste['prov'] else ''), 'plekken': len(plekken)})
+                    'plek': beste['plek'] + (f" ({beste['prov']})" if beste['prov'] else ''), 'plekken': len(plekken),
+                    'cellen': sorted(cellen.values(), key=lambda x: x['laatst'], reverse=True)[:60]})
     uit.sort(key=lambda s: (s['label'] != 'ZELDZAAM', -s['mensen'], -s['n']))
     vast = lees(DATA / 'soortenlijst.json', {}).get('soorten', {})
     for x in uit[:MAX]:

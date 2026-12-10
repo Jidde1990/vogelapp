@@ -13,6 +13,8 @@
 <link href="../lib/maplibre/maplibre-gl.css" rel="stylesheet">
 <link href="../lib/soortregel.css" rel="stylesheet">
 <script src="../lib/soortregel.js"></script>
+<link href="../lib/waarnemingen.css" rel="stylesheet">
+<script src="../lib/waarnemingen.js"></script>
 <style>
 /* VOICE: rustig, vriendelijk, zoals de rest van de Vogelapp-schets
    IDEA: een veldkaart waar je met twee vingers in duikt
@@ -345,12 +347,26 @@ async function nuBijzonder(d) {
     d.start.bijzonder = nb.soorten.map(x => { const v = vast[x.naam] || {}, o = oud[x.naam] || {};
       const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
       const [j, m, dg] = (x.laatst || '').split('-').map(Number);
-      return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
+      return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, cellen: x.cellen || [], laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
         uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto);
     if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud);
   } catch (e) { /* terugval: vaste lijst */ }
   return d;
 }
+// Tik op '× gezien': kaartje met waar en wanneer (hokjes van ~5 km, gevoelige soorten nooit).
+function waarVan(naam) {
+  const gev = new Set(((typeof APPDATA !== 'undefined' && APPDATA.gevoelig) || {}).soorten || []);
+  const b = ((D && D.start && D.start.bijzonder) || []).find(x => x.naam === naam && x.cellen && x.cellen.length);
+  if (b) return { naam, totaal: b.n, cellen: b.cellen, dagen: 14, gevoelig: gev.has(naam) };
+  const m = Object.values(((typeof APPDATA !== 'undefined' && APPDATA['kennemerduinen/meldingen']) || {}).soorten || {}).find(x => x.naam === naam);
+  return { naam, totaal: m ? m.gezien : null, cellen: m ? m.cellen || [] : [], dagen: 30, gevoelig: gev.has(naam) };
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest && e.target.closest('[data-waar]'); if (!w) return;
+  e.preventDefault(); e.stopPropagation();
+  Waarnemingen.toon(waarVan(w.dataset.waar));
+}, true);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-waar]')) { e.preventDefault(); e.target.click(); } }, true);
 fetch('data.json').then(r => r.json()).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
 
 // fotopaden: de foto's staan in de app in ../fotos/
@@ -909,8 +925,7 @@ function kanslijst(g, gezien) {
     if (KL.sort === 'groep') { const gn = [...new Set(rijen.map(x => x.groep))]; groepen = gn.map(n => ({ n, s: rijen.filter(x => x.groep === n).sort((a, b) => rang(a) - rang(b)) })).sort((a, b) => rang(a.s[0]) - rang(b.s[0])); }
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
-    const sub = x => [x.status, x.gezien ? x.gezien + '× gezien' : ''].filter(Boolean).join(' · ');
-    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, sub: sub(x) })}${PIJL}</div>`;
+    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, waar: !!x.gezien })}${PIJL}</div>`;
     const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Nieuw voor jou eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
@@ -947,14 +962,14 @@ function bijzondereHier(g, gezien) {
     Object.entries(m.kans).forEach(([k, p]) => { if (namen[k]) kans[namen[k]] = p; });
     Object.values(APPDATA['kennemerduinen/meldingen'].soorten || {}).filter(x => x.naam && x.gezien >= 2 && (kans[x.naam] ?? 0) < 5 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (A[ALIAS[x.naam] || x.naam] ?? 1) < 0.5)
       .sort((a, b) => (A[ALIAS[a.naam] || a.naam] ?? 0) - (A[ALIAS[b.naam] || b.naam] ?? 0)).slice(0, 3)
-      .forEach(x => kies.push({ naam: ALIAS[x.naam] || x.naam, regel: `${x.gezien}× gezien in 30 dagen` }));
+      .forEach(x => kies.push({ naam: ALIAS[x.naam] || x.naam, regel: `${x.gezien}× gezien in 30 dagen`, waar: x.naam }));
   }
   (g.soorten || []).filter(n => echtSchaars(n) && !kies.some(k => k.naam === n))
     .sort((a, b) => A[a] - A[b]).slice(0, 6 - kies.length)
     .forEach(n => kies.push({ naam: n, regel: `In ${Math.max(1, Math.round(A[n] * 102))} van de 102 gebieden` }));
   if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('../${esc(v.foto)}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
-    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${esc(k.regel)}</div></div>`; }).join('')}</div>`;
+    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------
 // Startkaartje: ondergrond zonder stippen (kaart/start-basis.png, grenzen hieronder), stippen live uit je eigen lijst.
@@ -995,7 +1010,7 @@ function toonHome() {
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
         <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:9px;height:9px;border-radius:5px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:12px;height:12px;border-radius:6px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
     <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
-      <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf">${b.n}× gezien · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
+      <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
       <div class="htabs" role="tablist"><button class="aan" data-tab="dichtbij" role="tab">Dichtstbij</button><button data-tab="nieuw" role="tab">Meeste nieuwe soorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
@@ -1055,7 +1070,7 @@ function pagina(id) {
       ${weinig ? '' : `<button class="blok ${bijz ? 'w' : 'o'}" data-naar="s-lijst" data-ksortnaar="nieuw"><b>${nieuw.length}</b><span><span class="stip"></span>nieuw voor jou</span></button>`}
       ${bijz || (weinig && !(nHut + nToren)) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nToren ? (nHut + nToren === 1 ? 'uitkijktoren' : 'kijkhutten en torens') : (nHut === 1 ? 'kijkhut' : 'kijkhutten')}</span></button>`}</div>
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><div id="bijzhier"></div></div>
-    ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit">${b.deze_week}× gezien deze week</span></div>`).join('')}</div>` : ''}
+    ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.deze_week}× gezien deze week</span></span></div>`).join('')}</div>` : ''}
     <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
         ${nHut + nToren ? `<button class="tip klik" data-naar="kaart">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span><em>Op de kaart ${PIJL}</em></button>` : `<div class="tip">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span></div>`}
