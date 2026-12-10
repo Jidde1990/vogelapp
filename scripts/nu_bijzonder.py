@@ -40,11 +40,10 @@ def foto_van(naam, wet):
         if t.get('name') != wet:
             return None
         if f.get('license_code') not in ('cc-by', 'cc0'):
-            # anders: de foto met de meeste stemmen van een goedgekeurde (research grade) waarneming, CC BY
-            url = 'https://api.inaturalist.org/v1/observations?' + urllib.parse.urlencode({'taxon_id': t['id'], 'photo_license': 'cc-by', 'quality_grade': 'research', 'order_by': 'votes', 'per_page': 1})
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'vogelapp-data/1.0'}), timeout=30) as r:
-                obs = json.load(r)['results']
-            fotos = [x for x in (obs[0]['photos'] if obs else []) if x.get('license_code') == 'cc-by']
+            # anders: de eerstvolgende door iNaturalist uitgekozen soortfoto (taxon_photos) met CC BY
+            with urllib.request.urlopen(urllib.request.Request(f"https://api.inaturalist.org/v1/taxa/{t['id']}", headers={'User-Agent': 'vogelapp-data/1.0'}), timeout=30) as r:
+                tp = json.load(r)['results'][0].get('taxon_photos', [])
+            fotos = [x['photo'] for x in tp if (x.get('photo') or {}).get('license_code') == 'cc-by']
             if not fotos:
                 return None
             f = {'medium_url': fotos[0]['url'].replace('square', 'medium'), 'license_code': 'cc-by', 'attribution': fotos[0].get('attribution', '')}
