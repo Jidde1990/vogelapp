@@ -94,7 +94,7 @@ a.rij:active{transform:scale(.985)}
 .soort{display:flex;flex-direction:column}
 .soort-held{position:relative;height:380px;background:#CFD3C4}
 .soort-held img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.terug{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
+.terug{position:fixed;top:calc(14px + env(safe-area-inset-top));left:calc(max(0px,(100vw - 480px) / 2) + 14px);box-shadow:0 2px 8px rgba(0,0,0,.15);width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:20}
 .terug svg{width:20px;height:20px;stroke-width:2.4}
 .soort-naam{position:absolute;left:20px;right:20px;bottom:44px;color:#fff;display:flex;flex-direction:column;gap:6px}
 .soort-naam h1{font-size:clamp(30px,10.5vw,44px);line-height:1;overflow-wrap:anywhere;hyphens:auto}
