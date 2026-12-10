@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vogelapp: waar ga je vogelen?</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F3F4F8">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../lib/maplibre/maplibre-gl.css" rel="stylesheet">
+<style>
+/* VOICE: rustig, vriendelijk, zoals de rest van de Vogelapp-schets
+   IDEA: een veldkaart waar je met twee vingers in duikt
+   PICTURE: de kaart zelf, schermvullend
+   COLOUR and TYPE: wit land, lavendel water, paarsblauw #5466E8, oranje #F28C47, inkt #161A3A; Plus Jakarta Sans
+   LAYOUT: kaart vol scherm, kop met zoekveld boven, vel met gebiedsinfo onder */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#161A3A;background:#E4E8FB;overflow:hidden}
+#kaart{position:fixed;inset:0}
+.kop{position:fixed;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2;max-width:560px}
+.logo{font-weight:800;font-size:17px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(22,26,58,.12)}
+.logo span{color:#F28C47}
+.zoek{flex:1;min-height:44px;border:none;border-radius:22px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 10px rgba(22,26,58,.12)}
+.tags{position:fixed;left:12px;top:66px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#161A3A;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px}
+.tag.licht{background:#fff;color:#565B7A;font-weight:600}
+.uitleg.weg{opacity:0}
+.uitleg{position:fixed;left:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.94);border-radius:14px;padding:9px 11px;font-size:12px;font-weight:600;line-height:1.7;transition:opacity .3s ease}
+.uitleg i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#5466E8;margin-right:6px;vertical-align:-1px}
+.uitleg i.r{box-shadow:0 0 0 2px #fff,0 0 0 4px #F28C47}
+.uitleg i.h{background:#161A3A;box-shadow:0 0 0 2px #fff}
+.lbl{pointer-events:none}
+.lbl span{display:block;font-size:12px;font-weight:700;color:#161A3A;background:rgba(255,255,255,.94);border-radius:8px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(22,26,58,.12);opacity:0;transition:opacity .2s ease}
+.lbl.aan span{opacity:1}
+.hutlbl span{font-size:11px;font-weight:600;background:rgba(22,26,58,.9);color:#fff}
+.vel{position:fixed;left:10px;right:10px;bottom:10px;z-index:3;background:#fff;border-radius:26px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(22,26,58,.22);transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto}
+.vel.open{transform:none}
+.vogel .ft{position:relative}.rang{position:absolute;left:8px;top:8px;min-width:24px;height:24px;border-radius:12px;background:#161A3A;color:#fff;font:800 12px/24px 'Plus Jakarta Sans',sans-serif;text-align:center;padding:0 6px;box-sizing:border-box}
+/* startscherm "Waar ga je vogelen?" */
+#home{position:fixed;inset:0;z-index:4;background:#F3F4F8;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .35s ease,transform .35s ease}
+#home.weg{opacity:0;transform:translateY(16px);pointer-events:none}
+#appnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));z-index:5;display:flex;gap:4px;background:#161A3A;border-radius:30px;padding:6px;transition:opacity .35s ease,transform .35s ease}
+#appnav a{flex:1;min-height:46px;border-radius:24px;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;text-decoration:none}
+#appnav a.actief{background:#fff;color:#161A3A;font-weight:700}
+#appnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+#home.weg + #appnav{opacity:0;transform:translate(-50%,16px);pointer-events:none}
+.hw{max-width:480px;margin:0 auto;padding:16px 18px 110px;display:flex;flex-direction:column;gap:26px}
+.hkop{display:flex;justify-content:space-between;align-items:center}
+.hkop .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}.hkop .logo span{color:#F28C47}
+.hplek{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#3445C4;background:#E9ECFD;border-radius:12px;padding:5px 10px}
+.hh1{margin:0;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.03em}.hh1 span{color:#5466E8}
+.hbalk{width:28px;height:3px;border-radius:2px;background:#F28C47;margin-bottom:10px}
+.hsec h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.hsec .hsub{margin:0 0 12px;font-size:14px;line-height:1.4;color:#2E3252}
+.hzoek{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;background:#fff;border-radius:23px;box-shadow:0 0 0 1px #D5D8E6;border:none;width:100%;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#565B7A;cursor:pointer;text-align:left}
+.hkaart{position:relative;display:block;width:100%;aspect-ratio:714/700;border-radius:26px;overflow:hidden;background:#B4CFF5 url('kaart/start.png') center/cover;border:none;padding:0;cursor:pointer}
+.hkaart .open{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;background:#161A3A;color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:20px;box-shadow:0 4px 14px rgba(22,26,58,.25)}
+.hkaart .leg{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:600;color:#2E3252;text-align:left}
+.hkaart .leg span{display:flex;align-items:center;gap:6px}
+.hstrip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-padding-inline:18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hstrip::-webkit-scrollbar{display:none}
+.bk{flex:none;width:220px;cursor:pointer;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
+.bk .ft{height:130px;background-size:cover;background-position:center;position:relative;background-color:#DDE3CF}
+.bk .lab{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:8px;color:#161A3A}
+.bk .lab.z{background:#F28C47}.bk .lab.s{background:#E9ECFD}
+.bk .tx{padding:11px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.bk b{font-size:16px;font-weight:800}
+.bk p{margin:0;font-size:13px;line-height:1.4;color:#2E3252}
+.bk .bkf{font-size:12px;font-weight:700;color:#3445C4;margin-top:2px}
+.htabs{display:flex;gap:8px;margin-bottom:12px}
+.htabs button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:none;cursor:pointer;font:700 13px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#161A3A;box-shadow:0 0 0 1px #D5D8E6;transition:background .2s ease,color .2s ease}
+.htabs button.aan{background:#161A3A;color:#fff;box-shadow:none}
+.hgeb{display:flex;flex-direction:column;gap:10px}
+.gk{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px 12px 10px 10px;border:none;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.gk .ft{width:76px;height:76px;border-radius:16px;background-size:cover;background-position:center;flex:none;background-color:#DDE3CF}
+.gk .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gk .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gk b{font-size:16px;font-weight:800;line-height:1.2}
+.gk .km{font-size:12px;font-weight:700;color:#3445C4;white-space:nowrap}
+.gk .w{font-size:13px;line-height:1.35;color:#2E3252}
+.gk .c{display:flex;gap:10px;font-size:12px;font-weight:700;color:#161A3A}
+.gk .c i,.vk .nwk i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
+.vk{flex:none;width:176px;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;border:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column}
+.vk .ft{height:150px;background-size:cover;background-position:center;background-color:#DDE3CF}
+.vk .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.vk b{font-size:15px;font-weight:800}
+.vk .nwk{font-size:12px;font-weight:700;color:#3445C4}
+.vk .w{font-size:12px;line-height:1.35;color:#2E3252}
+.hnaar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:none}
+#sframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#F3F4F8;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#sframe.open{transform:none}
+@media (prefers-reduced-motion: reduce){#sframe{transition:none}}
+/* subtiele animaties */
+@keyframes opkomen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pag.open .inhoud>*{animation:opkomen .45s cubic-bezier(.2,.8,.2,1) both}
+.pag.open .inhoud>*:nth-child(2){animation-delay:.05s}.pag.open .inhoud>*:nth-child(3){animation-delay:.1s}.pag.open .inhoud>*:nth-child(4){animation-delay:.15s}.pag.open .inhoud>*:nth-child(n+5){animation-delay:.2s}
+.pag.open .held .onder{animation:opkomen .5s cubic-bezier(.2,.8,.2,1) .08s both}
+#home .hw>*{animation:opkomen .5s cubic-bezier(.2,.8,.2,1) both}
+#home .hw>*:nth-child(2){animation-delay:.05s}#home .hw>*:nth-child(3){animation-delay:.1s}#home .hw>*:nth-child(4){animation-delay:.15s}#home .hw>*:nth-child(n+5){animation-delay:.2s}
+.hgeb.wissel>*{animation:opkomen .35s cubic-bezier(.2,.8,.2,1) both}.hgeb.wissel>*:nth-child(2){animation-delay:.04s}.hgeb.wissel>*:nth-child(3){animation-delay:.08s}.hgeb.wissel>*:nth-child(n+4){animation-delay:.12s}
+.vogel .ft,.vk,.bk,.gk,.hkaart,.rk,.kaartje[data-soort]{transition:transform .18s ease}
+.vogel:active .ft,.vk:active,.bk:active,.gk:active,.hkaart:active,.rk:active,.kaartje[data-soort]:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.pag.open .inhoud>*,.pag.open .held .onder,#home .hw>*,.hgeb.wissel>*{animation:none}}
+
+.vel h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;padding-right:40px}
+.sub{font-size:13px;color:#565B7A;margin-top:2px}
+.blokjes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.blok{border-radius:16px;padding:10px 12px;box-shadow:0 0 0 1px #D5D8E6}
+.blok b{display:block;font-size:24px;line-height:1.1}
+.blok span{font-size:12px}
+.blok.d{background:#161A3A;color:#fff;box-shadow:none}.blok.o{background:#FDE6D5;box-shadow:none}
+.stip{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:5px}
+.bijz{margin-top:10px;font-size:14px}
+.knop{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;border:none;background:#F28C47;color:#161A3A;font:800 16px 'Plus Jakarta Sans',sans-serif;margin-top:14px;cursor:pointer}
+.sluit{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:22px;border:none;background:#F3F4F8;font-size:20px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offset:2px}
+
+/* gebiedspagina */
+.pag{position:fixed;inset:0;z-index:5;background:rgba(22,26,58,.28);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.pag.open{opacity:1;pointer-events:auto}
+.blad{position:absolute;top:0;bottom:0;right:0;left:0;margin:0 auto;max-width:460px;background:#F3F4F8;overflow-y:auto;overscroll-behavior:contain;transform:translateX(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:110px}
+.pag.open .blad{transform:none}
+.held{position:relative;height:330px;background:#161A3A center/cover no-repeat;color:#fff}
+.held:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,58,.35) 0,rgba(22,26,58,0) 28%,rgba(22,26,58,0) 45%,rgba(22,26,58,.82) 100%)}
+.held .bovenin{position:absolute;z-index:1;left:14px;right:14px;top:14px;display:flex;justify-content:space-between}
+.rond{width:44px;height:44px;border-radius:22px;border:none;background:#fff;color:#161A3A;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.bewaar{height:44px;border-radius:22px;border:none;background:#fff;color:#161A3A;font:700 14px 'Plus Jakarta Sans',sans-serif;padding:0 16px 0 12px;display:flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:background .2s ease,color .2s ease}
+.bewaar.aan{background:#5466E8;color:#fff}
+.bewaar svg{transition:transform .25s ease}.bewaar.aan svg{transform:scale(1.1)}
+.held .onder{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+.label{display:inline-block;background:#F28C47;color:#161A3A;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px}
+.held h1{margin:8px 0 2px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.held .waar{font-size:15px;font-weight:600;opacity:.92}
+.fotobron{position:absolute;z-index:1;right:12px;bottom:-22px;font-size:11px;color:#565B7A}
+.inhoud{padding:16px 16px 0}
+.kaartje{background:#fff;border-radius:22px;padding:16px 16px 18px;margin-top:14px}
+.kaartje h3,.sectie h3{margin:0 0 10px;font-size:20px;font-weight:800;letter-spacing:-.015em}
+.sectie{margin-top:26px}
+.sectie h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sectie h3 small{font-size:14px;font-weight:600;color:#5466E8}
+.balk{width:28px;height:3px;border-radius:2px;background:#F28C47;margin-bottom:8px}
+.waarom p{margin:0;font-size:16px;line-height:1.5}
+.strip{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.vogel{flex:0 0 132px;scroll-snap-align:start}
+.vogel .ft{height:150px;border-radius:18px;background:#DDE0F0 center/cover no-repeat}
+.vogel .nm{font-size:14px;font-weight:700;margin-top:7px;display:flex;align-items:flex-start;line-height:1.3}
+.vogel .nm .nw{margin-top:6px}
+.nw{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:6px;flex:none}
+.bijzkaart{display:flex;gap:14px;align-items:center}
+.bijzkaart .ft{flex:0 0 92px;height:92px;border-radius:18px;background:#FDE6D5 center/cover no-repeat}
+.bijzkaart b{display:block;font-size:18px;margin:4px 0 2px}
+.bijzkaart p{margin:0;font-size:14px;line-height:1.45}
+.feit{display:inline-block;margin-top:8px;background:#EEF0FD;color:#3F4FD0;font-size:13px;font-weight:700;padding:5px 9px;border-radius:9px}
+.zeker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.zeker .ft{width:64px;height:64px;border-radius:32px;margin:0 auto 6px;background:#DDE0F0 center/cover no-repeat}
+.zeker span{font-size:13px;font-weight:600;line-height:1.25;display:block}
+.maanden{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:92px}
+.maanden div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.maanden i{display:block;width:100%;border-radius:6px;background:#D9DDF6}
+.maanden .nu i{background:#5466E8}
+.maanden span{font-size:12px;font-weight:600;color:#565B7A}
+.maanden .nu span{color:#161A3A;font-weight:800}
+.maandtekst{font-size:15px;margin:12px 0 0;line-height:1.45}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tip{background:#fff;border-radius:18px;padding:13px 13px 14px}
+.tip svg{display:block;margin-bottom:8px}
+.tip b{display:block;font-size:14px}
+.tip span{font-size:14px;line-height:1.4;display:block;margin-top:2px}
+.vb{font-size:12px;font-weight:700;color:#565B7A;background:#E6E8F2;padding:3px 8px;border-radius:7px;margin-left:6px;vertical-align:3px}
+.lijst{background:#fff;border-radius:22px;padding:4px 16px}
+.rij{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;border-bottom:1px solid #ECEEF5;font-size:16px;font-weight:600}
+.rij:last-child{border-bottom:none}
+.rij .l{display:flex;align-items:center;gap:12px}
+.rij .mini{width:34px;height:34px;border-radius:17px;background:#E6E8F2 center/cover no-repeat;flex:none}
+.rij.gezien{color:#565B7A;font-weight:500}
+.vink{color:#5466E8;font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px}
+.tussen{font-size:14px;font-weight:700;color:#565B7A;margin:16px 0 8px}
+.meer{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:24px;border:1.5px solid #C9CEE6;background:transparent;font:700 15px 'Plus Jakarta Sans',sans-serif;color:#161A3A;cursor:pointer}
+.credits{margin:22px 0 0;background:#fff;border-radius:18px;padding:0 16px}
+.credits summary{min-height:50px;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer}
+.credits p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.cta{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;padding:14px 16px 18px;background:linear-gradient(180deg,rgba(243,244,248,0),#F3F4F8 30%);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1) .1s}
+.pag.open .cta{transform:none}
+.cta .knop{margin:0;box-shadow:0 6px 20px rgba(242,140,71,.35)}
+.laden{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;color:#565B7A}
+/* v3: tikbare namen, kijkhutten, melding */
+.pil{display:flex;align-items:center;gap:3px;height:32px;padding:0 8px 0 12px;border:none;border-radius:16px;background:#fff;color:#161A3A;font:700 13px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(22,26,58,.18),0 0 0 1.5px rgba(84,102,232,.35);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.pilhul{pointer-events:none}
+.pil.aan{opacity:1;pointer-events:auto}
+.pil svg{color:#5466E8;flex:none}
+.pil:active{transform:scale(.97)}
+.hutnaam{font-size:12px;font-weight:700;color:#1F4436;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 6px;max-width:132px;line-height:1.25;pointer-events:none;box-shadow:0 1px 3px rgba(22,26,58,.12)}
+#toast{position:fixed;left:50%;bottom:96px;z-index:4;transform:translate(-50%,20px);background:#161A3A;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:center}
+#toast.aan{opacity:1;transform:translate(-50%,0)}
+.uitleg i.w{background:#fff;box-shadow:inset 0 0 0 2px #5466E8}
+.uitleg i.v{border-radius:3px;background:rgba(84,102,232,.18);box-shadow:inset 0 0 0 1.5px #5466E8}
+.uitleg .rij2{display:flex;gap:10px;flex-wrap:wrap}
+.uitleg img{width:16px;height:16px;vertical-align:-4px;margin-right:5px}
+.uitleg b.sw{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.feiten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.echt{font-size:15px;line-height:1.5;margin:0}
+.bron{display:inline-block;margin-top:10px;background:#E7F1EC;color:#1F4436;font-size:13px;font-weight:700;padding:5px 9px;border-radius:9px}
+.bron.grijs{background:#E6E8F2;color:#3B4060}
+
+/* v3.1: klikbare tegels en vogels, soortvel */
+button.blok{font:inherit;text-align:left;border:none;cursor:pointer;color:inherit}
+.blok.w{background:#fff;box-shadow:none}
+.blok{transition:transform .15s ease}.blok:active,.tip.klik:active{transform:scale(.97)}
+[data-soort]{cursor:pointer}
+button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer;box-shadow:0 0 0 1.5px rgba(84,102,232,.35)}
+.tip em{display:flex;align-items:center;gap:2px;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#5466E8}
+.sv{position:fixed;inset:0;z-index:7;background:rgba(22,26,58,.32);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sv.open{opacity:1;pointer-events:auto}
+.svin{position:absolute;left:0;right:0;bottom:0;top:48px;margin:0 auto;max-width:460px;background:#F3F4F8;border-radius:26px 26px 0 0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sv.open .svin{transform:none}
+.svheld{position:relative;height:280px;background:#161A3A center/cover no-repeat;color:#fff;border-radius:26px 26px 0 0}
+.svheld:after{content:"";position:absolute;inset:0;border-radius:26px 26px 0 0;background:linear-gradient(180deg,rgba(22,26,58,0) 45%,rgba(22,26,58,.8) 100%)}
+.svheld .rond{position:absolute;z-index:1;top:14px;right:14px}
+.svheld .onder{position:absolute;z-index:1;left:20px;right:20px;bottom:16px}
+.svheld h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.svstatus{display:inline-block;margin-top:6px;background:rgba(255,255,255,.95);color:#161A3A;font-size:13px;font-weight:700;padding:4px 10px;border-radius:9px}
+.svtekst{padding:6px 18px 40px}
+.svtekst h3{margin:22px 0 10px;font-size:20px;font-weight:800;letter-spacing:-.015em}
+.svnieuw{display:flex;align-items:center;margin-top:14px;font-size:15px;font-weight:700}
+.svgroot{font-size:16px;line-height:1.5;margin:14px 0 0}
+.svken{position:relative;border-radius:18px;overflow:hidden;background:#DDE0F0}
+.svken img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svken span{position:absolute;background:rgba(255,255,255,.95);color:#161A3A;font-size:12px;font-weight:700;padding:3px 7px;border-radius:8px;max-width:45%}
+.svfeit{background:#fff;border-radius:18px;padding:14px 16px;margin-top:10px}
+.svfeit b{display:block;font-size:16px}
+.svfeit p{margin:4px 0 0;font-size:15px;line-height:1.5}
+
+/* v4: zoeken op plaats, om mij heen, rijkere knopjes */
+.pil{height:auto;min-height:32px;padding:5px 8px 5px 12px}
+.pil .pt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.pil small{font-size:11px;font-weight:600;color:#565B7A}
+.res{position:fixed;left:12px;right:12px;top:62px;z-index:5;max-width:560px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(22,26,58,.2);overflow:hidden;display:none}
+.res.open{display:block}
+.res button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 14px;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#161A3A;text-align:left;cursor:pointer}
+.res button+button{border-top:1px solid #EEF0F5}
+.res button:active,.res button.act{background:#F3F4FB}
+.res i{flex:none;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;background:#EEF0FD;color:#5466E8}
+.res i.g{background:#5466E8;color:#fff}
+.res span small{display:block;font-size:12px;font-weight:600;color:#565B7A}
+.mijn{position:fixed;right:10px;bottom:106px;z-index:2;width:44px;height:44px;border:none;border-radius:22px;background:#fff;color:#5466E8;display:grid;place-items:center;box-shadow:0 2px 10px rgba(22,26,58,.18);cursor:pointer}
+.mijn.zoekt svg{animation:puls 1.2s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+.rondom{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(22,26,58,.16);padding:12px 0 14px;transform:translateY(110%);transition:transform .35s ease}
+.rondom.open{transform:none}
+.rkop{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
+.rkop b{font-size:16px}
+.rkop button{border:none;background:#F3F4FB;width:32px;height:32px;border-radius:16px;font-size:20px;line-height:1;color:#565B7A;cursor:pointer}
+.rlijst{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 4px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rlijst::-webkit-scrollbar{display:none}
+.rk{flex:none;width:200px;scroll-snap-align:start;border:none;border-radius:14px;background:#F6F7FC;padding:11px 12px;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;color:#161A3A;cursor:pointer;box-shadow:inset 0 0 0 1px #E4E7F5}
+.rk b{display:block;font-size:14px;line-height:1.25;margin-bottom:6px}
+.rk .af{display:inline-block;background:#5466E8;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;margin-right:6px}
+.rk span{font-size:12px;font-weight:600;color:#565B7A}
+.rondom.open~.uitleg,body.rond .uitleg{opacity:0}
+body.rond .mijn{bottom:250px}
+body.rond .maplibregl-ctrl-bottom-right{transform:translateY(-142px);transition:transform .35s ease}
+.maplibregl-ctrl-bottom-right{transition:transform .35s ease}
+body.rond #toast{bottom:170px}
+.pinplaats{width:16px;height:16px;border-radius:8px;background:#161A3A;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(22,26,58,.35)}
+
+/* v5: kleur = nieuw voor jou, grootte = soorten */
+.leg{display:flex;align-items:center;gap:8px;line-height:1.5}
+.leg .maat{display:inline-flex;align-items:center;gap:3px;width:46px}
+.leg .maat b{display:inline-block;border-radius:50%;background:#F39A5C;box-shadow:0 0 0 1.3px #5466E8}
+.leg .schaal{display:inline-block;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#DCDFF7,#F9CBA6 25%,#F39A5C 55%,#D9561A);box-shadow:0 0 0 1px rgba(84,102,232,.5)}
+.pil small .nwp{color:#C2501A;font-weight:700}
+.pil small .nwp i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#F28C47;margin:0 3px 1px 0;vertical-align:middle}
+.rk .nwp{color:#C2501A;font-weight:700}
+
+.plnaam{display:inline-block;pointer-events:none;font:400 10px 'Plus Jakarta Sans',sans-serif;color:#8A8E9E;text-shadow:0 0 2px #fff,0 0 2px #fff;white-space:nowrap;letter-spacing:.02em}
+.plnaam.stad{font-weight:500;font-size:11px;color:#767A8C}
+</style>
+</head>
+<body>
+<div class="laden" id="laden">Kaart laden…</div>
+<div id="kaart" aria-label="Kaart met vogelgebieden"></div>
+<div class="kop"><button class="logo" id="naarhome" aria-label="Naar het startscherm" style="border:none;cursor:pointer;font-family:inherit">vogelapp<span>.</span></button><input class="zoek" id="zoek" type="search" placeholder="Zoek een plaats of gebied" autocomplete="off" aria-label="Zoek een plaats of gebied"></div>
+<div class="res" id="res" role="listbox"></div>
+<button class="mijn" id="mijn" aria-label="Vogelgebieden om mij heen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+<div class="rondom" id="rondom"><div class="rkop"><b id="rtitel"></b><button id="rdicht" aria-label="Sluiten">×</button></div><div class="rlijst" id="rlijst"></div></div>
+<div class="tags"><span class="tag" id="niveau">Heel Nederland</span></div>
+<div class="uitleg" id="uitleg"></div>
+<div id="home" role="main" aria-label="Waar ga je vogelen?"></div>
+<nav id="appnav" aria-label="Hoofdmenu">
+  <a href="./" class="actief" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Ontdek</a>
+  <a href="../#/vandaag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Vandaag</a>
+  <a href="../#/daglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daglijst</a>
+</nav>
+<div id="toast" role="status"></div>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Soort"><div class="svin" id="svin"></div></div>
+<div class="pag" id="pag" role="dialog" aria-modal="true" aria-label="Gebiedspagina"><div class="blad" id="blad"></div><div class="cta"><button class="knop" id="startdag">Start je daglijst hier</button></div></div>
+<script src="../lib/maplibre/maplibre-gl.js"></script>
+<script>
+{
+const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D;
+// gebieden waarvoor de app al een eigen 'Vandaag te zien' heeft
+const APPGEBIED = { n88: 'kennemerduinen' };
+const SW = (k, t) => `<span><b class="sw" style="background:${k}"></b>${t}</span>`;
+const UITLEG = [
+  '<div class="leg"><span class="maat"><b style="width:7px;height:7px"></b><b style="width:12px;height:12px"></b><b style="width:17px;height:17px"></b></span>Meer soorten</div><div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div>',
+  '<div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div><div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
+  '<div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div><div class="rij2">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div>'];
+fetch('data.json').then(r => r.json()).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
+
+// fotopaden: de foto's staan in de app in ../fotos/
+function naarApp(x) {
+  if (typeof x === 'string') return x.startsWith('fotos/') ? '../' + x : x;
+  if (Array.isArray(x)) return x.map(naarApp);
+  if (x && typeof x === 'object') { for (const k in x) x[k] = naarApp(x[k]); }
+  return x;
+}
+// Nieuw voor jou: alles wat je nog niet op een daglijst of in je ingeladen soortenlijst hebt
+function eigenGezien() {
+  const g = new Set();
+  try {
+    const dl = JSON.parse(localStorage.getItem('vogelapp.daglijsten') || '{}');
+    Object.values(dl).forEach(dag => Object.keys(dag || {}).forEach(n => g.add(n)));
+    const ll = JSON.parse(localStorage.getItem('vogelapp.levenslijst') || 'null');
+    if (ll && ll.soorten) Object.keys(ll.soorten).forEach(n => g.add(n));
+  } catch (e) {}
+  return g;
+}
+function metEigenLijst(d) {
+  const gezien = eigenGezien();
+  d.gezien_voorbeeld = [...gezien];
+  const nw = {};
+  d.gebieden.forEach(g => { if (g.soorten && g.soorten.length) { g.nw = g.soorten.filter(n => !gezien.has(n)).length; } nw[g.id] = g.nw; });
+  if (d.start) {
+    ['dichtbij', 'nieuw'].forEach(k => (d.start[k] || []).forEach(x => { if (nw[x.id] !== undefined) x.nw = nw[x.id]; }));
+    if (d.start.nieuw) d.start.nieuw.sort((a, b) => (b.nw || 0) - (a.nw || 0));
+    if (d.start.soorten) d.start.soorten = d.start.soorten.filter(v => !gezien.has(v.naam));
+  }
+  return d;
+}
+// polyline-decoder (precisie 4 voor gebiedsgrenzen, 5 voor landschap)
+function ontcijfer(s, prec) {
+  const pts = []; let i = 0, la = 0, lo = 0; const f = 10 ** prec;
+  while (i < s.length) {
+    for (let w = 0; w < 2; w++) {
+      let r = 0, sh = 0, b;
+      do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32);
+      const dd = (r & 1) ? ~(r >> 1) : (r >> 1);
+      if (w === 0) la += dd; else lo += dd;
+    }
+    pts.push([lo / f, la / f]);
+  }
+  return pts;
+}
+const sluit = r => (r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1]) ? r : [...r, r[0]];
+function binnen(pt, ring) {
+  let ins = false; const [x, y] = pt;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [x1, y1] = ring[i], [x2, y2] = ring[j];
+    if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ins = !ins;
+  }
+  return ins;
+}
+
+// namen van kijkhutten inkorten: 'Lauwersmeer - Rietzuivering - Vogelkijkhut' wordt 'Rietzuivering'
+function hutNaam(n) {
+  if (!n) return '';
+  let d = n.split(/\s+-\s+/).filter(x => !/^(vogel)?(kijkhut|kijkscherm|uitkijktoren|uitkijkpunt|vogelkijkwand)$/i.test(x.trim()));
+  if (d.length > 1) d = d.slice(1);
+  const t = d.join(' · ').trim();
+  return t ? t[0].toUpperCase() + t.slice(1) : '';
+}
+// grenzen vloeiender maken: eerst vereenvoudigen, dan afronden (Chaikin)
+function vereenvoudig(pts, tol) {
+  if (pts.length < 5) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1; const st = [[0, pts.length - 1]];
+  while (st.length) { const [a, b] = st.pop(); let mx = 0, mi = -1; const [x1, y1] = pts[a], [x2, y2] = pts[b], dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+    for (let i = a + 1; i < b; i++) { const [x, y] = pts[i]; let t = l2 ? ((x - x1) * dx + (y - y1) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t)); const ex = x1 + t * dx - x, ey = y1 + t * dy - y, d = ex * ex + ey * ey; if (d > mx) { mx = d; mi = i; } }
+    if (mx > tol * tol) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+  return pts.filter((p, i) => keep[i]);
+}
+function rondLijn(l, keer) {
+  let r = l;
+  for (let k = 0; k < keer; k++) { const n = [r[0]]; for (let i = 0; i < r.length - 1; i++) { const a = r[i], b = r[i + 1]; n.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } n.push(r[r.length - 1]); r = n; }
+  return r;
+}
+function rond(ring, keer) {
+  let r = ring.slice(0, -1);
+  for (let k = 0; k < keer; k++) { const n = []; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; n.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } r = n; }
+  return [...r, r[0]];
+}
+const glad = (ring, tol) => { const v = vereenvoudig(ring, tol); return v.length < 4 ? ring : rond(v, 1); };
+const NW_KLEUR = ['interpolate', ['linear'], ['coalesce', ['get', 'nw'], 0], 0, '#DCDFF7', 20, '#F9CBA6', 50, '#F39A5C', 90, '#D9561A'];
+const kortNaam = n => n.replace(/ & .*$/, '').replace(/, .*$/, '');
+function start() {
+  document.getElementById('laden').remove();
+  // gebieden: echte grenzen (Natura 2000) of een punt (extra excursieplekken)
+  const vlakken = [], punten = [];
+  D.gebieden = D.gebieden.filter(g => !g.openwater);
+  D.gebieden.forEach(g => {
+    g.vorm = g.ringen ? g.ringen.map(r => sluit(ontcijfer(r, 4))) : null;
+    if (g.vorm) {
+      const xs = g.vorm.flat().map(p => p[0]), ys = g.vorm.flat().map(p => p[1]);
+      g.bbox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      vlakken.push({ type: 'Feature', properties: { id: g.id, status: g.status, nw: g.nw || 0, ns: g.ns || 0 }, geometry: { type: 'MultiPolygon', coordinates: g.vorm.map(r => [glad(r, 0.0003)]) } });
+    } else {
+      g.bbox = [g.punt[0] - 0.03, g.punt[1] - 0.02, g.punt[0] + 0.03, g.punt[1] + 0.02];
+    }
+    punten.push({ type: 'Feature', properties: { id: g.id, status: g.status, vorm: g.vorm ? 1 : 0, nw: g.nw || 0, ns: g.ns || 0 }, geometry: { type: 'Point', coordinates: g.punt } });
+    // kijkhutten en torens in dit gebied (OpenStreetMap)
+    g.hutten = g.hut_i ? g.hut_i.map(i => D.hutten[i]) : D.hutten.filter(h => h[0] >= g.bbox[0] - 0.005 && h[0] <= g.bbox[2] + 0.005 && h[1] >= g.bbox[1] - 0.005 && h[1] <= g.bbox[3] + 0.005 && (!g.vorm || g.vorm.some(r => binnen(h, r))));
+  });
+  const hutFc = { type: 'FeatureCollection', features: D.hutten.map((h, i) => ({ type: 'Feature', id: i, properties: { t: h[2], naam: hutNaam(h[3]) }, geometry: { type: 'Point', coordinates: [h[0], h[1]] } })) };
+  
+  // Basiskaart: OpenStreetMap-tegels (OpenFreeMap), ingepakt in een paar bestanden die pas laden als je daar kijkt
+  const BASISLAGEN = [{"id":"background","type":"background","paint":{"background-color":"#F6F4EF"}},{"id":"landuse_residential","type":"fill","source":"omt","source-layer":"landuse","maxzoom":12,"filter":["==",["get","class"],"residential"],"paint":{"fill-color":"#E9E6E1","fill-opacity":1}},{"id":"landcover_wood","type":"fill","source":"omt","source-layer":"landcover","filter":["==",["get","class"],"wood"],"paint":{"fill-antialias":false,"fill-color":"#C7E0B4","fill-opacity":0.85}},{"id":"landcover_grass","type":"fill","source":"omt","source-layer":"landcover","filter":["==",["get","class"],"grass"],"paint":{"fill-antialias":false,"fill-color":"#DCEBCF","fill-opacity":0.9}},{"id":"landcover_ice","type":"fill","source":"omt","source-layer":"landcover","filter":["==",["get","class"],"ice"],"paint":{"fill-antialias":false,"fill-color":"rgba(224, 236, 236, 1)","fill-opacity":0.8}},{"id":"landcover_wetland","type":"fill","source":"omt","source-layer":"landcover","filter":["==",["get","class"],"wetland"],"paint":{"fill-antialias":true,"fill-opacity":0.8,"fill-translate-anchor":"map","fill-color":"#D2E6DA"}},{"id":"landuse_pitch","type":"fill","source":"omt","source-layer":"landuse","filter":["==",["get","class"],"pitch"],"paint":{"fill-color":"#DEE3CD"}},{"id":"landuse_track","type":"fill","source":"omt","source-layer":"landuse","filter":["==",["get","class"],"track"],"paint":{"fill-color":"#DEE3CD"}},{"id":"landuse_cemetery","type":"fill","source":"omt","source-layer":"landuse","filter":["==",["get","class"],"cemetery"],"paint":{"fill-color":"hsl(75,37%,81%)"}},{"id":"landuse_hospital","type":"fill","source":"omt","source-layer":"landuse","filter":["==",["get","class"],"hospital"],"paint":{"fill-color":"#fde"}},{"id":"landuse_school","type":"fill","source":"omt","source-layer":"landuse","filter":["==",["get","class"],"school"],"paint":{"fill-color":"rgb(236,238,204)"}},{"id":"waterway_tunnel","type":"line","source":"omt","source-layer":"waterway","filter":["==",["get","brunnel"],"tunnel"],"paint":{"line-color":"#B4CFF5","line-dasharray":[3,3],"line-gap-width":["interpolate",["linear"],["zoom"],12,0,20,6],"line-opacity":1,"line-width":["interpolate",["exponential",1.4],["zoom"],8,1,20,2]}},{"id":"waterway_river","type":"line","source":"omt","source-layer":"waterway","filter":["all",["==",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#B4CFF5","line-width":["interpolate",["exponential",1.2],["zoom"],11,0.5,20,6]}},{"id":"waterway_other","type":"line","source":"omt","source-layer":"waterway","filter":["all",["!=",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#B4CFF5","line-width":["interpolate",["exponential",1.3],["zoom"],13,0.5,20,6]}},{"id":"water","type":"fill","source":"omt","source-layer":"water","filter":["!=",["get","brunnel"],"tunnel"],"paint":{"fill-color":"#B4CFF5"}},{"id":"landcover_sand","type":"fill","source":"omt","source-layer":"landcover","filter":["==",["get","class"],"sand"],"paint":{"fill-color":"#F4ECCD"}},{"id":"aeroway_fill","type":"fill","source":"omt","source-layer":"aeroway","minzoom":11,"filter":["match",["geometry-type"],["MultiPolygon","Polygon"],true,false],"paint":{"fill-color":"rgba(229, 228, 224, 1)","fill-opacity":0.7}},{"id":"aeroway_runway","type":"line","source":"omt","source-layer":"aeroway","minzoom":11,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","class"],"runway"]],"paint":{"line-color":"#f0ede9","line-width":["interpolate",["exponential",1.2],["zoom"],11,3,20,16]}},{"id":"aeroway_taxiway","type":"line","source":"omt","source-layer":"aeroway","minzoom":11,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","class"],"taxiway"]],"paint":{"line-color":"#f0ede9","line-width":["interpolate",["exponential",1.2],["zoom"],11,0.5,20,6]}},{"id":"tunnel_motorway_link_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#E6C080","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"tunnel_service_track_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"tunnel_link_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"tunnel_street_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["street","street_limited"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,4,20,15]}},{"id":"tunnel_secondary_tertiary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"tunnel_trunk_primary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"tunnel_motorway_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#E6C080","line-dasharray":[0.5,0.25],"line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"tunnel_motorway_link","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"tunnel_service_track","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"tunnel_link","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"tunnel_minor","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["minor"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,2.5,20,11.5]}},{"id":"tunnel_secondary_tertiary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,7,0.5,20,10]}},{"id":"tunnel_trunk_primary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"tunnel_motorway","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"tunnel"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"tunnel_major_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["rail"],true,false]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"tunnel_major_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["==",["get","class"],"rail"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"tunnel_transit_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["match",["get","class"],["transit"],true,false]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"tunnel_transit_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"tunnel"],["==",["get","class"],"transit"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"road_motorway_link_casing","type":"line","source":"omt","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#E6C080","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_service_track_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["service","track"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"road_link_casing","type":"line","source":"omt","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_minor_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#DDD8CF","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,4,20,20]}},{"id":"road_secondary_tertiary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"road_trunk_primary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_motorway_casing","type":"line","source":"omt","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#E6C080","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_motorway_link","type":"line","source":"omt","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_service_track","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["service","track"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"road_link","type":"line","source":"omt","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","ramp"],1],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_minor","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,2.5,20,18]}},{"id":"road_secondary_tertiary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,8,0.5,20,13]}},{"id":"road_trunk_primary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"road_motorway","type":"line","source":"omt","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"road_major_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"rail"]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"road_major_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"rail"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"road_transit_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"transit"]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"road_transit_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"transit"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"bridge_motorway_link_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#E6C080","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_service_track_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],15,1,16,4,20,11]}},{"id":"bridge_link_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_street_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["street","street_limited"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,4,20,25]}},{"id":"bridge_path_pedestrian_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"bridge"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"#DDD8CF","line-dasharray":[1,0],"line-width":["interpolate",["exponential",1.2],["zoom"],14,1.5,20,18]}},{"id":"bridge_secondary_tertiary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"bridge_trunk_primary_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#DDD8CF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_motorway_casing","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#E6C080","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_motorway_link","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_service_track","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["service","track"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],15.5,0,16,2,20,7.5]}},{"id":"bridge_link","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_street","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["minor"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,2.5,20,18]}},{"id":"bridge_secondary_tertiary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,7,0.5,20,10]}},{"id":"bridge_trunk_primary","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#FFFFFF","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_motorway","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#FBE0A8","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_major_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"rail"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"bridge_major_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"rail"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"bridge_transit_rail","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"transit"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#CFCBC4","line-width":["interpolate",["exponential",1.4],["zoom"],14,0.4,15,0.75,20,2]}},{"id":"bridge_transit_rail_hatching","type":"line","source":"omt","source-layer":"transportation","filter":["all",["==",["get","class"],"transit"],["==",["get","brunnel"],"bridge"]],"paint":{"line-color":"#CFCBC4","line-dasharray":[0.2,8],"line-width":["interpolate",["exponential",1.4],["zoom"],14.5,0,15,3,20,8]}},{"id":"boundary_2","type":"line","source":"omt","source-layer":"boundary","filter":["all",["==",["get","admin_level"],2],["!=",["get","maritime"],1],["!=",["get","disputed"],1],["!",["has","claimed_by"]]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#B8B6C4","line-opacity":["interpolate",["linear"],["zoom"],0,0.4,4,1],"line-width":["interpolate",["linear"],["zoom"],3,1,5,1.2,12,3]}}];
+  const pakken = {};
+  // elk pakket is een PNG waarin de bytes als RGB-pixels staan (alleen die bestandssoort mag in de proefkaart)
+  const pngBytes = async url => {
+    const bm = await createImageBitmap(await fetch(url).then(r => r.blob()), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+    const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(bm, 0, 0); const px = x.getImageData(0, 0, bm.width, bm.height).data, rgb = new Uint8Array(bm.width * bm.height * 3);
+    for (let i = 0, j = 0; i < px.length; i += 4) { rgb[j++] = px[i]; rgb[j++] = px[i + 1]; rgb[j++] = px[i + 2]; }
+    const len = new DataView(rgb.buffer).getUint32(0, true); return rgb.buffer.slice(4, 4 + len);
+  };
+  const pak = naam => pakken[naam] || (pakken[naam] = pngBytes('kaart/' + naam + '.png').then(b => {
+    const n = new DataView(b).getUint32(0, true); return { idx: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), b, start: 4 + n };
+  }));
+  maplibregl.addProtocol('ogt', async p => {
+    const [z, x, y] = p.url.slice(6).split('/').map(Number);
+    const naam = z <= 8 ? 'basis' : z <= 10 ? `c/7_${x >> (z - 7)}_${y >> (z - 7)}` : `c/8_${x >> (z - 8)}_${y >> (z - 8)}`;
+    try { const k = await pak(naam), t = k.idx[`${z}/${x}/${y}`]; return { data: t ? k.b.slice(k.start + t[0], k.start + t[0] + t[1]) : new ArrayBuffer(0) }; }
+    catch (e) { return { data: new ArrayBuffer(0) }; }
+  });
+  const kaart = new maplibregl.Map({ container: 'kaart',
+    style: { version: 8, sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: BASISLAGEN },
+    bounds: [[3.3, 50.72], [7.25, 53.58]], fitBoundsOptions: { padding: { top: 110, bottom: 70, left: 28, right: 28 } },
+    minZoom: 6, maxZoom: 14, maxBounds: [[1.0, 49.8], [9.5, 54.6]], attributionControl: false, dragRotate: false, pitchWithRotate: false });
+  kaart.touchZoomRotate.disableRotation();
+  kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+  window.__kaart = kaart;
+
+  // pictogrammen tekenen we zelf (deze proef laadt niets van buiten)
+  const IC = {};
+  function icoon(naam, teken, kleur) {
+    const s = 2, w = 30 * s, c = document.createElement('canvas'); c.width = c.height = w; const x = c.getContext('2d');
+    x.fillStyle = 'rgba(22,26,58,.22)'; x.beginPath(); x.arc(w / 2, w / 2 + 1.5 * s, 12.5 * s, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(w / 2, w / 2, 13 * s, 0, 7); x.fill();
+    x.fillStyle = kleur; x.beginPath(); x.arc(w / 2, w / 2, 11 * s, 0, 7); x.fill();
+    x.strokeStyle = '#fff'; x.fillStyle = '#fff'; x.lineWidth = 1.8 * s; x.lineJoin = 'round'; x.lineCap = 'round';
+    teken(x, w / 2, w / 2, s);
+    kaart.addImage(naam, x.getImageData(0, 0, w, w), { pixelRatio: s }); IC[naam] = c.toDataURL();
+  }
+  const tekenHut = (x, cx, cy, s) => { // hut met kijkspleet
+    x.beginPath(); x.moveTo(cx - 6 * s, cy - 1 * s); x.lineTo(cx, cy - 6 * s); x.lineTo(cx + 6 * s, cy - 1 * s); x.stroke();
+    x.strokeRect(cx - 4.5 * s, cy - 1 * s, 9 * s, 6.5 * s);
+    x.fillRect(cx - 3 * s, cy + 1 * s, 6 * s, 1.6 * s);
+  };
+  const tekenToren = (x, cx, cy, s) => {
+    x.beginPath(); x.moveTo(cx - 4 * s, cy + 6 * s); x.lineTo(cx - 2 * s, cy - 3 * s); x.moveTo(cx + 4 * s, cy + 6 * s); x.lineTo(cx + 2 * s, cy - 3 * s);
+    x.moveTo(cx - 3 * s, cy + 1.5 * s); x.lineTo(cx + 3 * s, cy + 1.5 * s); x.stroke();
+    x.fillRect(cx - 4.5 * s, cy - 6 * s, 9 * s, 3 * s);
+  };
+  const tekenI = (x, cx, cy, s) => { x.font = `800 ${14 * s}px Georgia,serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('i', cx, cy + 1 * s); };
+  const tekenP = (x, cx, cy, s) => { x.font = `800 ${13 * s}px 'Plus Jakarta Sans',system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P', cx, cy + 0.5 * s); };
+
+  kaart.on('load', () => {
+    icoon('hut', tekenHut, '#2E5E4E'); icoon('toren', tekenToren, '#9A5B2E'); icoon('parkeer', tekenP, '#2F62D0'); icoon('bezoek', tekenI, '#D9622B');
+    kaart.addSource('buren', { type: 'geojson', data: D.buren });
+    kaart.addSource('prov', { type: 'geojson', data: D.prov });
+    kaart.addSource('vlakken', { type: 'geojson', data: { type: 'FeatureCollection', features: vlakken } });
+    kaart.addSource('punten', { type: 'geojson', data: { type: 'FeatureCollection', features: punten } });
+    kaart.addSource('hutten', { type: 'geojson', data: hutFc });
+    kaart.addSource('landschap', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    // landschap (OpenStreetMap), kleuren zoals op een wandelkaart
+    const L = NIV_LAND;
+    const fade = ['interpolate', ['linear'], ['zoom'], L - 0.8, 0, L, 1];
+    const KLEUR = { G: '#E6EFD6', B: '#B8D6A8', R: '#CFE0BA', H: '#E3CDE4', M: '#BFDCC6', K: '#C6E0D6', Z: '#F0E2BE', S: '#E2DCCD', W: '#AEC7F0' };
+    ['G', 'H', 'R', 'B', 'Z', 'S', 'K', 'M', 'W'].forEach(k => kaart.addLayer({ id: 'lc-' + k, type: 'fill', source: 'landschap', minzoom: L - 0.8, filter: ['==', ['get', 'k'], k],
+      paint: { 'fill-color': KLEUR[k], 'fill-opacity': fade, ...(k === 'W' ? { 'fill-outline-color': '#A9C2EC' } : {}) } }));
+    kaart.addLayer({ id: 'lc-riet', type: 'line', source: 'landschap', minzoom: 11, filter: ['==', ['get', 'k'], 'M'], paint: { 'line-color': '#A8CDB2', 'line-width': 0.8, 'line-dasharray': [1, 2] } });
+    kaart.addLayer({ id: 'paden', type: 'line', source: 'landschap', minzoom: 11.3, filter: ['==', ['get', 'k'], 'P'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#B79E7E', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.3, 0.5, 14, 1.4], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.3, 0, 12, 0.75] } });
+    kaart.addLayer({ id: 'provgrens', type: 'line', source: 'prov', maxzoom: NIV_GEBIED, paint: { 'line-color': '#C9CEE0', 'line-width': 0.8, 'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 1, NIV_GEBIED - 0.4, 0] } });
+    // gebieden: vlak + rand. Ingezoomd wordt het vlak lichter zodat het landschap zichtbaar is
+    kaart.addLayer({ id: 'vlak', type: 'fill', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, paint: {
+      'fill-color': NW_KLEUR, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.55, L - 0.8, 0.3, L, 0] } });
+    kaart.addLayer({ id: 'rand', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, layout: { 'line-join': 'round' }, paint: {
+      'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3],
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
+    kaart.addLayer({ id: 'rand2', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, filter: ['==', ['get', 'id'], '__geen'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: {
+      'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3], 'line-dasharray': [2, 1.5],
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
+    kaart.addLayer({ id: 'gekozen-vlak', type: 'fill', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'fill-color': '#F28C47', 'fill-opacity': 0.16 } });
+    kaart.addLayer({ id: 'gekozen-rand', type: 'line', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#F28C47', 'line-width': 3 } });
+    // stippen op heel-Nederland-niveau; plekken zonder vorm houden altijd een stip
+    const uit = ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1, 1, NIV_GEBIED - 0.2, ['case', ['==', ['get', 'vorm'], 1], 0, 1]];
+    kaart.addLayer({ id: 'stip', type: 'circle', source: 'punten', paint: {
+      'circle-color': NW_KLEUR,
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 3.5, 100, 6, 170, 9], 9, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 5, 100, 8, 170, 12]],
+      'circle-stroke-color': '#5466E8', 'circle-stroke-width': 1.6,
+      'circle-opacity': uit, 'circle-stroke-opacity': uit } });
+    // kijkhutten en uitkijktorens
+    kaart.addLayer({ id: 'hut', type: 'symbol', source: 'hutten', minzoom: NIV_HUT, layout: {
+      'icon-image': ['match', ['get', 't'], 'h', 'hut', 'b', 'bezoek', 'toren'], 'symbol-sort-key': ['match', ['get', 't'], 'b', 0, 1],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0.62, 12, 0.85, 14, 1], 'icon-allow-overlap': true, 'icon-padding': 0 },
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0, NIV_HUT + 0.4, 1] } });
+    kaart.addLayer({ id: 'parkeer', type: 'symbol', source: 'landschap', minzoom: 11.2, filter: ['==', ['get', 'k'], 'C'], layout: { 'icon-image': 'parkeer', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.55, 13, 0.75], 'icon-allow-overlap': false, 'icon-padding': 4 }, paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 11.6, 1] } });
+
+    // landschap pas laden als je inzoomt
+    let lcGeladen = false;
+    const laadLandschap = () => {
+      if (lcGeladen || kaart.getZoom() < L - 1.5) return; lcGeladen = true;
+      fetch('landschap.json').then(r => r.json()).then(lc => {
+        const fs = [];
+        Object.values(lc).forEach(str => str.split(' ').forEach(s => {
+          if (!s) return; const k = s[0], pts = k === 'P' || k === 'C' ? ontcijfer(s.slice(1), 5) : null;
+          if (k === 'P') fs.push({ type: 'Feature', properties: { k }, geometry: { type: 'LineString', coordinates: rondLijn(pts, 2) } });
+          else if (k === 'C') fs.push({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: pts[0] } });
+          else fs.push({ type: 'Feature', properties: { k }, geometry: { type: 'Polygon', coordinates: s.slice(1).split(';').map(r => ontcijfer(r, 5)).filter(r => r.length > 2).map(sluit) } });
+        }));
+        kaart.getSource('landschap').setData({ type: 'FeatureCollection', features: fs });
+      });
+    };
+
+    // Namen: witte knopjes met een pijltje, zodat je ziet dat je erop kunt tikken. Ze botsen nooit.
+    const maakKnop = g => {
+      const el = document.createElement('button'); el.className = 'pil'; el.type = 'button'; const hul = document.createElement('div'); hul.className = 'pilhul'; hul.appendChild(el);
+      const nh = (g.hutten || []).filter(h => h[2] !== 'b').length;
+      el.innerHTML = `<span class="pt"><span>${esc(kortNaam(g.naam))}</span>${g.ns >= 10 ? `<small>${g.ns} soorten · <span class="nwp"><i></i>${g.nw} nieuw</span></small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+      el.addEventListener('click', e => { e.stopPropagation(); kies(g.id, true); });
+      return hul;
+    };
+    const namen = D.gebieden.map(g => ({ g, hul: maakKnop(g), prio: (g.status === 'bevestigd' ? 1e6 : 0) + (g.ha || 300) }));
+    namen.forEach(n => { n.el = n.hul.firstChild; n.m = new maplibregl.Marker({ element: n.hul, anchor: 'center' }).setLngLat(n.g.punt).addTo(kaart); });
+    const hutnamen = [], plaatsnamen = [];
+    const botst = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+    function plaats() {
+      const z = kaart.getZoom(), bezet = [], B = kaart.getBounds();
+      const vrij = r => r.x1 > 4 && r.x2 < innerWidth - 4 && r.y1 > 104 && r.y2 < innerHeight - 4 && !bezet.some(b => botst(r, b));
+      namen.forEach(n => n.el.classList.remove('aan'));
+      if (z >= NIV_GEBIED - 0.6) {
+        namen.slice().sort((a, b) => b.prio - a.prio).forEach(n => {
+          const bb = n.g.bbox, ingezoomd = z >= L && n.g.vorm;
+          if (bb[2] < B.getWest() || bb[0] > B.getEast() || bb[3] < B.getSouth() || bb[1] > B.getNorth()) return;
+          // ligt het middenpunt buiten beeld, zet de naam dan op het stuk van het gebied dat je wel ziet
+          let anker = n.g.punt;
+          if (!B.contains(anker)) {
+            if (!n.g.vorm) return;
+            const W = B.getWest(), E = B.getEast(), S = B.getSouth(), N = B.getNorth(), mx = (W + E) / 2, my = (S + N) / 2;
+            const zicht = n.g.vorm.flat().filter(q => q[0] > W + (E - W) * 0.15 && q[0] < E - (E - W) * 0.15 && q[1] > S + (N - S) * 0.25 && q[1] < N - (N - S) * 0.15);
+            if (!zicht.length) return;
+            anker = zicht.reduce((m, q) => Math.hypot(q[0] - mx, q[1] - my) < Math.hypot(m[0] - mx, m[1] - my) ? q : m);
+          }
+          n.m.setLngLat(anker);
+          const p = kaart.project(anker), w = n.el.offsetWidth || 110, h = n.el.offsetHeight || 40;
+          // ingezoomd: naam boven in het gebied (binnen beeld), zodat hij de hutten niet bedekt
+          let x = p.x, y = p.y;
+          if (!ingezoomd && n.g.vorm) {
+            // klein gebied: naam er net boven, zodat je de vorm blijft zien
+            const top = kaart.project([anker[0], bb[3]]), onder = kaart.project([anker[0], bb[1]]);
+            if (onder.y - top.y < 140 && anker === n.g.punt) y = top.y - h / 2 - 6;
+          }
+          const klein = n.g.vorm && (kaart.project([anker[0], bb[1]]).y - kaart.project([anker[0], bb[3]]).y) < 140;
+          if (ingezoomd && klein && anker === n.g.punt) y = kaart.project([anker[0], bb[3]]).y - h / 2 - 6;
+          else if (ingezoomd) {
+            const top = kaart.project([anker[0], bb[3]]);
+            y = Math.min(Math.max(top.y + 26, 130), innerHeight - 130);
+            x = Math.min(Math.max(p.x, w / 2 + 12), innerWidth - w / 2 - 12);
+            const midden = kaart.unproject([x, y]);
+            if (!n.g.vorm.some(r => binnen([midden.lng, midden.lat], r)) && !B.contains(anker)) return;
+          }
+          const r = { x1: x - w / 2 - 4, x2: x + w / 2 + 4, y1: y - h / 2 - 4, y2: y + h / 2 + 4 };
+          if (vrij(r)) { bezet.push(r); n.m.setOffset([x - p.x, y - p.y]); n.el.classList.add('aan'); }
+        });
+      }
+      // plaatsnamen: steden eerst, dorpen pas als je verder inzoomt; nooit over een gebiedsnaam
+      plaatsnamen.forEach(m => m.remove()); plaatsnamen.length = 0;
+      if (window.__PL) {
+        const drempel = z < 8 ? 100000 : z < 9 ? 40000 : z < 10 ? 15000 : z < 11 ? 5000 : z < 12 ? 1500 : 0;
+        let n = 0;
+        for (const p of window.__PL) {
+          if (p[3] < drempel || n > 25) break;
+          if (!B.contains([p[1], p[2]])) continue;
+          const q = kaart.project([p[1], p[2]]), el = document.createElement('div');
+          el.className = 'plnaam' + (p[3] >= 50000 ? ' stad' : ''); el.textContent = p[0]; document.body.appendChild(el);
+          const w = el.offsetWidth, h = el.offsetHeight; el.remove();
+          const r = { x1: q.x - w / 2 - 3, x2: q.x + w / 2 + 3, y1: q.y - h / 2 - 2, y2: q.y + h / 2 + 2 };
+          if (vrij(r)) { bezet.push(r); n++; plaatsnamen.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([p[1], p[2]]).addTo(kaart)); }
+        }
+      }
+      // namen van kijkhutten
+      hutnamen.forEach(n => n.m.remove()); hutnamen.length = 0;
+      if (z >= NIV_HUTNAAM) {
+        const zicht = kaart.queryRenderedFeatures({ layers: ['hut'] }).filter(f => f.properties.naam);
+        const gezien = new Set(), namenGezien = new Set(D.gebieden.map(g => kortNaam(g.naam).toLowerCase()));
+        zicht.forEach(f => {
+          if (gezien.has(f.id)) return; gezien.add(f.id);
+          const nm = f.properties.naam.toLowerCase(); if (namenGezien.has(nm)) return; namenGezien.add(nm);
+          const ll = f.geometry.coordinates, p = kaart.project(ll), el = document.createElement('div');
+          el.className = 'hutnaam'; el.textContent = f.properties.naam; document.body.appendChild(el);
+          const w = el.offsetWidth, h = el.offsetHeight; el.remove();
+          // rechts, links, onder of boven het pictogram
+          for (const [dx, dy] of [[16, -h / 2], [-16 - w, -h / 2], [-w / 2, 15], [-w / 2, -15 - h]]) {
+            const r = { x1: p.x + dx - 2, x2: p.x + dx + w + 2, y1: p.y + dy - 1, y2: p.y + dy + h + 1 };
+            if (vrij(r)) { bezet.push(r); const m = new maplibregl.Marker({ element: el, anchor: 'top-left', offset: [dx, dy] }).setLngLat(ll).addTo(kaart); hutnamen.push({ m }); break; }
+          }
+        });
+      }
+    }
+    let wacht = 0, hintGetoond = false;
+    const ververs = () => {
+      const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < L ? 1 : 2;
+      document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Landschap en kijkhutten'][n];
+      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = UITLEG[n]; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
+      if (n >= 1 && !hintGetoond) { hintGetoond = true; toast('Tik op een gebied voor alles wat je er kunt zien'); }
+      laadLandschap();
+    };
+    kaart.on('move', ververs); kaart.on('moveend', () => { cancelAnimationFrame(wacht); wacht = requestAnimationFrame(plaats); });
+    kaart.on('zoom', () => { cancelAnimationFrame(wacht); wacht = requestAnimationFrame(plaats); });
+    kaart.on('idle', () => { cancelAnimationFrame(wacht); wacht = requestAnimationFrame(plaats); });
+    ververs(); plaats();
+
+    const gebied = id => D.gebieden.find(g => g.id === id);
+    function kies(id, direct) {
+      const g = gebied(id); if (!g) return;
+      kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['==', ['get', 'id'], id]);
+      if (kaart.getZoom() < NIV_GEBIED - 0.6 && !direct) {
+        // eerst naar het gebied, dan zie je de vorm; tik nog eens voor de pagina
+        kaart.fitBounds([[g.bbox[0], g.bbox[1]], [g.bbox[2], g.bbox[3]]], { padding: { top: 140, bottom: 90, left: 40, right: 40 }, maxZoom: 12, duration: 1100 });
+        return;
+      }
+      pagina(id);
+    }
+    kaart.on('click', 'stip', e => kies(e.features[0].properties.id));
+    kaart.on('click', 'vlak', e => { if (kaart.getZoom() >= NIV_GEBIED - 0.6) kies(e.features[0].properties.id, true); });
+    ['stip', 'vlak', 'hut'].forEach(l => {
+      kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; });
+      kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; });
+    });
+    kaart.on('click', 'hut', e => { const f = e.features[0]; toast(({ h: 'Vogelkijkhut', b: 'Bezoekerscentrum', t: 'Uitkijktoren' }[f.properties.t] || 'Uitkijktoren') + (f.properties.naam ? ': ' + f.properties.naam : '')); });
+
+    // Zoeken: plaats of gebied. Een plaats brengt je naar de gebieden eromheen (Jidde 10 dec).
+    let PL = window.__PL || null; const laadPlaatsen = () => PL ? Promise.resolve(PL) : fetch('plaatsen.json').then(r => r.json()).then(d => (PL = window.__PL = d, plaats(), d)); laadPlaatsen();
+    const zoek = document.getElementById('zoek'), res = document.getElementById('res');
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim();
+    let treffers = [];
+    const PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+    const VGL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-6 14-6 18 0M8 12l4 5 4-5"/></svg>';
+    async function toonTreffers() {
+      const q = norm(zoek.value); if (q.length < 2) { res.classList.remove('open'); return; }
+      await laadPlaatsen();
+      const geb = D.gebieden.filter(g => norm(g.naam).includes(q)).slice(0, 3).map(g => ({ t: 'g', g }));
+      const pl = PL.filter(p => norm(p[0]).startsWith(q)).sort((a, b) => b[4] - a[4] || a[0].length - b[0].length).slice(0, 6 - geb.length).map(p => ({ t: 'p', p }));
+      treffers = [...geb, ...pl];
+      res.innerHTML = treffers.length ? treffers.map((x, i) => x.t === 'g'
+        ? `<button data-i="${i}"><i class="g">${VGL}</i><span>${esc(x.g.naam)}<small>Vogelgebied · ${esc(x.g.provincie)}</small></span></button>`
+        : `<button data-i="${i}"><i>${PIN}</i><span>${esc(x.p[0])}<small>Toon vogelgebieden in de buurt</small></span></button>`).join('')
+        : `<button disabled><i>${PIN}</i><span>Niets gevonden<small>Probeer een plaatsnaam, zoals Zwolle</small></span></button>`;
+      res.classList.add('open');
+    }
+    const kiesTreffer = x => {
+      res.classList.remove('open'); zoek.blur();
+      if (x.t === 'g') { zoek.value = x.g.naam; window.__toonGebied(x.g.id); }
+      else { zoek.value = x.p[0]; rondom(x.p[1], x.p[2], 'rond ' + x.p[0]); }
+    };
+    zoek.addEventListener('input', toonTreffers);
+    zoek.addEventListener('focus', () => { laadPlaatsen(); if (zoek.value) toonTreffers(); });
+    zoek.addEventListener('keydown', e => { if (e.key === 'Enter' && treffers[0]) kiesTreffer(treffers[0]); if (e.key === 'Escape') res.classList.remove('open'); });
+    res.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) kiesTreffer(treffers[+b.dataset.i]); });
+    kaart.on('movestart', e => { if (e.originalEvent) res.classList.remove('open'); });
+
+    // Vogelgebieden rondom een plek: kaart erheen en een rij kaartjes, dichtstbijzijnde eerst
+    const afstand = (lo1, la1, lo2, la2) => Math.hypot((lo2 - lo1) * 68.5, (la2 - la1) * 111.2);
+    const randAfstand = (g, lo, la) => { // afstand tot de rand van het gebied, 0 als je erin staat
+      if (!g.vorm) return afstand(lo, la, ...g.punt);
+      if (g.vorm.some(r => binnen([lo, la], r))) return 0;
+      let m = 1e9; g.vorm.forEach(r => r.forEach(p => { const d = afstand(lo, la, p[0], p[1]); if (d < m) m = d; })); return m;
+    };
+    let pinM = null;
+    function rondom(lo, la, titel) {
+      const lijst = D.gebieden.map(g => ({ g, d: randAfstand(g, lo, la) })).sort((a, b) => a.d - b.d).slice(0, 8);
+      const verst = Math.max(15, Math.min(45, lijst[Math.min(4, lijst.length - 1)].d + 6));
+      document.getElementById('rtitel').textContent = 'Vogelgebieden ' + titel;
+      document.getElementById('rlijst').innerHTML = lijst.map(({ g, d }) => {
+        const nh = (g.hutten || []).filter(h => h[2] !== 'b').length;
+        return `<button class="rk" data-id="${g.id}"><b>${esc(g.naam)}</b><span class="af">${d < 1 ? 'hier' : Math.round(d) + ' km'}</span><span>${g.ns >= 10 ? g.ns + ' soorten · <span class="nwp">' + g.nw + ' nieuw</span>' : ''}${nh ? ' · ' + nh + (nh === 1 ? ' hut' : ' hutten') : ''}</span></button>`; }).join('');
+      document.getElementById('rlijst').scrollLeft = 0;
+      document.getElementById('rondom').classList.add('open'); document.body.classList.add('rond');
+      if (pinM) pinM.remove(); const el = document.createElement('div'); el.className = 'pinplaats'; pinM = new maplibregl.Marker({ element: el }).setLngLat([lo, la]).addTo(kaart);
+      const dla = verst / 111.2, dlo = verst / 68.5;
+      kaart.fitBounds([[lo - dlo, la - dla], [lo + dlo, la + dla]], { padding: { top: 110, bottom: 170, left: 20, right: 20 }, duration: 1300 });
+    }
+    document.getElementById('rlijst').addEventListener('click', e => { const b = e.target.closest('.rk'); if (b) pagina(b.dataset.id); });
+    document.getElementById('rdicht').addEventListener('click', () => { document.getElementById('rondom').classList.remove('open'); document.body.classList.remove('rond'); if (pinM) { pinM.remove(); pinM = null; } });
+
+    // Om mij heen: bij openen meteen naar je eigen omgeving, als je locatie mag
+    const mijn = document.getElementById('mijn');
+    function zoekMij(stil) {
+      if (!navigator.geolocation) { if (!stil) toast('Je locatie is hier niet beschikbaar. Zoek een plaats.'); return; }
+      mijn.classList.add('zoekt');
+      navigator.geolocation.getCurrentPosition(p => { mijn.classList.remove('zoekt'); rondom(p.coords.longitude, p.coords.latitude, 'om je heen'); },
+        () => { mijn.classList.remove('zoekt'); if (!stil) toast('We kunnen je locatie niet zien. Zoek een plaats, bijvoorbeeld Zwolle.'); }, { timeout: 8000, maximumAge: 600000 });
+    }
+    mijn.addEventListener('click', () => zoekMij(false));
+    // diepe link vanaf het beginscherm: #g=<gebied-id> of ?g=<gebied-id>
+    const diep = (location.hash.match(/[#&]g=([\w-]+)/) || location.search.match(/[?&]g=([\w-]+)/) || [])[1];
+    if (diep && gebied(diep)) setTimeout(() => { window.__toonGebied(diep); pagina(diep); }, 300);
+    else if (!window.__T) zoekMij(true);
+    window.__rondom = rondom;
+    window.__kies = id => kies(id); window.__pagina = pagina;
+    window.__toonGebied = id => { const g = gebied(id); if (!g) return; kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['==', ['get', 'id'], id]);
+      kaart.fitBounds([[g.bbox[0], g.bbox[1]], [g.bbox[2], g.bbox[3]]], { padding: { top: 120, bottom: 90, left: 30, right: 30 }, maxZoom: 13, duration: 1200 });
+      kaart.once('moveend', () => { if (kaart.getZoom() < NIV_HUT) kaart.easeTo({ zoom: NIV_HUT + 0.3, duration: 600 }); }); };
+  });
+}
+let toastTimer = 0;
+function toast(t) {
+  const el = document.getElementById('toast'); el.textContent = t; el.classList.add('aan');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('aan'), 3200);
+}
+
+// ---------- gebiedspagina ----------
+const MAAND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const MAANDLANG = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const WAAROM_BIJZ = {
+  'Zeearend': 'De grootste roofvogel van Nederland. Hij was hier verdwenen en broedt sinds 2006 weer.',
+  'Nonnetje': 'Wintergast uit het hoge noorden. Het mannetje is wit met fijne zwarte lijntjes.',
+  'Grote zilverreiger': 'Dertig jaar geleden nog zeldzaam, nu een vaste gast. Hier zie je er soms tientallen.',
+  'Kuifduiker': 'Overwintert vanuit IJsland en Scandinavië en is in ons land vooral in de Delta te zien.',
+  'Notenkraker': 'Komt ongeveer eens in de tien jaar uit Siberië, als daar de zaden opraken.'
+};
+const ICOON = {
+  start: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5466E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  hut: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5466E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M8 14h8"/></svg>',
+  pad: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5466E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21c0-4 4-5 4-9s-3-5-3-8"/><path d="M14 4c0 3 3 4 3 8s-4 5-4 9"/></svg>',
+  klok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5466E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+};
+const foto = n => D.fotos[n] ? `background-image:url('${esc(D.fotos[n])}');background-position:${esc((D.fotopos || {})[n] || '50% 50%')}` : '';
+let bewaard = new Set();
+const PIJL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+let SOORTEN = null;
+fetch('soorten.json').then(r => r.json()).then(x => { SOORTEN = naarApp(x); });
+let APPSOORTEN = {};
+fetch('../data/soorten.json').then(r => r.json()).then(x => { APPSOORTEN = x; }).catch(() => {});
+let HUIDIG = null;
+function soortHash(naam, isNieuw) {
+  const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return '';
+  const G = D.gebieden.filter(g => g.soorten && g.soorten.length), z = G.filter(g => g.soorten.includes(naam)).length;
+  if (isNieuw === undefined) isNieuw = !new Set(D.gezien_voorbeeld).has(naam);
+  return v.slug + '|g=' + (HUIDIG ? HUIDIG.id : '') + '|z=' + z + '|zt=' + G.length + (isNieuw ? '|nw=1' : '');
+}
+window.__soortHash = soortHash;
+function soortFrame(naam, isNieuw) {
+  const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
+  if (APPSOORTEN[v.slug]) { location.href = '../#/soort/' + v.slug; return true; }
+  let f = document.getElementById('sframe');
+  if (!f) { f = document.createElement('iframe'); f.id = 'sframe'; f.title = 'Soortpagina'; document.body.appendChild(f); }
+  const lijst = HUIDIG ? HUIDIG.soorten : [], r = lijst.indexOf(naam) + 1;
+  f.src = 'soort.html#' + soortHash(naam, isNieuw);
+  requestAnimationFrame(() => f.classList.add('open'));
+  return true;
+}
+window.__sluitSoort = () => { const f = document.getElementById('sframe'); if (f) { f.classList.remove('open'); setTimeout(() => { if (!f.classList.contains('open')) f.src = 'about:blank'; }, 400); } };
+function soortVel(naam, isNieuw) {
+  if (soortFrame(naam, isNieuw)) return;
+  const v = (SOORTEN || {})[naam], sv = document.getElementById('sv'), inh = document.getElementById('svin');
+  const hero = v ? `background-image:url('${esc(v.foto)}');background-position:${esc(v.pos)}` : foto(naam);
+  const k = v && v.kenmerken;
+  inh.innerHTML = `
+    <div class="svheld" style="${hero}"><button class="rond" id="svdicht" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="onder"><h2>${esc(naam)}</h2>${v ? `<span class="svstatus">${esc(v.status)}${v.extra ? ' · ' + esc(v.extra) : ''}</span>` : ''}</div></div>
+    <div class="svtekst">
+      ${isNieuw ? '<div class="svnieuw"><span class="nw"></span>Nieuw voor jou</div>' : ''}
+      ${v && v.grootte ? `<p class="svgroot">${esc(v.grootte)}</p>` : ''}
+      ${k ? `<h3>Zo herken je hem</h3><div class="svken" style="aspect-ratio:${esc(k.ratio)}"><img src="${esc(k.foto)}" alt="${esc(k.alt)}">${k.svg}${k.labels.map(l => `<span style="left:${+l.x}%;top:${+l.y}%">${esc(l.tekst)}</span>`).join('')}</div>` : ''}
+      ${v && v.feitjes.length ? `<h3>Leuke vogelfeitjes</h3>${v.feitjes.map(f => `<div class="svfeit"><b>${esc(f.t)}</b><p>${esc(f.x)}</p></div>`).join('')}` : ''}
+      ${v ? '' : '<p class="svgroot">De soortpagina van deze vogel maken we nog.</p>'}
+      ${v && v.door ? `<details class="credits"><summary>Wie maakte de foto?</summary><p>${esc(v.door)} (${esc(v.lic)}), via iNaturalist.</p></details>` : ''}
+    </div>`;
+  inh.scrollTop = 0; sv.classList.add('open');
+  const weg = () => sv.classList.remove('open');
+  document.getElementById('svdicht').onclick = weg;
+  sv.onclick = e => { if (e.target === sv) weg(); };
+}
+// ---------- startscherm ----------
+function toonHome() {
+  const S = D.start; if (!S) return;
+  const h = document.getElementById('home');
+  const PIJL2 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b><span class="km">${g.km} km</span></span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} soorten</span><span><i></i>${g.nw} nieuw voor jou</span></span></span></button>`;
+  let tab = 'dichtbij';
+  const lijst = () => (tab === 'dichtbij' ? S.dichtbij : S.nieuw).map(gk).join('');
+  h.innerHTML = `<div class="hw">
+    <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(S.plaats)}</span></div>
+    <div><div class="hbalk"></div><h1 class="hh1">Waar ga je<br><span>vogelen?</span></h1></div>
+    <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
+    <section class="hsec"><h2>Vogelgebieden in Nederland</h2>
+      <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden"><span class="open">Open de kaart${PIJL2}</span>
+        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:9px;height:9px;border-radius:5px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:12px;height:12px;border-radius:6px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i></span>Meer soorten</span><span><i style="width:34px;height:8px;border-radius:4px;background:linear-gradient(90deg,#FBE3D2,#E0622A)"></i>Meer nieuw voor jou</span></span></button></section>
+    <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
+      <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf">${b.n}× gezien · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
+    <section class="hsec"><h2>Goede vogelgebieden bij jou in de buurt</h2>
+      <div class="htabs" role="tablist"><button class="aan" data-tab="dichtbij" role="tab">Dichtbij</button><button data-tab="nieuw" role="tab">Meeste nieuw voor jou</button></div>
+      <div class="hgeb" id="hgeb">${lijst()}</div></section>
+    <section class="hsec"><h2>Nieuw voor jou, vlak bij huis</h2>
+      <div class="hstrip">${S.soorten.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}"></span><span class="tx"><span class="nwk"><i></i>Nieuw voor jou</span><b>${esc(v.naam)}</b><span class="w">${esc(v.status)} · in ${v.aantal} gebieden</span><span class="w">Dichtstbij: ${esc(kortNaam(v.gebied))}, ${v.km} km</span></span></button>`).join('')}</div></section>
+  </div>`;
+  const weg = () => h.classList.add('weg');
+  document.getElementById('hkaart').onclick = weg;
+  document.getElementById('hzoek').onclick = () => { weg(); setTimeout(() => document.getElementById('zoek').focus(), 350); };
+  h.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) { tab = t.dataset.tab; h.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('aan', b === t)); const hg = document.getElementById('hgeb'); hg.classList.remove('wissel'); hg.innerHTML = lijst(); void hg.offsetWidth; hg.classList.add('wissel'); return; }
+    const g = e.target.closest('[data-gebied]'); if (g) { window.__toonGebied && window.__toonGebied(g.dataset.gebied); pagina(g.dataset.gebied); return; }
+    const bk = e.target.closest('.bk'); if (bk) { HUIDIG = null; soortVel(bk.dataset.soort, !new Set(D.gezien_voorbeeld).has(bk.dataset.soort)); return; }
+    const v = e.target.closest('.vk'); if (v) { const gg = D.gebieden.find(x => x.id === v.dataset.gid); HUIDIG = gg ? { id: gg.id, soorten: gg.soorten } : null; soortVel(v.dataset.soort, true); }
+  });
+}
+window.__home = () => document.getElementById('home').classList.remove('weg');
+document.getElementById('naarhome').onclick = () => { if (D.start) { if (!document.getElementById('home').innerHTML) toonHome(); window.__home(); } };
+function pagina(id) {
+  const g = D.gebieden.find(x => x.id === id); if (!g) return;
+  const s = { soorten: g.soorten, bijzonder: g.bijzonder, soorten_week: g.soorten.length }, gezien = new Set(D.gezien_voorbeeld);
+  const nieuw = s.soorten.filter(n => !gezien.has(n)), al = s.soorten.filter(n => gezien.has(n));
+  const metFoto = a => a.filter(n => D.fotos[n]);
+  const bijz = s.bijzonder[0];
+  const weinig = (g.ns || 0) < 10;
+  HUIDIG = { id, soorten: g.soorten || [] };
+  const MOOI = ['Zeearend', 'Nonnetje', 'Brilduiker', 'Goudvink', 'Zanglijster', 'Dodaars', 'Fuut', 'Roodborst'];
+  const held = s.bijzonder.map(b => b.naam).find(n => D.fotos[n]) || MOOI.find(n => s.soorten.slice(0, 15).includes(n) && D.fotos[n]) || metFoto(s.soorten)[0];
+  const zeker = metFoto(s.soorten).slice(0, 10);
+  const nieuwFoto = metFoto(nieuw).filter(n => !zeker.includes(n)).slice(0, 8);
+  const mnd = new Date().getMonth(), mx = Math.max(...g.best);
+  const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => MAANDLANG[x[1]]);
+  const nHut = (g.hutten || []).filter(h => h[2] === 'h').length, nToren = (g.hutten || []).filter(h => h[2] === 't').length, bezoek = (g.hutten || []).find(h => h[2] === 'b');
+  const km2 = g.ha ? (g.ha >= 1000 ? Math.round(g.ha / 100).toLocaleString('nl-NL') + ' km²' : (g.ha / 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 }) + ' km²') : '';
+  const BRON = { D: 'Dagjeindenatuur', N: 'Natuurmonumenten', S: 'Staatsbosbeheer', A: 'ANWB', V: 'IVN en VVV' };
+  const bronnen = [...(g.bron || '')].map(k => BRON[k]).filter(Boolean);
+  const mv = (n, een, meer) => n === 1 ? '1 ' + een : n + ' ' + meer;
+  const hutTekst = nHut || nToren ? [nHut ? mv(nHut, 'kijkhut', 'kijkhutten') : '', nToren ? mv(nToren, 'uitkijktoren', 'uitkijktorens') : ''].filter(Boolean).join(' en ') : 'Nog geen kijkhut bekend';
+  const rij = (n, isNieuw) => `<div class="rij${isNieuw ? '' : ' gezien'}" data-soort="${esc(n)}" role="button" tabindex="0"><span class="l">${isNieuw ? '<span class="nw" aria-label="nieuw voor jou"></span>' : ''}${esc(n)}</span>${isNieuw ? '' : '<span class="vink">✓ gezien</span>'}</div>`;
+  const getoond = [held, ...nieuwFoto, ...s.bijzonder.map(b => b.naam), ...zeker].filter(n => (D.fotodoor || {})[n]);
+  const credits = [...new Set(getoond.map(n => `${n}: ${D.fotodoor[n]}`))];
+  const blad = document.getElementById('blad');
+  blad.innerHTML = `
+  <div class="held" style="${foto(held)}">
+    <div class="bovenin"><button class="rond" id="terug" aria-label="Terug naar de kaart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="bewaar${bewaard.has(id) ? ' aan' : ''}" id="bewaar" aria-pressed="${bewaard.has(id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="${bewaard.has(id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>${bewaard.has(id) ? 'Bewaard' : 'Bewaar'}</span></button></div>
+    <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}${km2 ? ' · ' + km2 : ''}</div></div>
+  </div>
+  <div class="inhoud">
+    <div class="blokjes">${weinig ? '' : `<button class="blok d" data-naar="s-lijst"><b>${g.ns || 0}</b><span>soorten in december</span></button>`}
+      ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
+      ${weinig ? '' : `<button class="blok ${bijz ? 'w' : 'o'}" data-naar="s-nieuw"><b>${nieuw.length}</b><span><span class="stip"></span>nieuw voor jou</span></button>`}
+      ${bijz || (weinig && !(nHut + nToren)) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nHut + nToren === 1 ? 'kijkhut' : 'kijkhutten'}</span></button>`}</div>
+    <div class="kaartje waarom"><h3>Typisch voor hier</h3><p>${esc(g.waarom)}</p></div>
+    ${nieuwFoto.length ? `<div class="sectie" id="s-nieuw"><div class="balk"></div><h3>Nieuw voor jou hier <small>${nieuw.length} soorten</small></h3>
+      <div class="strip">${nieuwFoto.map(n => `<div class="vogel" data-soort="${esc(n)}" role="button" tabindex="0"><div class="ft" style="${foto(n)}"></div><div class="nm"><span class="nw"></span>${esc(n)}</div></div>`).join('')}</div></div>` : ''}
+    ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit">${b.deze_week}× gezien deze week</span></div>`).join('')}</div>` : ''}
+    ${zeker.length ? `<div class="sectie"><div class="balk"></div><h3>Het vaakst gezien <small>top ${zeker.length}</small></h3>
+      <div class="strip">${zeker.map((n, i) => `<div class="vogel" data-soort="${esc(n)}" role="button" tabindex="0"><div class="ft" style="${foto(n)}"><span class="rang">${i + 1}</span></div><div class="nm">${gezien.has(n) ? '' : '<span class="nw"></span>'}${esc(n)}</div></div>`).join('')}</div></div>` : ''}
+    ${(g.ns || 0) >= 10 ? '' : '<!--'}<div class="sectie"><div class="balk"></div><h3>Soorten per maand</h3><div class="kaartje" style="margin-top:0">
+      <div class="maanden" role="img" aria-label="Hoe goed per maand">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.round(14 + 58 * v / mx)}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div>
+      <p class="maandtekst">De meeste soorten gemeld in ${top[0]} en ${top[1]}.</p></div></div>${(g.ns || 0) >= 10 ? '' : '-->'}
+    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
+      <div class="tips">
+        ${nHut + nToren ? `<button class="tip klik" data-naar="kaart">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span><em>Op de kaart ${PIJL}</em></button>` : `<div class="tip">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span></div>`}
+        ${bezoek ? `<button class="tip klik" data-naar="kaart">${ICOON.start}<b>Begin bij</b><span>${esc(bezoek[3] || 'Het bezoekerscentrum')}</span><em>Op de kaart ${PIJL}</em></button>` : km2 ? `<div class="tip">${ICOON.start}<b>Grootte</b><span>${esc(km2)}</span></div>` : ''}
+      </div>
+    </div>
+    ${weinig ? '<!--' : ''}<div class="sectie" id="s-lijst"><div class="balk"></div><h3>Gezien in december</h3>
+      <div class="tussen">Nog niet op je lijst</div>
+      <div class="lijst" id="lnieuw">${nieuw.slice(0, 6).map(n => rij(n, true)).join('')}</div>
+      ${nieuw.length > 6 ? `<button class="meer" id="meer">Toon alle ${nieuw.length}</button>` : ''}
+      ${al.length ? `<div class="tussen">Al eens gezien</div><div class="lijst">${al.map(n => rij(n, false)).join('')}</div>` : ''}
+    </div>${weinig ? '-->' : ''}
+    ${credits.length ? `<details class="credits"><summary>Wie maakte de foto's?</summary><p>Via iNaturalist: ${credits.map(esc).join(', ')}.</p></details>` : ''}
+  </div>`;
+  blad.scrollTop = 0;
+  const pag = document.getElementById('pag');
+  pag.classList.add('open');
+  const dicht = () => { pag.classList.remove('open'); document.getElementById('uitleg').classList.remove('weg'); };
+  document.getElementById('terug').onclick = dicht;
+  pag.onclick = e => { if (e.target === pag) dicht(); };
+  document.onkeydown = e => { if (e.key === 'Escape') dicht(); };
+  document.getElementById('bewaar').onclick = e => { const b = e.currentTarget, aan = !bewaard.has(id); aan ? bewaard.add(id) : bewaard.delete(id); b.classList.toggle('aan', aan); b.setAttribute('aria-pressed', aan); b.querySelector('svg').setAttribute('fill', aan ? 'currentColor' : 'none'); b.querySelector('span').textContent = aan ? 'Bewaard' : 'Bewaar'; };
+  blad.onclick = e => {
+    const v = e.target.closest('[data-soort]'); if (v) { soortVel(v.dataset.soort, !gezien.has(v.dataset.soort)); return; }
+    const n = e.target.closest('[data-naar]'); if (!n) return;
+    if (n.dataset.naar === 'kaart') { dicht(); window.__toonGebied(id); return; }
+    const doel = document.getElementById(n.dataset.naar);
+    if (doel) blad.scrollTo({ top: doel.offsetTop - 14, behavior: 'smooth' });
+  };
+  blad.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.soort) { e.preventDefault(); e.target.click(); } };
+  const m = document.getElementById('meer');
+  if (m) m.onclick = () => { document.getElementById('lnieuw').innerHTML = nieuw.map(n => rij(n, true)).join(''); m.remove(); };
+  document.getElementById('startdag').textContent = 'Start je daglijst hier';
+  document.getElementById('startdag').onclick = () => {
+    try { localStorage.setItem('vogelapp.ontdekgebied', JSON.stringify({ id: g.id, naam: g.naam })); } catch (e) {}
+    if (APPGEBIED[g.id]) { try { localStorage.setItem('vogelapp.gebied', APPGEBIED[g.id]); } catch (e) {} location.href = '../#/vandaag'; } else location.href = '../#/daglijst';
+  };
+}
+
+}
+</script>
+</body>
+</html>

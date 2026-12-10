@@ -213,7 +213,7 @@ a.rij:active{transform:scale(.985)}
 .beloning-tekst p{margin:0;font-size:14px;line-height:1.45;color:var(--tekst)}
 
 /* menu onderin */
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(320px,calc(100% - 36px));display:flex;gap:6px;background:var(--inkt);border-radius:28px;padding:6px;box-shadow:0 8px 24px rgba(22,26,58,.18);z-index:10}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));display:flex;gap:4px;background:var(--inkt);border-radius:28px;padding:6px;box-shadow:0 8px 24px rgba(22,26,58,.18);z-index:10}
 .tabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:22px;color:#C9CCE0;font-weight:700;font-size:13px;transition:background .25s ease,color .25s ease}
 .tabs a.actief{background:var(--wit);color:var(--inkt)}
 .tabs svg{width:18px;height:18px}
@@ -237,3 +237,9 @@ body.op-soort .scherm{padding-bottom:180px}
 .levens{gap:8px}
 .knop-wit-rand{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--lijn);background:#fff;display:inline-flex;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
 .import-melding{font-weight:700;color:var(--blauwdonker)!important;animation:vin .3s ease both}
+
+.kop .sub{display:flex;align-items:center;gap:6px}
+.kop .sub .ander{margin-left:auto;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid #D5D8E6;background:#fff;color:var(--inkt);font-weight:600;font-size:12px;display:inline-flex;align-items:center}
+body.op-soort .tabs{display:none}
+body.op-soort .actiebalk{bottom:env(safe-area-inset-bottom)}
+body.op-soort .scherm{padding-bottom:110px}

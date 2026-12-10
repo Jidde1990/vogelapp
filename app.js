@@ -29,7 +29,7 @@ async function laad() {
   D.gebieden = await fetch('data/gebieden.json').then(r => r.json());
   const gid = D.gebieden.gebieden[localStorage.getItem('vogelapp.gebied')] ? localStorage.getItem('vogelapp.gebied') : D.gebieden.standaard;
   GEBIED = D.gebieden.gebieden[gid].naam;
-  const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
+  const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', landelijk: 'landelijk', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
   bouwSoorten();
@@ -61,9 +61,11 @@ function feitjeVanDeDag(s) {
 }
 
 // Bijzonder hier: wel gezien in de afgelopen 30 dagen, maar kans in eBird onder 5%.
+// Bijzonder hier: hier zelden op lijsten (kans < 5%), wel recent gezien, en in Nederland niet overal te vinden.
 function bijzonder() {
-  return Object.values(D.alle).filter(s => s.gezien > 0 && !s.gevoelig && (s.kans ?? 0) < 5)
-    .sort((a, b) => b.gezien - a.gezien || b.laatst.localeCompare(a.laatst))[0];
+  const A = (D.landelijk && D.landelijk.aandeel) || {}, aandeel = s => A[s.naam] ?? 0;
+  return Object.values(D.alle).filter(s => s.gezien > 0 && !s.gevoelig && (s.kans ?? 0) < 5 && s.naam in A && aandeel(s) < 0.5 && s.foto)
+    .sort((a, b) => aandeel(a) - aandeel(b) || b.gezien - a.gezien)[0];
 }
 
 // ---------- daglijst-opslag (op de telefoon) ----------
@@ -134,7 +136,7 @@ function schermVandaag() {
   <div class="kop">
     <div class="streep"></div>
     <h1>Vandaag<br><span class="accent">te zien.</span></h1>
-    <div class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${GEBIED} · ${MAANDEN[D.maand - 1]}</div>
+    <div class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${GEBIED} · ${MAANDEN[D.maand - 1]}</span><a class="ander" href="ontdek/">Ander gebied</a></div>
     ${voorbeeld ? '<div class="melding">Voorbeelddata uit de proef van 9 december. Zodra de nachtelijke update draait, staan hier de echte cijfers.</div>' : ''}
   </div>
   ${bz ? heldBijzonder(bz) : ''}
@@ -197,7 +199,7 @@ function schermSoort(slug) {
     <div class="soort-held">
       <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
       <div class="held-verloop hoog"></div>
-      <a href="#/vandaag" class="terug" aria-label="Terug naar Vandaag te zien">${ICON.terug}</a>
+      <a href="#/vandaag" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
       <div class="soort-naam"><h1>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
     </div>
@@ -205,7 +207,7 @@ function schermSoort(slug) {
       <div class="duo trio">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
         <div class="tegel groen"><div class="tegel-kop">KANS HIER NU</div><div class="tegel-getal">${kans != null ? kans + '%' : '–'}</div><div class="tegel-klein">${kans != null ? woord(kans) : 'nog geen lijsten hier'}</div></div>
-        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(p.grootte.split(/[.:]/)[0].replace(/^Ongeveer /i, ''))}</div>` : ''}</div>
+        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(p.grootte.split(/[.:]/)[0].replace(/^(Ongeveer|Tot) /i, m => m.trim() === 'Tot' ? 'tot ' : ''))}</div>` : ''}</div>
       </div>
       <div>
         <div class="streep"></div>
@@ -403,6 +405,7 @@ function eersteMelder(naam) {
 
 // ---------- tekenen en schakelen ----------
 function teken(animatie = true) {
+  if (!location.hash || location.hash === '#' || location.hash === '#/') { location.replace('ontdek/'); return; }
   const [, naam = 'vandaag', arg] = location.hash.split('/');
   $('#gebied-pill').textContent = GEBIED;
   const main = $('#scherm');
@@ -446,6 +449,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('click', e => {
   const el = e.target.closest('button, [data-actie]'); if (!el) return;
   const d = el.dataset;
+  if (d.actie === 'terug' && history.length > 1) { e.preventDefault(); history.back(); return; }
   if (d.actie === 'sort') { UI.sortOpen = !UI.sortOpen; teken(false); }
   else if (d.sort) { UI.sort = d.sort; UI.sortOpen = false; localStorage.setItem('vogelapp.sort', d.sort); teken(false); }
   else if (d.actie === 'info') { UI.info = !UI.info; teken(false); }
