@@ -5,7 +5,7 @@
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 let GEBIED = '';   // naam van het gekozen gebied
 const D = {};            // data uit /data
-const UI = { q: '', sort: localStorage.getItem('vogelapp.sort') || 'groep', sortOpen: false, info: false, dq: '' };
+const UI = { importMelding: '', q: '', sort: localStorage.getItem('vogelapp.sort') || 'groep', sortOpen: false, info: false, dq: '' };
 
 // ---------- hulpjes ----------
 const $ = s => document.querySelector(s);
@@ -29,7 +29,7 @@ async function laad() {
   D.gebieden = await fetch('data/gebieden.json').then(r => r.json());
   const gid = D.gebieden.gebieden[localStorage.getItem('vogelapp.gebied')] ? localStorage.getItem('vogelapp.gebied') : D.gebieden.standaard;
   GEBIED = D.gebieden.gebieden[gid].naam;
-  const bestanden = { gevoelig: 'gevoelig', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
+  const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
   bouwSoorten();
@@ -71,7 +71,10 @@ const OPSLAG = 'vogelapp.daglijsten';
 const lijsten = () => JSON.parse(localStorage.getItem(OPSLAG) || '{}');
 const bewaar = l => localStorage.setItem(OPSLAG, JSON.stringify(l));
 const vandaagLijst = () => lijsten()[vandaagStr()] || {};
-function ooitGezien(naam) { // op een eerdere dag geteld
+// Levenslijst: soorten uit je eigen Waarneming-export. Blijft alleen op deze telefoon.
+const levenslijst = () => JSON.parse(localStorage.getItem('vogelapp.levenslijst') || '{}');
+function ooitGezien(naam) { // in je Waarneming-export, of op een eerdere dag geteld
+  if (levenslijst().soorten?.[naam]) return true;
   const v = vandaagStr();
   return Object.entries(lijsten()).some(([dag, lijst]) => dag !== v && lijst[naam]);
 }
@@ -288,7 +291,15 @@ function schermDaglijst() {
   </div>
   <label class="veld">Soort toevoegen<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
   <div class="tellijst">${blokken}</div>
-  ${gezien.length ? `<a class="knop-oranje" href="#/doorsturen">Doorsturen naar Waarneming.nl</a>` : ''}`;
+  ${gezien.length ? `<a class="knop-oranje" href="#/doorsturen">Doorsturen naar Waarneming.nl</a>` : ''}
+  <div class="kaartje levens">
+    <strong>Jouw soortenlijst</strong>
+    <span>${(() => { const l = levenslijst(); const n = Object.keys(l.soorten || {}).length;
+      return n ? `${n} vogelsoorten uit je Waarneming-export (ingeladen ${datumKort(l.ingeladen)}). Daarmee weet de app wat nieuw voor jou is.`
+        : 'Laad je export van Waarneming.nl in, dan weet de app welke soorten nieuw voor jou zijn. Het bestand blijft alleen op deze telefoon.'; })()}</span>
+    <label class="knop-wit-rand">${Object.keys(levenslijst().soorten || {}).length ? 'Nieuwe export inladen' : 'Export inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label>
+    ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
+  </div>`;
 }
 
 function rijTel(s, dag) {
@@ -340,6 +351,43 @@ function bewaarBestand() {
   a.click();
 }
 
+// ---------- Waarneming-export inlezen (blijft op de telefoon) ----------
+function leesCsv(tekst) {
+  const rijen = []; let rij = [], veld = '', q = false;
+  for (let i = 0; i < tekst.length; i++) {
+    const c = tekst[i];
+    if (q) { if (c === '"') { if (tekst[i + 1] === '"') { veld += '"'; i++; } else q = false; } else veld += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { rij.push(veld); veld = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && tekst[i + 1] === '\n') i++; rij.push(veld); rijen.push(rij); rij = []; veld = ''; }
+    else veld += c;
+  }
+  if (veld || rij.length) { rij.push(veld); rijen.push(rij); }
+  return rijen.filter(r => r.length > 1);
+}
+function importeerExport(tekst) {
+  const [kop, ...rijen] = leesCsv(tekst.replace(/^\uFEFF/, ''));
+  const k = n => kop.indexOf(n);
+  const iNaam = k('species name'), iWet = k('scientific name'), iGroep = k('species group'), iDatum = k('date');
+  if (iNaam < 0 || iWet < 0) throw new Error('Dit lijkt geen export van Waarneming.nl.');
+  // Onze namen opzoeken: via wetenschappelijke naam, anders via de naam zonder hoofdletters.
+  const opWet = {};
+  for (const [key, wet] of Object.entries(D.wetenschappelijk || {})) if (D.namen[key]) opWet[wet] = D.namen[key];
+  Object.assign(opWet, D.vasteNamen?.namen || {});
+  const opNaam = {}; for (const n of Object.keys(D.alle)) opNaam[n.toLowerCase()] = n;
+  const soorten = {};
+  for (const r of rijen) {
+    if (iGroep >= 0 && r[iGroep] !== 'Vogels') continue;
+    const wet = (r[iWet] || '').split(' ').slice(0, 2).join(' ');
+    const ruw = (r[iNaam] || '').replace(/ ssp .*$/, '');
+    const naam = opWet[wet] || opNaam[ruw.toLowerCase()] || ruw.charAt(0) + ruw.slice(1).toLowerCase();
+    const datum = r[iDatum] || '';
+    if (!soorten[naam] || datum < soorten[naam]) soorten[naam] = datum;
+  }
+  localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ ingeladen: vandaagStr(), soorten }));
+  return Object.keys(soorten).length;
+}
+
 // "Jij bent de eerste": nagebootst met de GBIF-kopie. Bijzondere soort, vandaag nog niet gemeld.
 function eersteMelder(naam) {
   const s = D.alle[naam];
@@ -386,6 +434,13 @@ function zoekBehouden(id, waarde) {
 document.addEventListener('input', e => {
   if (e.target.id === 'zoek') { UI.q = e.target.value; teken(false); zoekBehouden('zoek', UI.q); }
   if (e.target.id === 'dagzoek') { UI.dq = e.target.value; teken(false); zoekBehouden('dagzoek', UI.dq); }
+});
+
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'export' || !e.target.files[0]) return;
+  try { const n = importeerExport(await e.target.files[0].text()); UI.importMelding = `Gelukt: ${n} vogelsoorten ingeladen.`; }
+  catch (fout) { UI.importMelding = fout.message || 'Dit bestand kon niet worden gelezen.'; }
+  teken(false);
 });
 
 document.addEventListener('click', e => {

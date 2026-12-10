@@ -233,3 +233,7 @@ body.op-soort .scherm{padding-bottom:180px}
 .trio .tegel-getal{font-size:26px}
 .tegel.licht{background:#fff}
 .licht .tegel-kop{color:var(--grijs)}
+
+.levens{gap:8px}
+.knop-wit-rand{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--lijn);background:#fff;display:inline-flex;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
+.import-melding{font-weight:700;color:var(--blauwdonker)!important;animation:vin .3s ease both}
