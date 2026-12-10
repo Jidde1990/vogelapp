@@ -1,92 +1,686 @@
 {
- "voorbeeld": true,
- "bijgewerkt": "2026-12-09",
- "van": "2026-11-09",
+ "bijgewerkt": "2026-12-10",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "soorten": {
-  "v1": {
-   "naam": "Aalscholver",
-   "gezien": 212,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v2": {
-   "naam": "Zilvermeeuw",
-   "gezien": 173,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v3": {
+  "2474377": {
+   "gezien": 20,
+   "laatst": "2026-12-05",
    "naam": "Meerkoet",
-   "gezien": 90,
-   "laatst": "2026-12-06",
-   "plek": null
+   "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
+   "wetenschappelijk": "Fulica atra"
   },
-  "v4": {
-   "naam": "Fuut",
-   "gezien": 168,
-   "laatst": "2026-12-06",
-   "plek": null
+  "2474831": {
+   "gezien": 32,
+   "laatst": "2026-12-05",
+   "naam": "Waterral",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Rallus aquaticus"
   },
-  "v5": {
-   "naam": "Wilde eend",
-   "gezien": 65,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v6": {
-   "naam": "Zwarte kraai",
-   "gezien": 72,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v7": {
-   "naam": "Merel",
-   "gezien": 62,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v8": {
-   "naam": "Koolmees",
-   "gezien": 64,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v9": {
-   "naam": "Kokmeeuw",
-   "gezien": 90,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v12": {
-   "naam": "Grote mantelmeeuw",
-   "gezien": 52,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v15": {
-   "naam": "Roodborst",
-   "gezien": 108,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v17": {
-   "naam": "Ekster",
-   "gezien": 75,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "v38": {
-   "naam": "Brilduiker",
-   "gezien": 55,
-   "laatst": "2026-12-06",
-   "plek": null
-  },
-  "vz": {
-   "naam": "Zeearend",
+  "2475532": {
    "gezien": 5,
+   "laatst": "2026-12-01",
+   "naam": "Ijsvogel",
+   "plek": "Nationaal Park Zuid-Kennemerland - Hazenberg, e.o.",
+   "wetenschappelijk": "Alcedo atthis"
+  },
+  "2477968": {
+   "gezien": 21,
+   "laatst": "2026-12-05",
+   "naam": "Grote bonte specht",
+   "plek": "Nationaal Park Zuid-Kennemerland - Jachtduin",
+   "wetenschappelijk": "Dendrocopos major"
+  },
+  "2480242": {
+   "gezien": 3,
+   "laatst": "2026-11-28",
+   "naam": "Kievit",
+   "plek": "Nationaal Park Zuid-Kennemerland - Ogenkuil, e.o.",
+   "wetenschappelijk": "Vanellus vanellus"
+  },
+  "2480449": {
+   "gezien": 3,
+   "laatst": "2026-11-23",
+   "naam": "Zeearend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Grote Markt",
+   "wetenschappelijk": "Haliaeetus albicilla"
+  },
+  "2480537": {
+   "gezien": 15,
+   "laatst": "2026-12-01",
+   "naam": "Buizerd",
+   "plek": "Nationaal Park Zuid-Kennemerland - Hazenberg, e.o.",
+   "wetenschappelijk": "Buteo buteo"
+  },
+  "2480637": {
+   "gezien": 4,
+   "laatst": "2026-11-28",
+   "naam": "Sperwer",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Accipiter nisus"
+  },
+  "2481139": {
+   "gezien": 8,
+   "laatst": "2026-11-30",
+   "naam": "Zilvermeeuw",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Larus argentatus"
+  },
+  "2481172": {
+   "gezien": 13,
+   "laatst": "2026-12-01",
+   "naam": "Grote mantelmeeuw",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Larus marinus"
+  },
+  "2481181": {
+   "gezien": 1,
+   "laatst": "2026-11-13",
+   "naam": "Geelpootmeeuw",
+   "plek": "Nationaal Park Zuid-Kennemerland - 't Wed",
+   "wetenschappelijk": "Larus cachinnans"
+  },
+  "2481681": {
+   "gezien": 1,
+   "laatst": "2026-11-21",
+   "naam": "Rosse grutto",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Limosa lapponica"
+  },
+  "2481714": {
+   "gezien": 5,
+   "laatst": "2026-11-28",
+   "naam": "Tureluur",
+   "plek": "IJmuiden - Zuidpier - Jachthaven Seaport Marina",
+   "wetenschappelijk": "Tringa totanus"
+  },
+  "2481748": {
+   "gezien": 38,
+   "laatst": "2026-12-06",
+   "naam": "Drieteenstrandloper",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Calidris alba"
+  },
+  "2481759": {
+   "gezien": 3,
+   "laatst": "2026-12-04",
+   "naam": "Bonte strandloper",
+   "plek": "IJmuiden - Strand Zuidpier ",
+   "wetenschappelijk": "Calidris alpina"
+  },
+  "2481776": {
+   "gezien": 17,
+   "laatst": "2026-12-06",
+   "naam": "Steenloper",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Arenaria interpres"
+  },
+  "2481819": {
+   "gezien": 12,
+   "laatst": "2026-12-05",
+   "naam": "Watersnip",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Gallinago gallinago"
+  },
+  "2481835": {
+   "gezien": 15,
+   "laatst": "2026-11-22",
+   "naam": "Bokje",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Lymnocryptes minimus"
+  },
+  "2481890": {
+   "gezien": 46,
+   "laatst": "2026-12-06",
+   "naam": "Aalscholver",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Phalacrocorax carbo"
+  },
+  "2481912": {
+   "gezien": 1,
+   "laatst": "2026-11-24",
+   "naam": "Eiber",
+   "plek": "Bloemendaal",
+   "wetenschappelijk": "Ciconia ciconia"
+  },
+  "2482048": {
+   "gezien": 19,
+   "laatst": "2026-12-06",
+   "naam": "Dodaars",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
+   "wetenschappelijk": "Tachybaptus ruficollis"
+  },
+  "2482054": {
+   "gezien": 10,
+   "laatst": "2026-12-05",
+   "naam": "Fuut",
+   "plek": "IJmuiden - Zuidpier - Jachthaven Seaport Marina",
+   "wetenschappelijk": "Podiceps cristatus"
+  },
+  "2484596": {
+   "gezien": 34,
+   "laatst": "2026-12-05",
+   "naam": "Goudhaan",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Regulus regulus"
+  },
+  "2484916": {
+   "gezien": 8,
+   "laatst": "2026-12-06",
+   "naam": "Boomklever",
+   "plek": "Nationaal Park Zuid-Kennemerland - Snoekebos",
+   "wetenschappelijk": "Sitta europaea"
+  },
+  "2487843": {
+   "gezien": 13,
+   "laatst": "2026-12-06",
+   "naam": "Glanskop",
+   "plek": "Nationaal Park Zuid-Kennemerland - Jachtduin",
+   "wetenschappelijk": "Poecile palustris"
+  },
+  "2487879": {
+   "gezien": 32,
+   "laatst": "2026-12-06",
+   "naam": "Pimpelmees",
+   "plek": "Nationaal Park Zuid-Kennemerland - Snoekebos",
+   "wetenschappelijk": "Cyanistes caeruleus"
+  },
+  "2487883": {
+   "gezien": 25,
+   "laatst": "2026-12-06",
+   "naam": "Kuifmees",
+   "plek": "Nationaal Park Zuid-Kennemerland - Grote Tobbe",
+   "wetenschappelijk": "Lophophanes cristatus"
+  },
+  "2490266": {
+   "gezien": 29,
+   "laatst": "2026-12-06",
+   "naam": "Graspieper",
+   "plek": "Nationaal Park Zuid-Kennemerland - Starreberg, e.o.",
+   "wetenschappelijk": "Anthus pratensis"
+  },
+  "2490275": {
+   "gezien": 3,
+   "laatst": "2026-11-21",
+   "naam": "Oeverpieper",
+   "plek": "IJmuiden - Zuidpier - Jachthaven Seaport Marina",
+   "wetenschappelijk": "Anthus petrosus"
+  },
+  "2490310": {
+   "gezien": 1,
+   "laatst": "2026-11-22",
+   "naam": "Grote gele kwikstaart",
+   "plek": "IJmuiden - Havens en sluizen",
+   "wetenschappelijk": "Motacilla cinerea"
+  },
+  "2490604": {
+   "gezien": 13,
+   "laatst": "2026-11-30",
+   "naam": "Boomleeuwerik",
+   "plek": "Nationaal Park Zuid-Kennemerland - Grote Schapenkamp",
+   "wetenschappelijk": "Lullula arborea"
+  },
+  "2490719": {
+   "gezien": 23,
+   "laatst": "2026-12-06",
+   "naam": "Merel",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duin en Kruidberg Midden Heerenduin",
+   "wetenschappelijk": "Turdus merula"
+  },
+  "2490737": {
+   "gezien": 5,
+   "laatst": "2026-11-30",
+   "naam": "Kramsvogel",
+   "plek": "Nationaal Park Zuid-Kennemerland - Hazenberg, e.o.",
+   "wetenschappelijk": "Turdus pilaris"
+  },
+  "2490781": {
+   "gezien": 15,
+   "laatst": "2026-12-06",
+   "naam": "Koperwiek",
+   "plek": "Nationaal Park Zuid-Kennemerland - Rommelevlak, e.o.",
+   "wetenschappelijk": "Turdus iliacus"
+  },
+  "2491557": {
+   "gezien": 3,
+   "laatst": "2026-11-22",
+   "naam": "Rietgors",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Emberiza schoeniclus"
+  },
+  "2492462": {
+   "gezien": 46,
+   "laatst": "2026-12-06",
+   "naam": "Roodborst",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duin en Kruidberg Midden Heerenduin",
+   "wetenschappelijk": "Erithacus rubecula"
+  },
+  "2493091": {
+   "gezien": 3,
+   "laatst": "2026-12-05",
+   "naam": "Tjiftjaf",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
+   "wetenschappelijk": "Phylloscopus collybita"
+  },
+  "2494329": {
+   "gezien": 1,
+   "laatst": "2026-12-06",
+   "naam": "Appelvink",
+   "plek": "Nationaal Park Zuid-Kennemerland - Rommelevlak, e.o.",
+   "wetenschappelijk": "Coccothraustes coccothraustes"
+  },
+  "2494422": {
+   "gezien": 29,
+   "laatst": "2026-12-06",
+   "naam": "Vink",
+   "plek": "Nationaal Park Zuid-Kennemerland - Bergweg",
+   "wetenschappelijk": "Fringilla coelebs"
+  },
+  "2494441": {
+   "gezien": 6,
+   "laatst": "2026-12-06",
+   "naam": "Bergvink",
+   "plek": "Nationaal Park Zuid-Kennemerland - Bergweg",
+   "wetenschappelijk": "Fringilla montifringilla"
+  },
+  "2494543": {
+   "gezien": 12,
+   "laatst": "2026-11-30",
+   "naam": "Goudvink",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Pyrrhula pyrrhula"
+  },
+  "2494686": {
+   "gezien": 2,
+   "laatst": "2026-11-22",
+   "naam": "Putter",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Carduelis carduelis"
+  },
+  "2495000": {
+   "gezien": 24,
+   "laatst": "2026-12-06",
+   "naam": "Staartmees",
+   "plek": "Nationaal Park Zuid-Kennemerland - Klein Olmen",
+   "wetenschappelijk": "Aegithalos caudatus"
+  },
+  "2495455": {
+   "gezien": 5,
+   "laatst": "2026-12-06",
+   "naam": "Houtduif",
+   "plek": "Nationaal Park Zuid-Kennemerland - Jachtduin",
+   "wetenschappelijk": "Columba palumbus"
+  },
+  "2495696": {
+   "gezien": 2,
+   "laatst": "2026-11-30",
+   "naam": "Turkse tortel",
+   "plek": "IJmuiden",
+   "wetenschappelijk": "Streptopelia decaocto"
+  },
+  "2497295": {
+   "gezien": 2,
+   "laatst": "2026-11-21",
+   "naam": "Velduil",
+   "plek": "IJmuiden - Zuidpier - Jachthaven Seaport Marina",
+   "wetenschappelijk": "Asio flammeus"
+  },
+  "2498009": {
+   "gezien": 29,
+   "laatst": "2026-12-06",
+   "naam": "Bergeend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Tadorna tadorna"
+  },
+  "2498036": {
+   "gezien": 4,
+   "laatst": "2026-12-06",
+   "naam": "Grauwe gans",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Anser anser"
+  },
+  "2498180": {
+   "gezien": 6,
+   "laatst": "2026-12-05",
+   "naam": "Krooneend",
+   "plek": "Nationaal Park Zuid-Kennemerland - 't Wed",
+   "wetenschappelijk": "Netta rufina"
+  },
+  "2498247": {
+   "gezien": 10,
+   "laatst": "2026-12-06",
+   "naam": "Zwarte zeeëend",
+   "plek": "IJmuiden - Zuidpier",
+   "wetenschappelijk": "Melanitta nigra"
+  },
+  "2498252": {
+   "gezien": 5,
+   "laatst": "2026-12-04",
+   "naam": "Nijlgans",
+   "plek": "Nationaal Park Zuid-Kennemerland - Liguster",
+   "wetenschappelijk": "Alopochen aegyptiaca"
+  },
+  "2498255": {
+   "gezien": 35,
+   "laatst": "2026-12-06",
+   "naam": "Tafeleend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Aythya ferina"
+  },
+  "2498261": {
+   "gezien": 25,
+   "laatst": "2026-12-06",
+   "naam": "Kuifeend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Aythya fuligula"
+  },
+  "2498265": {
+   "gezien": 12,
+   "laatst": "2026-12-05",
+   "naam": "Toppereend",
+   "plek": "IJmuiden - Zuidpier",
+   "wetenschappelijk": "Aythya marila"
+  },
+  "2498285": {
+   "gezien": 1,
+   "laatst": "2026-11-23",
+   "naam": "Nonnetje",
+   "plek": "IJmuiden - Zuidpier",
+   "wetenschappelijk": "Mergellus albellus"
+  },
+  "2498326": {
+   "gezien": 20,
+   "laatst": "2026-12-05",
+   "naam": "Brilduiker",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Bucephala clangula"
+  },
+  "2498343": {
+   "gezien": 16,
+   "laatst": "2026-12-06",
+   "naam": "Knobbelzwaan",
+   "plek": "Nationaal Park Zuid-Kennemerland - Zuidervlak",
+   "wetenschappelijk": "Cygnus olor"
+  },
+  "2498352": {
+   "gezien": 4,
+   "laatst": "2026-11-28",
+   "naam": "Eidereend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Somateria mollissima"
+  },
+  "2498415": {
+   "gezien": 2,
+   "laatst": "2026-11-11",
+   "naam": "Hop",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kraansvlak",
+   "wetenschappelijk": "Upupa epops"
+  },
+  "4408759": {
+   "gezien": 7,
+   "laatst": "2026-11-30",
+   "naam": "Roodborsttapuit",
+   "plek": "Nationaal Park Zuid-Kennemerland - Langerak, e.o.",
+   "wetenschappelijk": "Saxicola rubicola"
+  },
+  "5228199": {
+   "gezien": 11,
+   "laatst": "2026-12-02",
+   "naam": "Waterhoen",
+   "plek": "Overveen",
+   "wetenschappelijk": "Gallinula chloropus"
+  },
+  "5229490": {
+   "gezien": 39,
+   "laatst": "2026-12-06",
+   "naam": "Ekster",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Pica pica"
+  },
+  "5229493": {
+   "gezien": 9,
+   "laatst": "2026-12-01",
+   "naam": "Gaai",
+   "plek": "Nationaal Park Zuid-Kennemerland - Doorngat",
+   "wetenschappelijk": "Garrulus glandarius"
+  },
+  "5231190": {
+   "gezien": 3,
+   "laatst": "2026-11-21",
+   "naam": "Huismus",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Passer domesticus"
+  },
+  "5231438": {
+   "gezien": 23,
+   "laatst": "2026-12-02",
+   "naam": "Winterkoning",
+   "plek": "Overveen",
+   "wetenschappelijk": "Troglodytes troglodytes"
+  },
+  "5231630": {
+   "gezien": 2,
+   "laatst": "2026-11-20",
+   "naam": "Barmsijs",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Acanthis flammea"
+  },
+  "5231646": {
+   "gezien": 1,
+   "laatst": "2026-11-10",
+   "naam": "Witstuitbarmsijs",
+   "plek": "Nationaal Park Zuid-Kennemerland - Lattendel",
+   "wetenschappelijk": "Acanthis hornemanni"
+  },
+  "5231763": {
+   "gezien": 10,
+   "laatst": "2026-12-05",
+   "naam": "Bastaardnachtegaal",
+   "plek": "IJmuiden - Zuidpier - Jachthaven Seaport Marina",
+   "wetenschappelijk": "Prunella modularis"
+  },
+  "5232437": {
+   "gezien": 2,
+   "laatst": "2026-12-06",
+   "naam": "Canadese gans",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Branta canadensis"
+  },
+  "5739315": {
+   "gezien": 2,
+   "laatst": "2026-11-27",
+   "naam": "Zwarte roodstaart",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Phoenicurus ochruros"
+  },
+  "5845582": {
+   "gezien": 5,
+   "laatst": "2026-12-05",
+   "naam": "Groenling",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duin en Kruidberg Midden Heerenduin",
+   "wetenschappelijk": "Chloris chloris"
+  },
+  "6065824": {
+   "gezien": 22,
+   "laatst": "2026-12-06",
+   "naam": "Kokmeeuw",
+   "plek": "Bloemendaal aan Zee - Strand en Noordzee",
+   "wetenschappelijk": "Chroicocephalus ridibundus"
+  },
+  "6093527": {
+   "gezien": 36,
+   "laatst": "2026-12-06",
+   "naam": "Vuurgoudhaan",
+   "plek": "Nationaal Park Zuid-Kennemerland - Oosterplas",
+   "wetenschappelijk": "Regulus ignicapilla"
+  },
+  "6100954": {
+   "gezien": 15,
+   "laatst": "2026-12-06",
+   "naam": "Kauw",
+   "plek": "Nationaal Park Zuid-Kennemerland - Bergweg",
+   "wetenschappelijk": "Coloeus monedula"
+  },
+  "7788295": {
+   "gezien": 7,
+   "laatst": "2026-12-04",
+   "naam": "Scholekster",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Haematopus ostralegus"
+  },
+  "7806848": {
+   "gezien": 10,
+   "laatst": "2026-12-06",
+   "naam": "Boomkruiper",
+   "plek": "Nationaal Park Zuid-Kennemerland - Snoekebos",
+   "wetenschappelijk": "Certhia brachydactyla"
+  },
+  "7901064": {
+   "gezien": 12,
+   "laatst": "2026-12-06",
+   "naam": "Zanglijster",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Turdus philomelos"
+  },
+  "7982160": {
+   "gezien": 7,
+   "laatst": "2026-11-30",
+   "naam": "Stormmeeuw",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
+   "wetenschappelijk": "Larus canus"
+  },
+  "8000602": {
+   "gezien": 4,
+   "laatst": "2026-11-30",
+   "naam": "Smient",
+   "plek": "IJmuiden - Zuidpier",
+   "wetenschappelijk": "Mareca penelope"
+  },
+  "8104397": {
+   "gezien": 2,
+   "laatst": "2026-11-21",
+   "naam": "Kneu",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Linaria cannabina"
+  },
+  "8214667": {
+   "gezien": 34,
+   "laatst": "2026-12-05",
+   "naam": "Wintertaling",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Anas crecca"
+  },
+  "8277073": {
+   "gezien": 1,
+   "laatst": "2026-11-20",
+   "naam": "Alk",
+   "plek": "IJmuiden - Parkeerplaats Kennemermeer",
+   "wetenschappelijk": "Alca torda"
+  },
+  "8332393": {
+   "gezien": 29,
+   "laatst": "2026-12-06",
+   "naam": "Slobeend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
+   "wetenschappelijk": "Spatula clypeata"
+  },
+  "9015784": {
+   "gezien": 1,
+   "laatst": "2026-11-30",
+   "naam": "Kleine bonte specht",
+   "plek": "Nationaal Park Zuid-Kennemerland - Manege",
+   "wetenschappelijk": "Dryobates minor"
+  },
+  "9282206": {
+   "gezien": 5,
+   "laatst": "2026-11-27",
+   "naam": "Bosuil",
+   "plek": "Kennemerduinen - Sleutelbosje",
+   "wetenschappelijk": "Strix aluco"
+  },
+  "9362027": {
+   "gezien": 19,
+   "laatst": "2026-12-06",
+   "naam": "Krakeend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
+   "wetenschappelijk": "Mareca strepera"
+  },
+  "9409796": {
+   "gezien": 33,
+   "laatst": "2026-12-06",
+   "naam": "Kraai",
+   "plek": "Nationaal Park Zuid-Kennemerland - Oosterplas",
+   "wetenschappelijk": "Corvus corone"
+  },
+  "9444556": {
+   "gezien": 12,
+   "laatst": "2026-12-05",
+   "naam": "Klapekster",
+   "plek": "Nationaal Park Zuid-Kennemerland - Scheidingsbos",
+   "wetenschappelijk": "Lanius excubitor"
+  },
+  "9537647": {
+   "gezien": 6,
+   "laatst": "2026-11-30",
+   "naam": "Grote zaagbek",
+   "plek": "Nationaal Park Zuid-Kennemerland - 't Wed",
+   "wetenschappelijk": "Mergus merganser"
+  },
+  "9616058": {
+   "gezien": 18,
+   "laatst": "2026-12-05",
+   "naam": "Torenvalk",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vinkenbaan",
+   "wetenschappelijk": "Falco tinnunculus"
+  },
+  "9629160": {
+   "gezien": 1,
+   "laatst": "2026-11-10",
+   "naam": "Dennenpapegaai",
+   "plek": "Nationaal Park Zuid-Kennemerland - Hazenberg, e.o.",
+   "wetenschappelijk": "Loxia curvirostra"
+  },
+  "9687165": {
+   "gezien": 3,
    "laatst": "2026-11-25",
-   "plek": "Waterleidingduinen"
+   "naam": "Witte kwikstaart",
+   "plek": "Nationaal Park Zuid-Kennemerland - Cremermeer",
+   "wetenschappelijk": "Motacilla alba"
+  },
+  "9705453": {
+   "gezien": 23,
+   "laatst": "2026-12-06",
+   "naam": "Koolmees",
+   "plek": "Nationaal Park Zuid-Kennemerland - Snoekebos",
+   "wetenschappelijk": "Parus major"
+  },
+  "9752617": {
+   "gezien": 2,
+   "laatst": "2026-11-22",
+   "naam": "Grote zilverreiger",
+   "plek": "Nationaal Park Zuid-Kennemerland - Cremermeer",
+   "wetenschappelijk": "Ardea alba"
+  },
+  "9761484": {
+   "gezien": 10,
+   "laatst": "2026-12-06",
+   "naam": "Wilde eend",
+   "plek": "Nationaal Park Zuid-Kennemerland - Middenduin",
+   "wetenschappelijk": "Anas platyrhynchos"
+  },
+  "9797180": {
+   "gezien": 16,
+   "laatst": "2026-12-04",
+   "naam": "Blauwe reiger",
+   "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
+   "wetenschappelijk": "Ardea cinerea"
+  },
+  "9809229": {
+   "gezien": 11,
+   "laatst": "2026-12-06",
+   "naam": "Spreeuw",
+   "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
+   "wetenschappelijk": "Sturnus vulgaris"
   }
- }
+ },
+ "van": "2026-11-10"
 }
