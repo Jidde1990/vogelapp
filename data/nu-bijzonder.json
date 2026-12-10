@@ -1,0 +1,90 @@
+{
+ "bijgewerkt": "2026-12-10",
+ "bron": "Observation.org via GBIF, CC BY-NC 4.0",
+ "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
+ "soorten": [
+  {
+   "door": "Paul Lewis (CC BY)",
+   "foto": "fotos/nb-holeduif.jpg",
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 202,
+   "n": 325,
+   "naam": "Holeduif",
+   "plek": "Zeewolde (Flevoland)",
+   "plekken": 155,
+   "wet": "Columba oenas"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 193,
+   "n": 282,
+   "naam": "Canadese gans",
+   "plek": "Brabantse Biesbosch (Noord-Brabant)",
+   "plekken": 149,
+   "wet": "Branta canadensis"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 141,
+   "n": 161,
+   "naam": "Steppekiekendief",
+   "plek": "Zeewolde (Flevoland)",
+   "plekken": 10,
+   "wet": "Circus macrourus"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 128,
+   "n": 190,
+   "naam": "Bergvink",
+   "plek": "Wageningen (Gelderland)",
+   "plekken": 78,
+   "wet": "Fringilla montifringilla"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 98,
+   "n": 115,
+   "naam": "Rietreiger",
+   "plek": "Eempolders (Utrecht)",
+   "plekken": 34,
+   "wet": "Botaurus stellaris"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 91,
+   "n": 123,
+   "naam": "Baardmannetje",
+   "plek": "Lauwersmeer (Groningen)",
+   "plekken": 38,
+   "wet": "Panurus biarmicus"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 81,
+   "n": 134,
+   "naam": "Rotsduif",
+   "plek": "Amsterdam (Noord-Holland)",
+   "plekken": 60,
+   "wet": "Columba livia"
+  },
+  {
+   "laatst": "2026-12-06",
+   "label": "ZELDZAAM",
+   "mensen": 75,
+   "n": 92,
+   "naam": "Witgatje",
+   "plek": "Zwolle (Overijssel)",
+   "plekken": 34,
+   "wet": "Tringa ochropus"
+  }
+ ],
+ "van": "2026-11-26"
+}
