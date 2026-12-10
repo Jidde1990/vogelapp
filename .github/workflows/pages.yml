@@ -1,7 +1,8 @@
 name: Website online zetten
+# Eén site met twee adressen: main = live (/vogelapp/), branch test = testversie (/vogelapp/test/).
 on:
   push:
-    branches: [main]
+    branches: [main, test]
   workflow_run:
     workflows: ["Data verversen"]
     types: [completed]
@@ -22,6 +23,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Testversie erbij zetten in /test/
+        run: |
+          if git ls-remote --exit-code --heads origin test >/dev/null; then
+            git fetch --depth 1 origin test
+            mkdir -p test && git --work-tree=test checkout FETCH_HEAD -- .
+            rm -rf test/.github test/tests test/controle
+            sed -i 's#<title>#<meta name="robots" content="noindex"><title>#' test/index.html || true
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
