@@ -14599,7 +14599,12 @@
   "status": "Trekvogel",
   "status_extra": "vooral op trek in voorjaar en najaar",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Altijd drie keer",
+    "tekst": "De groenpootruiter roept luid en explosief, meestal in drieën: tjuu-tjuu-tjuu. Een handig kenmerk als hij overvliegt."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/4a17bff6cde2619bc591e32174659ce1.jpg",
@@ -14661,7 +14666,13 @@
   "zo_vind_je": "Op trek vooral in het Waddengebied, het Lauwersmeer en de Delta. In het voorjaar ook langs de grote rivieren en in natte polders.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Tureluur: Clare Edwards (CC BY); Bosruiter: Andrea Chemello (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Altijd drie keer",
+    "tekst": "De groenpootruiter roept luid en explosief, meestal in drieën: tjuu-tjuu-tjuu. Een handig kenmerk als hij overvliegt.",
+    "lijst": "Roept luid in drieën: tjuu-tjuu-tjuu."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/e0b72da055684daf6bd74346e0bcec04.png",
    "alt": "Kaart: broedt in Noord-Europa, overwintert rond de Middellandse Zee en in Afrika",
@@ -22281,7 +22292,16 @@
   "status": "Trekvogel",
   "status_extra": "vooral op doortrek in augustus en september",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "De grootste stern ter wereld",
+    "tekst": "De reuzenstern is de grootste stern die er bestaat, met een spanwijdte tot bijna anderhalve meter. Zijn dikke rode snavel lijkt wel een vismes."
+   },
+   {
+    "titel": "Diep en schor",
+    "tekst": "Een reuzenstern laat een diepe, schorre en rauwe roep horen: krre-AHK."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/6340ce15d485dac062ac5ec598d36033.jpg",
@@ -22338,7 +22358,18 @@
   "zo_vind_je": "Vooral eind augustus en september rond het IJsselmeer. Bekende slaapplaatsen zijn de Steile Bank aan de Friese IJsselmeerkust, het Lauwersmeer en het wad bij Paesens.",
   "_groep": "Meeuwen",
   "lijkt_op_credits": "Grote stern: eloise kerroux (CC BY); Visdief: Barry Stewart (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "De grootste stern ter wereld",
+    "tekst": "De reuzenstern is de grootste stern die er bestaat, met een spanwijdte tot bijna anderhalve meter. Zijn dikke rode snavel lijkt wel een vismes.",
+    "lijst": "Grootste stern ter wereld, met een snavel als een vismes."
+   },
+   {
+    "titel": "Diep en schor",
+    "tekst": "Een reuzenstern laat een diepe, schorre en rauwe roep horen: krre-AHK.",
+    "lijst": "Roept diep en schor: krre-AHK."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/949a5a0763b809798ae32e6522fac232.png",
    "alt": "Kaart: broedt in Zweden en Finland, overwintert in West-Afrika",
@@ -23419,6 +23450,10 @@
    {
     "titel": "Een duif die naar Afrika vliegt",
     "tekst": "De zomertortel overwintert in West-Afrika en vliegt daarvoor via Frankrijk en Spanje. Onderweg wordt hij in Zuid-Europa nog steeds veel bejaagd."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden nog 600 tot 900 paar zomertortels (2018-2020). Sinds 1990 is hun aantal heel sterk gedaald."
    }
   ],
   "kenmerken": {
@@ -24885,7 +24920,12 @@
   "status": "Wintergast",
   "status_extra": "oktober tot mei",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Witte vlaggetjes op de vleugel",
+    "tekst": "Een grote zee-eend is bijna helemaal zwart, maar heeft witte vlakken in de vleugels. Daarmee onderscheid je hem van de veel talrijkere zwarte zee-eend."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/751",
    "foto": "fotos/91d3e21ad752d9f75972d57eac8d8f7a.jpg",
@@ -24962,7 +25002,13 @@
   "zo_vind_je": "Op zee, vaak tussen groepen zwarte zee-eenden, ten noorden van de Waddeneilanden en in de Voordelta.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Zwarte zee-eend: Paolo Zucca (CC BY); Eider: Margit Kildevang (CC0)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Witte vlaggetjes op de vleugel",
+    "tekst": "Een grote zee-eend is bijna helemaal zwart, maar heeft witte vlakken in de vleugels. Daarmee onderscheid je hem van de veel talrijkere zwarte zee-eend.",
+    "lijst": "Zwart met witte vleugelvlakken, anders dan de zwarte zee-eend."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/6f0dda915b38e12dd9145e7f357174f6.png",
    "alt": "Kaart: broedt in Scandinavië en Noord-Rusland, overwintert op zee langs Noord- en West-Europa",
@@ -25210,7 +25256,16 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam, september tot mei",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Onhandig op het land",
+    "tekst": "De poten van een parelduiker zitten zo ver naar achteren dat hij op het land nauwelijks kan lopen. Zijn nest ligt daarom altijd vlak aan het water."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De parelduiker is bij ons een schaarse wintergast: 's winters zijn er 50 tot 150 (2012/13-2014/15). Je ziet hem vooral langs de Noordzeekust."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/d1db51adabd53436b22007af6c23d5af.jpg",
@@ -25282,7 +25337,13 @@
   "zo_vind_je": "Langs de Noordzeekust, van september tot mei. In het binnenland zie je er soms een op een grote plas.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Roodkeelduiker: egorbirder (CC BY); IJsduiker: Thorsten Hackbarth (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Onhandig op het land",
+    "tekst": "De poten van een parelduiker zitten zo ver naar achteren dat hij op het land nauwelijks kan lopen. Zijn nest ligt daarom altijd vlak aan het water.",
+    "lijst": "Kan amper lopen: nest altijd vlak aan het water."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/a353f2d2075da7b7161339c61241406b.png",
    "alt": "Kaart: broedt in het noorden, overwintert op zee",
@@ -25415,7 +25476,16 @@
   "status": "Wintergast",
   "status_extra": "oktober tot april",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een kneu met een roze kontje",
+    "tekst": "De frater lijkt op een kneu, maar is okerbruin en zwaarder gestreept. Het mannetje heeft een roze stuit."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De frater is een wintergast: 's winters verblijven er 1000 tot 4000 in Nederland (2012/13-2014/15). De meeste zitten langs de Fries-Groningse Waddenkust en op de Waddeneilanden."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/662",
    "foto": "fotos/077436b5af05b687a438c3d29cf9f481.jpg",
@@ -25472,7 +25542,13 @@
   "zo_vind_je": "In groepen op kwelders en akkers langs de Fries-Groningse waddenkust en op de Waddeneilanden.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Kneu: Helen Bovill (CC BY); Barmsijs: Andrey Gulivanov (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een kneu met een roze kontje",
+    "tekst": "De frater lijkt op een kneu, maar is okerbruin en zwaarder gestreept. Het mannetje heeft een roze stuit.",
+    "lijst": "Lijkt op een kneu, maar het mannetje heeft een roze stuit."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/09fe6dcf793c4d8af1521511a4db5f10.png",
    "alt": "Kaart: broedt in Noorwegen, overwintert langs de Noordzee- en Waddenkust",
@@ -25981,7 +26057,12 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Brandganzen als pleegouders",
+    "tekst": "In een Zweeds beschermingsproject kregen jonge dwergganzen brandganzen als pleegouders. Zo moesten ze een veilige trekroute naar het zuidwesten leren, en de meeste dwergganzen in Nederland stammen uit dat project."
+   }
+  ],
   "kenmerken": {
    "ratio": "851/562",
    "foto": "fotos/e9d18d82a76cf3dd1502e9ffcfa63b97.jpg",
@@ -26043,7 +26124,13 @@
   "zo_vind_je": "Een klein groepje overwintert in Nederland, tussen andere ganzen op graslanden.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Kolgans: Вячеслав Юсупов (CC BY); Kleine rietgans: Jerry Lanfear (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Brandganzen als pleegouders",
+    "tekst": "In een Zweeds beschermingsproject kregen jonge dwergganzen brandganzen als pleegouders. Zo moesten ze een veilige trekroute naar het zuidwesten leren, en de meeste dwergganzen in Nederland stammen uit dat project.",
+    "lijst": "Brandganzen leerden ze de veilige route naar het zuidwesten."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/fcd7ce5024d9f9fbb1914d0e77679cfb.png",
    "alt": "Kaart: broedt in Zweeds Lapland, overwintert in Nederland",
