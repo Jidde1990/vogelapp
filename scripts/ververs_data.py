@@ -47,8 +47,13 @@ def alle_records(**filters):
 NAMEN_BESTAND = DATA / "namen.json"
 
 
-def nederlandse_naam(key, namen):
+VASTE_NAMEN = json.loads((DATA / "nederlandse_namen.json").read_text("utf-8"))["namen"] if (DATA / "nederlandse_namen.json").exists() else {}
+
+
+def nederlandse_naam(key, namen, wetenschappelijk=None):
     k = str(key)
+    if wetenschappelijk in VASTE_NAMEN:
+        namen[k] = VASTE_NAMEN[wetenschappelijk]
     if k not in namen:
         res = haal(f"species/{key}/vernacularNames", limit=200).get("results", [])
         nl = [v["vernacularName"] for v in res if v.get("language") in ("nld", "dut", "nl")]
@@ -87,7 +92,7 @@ def meldingen(gid, g):
             s["plek"] = r.get("locality") or s["plek"]  # al grof: GBIF-kopie toont NL-meldingen per 5 km-hok
     uit = {}
     for key, s in soorten.items():
-        s["naam"] = nederlandse_naam(key, namen)
+        s["naam"] = nederlandse_naam(key, namen, s["wetenschappelijk"])
         uit[str(key)] = s
     schrijf(NAMEN_BESTAND, namen)
     schrijf(DATA / gid / "meldingen.json", {"bijgewerkt": vandaag.isoformat(), "van": van.isoformat(),
@@ -98,6 +103,7 @@ def meldingen(gid, g):
 def kansen(gid, g):
     namen = lees(NAMEN_BESTAND, {})
     per_maand = {}
+    wet = {}
     for maand in range(1, 13):
         lijsten = defaultdict(set)  # lijst-id -> soorten
         for r in alle_records(datasetKey=EBIRD, taxonKey=VOGELS, geometry=g["gebied_kansen"],
@@ -108,6 +114,7 @@ def kansen(gid, g):
             lijst = r.get("eventID") or "|".join(str(r.get(v)) for v in
                                                  ("recordedBy", "eventDate", "decimalLatitude", "decimalLongitude"))
             lijsten[lijst].add(key)
+            wet[key] = r.get("species")
         lang = [s for s in lijsten.values() if len(s) >= MIN_SOORTEN_PER_LIJST]
         telling = defaultdict(int)
         for soorten in lang:
@@ -116,7 +123,7 @@ def kansen(gid, g):
         per_maand[str(maand)] = {"lijsten": len(lang),
                                  "kans": {str(k): round(100 * n / len(lang)) for k, n in telling.items()} if lang else {}}
         for k in telling:
-            nederlandse_naam(k, namen)
+            nederlandse_naam(k, namen, wet.get(k))
         print(f"{gid} maand {maand}: {len(lang)} lijsten, {len(telling)} soorten")
     schrijf(NAMEN_BESTAND, namen)
     schrijf(DATA / gid / "kansen.json", {"bijgewerkt": datetime.date.today().isoformat(), "jaren": JAREN_KANSEN,

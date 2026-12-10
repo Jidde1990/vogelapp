@@ -1,0 +1,32 @@
+{
+ "let_op": "Vaste Nederlandse namen per wetenschappelijke naam. Gaat voor de naam uit GBIF, want die is soms verouderd of fout.",
+ "namen": {
+  "Alcedo atthis": "IJsvogel",
+  "Ciconia ciconia": "Ooievaar",
+  "Corvus corone": "Zwarte kraai",
+  "Loxia curvirostra": "Kruisbek",
+  "Prunella modularis": "Heggenmus",
+  "Acanthis flammea": "Grote barmsijs",
+  "Acanthis cabaret": "Kleine barmsijs",
+  "Somateria mollissima": "Eider",
+  "Melanitta nigra": "Zwarte zee-eend",
+  "Melanitta fusca": "Grote zee-eend",
+  "Larus cachinnans": "Pontische meeuw",
+  "Larus michahellis": "Geelpootmeeuw",
+  "Larus fuscus": "Kleine mantelmeeuw",
+  "Corvus frugilegus": "Roek",
+  "Corvus corax": "Raaf",
+  "Psittacula krameri": "Halsbandparkiet",
+  "Gavia stellata": "Roodkeelduiker",
+  "Gavia arctica": "Parelduiker",
+  "Calidris maritima": "Paarse strandloper",
+  "Egretta garzetta": "Kleine zilverreiger",
+  "Scolopax rusticola": "Houtsnip",
+  "Morus bassanus": "Jan-van-gent",
+  "Gulosus aristotelis": "Kuifaalscholver",
+  "Phalacrocorax aristotelis": "Kuifaalscholver",
+  "Rissa tridactyla": "Drieteenmeeuw",
+  "Uria aalge": "Zeekoet",
+  "Fulmarus glacialis": "Noordse stormvogel"
+ }
+}

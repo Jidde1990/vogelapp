@@ -29,7 +29,7 @@ async function laad() {
   D.gebieden = await fetch('data/gebieden.json').then(r => r.json());
   const gid = D.gebieden.gebieden[localStorage.getItem('vogelapp.gebied')] ? localStorage.getItem('vogelapp.gebied') : D.gebieden.standaard;
   GEBIED = D.gebieden.gebieden[gid].naam;
-  const bestanden = { soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
+  const bestanden = { gevoelig: 'gevoelig', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
   bouwSoorten();
@@ -44,7 +44,13 @@ function bouwSoorten() {
   const alle = {};
   const zorg = naam => alle[naam] ||= { naam, ...(vast[naam] || { groep: 'Overige vogels', status: '' }), kans: null, gezien: 0, laatst: '', plek: null };
   for (const [key, p] of Object.entries(km.kans)) { const n = D.namen[key]; if (n) zorg(n).kans = p; }
-  for (const m of Object.values(D.meldingen.soorten)) { if (!m.naam) continue; const s = zorg(m.naam); s.gezien = m.gezien; s.laatst = m.laatst; s.plek = m.plek; }
+  const gevoelig = new Set(D.gevoelig.soorten || []);
+  // Plek alleen grof: het deel na het laatste streepje, en nooit bij gevoelige soorten.
+  const grof = p => p ? p.split(' - ').pop().replace(/,? e\.o\.$/, '') : null;
+  for (const m of Object.values(D.meldingen.soorten)) {
+    if (!m.naam) continue; const s = zorg(m.naam);
+    s.gezien = m.gezien; s.laatst = m.laatst; s.gevoelig = gevoelig.has(m.naam); s.plek = s.gevoelig ? null : grof(m.plek);
+  }
   for (const n of Object.keys(vast)) zorg(n);
   D.alle = alle;
 }
@@ -56,7 +62,7 @@ function feitjeVanDeDag(s) {
 
 // Bijzonder hier: wel gezien in de afgelopen 30 dagen, maar kans in eBird onder 5%.
 function bijzonder() {
-  return Object.values(D.alle).filter(s => s.gezien > 0 && (s.kans ?? 0) < 5)
+  return Object.values(D.alle).filter(s => s.gezien > 0 && !s.gevoelig && (s.kans ?? 0) < 5)
     .sort((a, b) => b.gezien - a.gezien || b.laatst.localeCompare(a.laatst))[0];
 }
 
