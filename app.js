@@ -153,7 +153,44 @@ function gebiedBijPlek(p) {
   if (binnen.length) return binnen.sort((a, b) => b.soorten.length - a.soorten.length)[0];
   const km = g => Math.hypot((g.punt[0] - p.lon) * 68, (g.punt[1] - p.lat) * 111);
   const dichtst = GEB.filter(g => g.soorten.length).sort((a, b) => km(a) - km(b))[0];
-  return dichtst && km(dichtst) < 5 ? dichtst : null;
+  return dichtst && !dichtst.vorm.length && km(dichtst) < 2 ? dichtst : null; // puntgebieden: binnen 2 km
+}
+
+// ---------- omgeving (buiten een vogelgebied, Jidde 10 dec) ----------
+// Naam van je plek (OpenStreetMap Nominatim, plek afgerond op ~100 m) en de vogels die rond je plek
+// in deze maand het vaakst op eBird-lijsten staan (GBIF, 2016-2025, ~10 bij 16 km). Bewaard op de telefoon.
+const OMG = 'vogelapp.omgeving';
+function omgevingSleutel(p) { return `${p.lat.toFixed(2)},${p.lon.toFixed(2)},${new Date().getMonth() + 1}`; }
+function omgeving(p) {
+  if (!p) return null;
+  let o = null; try { o = JSON.parse(localStorage.getItem(OMG) || 'null'); } catch (e) {}
+  if (o && o.sleutel === omgevingSleutel(p)) return o;
+  laadOmgeving(p); return null;
+}
+let OMG_BEZIG = '';
+function laadOmgeving(p) {
+  const sleutel = omgevingSleutel(p); if (OMG_BEZIG === sleutel) return; OMG_BEZIG = sleutel;
+  const la = +p.lat.toFixed(3), lo = +p.lon.toFixed(3), m = new Date().getMonth() + 1;
+  const naam = fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=nl&lat=${la}&lon=${lo}`).then(r => r.json())
+    .then(j => { const a = j.address || {}; return [a.suburb || a.village || a.town || a.city_district || a.hamlet, a.city || a.town || a.municipality].filter((x, i, l) => x && l.indexOf(x) === i).slice(0, 2).join(', ') || null; }).catch(() => null);
+  const gbif = ds => fetch(`https://api.gbif.org/v1/occurrence/search?datasetKey=${ds}&decimalLatitude=${(la - 0.045).toFixed(3)},${(la + 0.045).toFixed(3)}&decimalLongitude=${(lo - 0.073).toFixed(3)},${(lo + 0.073).toFixed(3)}&month=${m}&year=2016,2025&occurrenceStatus=PRESENT&limit=0&facet=speciesKey&facetLimit=80`)
+    .then(r => r.json()).then(j => ((j.facets || [])[0] || {}).counts || []).catch(() => []);
+  const namen = D.soortnamen ? Promise.resolve(D.soortnamen) : fetch('data/soortnamen.json').then(r => r.json()).then(j => (D.soortnamen = j.namen || {})).catch(() => ({}));
+  Promise.all([naam, gbif('4fa7b334-ce0d-4e88-aaae-2e0c138d049e'), gbif('8a863029-f435-446a-821e-275f4f641165'), namen]).then(([plaats, eb, obs, nm]) => {
+    // eBird (volledige lijsten) eerst; is dat hier dun, dan aanvullen met Waarneming-meldingen.
+    const tel = {}; const som = eb.reduce((t, c) => t + c.count, 0);
+    (som >= 100 ? eb : [...eb, ...obs]).forEach(c => { const n = nm[c.name]; if (n) tel[n] = (tel[n] || 0) + c.count; });
+    const gev = new Set((D.gevoelig && D.gevoelig.soorten) || []);
+    const soorten = Object.entries(tel).filter(([n]) => !gev.has(n)).sort((a, b) => b[1] - a[1]).map(([n]) => n);
+    localStorage.setItem(OMG, JSON.stringify({ sleutel, naam: plaats, soorten }));
+    OMG_BEZIG = ''; if (location.hash.startsWith('#/daglijst')) teken(false);
+  });
+}
+// Naam van de plek waar je nu bent: het vogelgebied, anders je wijk of plaats.
+function plekNaam() {
+  const p = huidigePlek(); if (!p) return '';
+  const g = gebiedBijPlek(p); if (g) return g.naam;
+  const o = omgeving(p); return o && o.naam ? o.naam : '';
 }
 function plekBlok() {
   const p = huidigePlek();
@@ -162,12 +199,15 @@ function plekBlok() {
   if (UI.plekBezig) tekst = 'Plek bepalen…';
   else if (!p) tekst = 'Bepaal je plek, dan zie je wat hier deze maand vliegt.';
   else if (!GEB) { laadGebieden().then(() => teken(false)); tekst = 'Gebied zoeken…'; }
-  else tekst = g ? `Je bent in <b>${esc(g.naam)}</b>` : 'Geen bekend vogelgebied op deze plek.';
-  const nieuw = g ? g.soorten.filter(n => !ooitGezien(n)).length : 0;
+  else if (g) tekst = `Je bent in <b>${esc(g.naam)}</b>`;
+  else { const o = omgeving(p); tekst = o ? `Je bent bij <b>${esc(o.naam || 'je plek')}</b>` : 'Vogels rond je plek zoeken…'; }
+  const om = !g && p && GEB ? omgeving(p) : null;
+  const lijstHier = g ? g.soorten : om ? om.soorten : null;
+  const nieuw = lijstHier ? lijstHier.filter(n => !ooitGezien(n)).length : 0;
   return `<div class="plekblok">
     <div class="plekrij"><span class="plektekst">${ICON.plek || ''}<span>${tekst}${p && !UI.plekBezig ? ` <span class="plekacc">± ${p.nauwkeurig} m</span>` : ''}</span></span>
       <button class="knop-wit-rand klein" data-actie="plek">${p ? 'Opnieuw bepalen' : 'Bepaal plek'}</button></div>
-    ${g ? `<div class="duo plekduo"><div class="tegel licht"><div class="tegel-getal">${g.soorten.length}</div><div class="tegel-klein">soorten hier in ${MAANDEN[new Date().getMonth()]}</div></div>
+    ${lijstHier && lijstHier.length ? `<div class="duo plekduo"><div class="tegel licht"><div class="tegel-getal">${lijstHier.length}</div><div class="tegel-klein">soorten ${g ? 'hier' : 'in de buurt'} in ${MAANDEN[new Date().getMonth()]}</div></div>
       <div class="tegel oranjelicht"><div class="tegel-getal">${nieuw}</div><div class="tegel-klein"><span class="nieuw-stip"></span> nieuw voor jou</div></div></div>` : ''}
     ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}
   </div>`;
@@ -370,27 +410,31 @@ function schermDaglijst() {
   const totaal = gezien.reduce((t, n) => t + dag[n].tikken.length, 0);
   // Verwacht hier: kansen van het app-gebied; sta je in een ander vogelgebied, dan de soorten die daar het vaakst gezien worden.
   const pg = gebiedBijPlek(huidigePlek());
-  // Heeft het gebied eigen kansen (eBird-lijsten, per gebied), dan grootste kans eerst.
+  // Verwacht hier: in een vogelgebied de kansen (of 'vaakst gezien') van dat gebied; daarbuiten de vogels
+  // die rond je plek deze maand het vaakst gezien worden (Jidde 10 dec). Nooit een vast gebied.
+  const plek = huidigePlek();
+  MELD_HIER = !!pg && ['n88', 'x2'].includes(pg.id);
   const gk = pg && pg.kans && Object.keys(pg.kans).length ? pg.kans : null;
-  const eigenData = !pg || (!gk && ['n88', 'x2'].includes(pg.id)) || !!gk;
-  const verwacht = !pg || (!gk && ['n88', 'x2'].includes(pg.id))
-    ? Object.values(D.alle).filter(s => !dag[s.naam] && (s.kans ?? 0) >= 5).sort((a, b) => (b.kans ?? 0) - (a.kans ?? 0))
-    : (gk ? Object.keys(gk).filter(n => gk[n] >= 1).sort((a, b) => gk[b] - gk[a]) : pg.soorten).filter(n => !dag[n])
-      .map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: gk ? gk[n] : null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
+  const om = !pg && plek && GEB ? omgeving(plek) : null;
+  const eigenData = !!gk;
+  const namenHier = pg ? (gk ? Object.keys(gk).filter(n => gk[n] >= 1).sort((a, b) => gk[b] - gk[a]) : pg.soorten) : om ? om.soorten : [];
+  const verwacht = namenHier.filter(n => !dag[n])
+    .map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: gk ? gk[n] : null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
   let blokken;
   if (q) {
     const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
     blokken = `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rijTel(s, dag)).join('') || '<div class="infokaart">Geen soort gevonden met die naam.</div>'}`;
   } else {
     blokken = (gezien.length ? `<div class="lijstkop">GEZIEN VANDAAG</div>${gezien.map(n => rijTel(D.alle[n] || { naam: n }, dag)).join('')}` : '')
-      + `<div class="lijstkop">VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(10, verwacht.length)}, ${eigenData ? 'grootste kans eerst' : 'vaakst gezien eerst'}</span></div>${verwacht.slice(0, UI.alleVerwacht ? 999 : 10).map(s => rijTel(s, dag)).join('')}`
-      + (verwacht.length > 10 ? `<button class="meer-knop" data-actie="alleverwacht">${UI.alleVerwacht ? 'Alleen de top 10' : `Toon alle ${verwacht.length} verwachte soorten`}</button>` : '');
+      + (!verwacht.length ? `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Bepaal je plek, dan zie je hier welke vogels je kunt verwachten.'}</div>` : '')
+      + (!verwacht.length ? '' : `<div class="lijstkop">VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(10, verwacht.length)}, ${eigenData ? 'grootste kans eerst' : 'vaakst gezien eerst'}</span></div>${verwacht.slice(0, UI.alleVerwacht ? 999 : 10).map(s => rijTel(s, dag)).join('')}`
+      + (verwacht.length > 10 ? `<button class="meer-knop" data-actie="alleverwacht">${UI.alleVerwacht ? 'Alleen de top 10' : `Toon alle ${verwacht.length} verwachte soorten`}</button>` : ''));
   }
   return `
   <div class="kop">
     <div class="streep"></div>
     <h1>Mijn daglijst<br><span class="accent">vandaag.</span></h1>
-    <p class="sub">${pg ? esc(pg.naam) : GEBIED} · plaats en tijd gaan vanzelf</p>
+    <p class="sub">${esc(plekNaam() || 'Plek nog niet bepaald')} · plaats en tijd gaan vanzelf</p>
     ${plekBlok()}
     ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke tik ook waar je was.</div>' : ''}
   </div>
@@ -411,12 +455,14 @@ function schermDaglijst() {
   </div>`;
 }
 
+// De meldingen van de laatste 30 dagen hebben we nu alleen voor Zuid-Kennemerland en de Zuidpier: '× gezien' dus alleen daar.
+let MELD_HIER = false;
 function rijTel(s, dag) {
   // Zelfde soortregel als de vogellijst op de gebiedspagina (lib/soortregel.js), met telknoppen ernaast.
   const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
   const slug = s.pagina || slugVan(s.naam);
   const sub = rij ? `${n}× geteld · laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : null;
-  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, status: s.status, gezien: s.gezien, waar: true, feit: feitjeVanDeDag(s) });
+  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, status: s.status, gezien: MELD_HIER ? s.gezien : 0, waar: true, feit: feitjeVanDeDag(s) });
   return `<div class="telrij krij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
     ${slug ? `<a class="krij-link tel-hoofd" href="#/soort/${slug}">${regel}</a>` : `<span class="krij-link tel-hoofd">${regel}</span>`}
     <span class="tel-knoppen">
@@ -536,7 +582,7 @@ function teken(animatie = true) {
   const [, naam = 'vandaag', argQ = ''] = location.hash.split('/');
   // #/soort/<slug>?g=<gebied>: geopend vanuit een gebiedspagina
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
-  $('#gebied-pill').textContent = GEBIED;
+  const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
   main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');

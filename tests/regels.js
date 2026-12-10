@@ -12,7 +12,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const gebieden = lees('ontdek/data.json').gebieden.filter(g => !g.openwater).map(g => g.id);
   const A = lees('data/landelijk.json').aandeel, vast = lees('data/soortenlijst.json').soorten, gev = new Set(lees('data/gevoelig.json').soorten || []);
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', geolocation: { latitude: 52.42, longitude: 4.57 }, permissions: ['geolocation'] }); // plek in Zuid-Kennemerland
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   const f1 = [], f2 = [];
   // I8: Bijzondere vogels hier, op elk gebied
@@ -39,7 +39,8 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   }, sel);
   await p.evaluate(() => window.__pagina('n88')); await p.waitForTimeout(1500);
   const geb = await meet('#kanslijst .krij');
-  await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(2500);
+  await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(1500);
+  await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
   const dag = await meet('.tellijst .telrij');
   if (!geb) f2.push('geen soortregel gevonden op de gebiedspagina');
   if (!dag) f2.push('geen soortregel gevonden in de daglijst');
@@ -51,6 +52,29 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p.locator('.tellijst .tel-plus').first().click(); await p.waitForTimeout(900);
   const geteld = await p.evaluate(() => document.querySelectorAll('.tellijst .telrij.geteld').length);
   if (!geteld) f2.push('tik op + telt niet (start ' + voor + ')');
+  // I11: elke '× gezien' is klikbaar en opent het kaartje (startpagina, gebiedspagina n88, daglijst)
+  const f3 = [];
+  const nietKlik = () => p.evaluate(() => { const uit = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const t = w.currentNode; if (/\d+× gezien/.test(t.textContent) && !t.parentElement.closest('[data-waar], .wnvel') && t.parentElement.offsetParent !== null) uit.push(t.textContent.trim().slice(0, 40)); } return uit; });
+  await p.goto(BASE + '/ontdek/'); await p.waitForFunction(() => window.__pagina); await p.waitForTimeout(2000);
+  (await nietKlik()).forEach(t => f3.push('start: ' + t));
+  const eerste = p.locator('[data-waar]').first();
+  if (await eerste.count()) { await eerste.click(); await p.waitForTimeout(800); if (!(await p.locator('.wnvel.open').count())) f3.push('start: tik op × gezien opent geen kaartje'); await p.evaluate(() => Waarnemingen.sluit()); await p.waitForTimeout(300); }
+  await p.evaluate(() => window.__pagina('n88')); await p.waitForTimeout(1500);
+  (await nietKlik()).forEach(t => f3.push('n88: ' + t));
+  UIT('Elke × gezien is klikbaar (I11)', f3);
+  // I12: geen vaste gebiedsnaam. Buiten een vogelgebied (Haarlem-centrum) noemt de daglijst je eigen plek.
+  const f4 = [];
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', geolocation: { latitude: 52.381, longitude: 4.637 }, permissions: ['geolocation'] });
+  await c2.route('https://nominatim.openstreetmap.org/**', r => r.fulfill({ json: { address: { suburb: 'Centrum', city: 'Haarlem' } } }));
+  await c2.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2490719', count: 50 }] }] } }));
+  const p2 = await c2.newPage();
+  await p2.goto(BASE + '/#/daglijst'); await p2.waitForTimeout(1500); await p2.locator('[data-actie=plek]').click(); await p2.waitForTimeout(3000);
+  const tekst = await p2.evaluate(() => document.body.innerText);
+  if (/Kennemer|Zuidpier/i.test(tekst)) f4.push('daglijst buiten een gebied noemt nog een vast gebied');
+  if (!/Centrum, Haarlem/.test(tekst)) f4.push('daglijst noemt de eigen plek niet');
+  await c2.close();
+  UIT('Geen vaste gebiedsnaam (I12)', f4);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
