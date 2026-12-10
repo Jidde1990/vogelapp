@@ -25,6 +25,7 @@ const fs = require('fs');
       [...document.querySelectorAll('section')].filter(s => /Lijkt op/.test(s.querySelector('h3')?.textContent || '')).forEach(s => s.querySelectorAll('.strip-kaart').forEach(c => { if (c.tagName !== 'A') f.push('Lijkt op niet klikbaar: ' + c.querySelector('strong')?.textContent); }));
       window.scrollTo(0, document.body.scrollHeight); const tb = document.querySelector('.terug')?.getBoundingClientRect(); if (!tb || tb.top < 0 || tb.bottom > innerHeight || tb.width < 30) f.push('terugknop niet zichtbaar na scrollen'); window.scrollTo(0, 0);
       const w = document.documentElement.scrollWidth; if (w > innerWidth + 1) f.push('pagina breder dan scherm: ' + w);
+      if (/(^|[^0-9,.])0 ?%/.test(document.body.innerText)) f.push('toont 0% (regel I10)');
       document.querySelectorAll('.kenmerk-label').forEach(l => { const r = l.getBoundingClientRect(), k = l.parentElement.getBoundingClientRect(); if (r.left < k.left - 1 || r.right > k.right + 1) f.push('label buiten foto: ' + l.textContent); });
       return f;
     });

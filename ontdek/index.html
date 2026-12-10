@@ -807,7 +807,10 @@ function metLinks(tekst) {
 }
 function soortFrame(naam, isNieuw) {
   const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
-  if (APPSOORTEN[v.slug] || !Object.keys(APPSOORTEN).length) { location.href = '../#/soort/' + v.slug; return true; }
+  if (APPSOORTEN[v.slug] || !Object.keys(APPSOORTEN).length) {
+    // vanuit een open gebiedspagina geven we het gebied mee, zodat de soortpagina de kans hier kan tonen
+    const inGebied = HUIDIG && document.getElementById('pag').classList.contains('open');
+    location.href = '../#/soort/' + v.slug + (inGebied ? '?g=' + HUIDIG.id : ''); return true; }
   return false; // geen volledige pagina: toon het korte soortvel
 }
 function oudSoortFrame(naam, isNieuw) {

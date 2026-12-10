@@ -33,6 +33,8 @@ async function laad() {
   const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', landelijk: 'landelijk', kansNL: 'kans-landelijk', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
+  // 'Nu bijzonder in Nederland' (elke nacht vers); mag ontbreken
+  D.nuBijz = await fetch('data/nu-bijzonder.json').then(r => r.ok ? r.json() : null).catch(() => null);
   bouwSoorten();
 }
 
@@ -140,7 +142,7 @@ function laadGebieden() {
   if (GEB) return Promise.resolve(GEB);
   return fetch('ontdek/data.json').then(r => r.json()).then(d => {
     const ontcijfer = s => { const pts = []; let i = 0, la = 0, lo = 0; while (i < s.length) { for (let w = 0; w < 2; w++) { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const dd = (r & 1) ? ~(r >> 1) : (r >> 1); if (w === 0) la += dd; else lo += dd; } pts.push([lo / 1e4, la / 1e4]); } return pts; };
-    GEB = d.gebieden.map(g => ({ id: g.id, naam: g.naam, punt: g.punt, soorten: g.soorten || [], vorm: (g.ringen || []).map(ontcijfer) }));
+    GEB = d.gebieden.map(g => ({ id: g.id, naam: g.naam, punt: g.punt, soorten: g.soorten || [], kans: g.kans || null, lijsten: g.lijsten || 0, vorm: (g.ringen || []).map(ontcijfer) }));
     return GEB;
   }).catch(() => (GEB = []));
 }
@@ -256,13 +258,37 @@ function korteGrootte(t) {
   return m[0].replace(/^(ongeveer|circa) /i, '').replace(/^Tot/, 'tot').replace(/\s*[-–]\s*/, ' tot ');
 }
 
-function schermSoort(slug) {
+// Kans-tegel op de soortpagina (regel Jidde 10 dec): nooit '0%'.
+// 1) geopend vanuit een gebied met kansen: kans hier; 2) nu bijzonder: waar hij zit en hoe vaak gezien;
+// 3) anders: kans om hem in Nederland te zien (eBird-decemberlijsten). Onder 1% heet het 'bijzonder'.
+function kansTegel(p, vanGebied) {
+  const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
+  if (vanGebied) {
+    const g = GEB && GEB.find(x => x.id === vanGebied);
+    if (!g) { laadGebieden().then(() => { if (location.hash.includes('?g=')) teken(false); }); }
+    else if (g.kans && Object.keys(g.kans).length) {
+      const k = g.kans[p.naam];
+      if (k >= 1) return tegel('KANS HIER', k + '%', `${woord(k)} in ${esc(g.naam)}`);
+      if (g.soorten.includes(p.naam)) return tegel('KANS HIER', 'Bijzonder', `zelden op lijsten in ${esc(g.naam)}`, false);
+    }
+  }
+  const nb = ((D.nuBijz && D.nuBijz.soorten) || []).find(x => x.naam === p.naam);
+  if (nb) {
+    const [, m, d] = (nb.laatst || '').split('-').map(Number);
+    return tegel('NU GEZIEN', nb.n + '×', `${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)} · ` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}`);
+  }
+  // % van alle volledige eBird-lijsten in Nederland in december (2016-2025)
+  const knl = (D.kansNL && D.kansNL.kans || {})[p.naam];
+  if (knl >= 1) return tegel('KANS OM HEM TE ZIEN', Math.round(knl) + '%', `${woord(knl)}, in heel Nederland`);
+  if (knl != null || p.status !== 'Zomergast') return tegel('KANS OM HEM TE ZIEN', 'Bijzonder', 'zelden gezien in Nederland in deze tijd', false);
+  return tegel('KANS OM HEM TE ZIEN', 'Nu niet', 'hij is nu niet in Nederland', false);
+}
+
+function schermSoort(slug, vanGebied) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
-  // Kans om hem te zien: % van alle volledige eBird-lijsten in Nederland in december (2016-2025).
-  const knl = (D.kansNL && D.kansNL.kans || {})[p.naam] ?? null;
   const n = aantal(p.naam);
   const k = p.kenmerken;
   return `
@@ -277,7 +303,7 @@ function schermSoort(slug) {
     <div class="soort-body">
       <div class="duo trio">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
-        <div class="tegel groen"><div class="tegel-kop">KANS OM HEM TE ZIEN</div><div class="tegel-getal">${knl == null ? '–' : knl < 1 ? '&lt;1%' : Math.round(knl) + '%'}</div><div class="tegel-klein">${knl == null ? `nu niet in Nederland` : `${woord(knl)}, in heel Nederland`}</div></div>
+        ${kansTegel(p, vanGebied)}
         ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div>` : ''}</div>
       </div>
       ${(p.feitjes || []).length ? `<div>
@@ -493,10 +519,12 @@ function teken(animatie = true) {
   if (!location.hash || location.hash === '#' || location.hash === '#/') { location.replace('ontdek/'); return; }
   // 'Vandaag te zien' zit nu op de gebiedspagina (besluit Jidde 10 dec)
   if (location.hash.startsWith('#/vandaag')) { location.replace('ontdek/'); return; }
-  const [, naam = 'vandaag', arg] = location.hash.split('/');
+  const [, naam = 'vandaag', argQ = ''] = location.hash.split('/');
+  // #/soort/<slug>?g=<gebied>: geopend vanuit een gebiedspagina
+  const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
   $('#gebied-pill').textContent = GEBIED;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
@@ -551,7 +579,7 @@ document.addEventListener('click', e => {
     if (n === 1) eersteMelder(d.tik);
   }
   else if (d.min) { min(d.min); tekenMetSchuif(); }
-  else if (d.kleed) kijker(location.hash.split('/')[2], +d.kleed, 0);
+  else if (d.kleed) kijker(location.hash.split('/')[2].split('?')[0], +d.kleed, 0);
   else if (d.kijker) {
     const k = $('#kijker');
     if (d.kijker === 'dicht') k.hidden = true; else kijker(k.dataset.slug, +k.dataset.kleed, +d.kijker);
