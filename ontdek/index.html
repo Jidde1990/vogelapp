@@ -48,6 +48,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 #appnav a.actief{background:#fff;color:#161A3A;font-weight:700}
 #appnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
 #home.weg + #appnav{opacity:0;transform:translate(-50%,16px);pointer-events:none}
+.naamlink{color:#3445C4;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(84,102,232,.35);text-underline-offset:3px}
 .hw{max-width:480px;margin:0 auto;padding:16px 18px 110px;display:flex;flex-direction:column;gap:26px}
 .hkop{display:flex;justify-content:space-between;align-items:center}
 .hkop .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}.hkop .logo span{color:#F28C47}
@@ -758,9 +759,20 @@ function soortHash(naam, isNieuw) {
   return v.slug + '|g=' + (HUIDIG ? HUIDIG.id : '') + '|z=' + z + '|zt=' + G.length + (isNieuw ? '|nw=1' : '');
 }
 window.__soortHash = soortHash;
+// vogelnamen in een zin klikbaar maken (alleen soorten waar een pagina van is)
+function metLinks(tekst) {
+  let t = esc(tekst); const namen = Object.keys(SOORTEN || {}).sort((a, b) => b.length - a.length);
+  if (!namen.length) return t;
+  const re = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + namen.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])', 'gi');
+  return t.replace(re, (m, voor, naam) => { const echt = namen.find(n => n.toLowerCase() === naam.toLowerCase()); return `${voor}<span class="naamlink" data-soort="${esc(echt)}" role="button" tabindex="0">${naam}</span>`; });
+}
 function soortFrame(naam, isNieuw) {
   const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
-  if (APPSOORTEN[v.slug]) { location.href = '../#/soort/' + v.slug; return true; }
+  if (APPSOORTEN[v.slug] || !Object.keys(APPSOORTEN).length) { location.href = '../#/soort/' + v.slug; return true; }
+  return false; // geen volledige pagina: toon het korte soortvel
+}
+function oudSoortFrame(naam, isNieuw) {
+  const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
   let f = document.getElementById('sframe');
   if (!f) { f = document.createElement('iframe'); f.id = 'sframe'; f.title = 'Soortpagina'; document.body.appendChild(f); }
   const lijst = HUIDIG ? HUIDIG.soorten : [], r = lijst.indexOf(naam) + 1;
@@ -861,7 +873,7 @@ function pagina(id) {
       ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
       ${weinig ? '' : `<button class="blok ${bijz ? 'w' : 'o'}" data-naar="s-nieuw"><b>${nieuw.length}</b><span><span class="stip"></span>nieuw voor jou</span></button>`}
       ${bijz || (weinig && !(nHut + nToren)) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nHut + nToren === 1 ? 'kijkhut' : 'kijkhutten'}</span></button>`}</div>
-    <div class="kaartje waarom"><h3>Typisch voor hier</h3><p>${esc(g.waarom)}</p></div>
+    <div class="kaartje waarom"><h3>Typisch voor hier</h3><p>${metLinks(g.waarom)}</p></div>
     ${nieuwFoto.length ? `<div class="sectie" id="s-nieuw"><div class="balk"></div><h3>Nieuw voor jou hier <small>${nieuw.length} soorten</small></h3>
       <div class="strip">${nieuwFoto.map(n => `<div class="vogel" data-soort="${esc(n)}" role="button" tabindex="0"><div class="ft" style="${foto(n)}"></div><div class="nm"><span class="nw"></span>${esc(n)}</div></div>`).join('')}</div></div>` : ''}
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit">${b.deze_week}× gezien deze week</span></div>`).join('')}</div>` : ''}
@@ -909,6 +921,18 @@ function pagina(id) {
   };
 }
 
+}
+</script>
+<script>
+const SWPAD = '../sw.js';
+if ('serviceWorker' in navigator) {
+  // Nieuwe versie? Dan laadt de app die vanzelf, zonder afsluiten.
+  let herladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!herladen) { herladen = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register(SWPAD, { updateViaCache: 'none' }).then(reg => {
+    if (!reg) return; reg.update();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+  }));
 }
 </script>
 </body>

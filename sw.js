@@ -1,5 +1,5 @@
 // Zorgt dat de app ook zonder bereik opent. Bij elke nieuwe versie het nummer ophogen.
-const VERSIE = 'vogelapp-v5';
+const VERSIE = 'vogelapp-v6';
 const BESTANDEN = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png',
   'data/gebieden.json', 'data/soortenlijst.json', 'data/soorten.json', 'data/namen.json', 'data/landelijk.json',
   'data/kennemerduinen/kansen.json', 'data/kennemerduinen/meldingen.json',
@@ -12,14 +12,15 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSIE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
-// Eerst het netwerk proberen (verse data), anders de opgeslagen versie.
+// Eerst het netwerk proberen (verse versie, ook langs de browsercache), anders de opgeslagen versie.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return; // kaarttegels en lettertypes: gewoon de browser
   e.respondWith(
-    fetch(e.request).then(r => {
-      const kopie = r.clone();
-      caches.open(VERSIE).then(c => c.put(e.request, kopie));
+    fetch(url.href, { cache: 'no-cache' }).then(r => {
+      if (r.ok) { const kopie = r.clone(); caches.open(VERSIE).then(c => c.put(e.request, kopie)); }
       return r;
-    }).catch(() => caches.match(e.request))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

@@ -187,6 +187,12 @@ function rijVogel(s) {
   return s.pagina ? `<a class="rij" href="#/soort/${s.pagina}">${binnen}<span class="pijl">${ICON.pijl}</span></a>` : `<div class="rij">${binnen}</div>`;
 }
 
+// Slug van de soortpagina bij een vogelnaam (of null als die pagina er nog niet is).
+function slugVan(naam) {
+  if (!D.slugs) { D.slugs = {}; Object.values(D.soorten).forEach(p => { D.slugs[p.naam.toLowerCase()] = p.slug; }); }
+  return D.slugs[String(naam).toLowerCase()] || null;
+}
+
 function schermSoort(slug) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
@@ -230,8 +236,8 @@ function schermSoort(slug) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <div class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
-            <div class="strip-tekst"><strong>${esc(l.naam)}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></div>`).join('')}</div>
+          <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
+            <div class="strip-tekst"><strong>${esc(l.naam)}${slugVan(l.naam) ? ` <span class="pijl-klein">${ICON.pijl}</span>` : ''}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></${slugVan(l.naam) ? 'a' : 'div'}>`).join('')}</div>
         ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}
       <div class="kaartje"><strong>Zo vind je hem hier</strong><span>${esc(p.zo_vind_je)}</span></div>
@@ -308,10 +314,10 @@ function rijTel(s, dag) {
   const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
   const sub = rij ? `laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : `${esc(s.status || '')}${s.kans != null ? ' · ' + s.kans + '%' : ''}`;
   return `<div class="telrij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
-    <button class="tel-hoofd" data-tik="${esc(s.naam)}">
+    <${s.pagina ? `a href="#/soort/${s.pagina}"` : 'div'} class="tel-hoofd">
       ${duim(s, 'klein')}
       <span class="tel-tekst"><span class="tel-naam">${esc(s.naam)}</span><span class="tel-sub">${sub}</span></span>
-    </button>
+    </${s.pagina ? 'a' : 'div'}>
     <button class="tel-min" data-min="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} minder">−</button>
     <span class="tel-n">${n}</span>
     <button class="tel-plus" data-tik="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} erbij">+</button>
@@ -478,4 +484,13 @@ laad().then(() => teken()).catch(err => {
   console.error(err);
 });
 
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+const SWPAD = 'sw.js';
+if ('serviceWorker' in navigator) {
+  // Nieuwe versie? Dan laadt de app die vanzelf, zonder afsluiten.
+  let herladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!herladen) { herladen = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register(SWPAD, { updateViaCache: 'none' }).then(reg => {
+    if (!reg) return; reg.update();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+  }));
+}
