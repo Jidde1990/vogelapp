@@ -14263,7 +14263,12 @@
   "status": "Jaarvogel",
   "status_extra": "in de winter meer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een zaag in de snavel",
+    "tekst": "De snavel van de middelste zaagbek heeft langs de randen een fijne tanding, als een zaagje. Daarmee houdt hij gladde, spartelende visjes stevig vast."
+   }
+  ],
   "kenmerken": {
    "ratio": "610/611",
    "foto": "fotos/375f9b6eee16cfbdd6dea34ef62f5213.jpg",
@@ -14351,7 +14356,13 @@
   "zo_vind_je": "In de winter op zee, in de Delta, in de Waddenzee en op het IJsselmeer. Een klein aantal broedt in Nederland.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Grote zaagbek: Peter Abrahamsen (CC BY); Nonnetje: Михаил Голомысов (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Een zaag in de snavel",
+    "tekst": "De snavel van de middelste zaagbek heeft langs de randen een fijne tanding, als een zaagje. Daarmee houdt hij gladde, spartelende visjes stevig vast.",
+    "lijst": "Heeft een getande snavel om gladde vis vast te houden."
+   }
+  ]
  },
  "kuifmees": {
   "slug": "kuifmees",
@@ -18708,7 +18719,12 @@
   "status": "Trekvogel",
   "status_extra": "vooral op doortrek in voorjaar en nazomer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Waar en wanneer",
+    "tekst": "De regenwulp is bij ons een doortrekker tussen zijn broedgebieden in het noorden en zijn winterverblijf in Afrika. In het voorjaar zie je hem vooral van half april tot half mei."
+   }
+  ],
   "kenmerken": {
    "ratio": "602/451",
    "foto": "fotos/3117a53e9f0060c772c4d949bcb68cbb.jpg",
@@ -18804,7 +18820,12 @@
   "status": "Wintergast",
   "status_extra": "",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een strandloper zonder strand",
+    "tekst": "De paarse strandloper zoek je in de winter niet op het zand, maar op rotsige kusten. Bij ons zit hij op pieren, dijken en golfbrekers, vaak vlak bij de opspattende golven."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/e0374edf1e81d023d0638be0eda4cc0e.jpg",
@@ -18866,7 +18887,13 @@
   "zo_vind_je": "Op zeedijken van basalt en beton, pieren en strekdammen langs de kust, zoals de Noordzeekant van de Brouwersdam.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Bonte strandloper: Donald Davesne (CC BY); Steenloper: Donald Davesne (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een strandloper zonder strand",
+    "tekst": "De paarse strandloper zoek je in de winter niet op het zand, maar op rotsige kusten. Bij ons zit hij op pieren, dijken en golfbrekers, vaak vlak bij de opspattende golven.",
+    "lijst": "Zoekt zijn eten op pieren en golfbrekers in plaats van op het strand."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/512da7d8c635f68de2a0b617987d77af.png",
    "alt": "Kaart: broedt in het hoge noorden, overwintert op rotsige kusten in Noord- en West-Europa",
@@ -19221,7 +19248,16 @@
   "status": "Wintergast",
   "status_extra": "ook veel op doortrek",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zwarte oksels",
+    "tekst": "Ook in zijn grijze winterkleed heeft de zilverplevier iets bijzonders: als hij opvliegt, zie je zwarte veertjes in zijn oksels."
+   },
+   {
+    "titel": "Waar komt hij vandaan",
+    "tekst": "Zilverplevieren broeden in het uiterste noorden van Rusland en Siberië. In de winter blijft een deel bij ons aan de kust, de rest trekt door naar West-Afrika."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/871",
    "foto": "fotos/a78915db19b6d9dc9d9144eab02e6b4d.jpg",
@@ -19298,7 +19334,13 @@
   "zo_vind_je": "Vooral aan de Waddenkust en in de Delta. Bij harde noordenwind in mei trekken soms duizenden laag langs.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Goudplevier: egorbirder (CC BY); Kanoet: Yehor Yatsiuk (CC0)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Zwarte oksels",
+    "tekst": "Ook in zijn grijze winterkleed heeft de zilverplevier iets bijzonders: als hij opvliegt, zie je zwarte veertjes in zijn oksels.",
+    "lijst": "Laat in de vlucht zwarte 'oksels' zien."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/b4d1094f1c0733343c32329c0012a0a4.png",
    "alt": "Kaart: broedt op de toendra van Siberië, overwintert langs de kusten van West-Europa en Afrika",
@@ -20978,7 +21020,16 @@
   "status": "Zomergast",
   "status_extra": "half mei tot augustus",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zingt met een Afrikaans accent",
+    "tekst": "In zijn zang verwerkt de bosrietzanger de geluiden van allerlei andere vogels. Daar zitten ook Afrikaanse soorten tussen, die hij leert in zijn overwinteringsgebied."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Bosrietzangers komen pas in de tweede helft van mei uit Afrika terug. In Nederland broeden er zo'n 68.000 tot 115.000 paar (2018-2020)."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/0de4fe3a0d0efcd09bddb4b939dfa500.jpg",
@@ -21035,7 +21086,13 @@
   "zo_vind_je": "In natte ruigte met brandnetels, struiken en hoge kruiden. Komt pas half mei aan. Luister naar zijn snelle zang vol nagedane vogels.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Kleine karekiet: michael_martinez64 (CC0); Rietzanger: Сергей Неклюдов (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Zingt met een Afrikaans accent",
+    "tekst": "In zijn zang verwerkt de bosrietzanger de geluiden van allerlei andere vogels. Daar zitten ook Afrikaanse soorten tussen, die hij leert in zijn overwinteringsgebied.",
+    "lijst": "Imiteert ook Afrikaanse vogels die hij in de winter hoorde."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/409f5c9d439e5b689d74ee1cf41cfdaf.png",
    "alt": "Kaart: broedt in Europa, overwintert in oostelijk en zuidelijk Afrika",
@@ -22715,7 +22772,12 @@
   "status": "Zomergast",
   "status_extra": "voorjaar en zomer",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een vogel die als een sprinkhaan zingt",
+    "tekst": "De sprinkhaanzanger heet naar zijn zang: een hoog, aanhoudend gerinkel dat precies op een sprinkhaan lijkt. Omdat hij verstopt blijft en zijn geluid lastig te plaatsen is, zie je hem zelden."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/abd198dbfe124ae9c02540904a1f170a.jpg",
@@ -22777,7 +22839,13 @@
   "zo_vind_je": "In ruige duinen en natte ruigte, zoals bij Burgh-Haamstede, Ouddorp, Wassenaar, Zandvoort, Castricum en in de Weerribben-Wieden. Schuw, maar goed te vinden door zijn zang.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Snor: Donald Davesne (CC BY); Rietzanger: Сергей Неклюдов (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een vogel die als een sprinkhaan zingt",
+    "tekst": "De sprinkhaanzanger heet naar zijn zang: een hoog, aanhoudend gerinkel dat precies op een sprinkhaan lijkt. Omdat hij verstopt blijft en zijn geluid lastig te plaatsen is, zie je hem zelden.",
+    "lijst": "Zingt als een sprinkhaan en laat zich bijna nooit zien."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/a06eb5be561f64bc3fce02be81e7c2b1.png",
    "alt": "Kaart: broedt in Europa, overwintert in West-Afrika",
@@ -24429,6 +24497,10 @@
    {
     "titel": "Een mees die zelf timmert",
     "tekst": "De matkop hakt zelf een nestholte uit in zacht, dood hout, vaak van een berk, els of vlier. Zo heeft hij geen bestaand gat nodig."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden zo'n 7.500 tot 12.000 paar matkoppen (2018-2020). Het worden er wel steeds minder: er broeden er fors minder dan een paar decennia geleden."
    }
   ],
   "kenmerken": {
@@ -24714,7 +24786,12 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam, oktober tot april",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een zeldzame wintergast",
+    "tekst": "In Europa broedt de ijsduiker alleen op IJsland. In de winter komt hij naar de kusten van West-Europa, maar in Nederland zie je er maar een handvol."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/f4d194b48215b5d15c0c5e92009de536.jpg",
@@ -25906,6 +25983,10 @@
    {
     "titel": "Een snavel als koevoet",
     "tekst": "De punten van de kruisbeksnavel staan over elkaar heen, als een schaar die niet sluit. Daarmee wrikt hij de zaadjes uit dennen- en sparappels, zelfs als die nog niet rijp zijn."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden zo'n 400 tot 800 paar kruisbekken (2018-2020). In sommige jaren is er een invasie en zijn er veel meer."
    }
   ],
   "kenmerken": {
