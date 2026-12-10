@@ -1,0 +1,24 @@
+// Zorgt dat de app ook zonder bereik opent. Bij elke nieuwe versie het nummer ophogen.
+const VERSIE = 'vogelapp-v3';
+const BESTANDEN = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png',
+  'data/gebieden.json', 'data/soortenlijst.json', 'data/soorten.json', 'data/namen.json',
+  'data/kennemerduinen/kansen.json', 'data/kennemerduinen/meldingen.json'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSIE).then(c => c.addAll(BESTANDEN)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSIE).map(k => caches.delete(k)))));
+  self.clients.claim();
+});
+// Eerst het netwerk proberen (verse data), anders de opgeslagen versie.
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request).then(r => {
+      const kopie = r.clone();
+      caches.open(VERSIE).then(c => c.put(e.request, kopie));
+      return r;
+    }).catch(() => caches.match(e.request))
+  );
+});

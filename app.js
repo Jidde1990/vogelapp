@@ -1,0 +1,416 @@
+// Vogelapp: gewone JavaScript, geen bouwstap.
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen
+'use strict';
+
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+let GEBIED = '';   // naam van het gekozen gebied
+const D = {};            // data uit /data
+const UI = { q: '', sort: localStorage.getItem('vogelapp.sort') || 'groep', sortOpen: false, info: false, dq: '' };
+
+// ---------- hulpjes ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vandaagStr = () => new Date().toLocaleDateString('sv-SE'); // JJJJ-MM-DD in lokale tijd
+const dagNummer = () => Math.floor(Date.now() / 864e5);
+const tijd = ms => new Date(ms).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+const datumKort = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }).replace('.', '') : '';
+const woord = p => p >= 50 ? 'grote kans' : p >= 20 ? 'goede kans' : p >= 5 ? 'met wat geluk' : 'bijzonder';
+const ICON = {
+  pijl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  terug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  zoek: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>',
+  vink: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+};
+
+// ---------- data ----------
+async function laad() {
+  D.gebieden = await fetch('data/gebieden.json').then(r => r.json());
+  const gid = D.gebieden.gebieden[localStorage.getItem('vogelapp.gebied')] ? localStorage.getItem('vogelapp.gebied') : D.gebieden.standaard;
+  GEBIED = D.gebieden.gebieden[gid].naam;
+  const bestanden = { soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
+  const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
+  Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
+  bouwSoorten();
+}
+
+// Eén lijst met alles per soort: vaste info + kans deze maand + meldingen 30 dagen.
+function bouwSoorten() {
+  const maand = new Date().getMonth() + 1;
+  D.maand = D.kansen.maanden[String(maand)] ? maand : 12;
+  const km = D.kansen.maanden[String(D.maand)] || { kans: {} };
+  const vast = D.soortenlijst.soorten;
+  const alle = {};
+  const zorg = naam => alle[naam] ||= { naam, ...(vast[naam] || { groep: 'Overige vogels', status: '' }), kans: null, gezien: 0, laatst: '', plek: null };
+  for (const [key, p] of Object.entries(km.kans)) { const n = D.namen[key]; if (n) zorg(n).kans = p; }
+  for (const m of Object.values(D.meldingen.soorten)) { if (!m.naam) continue; const s = zorg(m.naam); s.gezien = m.gezien; s.laatst = m.laatst; s.plek = m.plek; }
+  for (const n of Object.keys(vast)) zorg(n);
+  D.alle = alle;
+}
+
+function feitjeVanDeDag(s) {
+  const f = s.feitjes || [];
+  return f.length ? f[(dagNummer() + s.naam.length) % f.length] : '';
+}
+
+// Bijzonder hier: wel gezien in de afgelopen 30 dagen, maar kans in eBird onder 5%.
+function bijzonder() {
+  return Object.values(D.alle).filter(s => s.gezien > 0 && (s.kans ?? 0) < 5)
+    .sort((a, b) => b.gezien - a.gezien || b.laatst.localeCompare(a.laatst))[0];
+}
+
+// ---------- daglijst-opslag (op de telefoon) ----------
+const OPSLAG = 'vogelapp.daglijsten';
+const lijsten = () => JSON.parse(localStorage.getItem(OPSLAG) || '{}');
+const bewaar = l => localStorage.setItem(OPSLAG, JSON.stringify(l));
+const vandaagLijst = () => lijsten()[vandaagStr()] || {};
+function ooitGezien(naam) { // op een eerdere dag geteld
+  const v = vandaagStr();
+  return Object.entries(lijsten()).some(([dag, lijst]) => dag !== v && lijst[naam]);
+}
+const NIEUW = '<span class="nieuw"><span class="nieuw-stip"></span>Nieuw voor jou</span>';
+const nieuwTag = naam => ooitGezien(naam) ? '' : NIEUW;
+// Op een foto in een lijst: klein label, altijd linksonder op de foto.
+const nieuwFoto = naam => ooitGezien(naam) ? '' : '<span class="nieuw-foto" aria-label="Nieuw voor jou"><span class="nieuw-stip"></span>Nieuw</span>';
+const duim = (s, cls = '') => `<span class="duim ${cls}">${s.foto ? `<img src="${s.foto}" alt="" loading="lazy" style="object-position:${s.pos || '50% 50%'}">` : `<span class="letter">${esc(s.naam[0])}</span>`}${nieuwFoto(s.naam)}</span>`;
+function aantal(naam) { const r = vandaagLijst()[naam]; return r ? r.tikken.length : 0; }
+
+// Elke tik bewaart tijd en plek. De plek komt iets later binnen en wordt dan aangevuld.
+function tik(naam) {
+  const l = lijsten();
+  const dag = l[vandaagStr()] ||= {};
+  const rij = dag[naam] ||= { eerste: Date.now(), tikken: [] };
+  const t = { t: Date.now(), lat: null, lon: null, nauwkeurig: null };
+  rij.tikken.push(t);
+  bewaar(l);
+  plek(t.t, naam);
+  return rij.tikken.length;
+}
+function min(naam) {
+  const l = lijsten(); const dag = l[vandaagStr()]; if (!dag || !dag[naam]) return;
+  dag[naam].tikken.pop();
+  if (!dag[naam].tikken.length) delete dag[naam];
+  bewaar(l);
+}
+function plek(stempel, naam) {
+  if (!('geolocation' in navigator)) return;
+  navigator.geolocation.getCurrentPosition(pos => {
+    const l = lijsten(); const rij = l[vandaagStr()]?.[naam]; if (!rij) return;
+    const t = rij.tikken.find(x => x.t === stempel); if (!t) return;
+    t.lat = +pos.coords.latitude.toFixed(5); t.lon = +pos.coords.longitude.toFixed(5); t.nauwkeurig = Math.round(pos.coords.accuracy);
+    bewaar(l);
+    localStorage.removeItem('vogelapp.geenplek');
+  }, () => { localStorage.setItem('vogelapp.geenplek', '1'); }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 });
+}
+
+// ---------- schermen ----------
+function schermVandaag() {
+  const q = UI.q.trim().toLowerCase();
+  const rijen = Object.values(D.alle).filter(s => s.kans != null || s.gezien > 0)
+    .filter(s => !q || s.naam.toLowerCase().includes(q));
+  const k = s => s.kans ?? 0;
+  let groepen;
+  if (UI.sort === 'groep') {
+    const namen = [...new Set(rijen.map(s => s.groep))];
+    groepen = namen.map(g => ({ naam: g, soorten: rijen.filter(s => s.groep === g).sort((a, b) => k(b) - k(a)) }))
+      .sort((a, b) => k(b.soorten[0]) - k(a.soorten[0]));
+  } else if (UI.sort === 'kans') groepen = [{ naam: '', soorten: rijen.sort((a, b) => k(b) - k(a)) }];
+  else groepen = [{ naam: '', soorten: rijen.sort((a, b) => a.naam.localeCompare(b.naam, 'nl')) }];
+
+  const labels = { groep: 'Per groep, grootste kans eerst', kans: 'Grootste kans eerst', az: 'A tot Z' };
+  const bz = !q && bijzonder();
+  const voorbeeld = D.kansen.voorbeeld || D.meldingen.voorbeeld;
+  return `
+  <div class="kop">
+    <div class="streep"></div>
+    <h1>Vandaag<br><span class="accent">te zien.</span></h1>
+    <div class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${GEBIED} · ${MAANDEN[D.maand - 1]}</div>
+    ${voorbeeld ? '<div class="melding">Voorbeelddata uit de proef van 9 december. Zodra de nachtelijke update draait, staan hier de echte cijfers.</div>' : ''}
+  </div>
+  ${bz ? heldBijzonder(bz) : ''}
+  <div class="zoekrij">
+    <label class="zoek">${ICON.zoek}<input id="zoek" type="search" placeholder="Zoek een vogel" value="${esc(UI.q)}" autocomplete="off"></label>
+    <button class="knop-donker" data-actie="sort">${ICON.sort}Sorteren</button>
+  </div>
+  <div class="sortregel"><span>${labels[UI.sort]}</span><button class="info-knop" data-actie="info" aria-label="Hoe berekenen we de kans?">i</button></div>
+  ${UI.info ? `<div class="infokaart">Kans: op zoveel procent van de wandellijsten van vogelaars hier in ${MAANDEN[D.maand - 1]} stond deze soort (eBird, ${D.kansen.jaren.replace(',', '–')}). 50% of meer: grote kans. 20 tot 50%: goede kans. 5 tot 20%: met wat geluk. Minder dan 5%: bijzonder. Gezien: zo vaak meldden vogelaars de soort hier in de afgelopen 30 dagen (Waarneming.nl, bijgewerkt ${datumKort(D.meldingen.bijgewerkt)}). Plekken tonen we alleen grof, en gevoelige soorten nooit precies.</div>` : ''}
+  <div class="lijst">
+    ${groepen.map(g => `${g.naam ? `<h2>${esc(g.naam)}</h2>` : ''}${g.soorten.map(rijVogel).join('')}`).join('')}
+    ${rijen.length ? '' : '<div class="infokaart">Geen vogel gevonden met die naam.</div>'}
+  </div>
+  <p class="bron">Kans: eBird (CC BY 4.0). Gezien: Waarneming.nl via GBIF (CC BY-NC 4.0). Foto's: iNaturalist, makers per foto.</p>
+  ${UI.sortOpen ? `<div class="sheet-achter" data-actie="sort"></div>
+  <div class="sheet" role="dialog" aria-label="Sorteren">
+    <div class="sheet-kop"><strong>Sorteren</strong><button class="knop-wit" data-actie="sort">Klaar</button></div>
+    <div class="sheet-lijst">${Object.entries(labels).map(([k2, l]) => `<button data-sort="${k2}">${l}${k2 === UI.sort ? ICON.vink : ''}</button>`).join('')}</div>
+  </div>` : ''}`;
+}
+
+function heldBijzonder(s) {
+  const f = feitjeVanDeDag(s);
+  const tag = s.pagina ? 'a' : 'div';
+  return `<${tag} ${s.pagina ? `href="#/soort/${s.pagina}"` : ''} class="held">
+    ${s.foto ? `<img src="${s.foto}" alt="${esc(s.naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}
+    <div class="held-verloop"></div>
+    <span class="label-oranje">BIJZONDER HIER</span>
+    ${s.door ? `<span class="credit" tabindex="0">©<span>Foto: ${esc(s.door)} · ${esc(s.lic)}</span></span>` : ''}
+    <div class="held-tekst">
+      <div class="held-naam">${esc(s.naam)}</div>${nieuwTag(s.naam)}
+      <div class="blokjes"><span>${s.gezien}× gezien in 30 dagen</span><span>laatst ${datumKort(s.laatst)}${s.plek ? ', ' + esc(s.plek) : ''}</span></div>
+      ${f ? `<div class="held-feit">${esc(f)}</div>` : ''}
+    </div>
+  </${tag}>`;
+}
+
+function rijVogel(s) {
+  const p = s.kans ?? 0;
+  const f = feitjeVanDeDag(s);
+  const binnen = `
+    ${duim(s)}
+    <div class="rij-tekst">
+      <div class="rij-boven"><span class="naam">${esc(s.naam)}</span><span class="kans">${p}% · ${woord(p)}</span></div>
+      <span class="status">${esc(s.status)}${s.status_extra ? ', ' + esc(s.status_extra) : ''}${s.gezien ? ` · <span class="gezien">${s.gezien}× gezien</span>` : ''}</span>
+      ${f ? `<span class="feit">${esc(f)}</span>` : ''}
+    </div>`;
+  return s.pagina ? `<a class="rij" href="#/soort/${s.pagina}">${binnen}<span class="pijl">${ICON.pijl}</span></a>` : `<div class="rij">${binnen}</div>`;
+}
+
+function schermSoort(slug) {
+  const p = D.soorten[slug];
+  if (!p) return schermVandaag();
+  const s = D.alle[p.naam] || {};
+  const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
+  const n = aantal(p.naam);
+  const k = p.kenmerken;
+  return `
+  <div class="soort">
+    <div class="soort-held">
+      <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
+      <div class="held-verloop hoog"></div>
+      <a href="#/vandaag" class="terug" aria-label="Terug naar Vandaag te zien">${ICON.terug}</a>
+      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
+      <div class="soort-naam"><h1>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
+    </div>
+    <div class="soort-body">
+      <div class="duo trio">
+        <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
+        <div class="tegel groen"><div class="tegel-kop">KANS HIER NU</div><div class="tegel-getal">${kans != null ? kans + '%' : '–'}</div><div class="tegel-klein">${kans != null ? woord(kans) : 'nog geen lijsten hier'}</div></div>
+        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(p.grootte.split(/[.:]/)[0].replace(/^Ongeveer /i, ''))}</div>` : ''}</div>
+      </div>
+      <div>
+        <div class="streep"></div>
+        <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
+      </div>
+      ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
+      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>
+      <section><h3>Zo herken je hem</h3>
+        <div class="kenmerk" style="aspect-ratio:${k.ratio}">
+          <img src="${k.foto}" alt="${esc(k.alt)}">
+          ${k.svg}
+          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${esc(l.tekst)}</span>`).join('')}
+          <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(k.credit)}</span></span>
+        </div>
+        <div class="strip">${p.kleden.map((g, i) => `
+          <div class="strip-kaart">
+            <button class="strip-foto" data-kleed="${i}" aria-label="Bekijk foto's ${esc(g.label)}"><img src="${g.img}" alt="${esc(g.label)}" loading="lazy" style="object-position:${g.pos}"><span>${g.shots.length} ${g.shots.length === 1 ? 'foto' : "foto's"}</span></button>
+            <div class="strip-tekst"><strong>${esc(g.label)}</strong><span class="blauw">${esc(g.season)}</span><span>${esc(g.tip)}</span></div>
+          </div>`).join('')}</div>
+      </section>
+      ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
+        <div class="strip">${p.lijkt_op.map(l => `
+          <div class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
+            <div class="strip-tekst"><strong>${esc(l.naam)}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></div>`).join('')}</div>
+        ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
+      </section>` : ''}
+      <div class="kaartje"><strong>Zo vind je hem hier</strong><span>${esc(p.zo_vind_je)}</span></div>
+      ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
+        <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
+          <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
+          <p>${esc(p.zo_reist.tekst)}</p></div></section>` : ''}
+    </div>
+    <div class="actiebalk">
+      <div class="actie-rij">
+        <button class="dag-knop ${n ? 'aan' : ''}" data-tik="${esc(p.naam)}">${n
+          ? `<svg class="vinkje" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Op je daglijst</span><span class="teller">${n}×</span>`
+          : `${ICON.plus}Gezien, op mijn daglijst`}</button>
+        ${n ? '<a href="#/daglijst" class="bekijk">Bekijk</a>' : ''}
+      </div>
+      ${n ? `<div class="actie-uitleg">Tijd en plek opgeslagen · tik nog eens voor +1</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function kijker(slug, kleed, i) {
+  const g = D.soorten[slug].kleden[kleed]; const n = g.shots.length; i = (i + n) % n; const s = g.shots[i];
+  const el = $('#kijker');
+  el.innerHTML = `
+    <div class="kijker-kop"><div><strong>${esc(g.label)}</strong><span>${i + 1} van ${n}</span></div><button data-kijker="dicht" aria-label="Sluiten">×</button></div>
+    <div class="kijker-foto"><img src="${s.img}" alt="${esc(s.cap)}">
+      <button class="vorige" data-kijker="${i - 1}" aria-label="Vorige foto">‹</button><button class="volgende" data-kijker="${i + 1}" aria-label="Volgende foto">›</button>
+      <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(s.by)} · ${esc(s.lic)}</span></span></div>
+    <p class="kijker-tekst">${esc(s.cap)}</p>
+    <div class="kijker-duimen">${g.shots.map((x, k) => `<button data-kijker="${k}" class="${k === i ? 'actief' : ''}" aria-label="Foto ${k + 1}"><img src="${x.img}" alt=""></button>`).join('')}</div>`;
+  el.dataset.slug = slug; el.dataset.kleed = kleed;
+  el.hidden = false;
+}
+
+function schermDaglijst() {
+  const dag = vandaagLijst();
+  const q = UI.dq.trim().toLowerCase();
+  const gezien = Object.keys(dag).sort((a, b) => dag[b].eerste - dag[a].eerste);
+  const totaal = gezien.reduce((t, n) => t + dag[n].tikken.length, 0);
+  const verwacht = Object.values(D.alle).filter(s => !dag[s.naam] && (s.kans ?? 0) >= 5).sort((a, b) => (b.kans ?? 0) - (a.kans ?? 0));
+  let blokken;
+  if (q) {
+    const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
+    blokken = `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rijTel(s, dag)).join('') || '<div class="infokaart">Geen soort gevonden met die naam.</div>'}`;
+  } else {
+    blokken = (gezien.length ? `<div class="lijstkop">GEZIEN VANDAAG</div>${gezien.map(n => rijTel(D.alle[n] || { naam: n }, dag)).join('')}` : '')
+      + `<div class="lijstkop">VERWACHT HIER</div>${verwacht.map(s => rijTel(s, dag)).join('')}`;
+  }
+  return `
+  <div class="kop">
+    <div class="streep"></div>
+    <h1>Mijn daglijst<br><span class="accent">vandaag.</span></h1>
+    <p class="sub">${GEBIED} · plaats en tijd gaan vanzelf</p>
+    ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke tik ook waar je was.</div>' : ''}
+  </div>
+  <div class="duo">
+    <div class="tegel donker"><div class="tegel-getal">${gezien.length}</div><div class="tegel-klein">soorten gezien</div></div>
+    <div class="tegel groen"><div class="tegel-getal">${totaal}</div><div class="tegel-klein">vogels geteld</div></div>
+  </div>
+  <label class="veld">Soort toevoegen<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
+  <div class="tellijst">${blokken}</div>
+  ${gezien.length ? `<a class="knop-oranje" href="#/doorsturen">Doorsturen naar Waarneming.nl</a>` : ''}`;
+}
+
+function rijTel(s, dag) {
+  const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
+  const sub = rij ? `laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : `${esc(s.status || '')}${s.kans != null ? ' · ' + s.kans + '%' : ''}`;
+  return `<div class="telrij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
+    <button class="tel-hoofd" data-tik="${esc(s.naam)}">
+      ${duim(s, 'klein')}
+      <span class="tel-tekst"><span class="tel-naam">${esc(s.naam)}</span><span class="tel-sub">${sub}</span></span>
+    </button>
+    <button class="tel-min" data-min="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} minder">−</button>
+    <span class="tel-n">${n}</span>
+    <button class="tel-plus" data-tik="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} erbij">+</button>
+  </div>`;
+}
+
+// Nagebootst doorsturen: laat zien wat er naar Waarneming zou gaan, en kan het als bestand opslaan.
+function schermDoorsturen() {
+  const dag = vandaagLijst();
+  const regels = Object.entries(dag).flatMap(([naam, r]) => r.tikken.map(t => ({ naam, ...t })));
+  regels.sort((a, b) => a.t - b.t);
+  const zonderPlek = regels.filter(r => r.lat == null).length;
+  return `
+  <div class="kop">
+    <a href="#/daglijst" class="terug-tekst">${ICON.terug}Daglijst</a>
+    <div class="streep"></div>
+    <h1>Doorsturen naar<br><span class="accent">Waarneming.nl.</span></h1>
+    <p class="sub">Zo gaat je daglijst straks naar Waarneming.nl: elke vogel met tijd en plek.</p>
+  </div>
+  <div class="infokaart">Dit is nog een voorbeeld. Echt doorsturen kan pas als Waarneming.nl ons toestemming geeft. Tot die tijd kun je je lijst als bestand bewaren.</div>
+  <div class="tabel">
+    <div class="tabel-kop"><span>Soort</span><span>Tijd</span><span>Plek</span></div>
+    ${regels.map(r => `<div class="tabel-rij"><span>${esc(r.naam)}</span><span>${tijd(r.t)}</span><span>${r.lat != null ? `${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}` : 'onbekend'}</span></div>`).join('')}
+  </div>
+  ${zonderPlek ? `<p class="sub">${zonderPlek} ${zonderPlek === 1 ? 'tik heeft' : 'tikken hebben'} nog geen plek.</p>` : ''}
+  <button class="knop-oranje" data-actie="bestand">Bewaar als bestand</button>
+  <button class="knop-stippel" disabled>Versturen (kan pas met toestemming van Waarneming.nl)</button>`;
+}
+
+function bewaarBestand() {
+  const dag = vandaagLijst();
+  const rijen = [['soort', 'aantal', 'datum', 'tijd', 'breedtegraad', 'lengtegraad', 'nauwkeurigheid_m']];
+  for (const [naam, r] of Object.entries(dag)) for (const t of r.tikken)
+    rijen.push([naam, 1, vandaagStr(), tijd(t.t), t.lat ?? '', t.lon ?? '', t.nauwkeurig ?? '']);
+  const csv = rijen.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `daglijst-${vandaagStr()}.csv`;
+  a.click();
+}
+
+// "Jij bent de eerste": nagebootst met de GBIF-kopie. Bijzondere soort, vandaag nog niet gemeld.
+function eersteMelder(naam) {
+  const s = D.alle[naam];
+  if (!s || (s.kans ?? 0) >= 5 || s.laatst === vandaagStr()) return;
+  const el = $('#beloning');
+  el.innerHTML = `<div class="beloning-kaart">
+    <div class="beloning-foto">${s.foto ? `<img src="${s.foto}" alt="${esc(naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}<span class="label-oranje">JIJ BENT DE EERSTE</span></div>
+    <div class="beloning-tekst"><h2>${esc(naam)}, als eerste <span class="accent">vandaag hier.</span></h2>
+    <p>Niemand meldde vandaag eerder een ${esc(naam.toLowerCase())} in dit gebied. Andere vogelaars zien straks dat jij hem vond.</p>
+    <button class="knop-donker breed" data-actie="beloning-dicht">Top, verder kijken</button></div></div>`;
+  el.hidden = false;
+}
+
+// ---------- tekenen en schakelen ----------
+function teken(animatie = true) {
+  const [, naam = 'vandaag', arg] = location.hash.split('/');
+  $('#gebied-pill').textContent = GEBIED;
+  const main = $('#scherm');
+  main.innerHTML = naam === 'soort' ? schermSoort(arg) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  document.body.classList.toggle('op-soort', naam === 'soort');
+  if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
+  const tab = naam === 'soort' ? 'vandaag' : naam === 'doorsturen' ? 'daglijst' : naam;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));
+}
+
+// Daglijst opnieuw tekenen met een zachte schuif-animatie: rijen glijden naar hun nieuwe plek.
+function tekenMetSchuif() {
+  const oud = {};
+  document.querySelectorAll('.telrij').forEach(r => oud[r.dataset.naam] = r.getBoundingClientRect().top);
+  teken(false);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.telrij').forEach(r => {
+    const was = oud[r.dataset.naam]; if (was == null) return;
+    const d = was - r.getBoundingClientRect().top; if (!d) return;
+    r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.22, 0.8, 0.3, 1)' });
+  });
+}
+
+function zoekBehouden(id, waarde) {
+  const el = document.getElementById(id); if (!el) return;
+  el.focus(); el.setSelectionRange(waarde.length, waarde.length);
+}
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'zoek') { UI.q = e.target.value; teken(false); zoekBehouden('zoek', UI.q); }
+  if (e.target.id === 'dagzoek') { UI.dq = e.target.value; teken(false); zoekBehouden('dagzoek', UI.dq); }
+});
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, [data-actie]'); if (!el) return;
+  const d = el.dataset;
+  if (d.actie === 'sort') { UI.sortOpen = !UI.sortOpen; teken(false); }
+  else if (d.sort) { UI.sort = d.sort; UI.sortOpen = false; localStorage.setItem('vogelapp.sort', d.sort); teken(false); }
+  else if (d.actie === 'info') { UI.info = !UI.info; teken(false); }
+  else if (d.actie === 'bestand') bewaarBestand();
+  else if (d.actie === 'beloning-dicht') $('#beloning').hidden = true;
+  else if (d.tik) {
+    const n = tik(d.tik);
+    if (location.hash.startsWith('#/daglijst')) { UI.dq = ''; tekenMetSchuif(); }
+    else { teken(false); const t = $('.teller'); if (t && n > 1) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); }
+    if (n === 1) eersteMelder(d.tik);
+  }
+  else if (d.min) { min(d.min); tekenMetSchuif(); }
+  else if (d.kleed) kijker(location.hash.split('/')[2], +d.kleed, 0);
+  else if (d.kijker) {
+    const k = $('#kijker');
+    if (d.kijker === 'dicht') k.hidden = true; else kijker(k.dataset.slug, +k.dataset.kleed, +d.kijker);
+  }
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#kijker').hidden = true; $('#beloning').hidden = true; } });
+
+window.addEventListener('hashchange', () => { UI.info = false; UI.sortOpen = false; $('#kijker').hidden = true; teken(); window.scrollTo(0, 0); });
+
+laad().then(() => teken()).catch(err => {
+  $('#scherm').innerHTML = '<div class="infokaart">De gegevens konden niet worden geladen. Probeer het later opnieuw.</div>';
+  console.error(err);
+});
+
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));

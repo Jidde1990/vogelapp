@@ -1,0 +1,33 @@
+{
+ "type": "FeatureCollection",
+ "voorbeeld": true,
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.2,
+     53.385
+    ]
+   },
+   "properties": {
+    "naam": "Voorbeeld-kijkhut"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.56,
+     52.43
+    ]
+   },
+   "properties": {
+    "naam": "Voorbeeld-kijkhut"
+   }
+  }
+ ],
+ "bron": "VOORBEELD"
+}

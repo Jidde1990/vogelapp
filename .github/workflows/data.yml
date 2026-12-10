@@ -1,0 +1,33 @@
+name: Data verversen
+on:
+  schedule:
+    - cron: "15 2 * * *"   # elke nacht (03:15 Nederlandse wintertijd)
+    - cron: "0 3 1 2 *"    # 1 februari: kansen opnieuw uitrekenen
+  workflow_dispatch:
+    inputs:
+      wat:
+        description: "meldingen of kansen"
+        default: meldingen
+permissions:
+  contents: write
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Meldingen ophalen
+        if: github.event_name == 'schedule' && github.event.schedule == '15 2 * * *' || inputs.wat == 'meldingen'
+        run: python scripts/ververs_data.py meldingen
+      - name: Kansen uitrekenen
+        if: github.event_name == 'schedule' && github.event.schedule == '0 3 1 2 *' || inputs.wat == 'kansen'
+        run: python scripts/ververs_data.py kansen
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "vogelapp-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Data bijgewerkt $(date +%F)" && git pull --rebase && git push)

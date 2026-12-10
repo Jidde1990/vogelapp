@@ -1,0 +1,11 @@
+{
+ "let_op": "Lijst van gebieden. Per gebied een map in data/ met kansen.json en meldingen.json. gebied_meldingen = het gebied zelf; gebied_kansen mag ruimer zijn (aanvullen met eBird-lijsten uit hetzelfde landschap binnen ~25 km).",
+ "standaard": "kennemerduinen",
+ "gebieden": {
+  "kennemerduinen": {
+   "naam": "Kennemerduinen",
+   "gebied_meldingen": "POLYGON((4.49 52.385,4.62 52.385,4.62 52.457,4.49 52.457,4.49 52.385))",
+   "gebied_kansen": "POLYGON((4.38 52.22,4.62 52.22,4.62 52.66,4.38 52.66,4.38 52.22))"
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "voorbeeld": true,
+ "bijgewerkt": "2026-12-09",
+ "van": "2026-11-09",
+ "bron": "Observation.org via GBIF, CC BY-NC 4.0",
+ "soorten": {
+  "v1": {
+   "naam": "Aalscholver",
+   "gezien": 212,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v2": {
+   "naam": "Zilvermeeuw",
+   "gezien": 173,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v3": {
+   "naam": "Meerkoet",
+   "gezien": 90,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v4": {
+   "naam": "Fuut",
+   "gezien": 168,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v5": {
+   "naam": "Wilde eend",
+   "gezien": 65,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v6": {
+   "naam": "Zwarte kraai",
+   "gezien": 72,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v7": {
+   "naam": "Merel",
+   "gezien": 62,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v8": {
+   "naam": "Koolmees",
+   "gezien": 64,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v9": {
+   "naam": "Kokmeeuw",
+   "gezien": 90,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v12": {
+   "naam": "Grote mantelmeeuw",
+   "gezien": 52,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v15": {
+   "naam": "Roodborst",
+   "gezien": 108,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v17": {
+   "naam": "Ekster",
+   "gezien": 75,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "v38": {
+   "naam": "Brilduiker",
+   "gezien": 55,
+   "laatst": "2026-12-06",
+   "plek": null
+  },
+  "vz": {
+   "naam": "Zeearend",
+   "gezien": 5,
+   "laatst": "2026-11-25",
+   "plek": "Waterleidingduinen"
+  }
+ }
+}

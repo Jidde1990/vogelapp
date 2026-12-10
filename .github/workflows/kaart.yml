@@ -1,0 +1,25 @@
+name: Kaartdata verversen
+on:
+  schedule:
+    - cron: "45 2 * * *"   # elke nacht (03:45 Nederlandse wintertijd), na de meldingen
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kaart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gebieden, kijkhutten en soorten per gebied ophalen
+        run: python scripts/maak_kaartdata.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "vogelapp-data"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase
+          git add data
+          git diff --cached --quiet || (git commit -m "Kaartdata bijgewerkt $(date +%F)" && git push)
