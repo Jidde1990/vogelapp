@@ -293,7 +293,9 @@ body.rond #toast{bottom:170px}
 .leg .schaal{display:inline-block;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#DCDFF7,#F9CBA6 25%,#F39A5C 55%,#D9561A);box-shadow:0 0 0 1px rgba(84,102,232,.5)}
 .pil small .nwp{color:#C2501A;font-weight:700}
 .pil .pnaam{display:flex;align-items:center;gap:6px}
-.pil.nwrand{box-shadow:0 0 0 2px var(--rand),0 2px 8px rgba(22,26,58,.18)}
+.nwb{font-size:11px;font-weight:800;line-height:16px;padding:0 6px;border-radius:8px;color:#7A3410}
+.nwb.s3,.nwb.s4{color:#fff}
+.pil.veelnieuw{box-shadow:0 0 0 2px #E2702C,0 2px 8px rgba(22,26,58,.18)}
 .pil small .nwp i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#F28C47;margin:0 3px 1px 0;vertical-align:middle}
 .rk .nwp{color:#C2501A;font-weight:700}
 
@@ -585,10 +587,10 @@ function start() {
     const maakKnop = g => {
       const el = document.createElement('button'); el.className = 'pil'; el.type = 'button'; const hul = document.createElement('div'); hul.className = 'pilhul'; hul.appendChild(el);
       const nh = (g.hutten || []).filter(h => h[2] !== 'b').length;
-      // Gekleurd randje in dezelfde kleurstap als het gebied: hoe meer nieuwe soorten, hoe dieper oranje (Jidde 10 dec; geen badges).
+      // Badge '+12' in dezelfde kleurstap als het gebied; de hoogste stap krijgt een rustig oranje randje (Jidde 10 dec).
       const st = g.ns >= 10 ? nwStap(g.nw || 0) : -1;
-      if (st >= 2) { el.classList.add('nwrand'); el.style.setProperty('--rand', NW_KLEUREN[st]); }
-      el.innerHTML = `<span class="pt"><span class="pnaam">${esc(kortNaam(g.naam))}</span>${g.ns >= 10 ? `<small>${g.ns} soorten · <span class="nwp"><i></i>${g.nw} nieuw</span></small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+      if (st === 4) el.classList.add('veelnieuw');
+      el.innerHTML = `<span class="pt"><span class="pnaam">${esc(kortNaam(g.naam))}${st > 0 ? `<b class="nwb s${st}" style="background:${NW_KLEUREN[st]}" aria-label="${g.nw} nieuw voor jou">+${g.nw}</b>` : ''}</span>${g.ns >= 10 ? `<small>${g.ns} soorten${st <= 0 ? ` · <span class="nwp"><i></i>${g.nw} nieuw</span>` : ''}</small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
       el.addEventListener('click', e => { e.stopPropagation(); kies(g.id, true); });
       return hul;
     };
