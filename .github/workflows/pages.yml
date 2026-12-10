@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
+  actions: write
   pages: write
   id-token: write
 # Eén deploy tegelijk; een nieuwe wacht netjes in plaats van de lopende af te breken.
@@ -17,7 +17,16 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Alleen main mag naar Pages. Een push op test start daarom de deploy vanaf main (die neemt test mee).
+  test-naar-main:
+    if: github.ref == 'refs/heads/test'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --ref main -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
   build:
+    if: github.ref != 'refs/heads/test'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
