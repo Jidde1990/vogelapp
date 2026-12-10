@@ -4,6 +4,80 @@
  "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
  "soorten": [
   {
+   "cellen": [
+    {
+     "eerste": "2026-11-26",
+     "la": 52.29,
+     "laatst": "2026-12-06",
+     "lo": 5.329,
+     "n": 118,
+     "plek": "Zeewolde"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 52.245,
+     "laatst": "2026-12-06",
+     "lo": 5.329,
+     "n": 10,
+     "plek": "Eempolders"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 51.885,
+     "laatst": "2026-12-06",
+     "lo": 4.818,
+     "n": 26,
+     "plek": "Brandwijk"
+    },
+    {
+     "eerste": "2026-12-06",
+     "la": 52.02,
+     "laatst": "2026-12-06",
+     "lo": 4.672,
+     "n": 1,
+     "plek": "Waddinxveen"
+    },
+    {
+     "eerste": "2026-12-05",
+     "la": 51.93,
+     "laatst": "2026-12-05",
+     "lo": 4.964,
+     "n": 1,
+     "plek": "Noordeloos"
+    },
+    {
+     "eerste": "2026-11-29",
+     "la": 52.29,
+     "laatst": "2026-12-02",
+     "lo": 5.402,
+     "n": 2,
+     "plek": "Zeewolde"
+    },
+    {
+     "eerste": "2026-12-02",
+     "la": 51.84,
+     "laatst": "2026-12-02",
+     "lo": 4.891,
+     "n": 1,
+     "plek": "Boven-Hardinxveld"
+    },
+    {
+     "eerste": "2026-12-01",
+     "la": 51.795,
+     "laatst": "2026-12-01",
+     "lo": 4.818,
+     "n": 1,
+     "plek": "Brabantse Biesbosch"
+    },
+    {
+     "eerste": "2026-11-26",
+     "la": 51.75,
+     "laatst": "2026-11-26",
+     "lo": 4.891,
+     "n": 1,
+     "plek": "Nieuwendijk (NB)"
+    }
+   ],
    "door": "Вячеслав Юсупов (CC BY)",
    "foto": "fotos/nb-steppekiekendief.jpg",
    "laatst": "2026-12-06",
@@ -16,6 +90,16 @@
    "wet": "Circus macrourus"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-11-26",
+     "la": 51.21,
+     "laatst": "2026-12-05",
+     "lo": 5.986,
+     "n": 22,
+     "plek": "Roermond"
+    }
+   ],
    "door": "Piotr Lukasik (CC BY)",
    "foto": "fotos/nb-witwangstern.jpg",
    "laatst": "2026-12-05",
@@ -28,6 +112,16 @@
    "wet": "Chlidonias hybrida"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-11-26",
+     "la": 53.19,
+     "laatst": "2026-12-01",
+     "lo": 6.497,
+     "n": 10,
+     "plek": "De Onlanden"
+    }
+   ],
    "laatst": "2026-12-01",
    "label": "ZELDZAAM",
    "mensen": 7,
@@ -38,6 +132,16 @@
    "wet": "Elanus caeruleus"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-12-04",
+     "la": 51.795,
+     "laatst": "2026-12-06",
+     "lo": 3.869,
+     "n": 7,
+     "plek": "Ouddorp"
+    }
+   ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
    "mensen": 7,
@@ -48,6 +152,40 @@
    "wet": "Charadrius morinellus"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-12-06",
+     "la": 52.155,
+     "laatst": "2026-12-06",
+     "lo": 4.38,
+     "n": 1,
+     "plek": "Lentevreugd"
+    },
+    {
+     "eerste": "2026-12-04",
+     "la": 51.48,
+     "laatst": "2026-12-06",
+     "lo": 4.307,
+     "n": 2,
+     "plek": "Markiezaat"
+    },
+    {
+     "eerste": "2026-12-02",
+     "la": 51.345,
+     "laatst": "2026-12-02",
+     "lo": 3.723,
+     "n": 1,
+     "plek": "Biervliet"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 51.39,
+     "laatst": "2026-11-27",
+     "lo": 3.431,
+     "n": 1,
+     "plek": "Nieuwvliet-Bad"
+    }
+   ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
    "mensen": 5,
@@ -58,6 +196,24 @@
    "wet": "Cisticola juncidis"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-11-28",
+     "la": 52.11,
+     "laatst": "2026-12-06",
+     "lo": 4.38,
+     "n": 4,
+     "plek": "Leidschendam"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 52.29,
+     "laatst": "2026-11-27",
+     "lo": 5.329,
+     "n": 1,
+     "plek": "Eemmeer"
+    }
+   ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
    "mensen": 4,
@@ -68,6 +224,32 @@
    "wet": "Emberiza pusilla"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-12-02",
+     "la": 52.065,
+     "laatst": "2026-12-02",
+     "lo": 5.11,
+     "n": 1,
+     "plek": "Amsterdam-Rijnkanaal"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 52.02,
+     "laatst": "2026-11-27",
+     "lo": 5.037,
+     "n": 2,
+     "plek": "IJsselstein"
+    },
+    {
+     "eerste": "2026-11-27",
+     "la": 51.705,
+     "laatst": "2026-11-27",
+     "lo": 3.942,
+     "n": 1,
+     "plek": "Zonnemaire"
+    }
+   ],
    "laatst": "2026-12-02",
    "label": "ZELDZAAM",
    "mensen": 4,
@@ -78,6 +260,32 @@
    "wet": "Ichthyaetus melanocephalus"
   },
   {
+   "cellen": [
+    {
+     "eerste": "2026-12-06",
+     "la": 52.92,
+     "laatst": "2026-12-06",
+     "lo": 6.862,
+     "n": 1,
+     "plek": "Buinerveen"
+    },
+    {
+     "eerste": "2026-11-26",
+     "la": 50.94,
+     "laatst": "2026-11-26",
+     "lo": 5.913,
+     "n": 1,
+     "plek": "Doenrade"
+    },
+    {
+     "eerste": "2026-11-26",
+     "la": 52.245,
+     "laatst": "2026-11-26",
+     "lo": 6.132,
+     "n": 1,
+     "plek": "Deventer"
+    }
+   ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
    "mensen": 3,
