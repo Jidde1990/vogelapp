@@ -14603,6 +14603,10 @@
    {
     "titel": "Altijd drie keer",
     "tekst": "De groenpootruiter roept luid en explosief, meestal in drieën: tjuu-tjuu-tjuu. Een handig kenmerk als hij overvliegt."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De groenpootruiter is vooral een doortrekker: in juli en augustus komen er 5400 tot 7300 langs (2016/17-2020/21). De grootste aantallen zie je op het wad en in de Delta."
    }
   ],
   "kenmerken": {
@@ -18150,7 +18154,16 @@
   "status": "Zomergast",
   "status_extra": "april tot augustus",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Gevlucht voor de droogte",
+    "tekst": "Is het voorjaar in Spanje en Zuid-Frankrijk erg droog, dan trekken steltkluten verder naar het noorden. Juist in die jaren broeden er bij ons veel meer."
+   },
+   {
+    "titel": "Lopen op stelten",
+    "tekst": "Met zijn lange, roze-rode poten waadt de steltkluut door ondiep water. Zijn zwart-witte verenkleed maakt hem een echte verschijning uit het zuiden."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/676a399b33dc22acfa08f76b3d13c071.jpg",
@@ -18227,7 +18240,18 @@
   "zo_vind_je": "Bij nieuwe, natte natuurgebieden in Zuidwest-Nederland, in de oostelijke Delta, de Oostvaardersplassen en het Lauwersmeer.",
   "_groep": "Strandvogels",
   "lijkt_op_credits": "Kluut: Alexis Lours (CC BY); Tureluur: Clare Edwards (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Gevlucht voor de droogte",
+    "tekst": "Is het voorjaar in Spanje en Zuid-Frankrijk erg droog, dan trekken steltkluten verder naar het noorden. Juist in die jaren broeden er bij ons veel meer.",
+    "lijst": "Droogte in Zuid-Europa? Dan broeden er hier veel meer."
+   },
+   {
+    "titel": "Lopen op stelten",
+    "tekst": "Met zijn lange, roze-rode poten waadt de steltkluut door ondiep water. Zijn zwart-witte verenkleed maakt hem een echte verschijning uit het zuiden.",
+    "lijst": "Waadt op lange roze poten door ondiep water."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/76a8d8f2de39a5b7000bf8e8f6021e20.png",
    "alt": "Kaart: broedt vooral rond de Middellandse Zee, overwintert in Afrika",
@@ -19527,7 +19551,16 @@
   "status": "Wintergast",
   "status_extra": "vooral op zee",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Pikzwart, zonder wit",
+    "tekst": "Het mannetje is helemaal zwart en heeft, anders dan de grote zee-eend, geen wit in de vleugel. Het vrouwtje is bruin met lichte wangen."
+   },
+   {
+    "titel": "Deinende vlotten op zee",
+    "tekst": "Zwarte zee-eenden rusten vaak in grote, dichte groepen op zee. Langs de kust zie je ze in lange slierten laag over het water vliegen."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/3adb7cc691e8b18ebcbfe7f6a2f86862.jpg",
@@ -19605,7 +19638,18 @@
   "zo_vind_je": "Langs de kust, vaak ver op zee. Let op lange slierten vliegende eenden. Ten noorden van de Waddeneilanden zitten er soms tienduizenden.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Eider: Margit Kildevang (CC0); Grote zee-eend: Сергей Грабчак (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Pikzwart, zonder wit",
+    "tekst": "Het mannetje is helemaal zwart en heeft, anders dan de grote zee-eend, geen wit in de vleugel. Het vrouwtje is bruin met lichte wangen.",
+    "lijst": "Mannetje helemaal zwart, zonder wit in de vleugel."
+   },
+   {
+    "titel": "Deinende vlotten op zee",
+    "tekst": "Zwarte zee-eenden rusten vaak in grote, dichte groepen op zee. Langs de kust zie je ze in lange slierten laag over het water vliegen.",
+    "lijst": "Grote groepen op zee, lange slierten langs de kust."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/ed4dbb42c621c6f579ca29d745e1f403.png",
    "alt": "Kaart: broedt in het hoge noorden, overwintert op zee langs Noord- en West-Europa",
@@ -26061,6 +26105,10 @@
    {
     "titel": "Brandganzen als pleegouders",
     "tekst": "In een Zweeds beschermingsproject kregen jonge dwergganzen brandganzen als pleegouders. Zo moesten ze een veilige trekroute naar het zuidwesten leren, en de meeste dwergganzen in Nederland stammen uit dat project."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In de winter verblijven er 41 tot 56 dwergganzen in Nederland (2016/17-2020/21). Bekende plekken zijn De Putten bij Petten en het Oudeland van Strijen."
    }
   ],
   "kenmerken": {
@@ -26164,7 +26212,16 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam, september tot april",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Wit tot in de vleugelpunten",
+    "tekst": "Een volwassen grote burgemeester is bijna helemaal wit, zonder zwart in de vleugelpunten. Hij broedt hoog in het noorden, onder meer op IJsland en Spitsbergen."
+   },
+   {
+    "titel": "Op visafval in de haven",
+    "tekst": "In de winter zit de grote burgemeester graag in havens. Daar scharrelt hij visafval bij elkaar."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/666",
    "foto": "fotos/9140e75df875d34c397c0e035402e696.jpg",
@@ -26242,7 +26299,18 @@
   "zo_vind_je": "Langs de Noordzeekust, op het wad en in de Delta: in havens, langs pieren en op stranden. Blijft vaak lang op dezelfde plek.",
   "_groep": "Meeuwen en sterns",
   "lijkt_op_credits": "Kleine burgemeester: egorbirder (CC BY); Zilvermeeuw: Donald Davesne (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Wit tot in de vleugelpunten",
+    "tekst": "Een volwassen grote burgemeester is bijna helemaal wit, zonder zwart in de vleugelpunten. Hij broedt hoog in het noorden, onder meer op IJsland en Spitsbergen.",
+    "lijst": "Witte reus uit het hoge noorden, zonder zwarte vleugelpunten."
+   },
+   {
+    "titel": "Op visafval in de haven",
+    "tekst": "In de winter zit de grote burgemeester graag in havens. Daar scharrelt hij visafval bij elkaar.",
+    "lijst": "In de winter op visafval in havens."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/ab6c493b8b361b0c9b50bb6a30d35623.png",
    "alt": "Kaart: broedt in het hoge noorden, overwintert op zee tot aan de Noordzee",
@@ -26514,7 +26582,16 @@
   "status": "Wintergast",
   "status_extra": "zeldzaam, december tot maart",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Komt niet uit IJsland",
+    "tekst": "In het Engels heet hij Iceland Gull, maar de kleine burgemeester broedt helemaal niet op IJsland. Zijn broedgebied ligt in Groenland en Noord-Canada."
+   },
+   {
+    "titel": "Een lief rond koppie",
+    "tekst": "Vergeleken met de grote burgemeester heeft de kleine burgemeester een rond kopje en een kort snaveltje. Daardoor oogt hij een stuk vriendelijker."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/833",
    "foto": "fotos/ae47a4a60d862b117a2b74a761432f3a.jpg",
@@ -26591,7 +26668,18 @@
   "zo_vind_je": "Langs de Noordzeekust, op het wad en in de Delta, vaak tussen grote groepen meeuwen. Blijft vaak lang op één plek.",
   "_groep": "Meeuwen en sterns",
   "lijkt_op_credits": "Grote burgemeester: Julien Renoult (CC BY); Zilvermeeuw: Donald Davesne (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Komt niet uit IJsland",
+    "tekst": "In het Engels heet hij Iceland Gull, maar de kleine burgemeester broedt helemaal niet op IJsland. Zijn broedgebied ligt in Groenland en Noord-Canada.",
+    "lijst": "Heet 'IJslandmeeuw' in het Engels, maar broedt in Groenland."
+   },
+   {
+    "titel": "Een lief rond koppie",
+    "tekst": "Vergeleken met de grote burgemeester heeft de kleine burgemeester een rond kopje en een kort snaveltje. Daardoor oogt hij een stuk vriendelijker.",
+    "lijst": "Rond kopje, klein snaveltje: oogt vriendelijk."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/8a8be1e8b72cdd88f0cf77e3275eb411.png",
    "alt": "Kaart: broedt op Groenland, een klein deel overwintert tot aan de Noordzee",
@@ -26629,6 +26717,10 @@
    {
     "titel": "Zwart masker voor de zomer",
     "tekst": "In de broedtijd draagt het mannetje een zwarte kop en keel met een kastanjebruine nek. Bij ons zie je hem bijna altijd in het veel bruinere winterkleed."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De ijsgors is een schaarse wintergast: 's winters zijn er 100 tot 600 (2012/13-2014/15). Hij blijft dicht bij de kust en zoekt voedsel op kwelders en stoppelvelden."
    }
   ],
   "kenmerken": {

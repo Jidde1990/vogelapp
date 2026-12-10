@@ -931,13 +931,13 @@ function toonHome() {
   const PIJL2 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b><span class="km">${g.km} km</span></span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} soorten</span><span><i></i>${g.nw} nieuw voor jou</span></span></span></button>`;
   let tab = 'dichtbij';
-  // Meeste nieuwe soorten: gebieden binnen 40 km, gesorteerd op wat voor jou nieuw is (eigen lijst, soorten van deze maand).
+  // Meeste nieuwe soorten: alle gebieden in Nederland, gesorteerd op wat voor jou nieuw is (eigen lijst, soorten van deze maand). Geen afstandsgrens (Jidde 10 dec).
   const meestNieuw = (() => {
     let ref = null; try { const pl = JSON.parse(localStorage.getItem('vogelapp.plek') || 'null'); if (pl && pl.lat) ref = [pl.lon, pl.lat]; } catch (e) {}
     if (!ref) { const g0 = D.gebieden.find(g => g.id === (S.dichtbij[0] || {}).id); ref = g0 ? g0.punt : [4.6462, 52.3874]; }
     const km = p => Math.round(Math.hypot((p[0] - ref[0]) * 111.3 * Math.cos(ref[1] * Math.PI / 180), (p[1] - ref[1]) * 111.3));
     const bekend = Object.fromEntries([...S.dichtbij, ...S.nieuw].map(x => [x.id, x]));
-    const l = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25 && km(g.punt) <= 40)
+    const l = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25)
       .map(g => ({ ...(bekend[g.id] || {}), id: g.id, naam: g.naam, km: Math.max(1, (bekend[g.id] || {}).km ?? km(g.punt)), ns: g.soorten.length, nw: g.nw ?? g.soorten.length,
         waarom: (bekend[g.id] || {}).waarom || g.waarom || '', vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) }))
       .sort((a, b) => b.nw - a.nw || a.km - b.km).slice(0, 4);
