@@ -329,7 +329,23 @@ const UITLEG = [
   '<div class="leg"><span class="maat"><b style="width:7px;height:7px"></b><b style="width:12px;height:12px"></b><b style="width:17px;height:17px"></b></span>Meer soorten</div><div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div>',
   '<div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div><div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
   '<div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div><div class="rij2">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div>'];
-fetch('data.json').then(r => r.json()).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
+// 'Nu bijzonder in Nederland' komt elke nacht vers uit data/nu-bijzonder.json (regel Jidde 10 dec); de vaste lijst is alleen terugval.
+const MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+async function nuBijzonder(d) {
+  try {
+    const [nb, sl] = await Promise.all(['../data/nu-bijzonder.json', '../data/soortenlijst.json'].map(u => fetch(u).then(r => r.ok ? r.json() : null)));
+    if (!nb || !(nb.soorten || []).length) return d;
+    const vast = (sl && sl.soorten) || {}, oud = Object.fromEntries((d.start.bijzonder || []).map(b => [b.naam, b]));
+    d.start.bijzonder = nb.soorten.map(x => { const v = vast[x.naam] || {}, o = oud[x.naam] || {};
+      const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
+      const [j, m, dg] = (x.laatst || '').split('-').map(Number);
+      return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
+        uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto);
+    if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud);
+  } catch (e) { /* terugval: vaste lijst */ }
+  return d;
+}
+fetch('data.json').then(r => r.json()).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
 
 // fotopaden: de foto's staan in de app in ../fotos/
 function naarApp(x) {

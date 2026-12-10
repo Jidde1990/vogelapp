@@ -1,0 +1,116 @@
+"""'Nu bijzonder in Nederland', elke nacht (GitHub Actions; daar is GBIF bereikbaar).
+
+Regel van Jidde (10 dec 2026), naar model van Waarneming:
+- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.
+- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,
+  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.
+- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.
+- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.
+
+Zeldzaamheid = kans om hem in december in Nederland te zien (data/kans-landelijk.json, eBird-lijsten 2016-2025)
+en het aandeel vogelgebieden waar hij in december gemeld wordt (data/landelijk.json).
+Gebruik: python scripts/nu_bijzonder.py
+"""
+import json, datetime, sys
+from collections import defaultdict
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from ververs_data import haal, alle_records, nederlandse_naam, lees, schrijf, DATA, NAMEN_BESTAND, OBS_ORG, VOGELS
+
+DAGEN = 14
+MAX = 8
+EXOOT = {'Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Muskuseend', 'Soepgans',
+         'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant', 'Grasparkiet', 'Roze pelikaan', 'Kaapse casarca',
+         'Chileense flamingo', 'Witwangeend', 'Bahamapijlstaart', 'Carolinaeend', 'Brilcasarca', 'Valkparkiet', 'Rosé flamingo',
+         'Nandoe', 'Heilige ibis', 'Zwartkopibis', 'Monniksparkiet', 'Alexanderparkiet', 'Kaneelcasarca', 'Manengans'}
+
+
+def foto_van(naam, wet):
+    """Foto voor een soort zonder eigen foto: de standaardfoto van iNaturalist (door hen gekozen), alleen CC BY of CC0."""
+    import urllib.request, urllib.parse, re
+    slug = re.sub(r'[^a-z0-9]+', '-', naam.lower()).strip('-')
+    pad = DATA.parent / 'fotos' / f'nb-{slug}.jpg'
+    info = DATA.parent / 'fotos' / f'nb-{slug}.json'
+    if pad.exists() and info.exists():
+        return json.loads(info.read_text('utf-8'))
+    try:
+        url = 'https://api.inaturalist.org/v1/taxa?' + urllib.parse.urlencode({'q': wet, 'rank': 'species', 'per_page': 1})
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'vogelapp-data/1.0'}), timeout=30) as r:
+            t = json.load(r)['results'][0]
+        f = t.get('default_photo') or {}
+        if t.get('name') != wet or f.get('license_code') not in ('cc-by', 'cc0'):
+            return None
+        with urllib.request.urlopen(f['medium_url'].replace('medium', 'large'), timeout=60) as r:
+            pad.write_bytes(r.read())
+        meta = {'foto': f'fotos/nb-{slug}.jpg', 'door': re.sub(r'^\(c\)\s*', '', f.get('attribution', '')).split(',')[0] + (' (CC BY)' if f['license_code'] == 'cc-by' else ' (CC0)')}
+        info.write_text(json.dumps(meta, ensure_ascii=False), 'utf-8')
+        return meta
+    except Exception as fout:
+        print(f'  geen foto voor {naam}: {fout}', file=sys.stderr)
+        return None
+
+
+def soort_van(kans, aandeel, naam):
+    k, a = kans.get(naam), aandeel.get(naam)
+    if (k is None or k <= 0.2) and (a is None or a <= 0.02):
+        return 'ZELDZAAM'
+    if (k is None or k < 1.5) and (a is None or a < 0.2):
+        return 'SCHAARS'
+    return None
+
+
+def main():
+    vandaag = datetime.date.today()
+    van = vandaag - datetime.timedelta(days=DAGEN)
+    kans = lees(DATA / 'kans-landelijk.json', {}).get('kans', {})
+    aandeel = lees(DATA / 'landelijk.json', {}).get('aandeel', {})
+    gevoelig = set(lees(DATA / 'gevoelig.json', {}).get('soorten', []))
+    namen = lees(NAMEN_BESTAND, {})
+    filters = dict(datasetKey=OBS_ORG, taxonKey=VOGELS, country='NL', eventDate=f'{van},{vandaag}', occurrenceStatus='PRESENT')
+    facet = haal('occurrence/search', limit=0, facet='speciesKey', facetLimit=2000, **filters)
+    tellingen = {f['name']: f['count'] for fc in facet.get('facets', []) for f in fc['counts']}
+    kandidaten = []
+    for key, n in tellingen.items():
+        naam = nederlandse_naam(key, namen)
+        if not naam or naam in EXOOT or naam in gevoelig or ' x ' in naam:
+            continue
+        label = soort_van(kans, aandeel, naam)
+        if label:
+            kandidaten.append((key, naam, label, n))
+    uit = []
+    for key, naam, label, n in kandidaten:
+        plekken = defaultdict(lambda: {'n': 0, 'mensen': set(), 'laatst': '', 'plek': '', 'prov': ''})
+        mensen, laatst, wet = set(), '', None
+        for i, r in enumerate(alle_records(speciesKey=key, **filters)):
+            if i >= 900:
+                break
+            datum = (r.get('eventDate') or '')[:10]
+            wet = wet or r.get('species')
+            wie = r.get('recordedBy') or f"{datum}|{r.get('locality')}"
+            plaats = (r.get('locality') or '').split(' - ')[0].strip() or 'onbekend'
+            p = plekken[plaats]
+            p['n'] += 1; p['mensen'].add(wie); p['plek'] = plaats; p['prov'] = r.get('stateProvince') or p['prov']
+            p['laatst'] = max(p['laatst'], datum)
+            mensen.add(wie); laatst = max(laatst, datum)
+        if not plekken:
+            continue
+        beste = max(plekken.values(), key=lambda p: (len(p['mensen']), p['n'], p['laatst']))
+        if label == 'SCHAARS':
+            vers = beste['laatst'] and (vandaag - datetime.date.fromisoformat(beste['laatst'])).days <= 3
+            if not (beste['n'] >= 3 and len(beste['mensen']) >= 2 and vers):
+                continue
+        uit.append({'wet': wet, 'naam': naam, 'label': label, 'n': n, 'mensen': len(mensen), 'laatst': laatst,
+                    'plek': beste['plek'] + (f" ({beste['prov']})" if beste['prov'] else ''), 'plekken': len(plekken)})
+    uit.sort(key=lambda s: (s['label'] != 'ZELDZAAM', -s['mensen'], -s['n']))
+    vast = lees(DATA / 'soortenlijst.json', {}).get('soorten', {})
+    for x in uit[:MAX]:
+        if not (vast.get(x['naam']) or {}).get('foto') and x['wet']:
+            x.update(foto_van(x['naam'], x['wet']) or {})
+    schrijf(NAMEN_BESTAND, namen)
+    schrijf(DATA / 'nu-bijzonder.json', {'bijgewerkt': vandaag.isoformat(), 'van': van.isoformat(),
+                                        'bron': 'Observation.org via GBIF, CC BY-NC 4.0', 'regel': __doc__.split('\n\n')[1],
+                                        'soorten': uit[:MAX]})
+    print(f"nu bijzonder: {len(uit)} soorten, getoond {min(len(uit), MAX)}: " + ', '.join(s['naam'] for s in uit[:MAX]))
+
+
+if __name__ == '__main__':
+    main()
