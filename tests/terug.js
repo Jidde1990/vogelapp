@@ -18,7 +18,7 @@ const { chromium } = require('playwright-core');
     await p.evaluate(() => document.getElementById('blad').scrollTo(0, 99999)); await p.waitForTimeout(400);
     if (!await zicht('#terug')) f.push(id + ': terugknop weg na scrollen');
   }
-  await p.screenshot({ path: 't1.png' });
+  await p.screenshot({ path: require('path').resolve(__dirname, '../controle/nu/terug.png') });
   await p.click('[data-naar="kaart"]').catch(() => {}); await p.waitForTimeout(800);
   await p.click('#kaartterug'); await p.waitForTimeout(700);
   if (!await p.evaluate(() => document.getElementById('pag').classList.contains('open'))) f.push('kaart vanaf gebied: terug brengt je niet naar het gebied');

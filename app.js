@@ -30,7 +30,7 @@ async function laad() {
   D.gebieden = await fetch('data/gebieden.json').then(r => r.json());
   const gid = D.gebieden.gebieden[localStorage.getItem('vogelapp.gebied')] ? localStorage.getItem('vogelapp.gebied') : D.gebieden.standaard;
   GEBIED = D.gebieden.gebieden[gid].naam;
-  const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', landelijk: 'landelijk', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
+  const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', landelijk: 'landelijk', kansNL: 'kans-landelijk', soortenlijst: 'soortenlijst', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
   bouwSoorten();
@@ -261,6 +261,8 @@ function schermSoort(slug) {
   if (!p) return schermVandaag();
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
+  // Kans om hem te zien: % van alle volledige eBird-lijsten in Nederland in december (2016-2025).
+  const knl = (D.kansNL && D.kansNL.kans || {})[p.naam] ?? null;
   const n = aantal(p.naam);
   const k = p.kenmerken;
   return `
@@ -275,7 +277,7 @@ function schermSoort(slug) {
     <div class="soort-body">
       <div class="duo trio">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
-        <div class="tegel groen"><div class="tegel-kop">KANS HIER NU</div><div class="tegel-getal">${kans != null ? kans + '%' : '–'}</div><div class="tegel-klein">${kans != null ? woord(kans) : 'nog geen lijsten hier'}</div></div>
+        <div class="tegel groen"><div class="tegel-kop">KANS OM HEM TE ZIEN</div><div class="tegel-getal">${knl == null ? '–' : knl < 1 ? '&lt;1%' : Math.round(knl) + '%'}</div><div class="tegel-klein">${knl == null ? `nu niet in Nederland` : `${woord(knl)}, in heel Nederland`}</div></div>
         ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div>` : ''}</div>
       </div>
       ${(p.feitjes || []).length ? `<div>
@@ -342,10 +344,13 @@ function schermDaglijst() {
   const totaal = gezien.reduce((t, n) => t + dag[n].tikken.length, 0);
   // Verwacht hier: kansen van het app-gebied; sta je in een ander vogelgebied, dan de soorten die daar het vaakst gezien worden.
   const pg = gebiedBijPlek(huidigePlek());
-  const eigenData = !pg || ['n88', 'x2'].includes(pg.id);
-  const verwacht = eigenData
+  // Heeft het gebied eigen kansen (eBird-lijsten, per gebied), dan grootste kans eerst.
+  const gk = pg && pg.kans && Object.keys(pg.kans).length ? pg.kans : null;
+  const eigenData = !pg || (!gk && ['n88', 'x2'].includes(pg.id)) || !!gk;
+  const verwacht = !pg || (!gk && ['n88', 'x2'].includes(pg.id))
     ? Object.values(D.alle).filter(s => !dag[s.naam] && (s.kans ?? 0) >= 5).sort((a, b) => (b.kans ?? 0) - (a.kans ?? 0))
-    : pg.soorten.filter(n => !dag[n]).map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
+    : (gk ? Object.keys(gk).filter(n => gk[n] >= 1).sort((a, b) => gk[b] - gk[a]) : pg.soorten).filter(n => !dag[n])
+      .map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: gk ? gk[n] : null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
   let blokken;
   if (q) {
     const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
