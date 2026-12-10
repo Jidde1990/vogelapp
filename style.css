@@ -260,3 +260,10 @@ body.op-soort .scherm{padding-bottom:110px}
 .meer-knop{display:block;width:100%;min-height:44px;margin-top:6px;border-radius:22px;border:1px solid #D5D8E6;background:#fff;color:var(--inkt);font-weight:700;font-size:13px}
 .plek-ic{width:16px;height:16px;flex:none;margin-top:1px;fill:none;stroke:var(--blauw);stroke-width:2.4}
 .tegel-klein .nieuw-stip{display:inline-block;vertical-align:1px}
+/* Daglijst gebruikt de gedeelde soortregel (lib/soortregel.css); alleen de telknoppen zijn eigen. */
+.telrij.krij{min-height:0;border-radius:18px;cursor:default;gap:8px}
+.telrij.krij .tel-hoofd{gap:12px}
+.tel-knoppen{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:40px}
+.tel-knoppen .tel-n{min-width:0;font-size:16px;line-height:18px}
+.tel-knoppen .tel-plus,.tel-knoppen .tel-min{width:32px;height:32px;border-radius:16px;font-size:17px}
+.tellijst .telrij.krij{margin-top:0}

@@ -381,16 +381,19 @@ function schermDaglijst() {
 }
 
 function rijTel(s, dag) {
+  // Zelfde soortregel als de vogellijst op de gebiedspagina (lib/soortregel.js), met telknoppen ernaast.
   const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
-  const sub = rij ? `laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : `${esc(s.status || '')}${s.kans != null ? ' · ' + s.kans + '%' : ''}`;
-  return `<div class="telrij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
-    <${s.pagina ? `a href="#/soort/${s.pagina}"` : 'div'} class="tel-hoofd">
-      ${duim(s, 'klein')}
-      <span class="tel-tekst"><span class="tel-naam">${esc(s.naam)}</span><span class="tel-sub">${sub}</span></span>
-    </${s.pagina ? 'a' : 'div'}>
-    <button class="tel-min" data-min="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} minder">−</button>
-    <span class="tel-n">${n}</span>
-    <button class="tel-plus" data-tik="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} erbij">+</button>
+  const slug = s.pagina || slugVan(s.naam);
+  const sub = rij ? `${n}× geteld · laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}`
+    : [s.status, s.gezien ? s.gezien + '× gezien' : ''].filter(Boolean).join(' · ');
+  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, feit: feitjeVanDeDag(s) });
+  return `<div class="telrij krij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
+    ${slug ? `<a class="krij-link tel-hoofd" href="#/soort/${slug}">${regel}</a>` : `<span class="krij-link tel-hoofd">${regel}</span>`}
+    <span class="tel-knoppen">
+      <button class="tel-plus" data-tik="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} erbij">+</button>
+      <span class="tel-n">${n}</span>
+      <button class="tel-min" data-min="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} minder">−</button>
+    </span>
   </div>`;
 }
 

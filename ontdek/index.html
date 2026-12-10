@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link href="../lib/maplibre/maplibre-gl.css" rel="stylesheet">
+<link href="../lib/soortregel.css" rel="stylesheet">
+<script src="../lib/soortregel.js"></script>
 <style>
 /* VOICE: rustig, vriendelijk, zoals de rest van de Vogelapp-schets
    IDEA: een veldkaart waar je met twee vingers in duikt
@@ -156,6 +158,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .vogel .nm .nw{margin-top:6px}
 .nw{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:6px;flex:none}
 .bijzkaart{display:flex;gap:14px;align-items:center}
+.vogel.bijz .ft{position:relative}
+.bijzregel{font-size:12px;line-height:1.3;color:#3445C4;font-weight:600;margin-top:2px}
 .bijzkaart .ft{flex:0 0 92px;height:92px;border-radius:18px;background:#FDE6D5 center/cover no-repeat}
 .bijzkaart b{display:block;font-size:18px;margin:4px 0 2px}
 .bijzkaart p{margin:0;font-size:14px;line-height:1.45}
@@ -183,17 +187,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .klabel{margin:10px 0 0;font-size:13px;font-weight:700;color:#3445C4}
 .kuitleg{margin:6px 0 0;font-size:13px;line-height:1.4;color:#565B7A}
 .kgroep{margin:18px 0 8px;font-size:17px;font-weight:800}
-.krij{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:8px 10px 8px 8px;margin-top:8px;cursor:pointer;color:#565B7A}
-.krij>svg{flex:none;color:#9AA0BC}
-.kft{position:relative;flex:none;width:72px;height:72px;border-radius:14px;background:#DDE3CF center/cover no-repeat}
-.knw{position:absolute;left:4px;bottom:4px;display:flex;align-items:center;gap:3px;background:#fff;color:#3445C4;font-size:10px;font-weight:800;padding:2px 6px;border-radius:8px}
-.knw i{width:5px;height:5px;border-radius:3px;background:#F28C47}
-.ktx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.kr1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.kr1 b{font-size:16px;color:#161A3A}
-.kkans{font-size:11px;font-weight:700;color:#3445C4;background:#E9ECFD;border-radius:9px;padding:2px 8px}
-.ksub{font-size:12px;color:#5466E8}
-.kfeit{font-size:13px;line-height:1.35;color:#2E3252;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kleeg{font-size:14px;color:#565B7A}
 .lijst{background:#fff;border-radius:22px;padding:4px 16px}
 .rij{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;border-bottom:1px solid #ECEEF5;font-size:16px;font-weight:600}
@@ -835,7 +828,7 @@ function soortVel(naam, isNieuw) {
 // ---------- kanslijst op de gebiedspagina (was 'Vandaag te zien') ----------
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
-['soortenlijst', 'namen', 'kennemerduinen/kansen', 'kennemerduinen/meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
+['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
 const KL = { q: '', sort: 'groep', max: 15 };
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
 function kansWoord(k) { return k >= 50 ? 'grote kans' : k >= 20 ? 'goede kans' : k >= 5 ? 'met wat geluk' : 'bijzonder'; }
@@ -866,10 +859,7 @@ function kanslijst(g, gezien) {
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
     const sub = x => [x.status, x.gezien ? x.gezien + '× gezien' : ''].filter(Boolean).join(' · ');
-    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">
-      <span class="kft" style="${x.foto ? `background-image:url('${esc(x.foto)}');background-position:${esc(x.pos)}` : ''}">${x.nieuw ? '<span class="knw"><i></i>Nieuw</span>' : ''}</span>
-      <span class="ktx"><span class="kr1"><b>${esc(x.naam)}</b>${x.kans != null ? `<span class="kkans">${x.kans}% · ${kansWoord(x.kans)}</span>` : ''}</span>
-        <span class="ksub">${esc(sub(x))}</span>${x.feit ? `<span class="kfeit">${esc(x.feit)}</span>` : ''}</span>${PIJL}</div>`;
+    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, sub: sub(x) })}${PIJL}</div>`;
     const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Nieuw voor jou eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
@@ -887,6 +877,33 @@ function kanslijst(g, gezien) {
   doos.querySelector('#kq').oninput = e => { KL.q = e.target.value; KL.max = 15; teken(); };
   doos.querySelectorAll('[data-ksort]').forEach(b => b.onclick = () => { KL.sort = b.dataset.ksort; KL.max = 15; teken(); });
   teken();
+}
+// ---------- Bijzondere vogels hier (Jidde 10 dec, i.p.v. 'Typisch voor hier') ----------
+// 1) recent gemeld én hier zelden op lijsten (alleen waar we meldingen hebben), 2) aangevuld met soorten die hier
+// in december gemeld worden maar in weinig andere gebieden: landelijk schaars. Nooit gevoelige soorten.
+function bijzondereHier(g, gezien) {
+  const doos = document.getElementById('bijzhier'); if (!doos) return;
+  const A = (APPDATA.landelijk || {}).aandeel || {}, gev = new Set((APPDATA.gevoelig || {}).soorten || []);
+  const vast = (APPDATA.soortenlijst || {}).soorten || {};
+  const kies = [];
+  const EXOOT = new Set(['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Rotgans x', 'Muskuseend', 'Soepgans', 'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant']);
+  const ALIAS = { Bergvink: 'Keep' };
+  const status = n => (vast[n] || {}).status || '';
+  // geen gewone jaarvogels: een jaarvogel is alleen bijzonder als hij in heel weinig gebieden zit
+  const echtSchaars = n => !EXOOT.has(n) && !gev.has(n) && A[n] != null && (status(n) !== 'Jaarvogel' ? A[n] < 0.35 : A[n] < 0.08);
+  if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen'] && APPDATA['kennemerduinen/kansen']) {
+    const namen = APPDATA.namen || {}, M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(new Date().getMonth() + 1)] || M['12'], kans = {};
+    Object.entries(m.kans).forEach(([k, p]) => { if (namen[k]) kans[namen[k]] = p; });
+    Object.values(APPDATA['kennemerduinen/meldingen'].soorten || {}).filter(x => x.naam && x.gezien >= 2 && (kans[x.naam] ?? 0) < 5 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (A[ALIAS[x.naam] || x.naam] ?? 1) < 0.5)
+      .sort((a, b) => (A[ALIAS[a.naam] || a.naam] ?? 0) - (A[ALIAS[b.naam] || b.naam] ?? 0)).slice(0, 3)
+      .forEach(x => kies.push({ naam: ALIAS[x.naam] || x.naam, regel: `${x.gezien}× gezien in 30 dagen` }));
+  }
+  (g.soorten || []).filter(n => echtSchaars(n) && !kies.some(k => k.naam === n))
+    .sort((a, b) => A[a] - A[b]).slice(0, 6 - kies.length)
+    .forEach(n => kies.push({ naam: n, regel: `In ${Math.max(1, Math.round(A[n] * 102))} van de 102 gebieden` }));
+  if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
+  doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('../${esc(v.foto)}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
+    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------
 function toonHome() {
@@ -963,7 +980,7 @@ function pagina(id) {
       ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
       ${weinig ? '' : `<button class="blok ${bijz ? 'w' : 'o'}" data-naar="s-lijst" data-ksortnaar="nieuw"><b>${nieuw.length}</b><span><span class="stip"></span>nieuw voor jou</span></button>`}
       ${bijz || (weinig && !(nHut + nToren)) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nToren ? (nHut + nToren === 1 ? 'uitkijktoren' : 'kijkhutten en torens') : (nHut === 1 ? 'kijkhut' : 'kijkhutten')}</span></button>`}</div>
-    <div class="kaartje waarom"><h3>Typisch voor hier</h3><p>${metLinks(g.waarom)}</p></div>
+    <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><div id="bijzhier"></div></div>
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit">${b.deze_week}× gezien deze week</span></div>`).join('')}</div>` : ''}
     <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
@@ -995,6 +1012,7 @@ function pagina(id) {
   };
   blad.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.soort) { e.preventDefault(); e.target.click(); } };
   kanslijst(g, gezien);
+  bijzondereHier(g, gezien);
   document.getElementById('startdag').textContent = 'Start je daglijst hier';
   document.getElementById('startdag').onclick = () => {
     try { localStorage.setItem('vogelapp.ontdekgebied', JSON.stringify({ id: g.id, naam: g.naam })); } catch (e) {}

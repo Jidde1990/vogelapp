@@ -1,0 +1,35 @@
+name: Nachtcontrole (Kim)
+# Elke nacht de hele live app nalopen. Faalt nooit (geen mails); het rapport komt in controle/rapport.md.
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 05:30 Nederlandse wintertijd, na de data-updates
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nachtcontrole
+  cancel-in-progress: false
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testronde op de live app
+        continue-on-error: true
+        env:
+          BASE: https://jidde1990.github.io/vogelapp
+          NACHT: "1"
+        run: |
+          cd tests && npm install --silent && cd ..
+          node tests/alles.js || true
+      - name: Rapport bewaren
+        continue-on-error: true
+        run: |
+          git config user.name "vogelapp-controle"
+          git config user.email "actions@users.noreply.github.com"
+          git add controle/rapport.md
+          git diff --cached --quiet || (git commit -m "Nachtcontrole $(date +%F)" && git pull --rebase && git push)

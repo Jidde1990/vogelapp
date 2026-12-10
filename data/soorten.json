@@ -17767,6 +17767,10 @@
    {
     "titel": "Mannetje en vrouwtje in hetzelfde pak",
     "tekst": "Bij de huismus zie je meteen wie het mannetje is, maar bij de ringmus lijken man en vrouw precies op elkaar. Ze broeden graag met een paar stelletjes vlak bij elkaar."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 25.000 tot 38.000 paar ringmussen (2018-2020). Het aantal neemt al sinds 1990 af."
    }
   ],
   "kenmerken": {
@@ -20973,6 +20977,10 @@
    {
     "titel": "Een winterse voorraadkast",
     "tekst": "De klapekster spietst muizen, kevers en soms een klein vogeltje op doorns, en legt zo een voorraadje aan. Hij is bij ons een wintergast die vanaf een hoge uitkijkpost op jacht gaat."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Als broedvogel is de klapekster verdwenen: in 1999 broedde hij voor het laatst zeker in Nederland. In de winter verblijven er 300 tot 400 (2012/13-2014/15)."
    }
   ],
   "kenmerken": {
@@ -21811,6 +21819,10 @@
    {
     "titel": "Een mees van het dennenbos",
     "tekst": "De zwarte mees voelt zich het best thuis in bossen met naaldbomen. Toen in Nederland op grote schaal dennen en sparren werden geplant, nam hij lange tijd flink in aantal toe."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In Nederland broeden 14.000 tot 18.000 paar zwarte mezen (2018-2020), vooral in naaldbossen. Het aantal loopt sinds 1990 langzaam terug."
    }
   ],
   "kenmerken": {
@@ -22564,7 +22576,16 @@
   "status": "Trekvogel",
   "status_extra": "vooral eind april; in de winter op zee",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Een meeuw die vist als een stern",
+    "tekst": "De dwergmeeuw plukt al vliegend insecten en andere kleine prooitjes van het wateroppervlak, net zoals een moerasstern dat doet."
+   },
+   {
+    "titel": "Donker van onderen",
+    "tekst": "Een volwassen dwergmeeuw heeft opvallend donkere ondervleugels. In de zomer draagt hij er een helemaal zwarte kop bij."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/77bb0b8245ed5d2594c1eccd8ea008a3.jpg",
@@ -22636,7 +22657,18 @@
   "zo_vind_je": "Eind april langs de Noordzeekust en boven grote meren, vooral bij regenachtig weer. In de winter vooral op zee.",
   "_groep": "Meeuwen",
   "lijkt_op_credits": "Kokmeeuw: Helen Bovill (CC BY); Drieteenmeeuw: Christoph Moning (CC BY)",
-  "feitjes_pool": [],
+  "feitjes_pool": [
+   {
+    "titel": "Een meeuw die vist als een stern",
+    "tekst": "De dwergmeeuw plukt al vliegend insecten en andere kleine prooitjes van het wateroppervlak, net zoals een moerasstern dat doet.",
+    "lijst": "Plukt al vliegend prooitjes van het water, als een stern."
+   },
+   {
+    "titel": "Donker van onderen",
+    "tekst": "Een volwassen dwergmeeuw heeft opvallend donkere ondervleugels. In de zomer draagt hij er een helemaal zwarte kop bij.",
+    "lijst": "Volwassen vogels hebben donkere ondervleugels."
+   }
+  ],
   "zo_reist": {
    "foto": "fotos/f1fdd244fe77c67bb676be7ccc0d7f37.png",
    "alt": "Kaart: broedt in Finland, de Baltische staten en Rusland, overwintert op zee voor de West-Europese kust",
