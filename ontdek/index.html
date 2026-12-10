@@ -288,14 +288,14 @@ body.rond #toast{bottom:170px}
 /* v5: kleur = nieuw voor jou, grootte = soorten */
 .leg{display:flex;align-items:center;gap:8px;line-height:1.5}
 .leg .maat{display:inline-flex;align-items:center;gap:3px;width:46px}
-.leg .maat b{display:inline-block;border-radius:50%;background:#F39A5C;box-shadow:0 0 0 1.3px #5466E8}
+.leg .maat b{display:inline-block;border-radius:50%;background:var(--nwmid,#F39A5C);box-shadow:0 0 0 1.3px var(--nwstip,#5466E8)}
 .nwleg{display:inline-flex;gap:2px;margin:0 3px}.nwleg i{width:10px;height:10px;border-radius:3px;box-shadow:0 0 0 1px rgba(84,102,232,.35)}.nwgetal{font-size:10px;color:#565B7A;margin-right:6px}
 .leg .schaal{display:inline-block;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#DCDFF7,#F9CBA6 25%,#F39A5C 55%,#D9561A);box-shadow:0 0 0 1px rgba(84,102,232,.5)}
 .pil small .nwp{color:#C2501A;font-weight:700}
 .pil .pnaam{display:flex;align-items:center;gap:6px}
-.nwb{font-size:11px;font-weight:800;line-height:16px;padding:0 6px;border-radius:8px;color:#7A3410}
+.nwb{font-size:11px;font-weight:800;line-height:16px;padding:0 6px;border-radius:8px;color:var(--nwtekst,#7A3410)}
 .nwb.s3,.nwb.s4{color:#fff}
-.pil.veelnieuw{box-shadow:0 0 0 2px #E2702C,0 2px 8px rgba(22,26,58,.18)}
+.pil.veelnieuw{box-shadow:0 0 0 2px var(--nwrand,#E2702C),0 2px 8px rgba(22,26,58,.18)}
 .pil small .nwp i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#F28C47;margin:0 3px 1px 0;vertical-align:middle}
 .rk .nwp{color:#C2501A;font-weight:700}
 
@@ -437,7 +437,14 @@ function rond(ring, keer) {
 const glad = (ring, tol) => { const v = vereenvoudig(ring, tol); return v.length < 4 ? ring : rond(v, 1); };
 // Kleur = aantal soorten dat nieuw is voor jou. Vijf duidelijke stappen, verdeeld over jouw eigen spreiding
 // (kwantielen over alle gebieden), zodat er ook met een ingeladen export goed verschil te zien is (Jidde 10 dec).
-const NW_KLEUREN = ['#E4E7FA', '#FBD3B2', '#F5A468', '#E2702C', '#B23D0A'];
+// Kleurschaal 'nieuw voor jou' op de kaart. Proef 10 dec: paarsblauw (huisstijl) i.p.v. oranje; terugzetten = PALET 'oranje'.
+const PALETTEN = {
+  oranje: { stap: ['#E4E7FA', '#FBD3B2', '#F5A468', '#E2702C', '#B23D0A'], rand: '#5466E8', stip: '#5466E8', tekst: '#7A3410', gekozen: '#F28C47' },
+  blauw: { stap: ['#F1F2FC', '#D3D7FA', '#9EA6F3', '#5466E8', '#26309A'], rand: '#3445C4', stip: '#FFFFFF', tekst: '#1E2670', gekozen: '#161A3A' }
+};
+const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'blauw'] || PALETTEN.blauw;
+const NW_KLEUREN = PALET.stap;
+document.documentElement.style.setProperty('--nwtekst', PALET.tekst); document.documentElement.style.setProperty('--nwrand', PALET.stap[3]); document.documentElement.style.setProperty('--nwmid', PALET.stap[2]); document.documentElement.style.setProperty('--nwstip', PALET.rand);
 let NW_GRENS = [5, 15, 30, 60];
 function nwGrenzen() {
   const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g.nw || 0).sort((a, b) => a - b);
@@ -552,13 +559,13 @@ function start() {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3], 'line-dasharray': [2, 1.5],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
     kaart.addLayer({ id: 'gekozen-vlak', type: 'fill', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'fill-color': '#F28C47', 'fill-opacity': 0.16 } });
-    kaart.addLayer({ id: 'gekozen-rand', type: 'line', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#F28C47', 'line-width': 3 } });
+    kaart.addLayer({ id: 'gekozen-rand', type: 'line', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': PALET.gekozen, 'line-width': 3 } });
     // stippen op heel-Nederland-niveau; plekken zonder vorm houden altijd een stip
     const uit = ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1, 1, NIV_GEBIED - 0.2, ['case', ['==', ['get', 'vorm'], 1], 0, 1]];
     kaart.addLayer({ id: 'stip', type: 'circle', source: 'punten', paint: {
       'circle-color': NW_KLEUR(),
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 3.5, 100, 6, 170, 9], 9, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 5, 100, 8, 170, 12]],
-      'circle-stroke-color': '#5466E8', 'circle-stroke-width': 1.6,
+      'circle-stroke-color': PALET.stip === '#FFFFFF' ? PALET.rand : PALET.stip, 'circle-stroke-width': 1.6,
       'circle-opacity': uit, 'circle-stroke-opacity': uit } });
     // kijkhutten en uitkijktorens
     kaart.addLayer({ id: 'hut', type: 'symbol', source: 'hutten', minzoom: NIV_HUT, layout: {
@@ -959,7 +966,7 @@ function hStippen() {
   const kleur = n => NW_KLEUREN[NW_GRENS.filter(g => n >= g).length];
   const gb = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length && g.punt).sort((a, b) => (a.nw || 0) - (b.nw || 0));
   return `<svg class="hdots" viewBox="0 0 714 809" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gb.map(g => { const r = g.soorten.length >= 100 ? 15 : g.soorten.length >= 60 ? 11.5 : 8;
-    return `<circle cx="${X(g.punt[0]).toFixed(1)}" cy="${Y(g.punt[1]).toFixed(1)}" r="${r}" fill="${kleur(g.nw || 0)}" stroke="#5466E8" stroke-width="2.5"/>`; }).join('')}</svg>`;
+    return `<circle cx="${X(g.punt[0]).toFixed(1)}" cy="${Y(g.punt[1]).toFixed(1)}" r="${r}" fill="${kleur(g.nw || 0)}" stroke="${PALET.rand}" stroke-width="2.5"/>`; }).join('')}</svg>`;
 }
 function toonHome() {
   const S = D.start; if (!S) return;
@@ -986,7 +993,7 @@ function toonHome() {
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden in Nederland</h2>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
-        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:9px;height:9px;border-radius:5px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:12px;height:12px;border-radius:6px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
+        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:9px;height:9px;border-radius:5px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:12px;height:12px;border-radius:6px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
     <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf">${b.n}× gezien · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
