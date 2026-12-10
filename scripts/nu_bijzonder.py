@@ -21,7 +21,7 @@ MAX = 8
 EXOOT = {'Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Muskuseend', 'Soepgans',
          'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant', 'Grasparkiet', 'Roze pelikaan', 'Kaapse casarca',
          'Chileense flamingo', 'Witwangeend', 'Bahamapijlstaart', 'Carolinaeend', 'Brilcasarca', 'Valkparkiet', 'Rosé flamingo',
-         'Nandoe', 'Heilige ibis', 'Zwartkopibis', 'Monniksparkiet', 'Alexanderparkiet', 'Kaneelcasarca', 'Manengans'}
+         'Nandoe', 'Rotsduif', 'Heilige ibis', 'Zwartkopibis', 'Monniksparkiet', 'Alexanderparkiet', 'Kaneelcasarca', 'Manengans'}
 
 
 def foto_van(naam, wet):
@@ -37,8 +37,17 @@ def foto_van(naam, wet):
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'vogelapp-data/1.0'}), timeout=30) as r:
             t = json.load(r)['results'][0]
         f = t.get('default_photo') or {}
-        if t.get('name') != wet or f.get('license_code') not in ('cc-by', 'cc0'):
+        if t.get('name') != wet:
             return None
+        if f.get('license_code') not in ('cc-by', 'cc0'):
+            # anders: de foto met de meeste stemmen van een goedgekeurde (research grade) waarneming, CC BY
+            url = 'https://api.inaturalist.org/v1/observations?' + urllib.parse.urlencode({'taxon_id': t['id'], 'photo_license': 'cc-by', 'quality_grade': 'research', 'order_by': 'votes', 'per_page': 1})
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'vogelapp-data/1.0'}), timeout=30) as r:
+                obs = json.load(r)['results']
+            fotos = [x for x in (obs[0]['photos'] if obs else []) if x.get('license_code') == 'cc-by']
+            if not fotos:
+                return None
+            f = {'medium_url': fotos[0]['url'].replace('square', 'medium'), 'license_code': 'cc-by', 'attribution': fotos[0].get('attribution', '')}
         with urllib.request.urlopen(f['medium_url'].replace('medium', 'large'), timeout=60) as r:
             pad.write_bytes(r.read())
         meta = {'foto': f'fotos/nb-{slug}.jpg', 'door': re.sub(r'^\(c\)\s*', '', f.get('attribution', '')).split(',')[0] + (' (CC BY)' if f['license_code'] == 'cc-by' else ' (CC0)')}
@@ -64,14 +73,15 @@ def main():
     kans = lees(DATA / 'kans-landelijk.json', {}).get('kans', {})
     aandeel = lees(DATA / 'landelijk.json', {}).get('aandeel', {})
     gevoelig = set(lees(DATA / 'gevoelig.json', {}).get('soorten', []))
-    namen = lees(NAMEN_BESTAND, {})
     filters = dict(datasetKey=OBS_ORG, taxonKey=VOGELS, country='NL', eventDate=f'{van},{vandaag}', occurrenceStatus='PRESENT')
     facet = haal('occurrence/search', limit=0, facet='speciesKey', facetLimit=2000, **filters)
     tellingen = {f['name']: f['count'] for fc in facet.get('facets', []) for f in fc['counts']}
     kandidaten = []
+    # GBIF-sleutel naar onze vaste Nederlandse naam (GBIF zegt bijv. 'Holeduif' of 'Bergvink'); exoten staan er niet in.
+    soortnamen = lees(DATA / 'soortnamen.json', {}).get('namen', {})
     for key, n in tellingen.items():
-        naam = nederlandse_naam(key, namen)
-        if not naam or naam in EXOOT or naam in gevoelig or ' x ' in naam:
+        naam = soortnamen.get(str(key))
+        if not naam or naam in EXOOT or naam in gevoelig:
             continue
         label = soort_van(kans, aandeel, naam)
         if label:
@@ -105,7 +115,6 @@ def main():
     for x in uit[:MAX]:
         if not (vast.get(x['naam']) or {}).get('foto') and x['wet']:
             x.update(foto_van(x['naam'], x['wet']) or {})
-    schrijf(NAMEN_BESTAND, namen)
     schrijf(DATA / 'nu-bijzonder.json', {'bijgewerkt': vandaag.isoformat(), 'van': van.isoformat(),
                                         'bron': 'Observation.org via GBIF, CC BY-NC 4.0', 'regel': __doc__.split('\n\n')[1],
                                         'soorten': uit[:MAX]})
