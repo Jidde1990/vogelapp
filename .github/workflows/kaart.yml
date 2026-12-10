@@ -1,7 +1,6 @@
 name: Kaartdata verversen
+# Staat uit: de app gebruikt nu ontdek/data.json. Alleen met de hand te starten.
 on:
-  schedule:
-    - cron: "45 2 * * *"   # elke nacht (03:45 Nederlandse wintertijd), na de meldingen
   workflow_dispatch:
 permissions:
   contents: write

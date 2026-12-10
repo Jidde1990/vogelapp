@@ -11,15 +11,13 @@ permissions:
   actions: read
   pages: write
   id-token: write
+# Eén deploy tegelijk; een nieuwe wacht netjes in plaats van de lopende af te breken.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,5 +26,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.opnieuw.outputs.page_url }}
+    steps:
+      # Het ophalen van het pakket faalt soms kort na het uploaden; dan na een halve minuut nog eens.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: opnieuw
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

@@ -268,7 +268,7 @@ function schermSoort(slug) {
     <div class="soort-held">
       <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
       <div class="held-verloop hoog"></div>
-      <a href="#/vandaag" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
+      <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
       <div class="soort-naam"><h1>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
     </div>
@@ -480,15 +480,18 @@ function eersteMelder(naam) {
 }
 
 // ---------- tekenen en schakelen ----------
+const ONTDEKID = { kennemerduinen: 'n88' };
 function teken(animatie = true) {
   if (!location.hash || location.hash === '#' || location.hash === '#/') { location.replace('ontdek/'); return; }
+  // 'Vandaag te zien' zit nu op de gebiedspagina (besluit Jidde 10 dec)
+  if (location.hash.startsWith('#/vandaag')) { location.replace('ontdek/#g=' + (ONTDEKID[localStorage.getItem('vogelapp.gebied')] || 'n88')); return; }
   const [, naam = 'vandaag', arg] = location.hash.split('/');
   $('#gebied-pill').textContent = GEBIED;
   const main = $('#scherm');
   main.innerHTML = naam === 'soort' ? schermSoort(arg) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
-  const tab = naam === 'soort' ? 'vandaag' : naam === 'doorsturen' ? 'daglijst' : naam;
+  const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));
 }
 
