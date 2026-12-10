@@ -60,7 +60,8 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .hsec h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .hsec .hsub{margin:0 0 12px;font-size:14px;line-height:1.4;color:#2E3252}
 .hzoek{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;background:#fff;border-radius:23px;box-shadow:0 0 0 1px #D5D8E6;border:none;width:100%;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#565B7A;cursor:pointer;text-align:left}
-.hkaart{position:relative;display:block;width:100%;aspect-ratio:714/700;border-radius:26px;overflow:hidden;background:#B4CFF5 url('kaart/start.png') center/cover;border:none;padding:0;cursor:pointer}
+.hkaart{position:relative;display:block;width:100%;aspect-ratio:714/700;border-radius:26px;overflow:hidden;background:#B4CFF5 url('kaart/start-basis.png') center/cover;border:none;padding:0;cursor:pointer}
+.hdots{position:absolute;inset:0;width:100%;height:100%}
 .hkaart .open{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;background:#161A3A;color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:20px;box-shadow:0 4px 14px rgba(22,26,58,.25)}
 .hkaart .leg{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:600;color:#2E3252;text-align:left}
 .hkaart .leg span{display:flex;align-items:center;gap:6px}
@@ -288,6 +289,7 @@ body.rond #toast{bottom:170px}
 .leg{display:flex;align-items:center;gap:8px;line-height:1.5}
 .leg .maat{display:inline-flex;align-items:center;gap:3px;width:46px}
 .leg .maat b{display:inline-block;border-radius:50%;background:#F39A5C;box-shadow:0 0 0 1.3px #5466E8}
+.nwleg{display:inline-flex;gap:2px;margin:0 3px}.nwleg i{width:10px;height:10px;border-radius:3px;box-shadow:0 0 0 1px rgba(84,102,232,.35)}.nwgetal{font-size:10px;color:#565B7A;margin-right:6px}
 .leg .schaal{display:inline-block;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#DCDFF7,#F9CBA6 25%,#F39A5C 55%,#D9561A);box-shadow:0 0 0 1px rgba(84,102,232,.5)}
 .pil small .nwp{color:#C2501A;font-weight:700}
 .pil small .nwp i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#F28C47;margin:0 3px 1px 0;vertical-align:middle}
@@ -326,8 +328,8 @@ window.__vanaf = v => { VANAF = v; };
 const APPGEBIED = { n88: 'kennemerduinen' };
 const SW = (k, t) => `<span><b class="sw" style="background:${k}"></b>${t}</span>`;
 const UITLEG = [
-  '<div class="leg"><span class="maat"><b style="width:7px;height:7px"></b><b style="width:12px;height:12px"></b><b style="width:17px;height:17px"></b></span>Meer soorten</div><div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div>',
-  '<div class="leg"><span class="schaal"></span>Meer nieuw voor jou</div><div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
+  '<div class="leg"><span class="maat"><b style="width:7px;height:7px"></b><b style="width:12px;height:12px"></b><b style="width:17px;height:17px"></b></span>Meer soorten</div><div class="leg">%NWLEG%Meer nieuw voor jou</div>',
+  '<div class="leg">%NWLEG%Meer nieuw voor jou</div><div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
   '<div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div><div class="rij2">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div>'];
 // 'Nu bijzonder in Nederland' komt elke nacht vers uit data/nu-bijzonder.json (regel Jidde 10 dec); de vaste lijst is alleen terugval.
 const MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
@@ -429,7 +431,20 @@ function rond(ring, keer) {
   return [...r, r[0]];
 }
 const glad = (ring, tol) => { const v = vereenvoudig(ring, tol); return v.length < 4 ? ring : rond(v, 1); };
-const NW_KLEUR = ['interpolate', ['linear'], ['coalesce', ['get', 'nw'], 0], 0, '#DCDFF7', 20, '#F9CBA6', 50, '#F39A5C', 90, '#D9561A'];
+// Kleur = aantal soorten dat nieuw is voor jou. Vijf duidelijke stappen, verdeeld over jouw eigen spreiding
+// (kwantielen over alle gebieden), zodat er ook met een ingeladen export goed verschil te zien is (Jidde 10 dec).
+const NW_KLEUREN = ['#E4E7FA', '#FBD3B2', '#F5A468', '#E2702C', '#B23D0A'];
+let NW_GRENS = [5, 15, 30, 60];
+function nwGrenzen() {
+  const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g.nw || 0).sort((a, b) => a - b);
+  if (w.length < 5) return NW_GRENS;
+  const q = f => w[Math.min(w.length - 1, Math.floor(f * w.length))];
+  const gr = [q(0.2), q(0.4), q(0.6), q(0.8)];
+  for (let i = 1; i < gr.length; i++) if (gr[i] <= gr[i - 1]) gr[i] = gr[i - 1] + 1; // stappen moeten oplopen
+  return (NW_GRENS = gr);
+}
+const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['get', 'nw'], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; };
+const nwLegenda = () => `<small class="nwgetal">0</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const kortNaam = n => n.replace(/ & .*$/, '').replace(/, .*$/, '');
 function start() {
   document.getElementById('laden').remove();
@@ -524,7 +539,7 @@ function start() {
     kaart.addLayer({ id: 'provgrens', type: 'line', source: 'prov', maxzoom: NIV_GEBIED, paint: { 'line-color': '#C9CEE0', 'line-width': 0.8, 'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 1, NIV_GEBIED - 0.4, 0] } });
     // gebieden: vlak + rand. Ingezoomd wordt het vlak lichter zodat het landschap zichtbaar is
     kaart.addLayer({ id: 'vlak', type: 'fill', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, paint: {
-      'fill-color': NW_KLEUR, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.55, L - 0.8, 0.3, L, 0] } });
+      'fill-color': NW_KLEUR(), 'fill-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.55, L - 0.8, 0.3, L, 0] } });
     kaart.addLayer({ id: 'rand', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, layout: { 'line-join': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
@@ -536,7 +551,7 @@ function start() {
     // stippen op heel-Nederland-niveau; plekken zonder vorm houden altijd een stip
     const uit = ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1, 1, NIV_GEBIED - 0.2, ['case', ['==', ['get', 'vorm'], 1], 0, 1]];
     kaart.addLayer({ id: 'stip', type: 'circle', source: 'punten', paint: {
-      'circle-color': NW_KLEUR,
+      'circle-color': NW_KLEUR(),
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 3.5, 100, 6, 170, 9], 9, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 40], 30, 5, 100, 8, 170, 12]],
       'circle-stroke-color': '#5466E8', 'circle-stroke-width': 1.6,
       'circle-opacity': uit, 'circle-stroke-opacity': uit } });
@@ -652,7 +667,7 @@ function start() {
     const ververs = () => {
       const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < L ? 1 : 2;
       document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Landschap en kijkhutten'][n];
-      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = UITLEG[n]; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
+      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = UITLEG[n].replace('%NWLEG%', nwLegenda()); const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
       if (n >= 1 && !hintGetoond) { hintGetoond = true; toast('Tik op een gebied voor alles wat je er kunt zien'); }
       laadLandschap();
     };
@@ -925,6 +940,17 @@ function bijzondereHier(g, gezien) {
     return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------
+// Startkaartje: ondergrond zonder stippen (kaart/start-basis.png, grenzen hieronder), stippen live uit je eigen lijst.
+const HB = [3.36, 50.917706, 7.2, 53.580433]; // west, zuid, oost, noord van start-basis.png (714 x 809)
+function hStippen() {
+  const my = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+  const X = lo => (lo - HB[0]) / (HB[2] - HB[0]) * 714, Y = la => (my(HB[3]) - my(la)) / (my(HB[3]) - my(HB[1])) * 809;
+  const k = NW_KLEUR(); // berekent ook de grenzen voor de legenda
+  const kleur = n => NW_KLEUREN[NW_GRENS.filter(g => n >= g).length];
+  const gb = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length && g.punt).sort((a, b) => (a.nw || 0) - (b.nw || 0));
+  return `<svg class="hdots" viewBox="0 0 714 809" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gb.map(g => { const r = g.soorten.length >= 100 ? 15 : g.soorten.length >= 60 ? 11.5 : 8;
+    return `<circle cx="${X(g.punt[0]).toFixed(1)}" cy="${Y(g.punt[1]).toFixed(1)}" r="${r}" fill="${kleur(g.nw || 0)}" stroke="#5466E8" stroke-width="2.5"/>`; }).join('')}</svg>`;
+}
 function toonHome() {
   const S = D.start; if (!S) return;
   const h = document.getElementById('home');
@@ -949,8 +975,8 @@ function toonHome() {
     <div><div class="hbalk"></div><h1 class="hh1">Waar ga je<br><span>vogelen?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden in Nederland</h2>
-      <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden"><span class="open">Open de kaart${PIJL2}</span>
-        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:9px;height:9px;border-radius:5px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:12px;height:12px;border-radius:6px;background:#F6B489;box-shadow:0 0 0 1.5px #5466E8"></i></span>Meer soorten</span><span><i style="width:34px;height:8px;border-radius:4px;background:linear-gradient(90deg,#FBE3D2,#E0622A)"></i>Meer nieuw voor jou</span></span></button></section>
+      <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
+        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:9px;height:9px;border-radius:5px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i><i style="width:12px;height:12px;border-radius:6px;background:#F5A468;box-shadow:0 0 0 1.5px #5466E8"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
     <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf">${b.n}× gezien · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
