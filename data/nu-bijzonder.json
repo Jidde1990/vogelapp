@@ -4,6 +4,8 @@
  "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
  "soorten": [
   {
+   "door": "Вячеслав Юсупов (CC BY)",
+   "foto": "fotos/nb-steppekiekendief.jpg",
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
    "mensen": 141,
@@ -14,6 +16,8 @@
    "wet": "Circus macrourus"
   },
   {
+   "door": "Piotr Lukasik (CC BY)",
+   "foto": "fotos/nb-witwangstern.jpg",
    "laatst": "2026-12-05",
    "label": "ZELDZAAM",
    "mensen": 19,
