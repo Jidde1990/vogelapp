@@ -292,6 +292,10 @@ body.rond #toast{bottom:170px}
 .nwleg{display:inline-flex;gap:2px;margin:0 3px}.nwleg i{width:10px;height:10px;border-radius:3px;box-shadow:0 0 0 1px rgba(84,102,232,.35)}.nwgetal{font-size:10px;color:#565B7A;margin-right:6px}
 .leg .schaal{display:inline-block;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#DCDFF7,#F9CBA6 25%,#F39A5C 55%,#D9561A);box-shadow:0 0 0 1px rgba(84,102,232,.5)}
 .pil small .nwp{color:#C2501A;font-weight:700}
+.pil .pnaam{display:flex;align-items:center;gap:6px}
+.nwb{font-size:11px;font-weight:800;line-height:16px;padding:0 6px;border-radius:8px;color:#7A3410}
+.nwb.s3,.nwb.s4{color:#fff}
+.pil.veelnieuw{box-shadow:0 0 0 2px #E2702C,0 2px 8px rgba(22,26,58,.18)}
 .pil small .nwp i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#F28C47;margin:0 3px 1px 0;vertical-align:middle}
 .rk .nwp{color:#C2501A;font-weight:700}
 
@@ -443,6 +447,7 @@ function nwGrenzen() {
   for (let i = 1; i < gr.length; i++) if (gr[i] <= gr[i - 1]) gr[i] = gr[i - 1] + 1; // stappen moeten oplopen
   return (NW_GRENS = gr);
 }
+const nwStap = n => NW_GRENS.filter(x => n >= x).length;
 const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['get', 'nw'], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; };
 const nwLegenda = () => `<small class="nwgetal">0</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const kortNaam = n => n.replace(/ & .*$/, '').replace(/, .*$/, '');
@@ -582,11 +587,16 @@ function start() {
     const maakKnop = g => {
       const el = document.createElement('button'); el.className = 'pil'; el.type = 'button'; const hul = document.createElement('div'); hul.className = 'pilhul'; hul.appendChild(el);
       const nh = (g.hutten || []).filter(h => h[2] !== 'b').length;
-      el.innerHTML = `<span class="pt"><span>${esc(kortNaam(g.naam))}</span>${g.ns >= 10 ? `<small>${g.ns} soorten · <span class="nwp"><i></i>${g.nw} nieuw</span></small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+      // Badge '+12' in dezelfde kleurstap als het gebied; de hoogste stap krijgt een rustig oranje randje (Jidde 10 dec).
+      const st = g.ns >= 10 ? nwStap(g.nw || 0) : -1;
+      if (st === 4) el.classList.add('veelnieuw');
+      el.innerHTML = `<span class="pt"><span class="pnaam">${esc(kortNaam(g.naam))}${st > 0 ? `<b class="nwb s${st}" style="background:${NW_KLEUREN[st]}" aria-label="${g.nw} nieuw voor jou">+${g.nw}</b>` : ''}</span>${g.ns >= 10 ? `<small>${g.ns} soorten${st <= 0 ? ` · <span class="nwp"><i></i>${g.nw} nieuw</span>` : ''}</small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
       el.addEventListener('click', e => { e.stopPropagation(); kies(g.id, true); });
       return hul;
     };
-    const namen = D.gebieden.map(g => ({ g, hul: maakKnop(g), prio: (g.status === 'bevestigd' ? 1e6 : 0) + (g.ha || 300) }));
+    nwGrenzen();
+    // Bij overlap gaan gebieden met veel nieuwe soorten voor.
+    const namen = D.gebieden.map(g => ({ g, hul: maakKnop(g), prio: (g.ns >= 10 ? nwStap(g.nw || 0) : 0) * 1e8 + (g.status === 'bevestigd' ? 1e6 : 0) + (g.ha || 300) }));
     namen.forEach(n => { n.el = n.hul.firstChild; n.m = new maplibregl.Marker({ element: n.hul, anchor: 'center' }).setLngLat(n.g.punt).addTo(kaart); });
     const hutnamen = [], plaatsnamen = [];
     const botst = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
