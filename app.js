@@ -332,8 +332,8 @@ function naamMaat(naam) {
   return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
 }
 
-// Volgorde (Jidde 11 dec, na interview Sharon): eerst herkennen, dan feitjes; eerste feitje als teaser onder de naam.
-function schermSoort(slug, vanGebied, opt = { herkenEerst: true, teaser: true }) {
+// Volgorde (Jidde 11 dec 13:13): eerst 1 feitje (rest onder 'Meer feitjes'), dan Zo herken je hem.
+function schermSoort(slug, vanGebied, opt = {}) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
   const s = D.alle[p.naam] || {};
@@ -345,7 +345,7 @@ function schermSoort(slug, vanGebied, opt = { herkenEerst: true, teaser: true })
         <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}`;
+      <div class="feitjes">${p.feitjes.slice(0, 3).map((f, i) => `${i === 1 ? `<details class="meer-feitjes"><summary><span class="dicht">Nog ${Math.min(3, p.feitjes.length) - 1} ${Math.min(3, p.feitjes.length) === 2 ? 'feitje' : 'feitjes'}</span><span class="open">Minder feitjes</span><span class="pijl-neer" aria-hidden="true"></span></summary><div class="feitjes">` : ''}<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}${p.feitjes.length > 1 ? '</div></details>' : ''}</div>` : ''}`;
   const HERK = `      <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
