@@ -343,6 +343,8 @@ const UITLEG = [
   '<div class="leg">%NWLEG%Meer nieuw voor jou</div><div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
   '<div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div><div class="rij2">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div>'];
 // 'Nu bijzonder in Nederland' komt elke nacht vers uit data/nu-bijzonder.json (regel Jidde 10 dec); de vaste lijst is alleen terugval.
+// Fotopad vanuit ontdek/: relatief ('fotos/..') krijgt ../ ervoor; een vast pad ('/vogelapp/fotos/..', op proefadressen) blijft zoals het is.
+const AF = f => !f ? '' : /^(https?:|\/)/.test(f) ? f : '../' + f;
 const MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 async function nuBijzonder(d) {
   try {
@@ -351,7 +353,7 @@ async function nuBijzonder(d) {
     if (!nb || !(nb.soorten || []).length) return d;
     const vast = (sl && sl.soorten) || {}; d.statussen = Object.fromEntries(Object.entries(vast).map(([k, v]) => [k, v.status])); const oud = Object.fromEntries((d.start.bijzonder || []).map(b => [b.naam, b]));
     d.start.bijzonder = nb.soorten.map(x => { const v = vast[x.naam] || {}, o = oud[x.naam] || {};
-      const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
+      const foto = v.foto ? AF(v.foto) : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
       const [j, m, dg] = (x.laatst || '').split('-').map(Number);
       return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, cellen: x.cellen || [], laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
         uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto); // ook zonder soortpagina tonen; die wordt dan zsm gemaakt (Jidde 11 dec)
@@ -926,7 +928,7 @@ function kanslijst(g, gezien) {
   }
   const lijst = [...new Set([...(metKans ? Object.keys(kans) : []), ...(g.soorten || [])])].map((n, i) => {
     const v = vast[n] || {}; const f = v.feitjes || [];
-    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? '../' + v.foto : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: !gezien.has(n) };
+    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: !gezien.has(n) };
   });
   if (!lijst.length) { const sec = document.getElementById('s-lijst'); if (sec) sec.remove(); return; }
   const rang = x => metKans ? -(x.kans ?? -1) : (x.rang < 0 ? 999 : x.rang);
@@ -989,7 +991,7 @@ function bijzondereHier(g, gezien) {
     .sort((a, b) => A[a] - A[b]).slice(0, 6 - kies.length)
     .forEach(n => kies.push({ naam: n, regel: `Gemeld in ${Math.max(1, Math.round(A[n] * 100))}% van de vogelgebieden` }));
   if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
-  doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('../${esc(v.foto)}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
+  doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
     return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------

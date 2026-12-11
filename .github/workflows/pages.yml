@@ -1,8 +1,9 @@
 name: Website online zetten
-# Eén site met twee adressen: main = live (/vogelapp/), branch test = testversie (/vogelapp/test/).
+# Eén site, meerdere adressen: main = live (/vogelapp/), branch test = testversie (/vogelapp/test/),
+# en elke branch test-<onderdeel> een eigen proefadres (/vogelapp/test-<onderdeel>/). Zie werkverdeling.md.
 on:
   push:
-    branches: [main, test]
+    branches: [main, test, 'test-*']
   workflow_run:
     workflows: ["Data verversen"]
     types: [completed]
@@ -19,27 +20,30 @@ concurrency:
 jobs:
   # Alleen main mag naar Pages. Een push op test start daarom de deploy vanaf main (die neemt test mee).
   test-naar-main:
-    if: github.ref == 'refs/heads/test'
+    if: startsWith(github.ref, 'refs/heads/test')
     runs-on: ubuntu-latest
     steps:
       - run: gh workflow run pages.yml --ref main -R ${{ github.repository }}
         env:
           GH_TOKEN: ${{ github.token }}
   build:
-    if: github.ref != 'refs/heads/test'
+    if: ${{ !startsWith(github.ref, 'refs/heads/test') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Testversie erbij zetten in /test/
+      - name: Testversie en proefadressen erbij zetten (/test/, /test-<onderdeel>/)
         run: |
-          if git ls-remote --exit-code --heads origin test >/dev/null; then
-            git fetch --depth 1 origin test
-            mkdir -p test && git --work-tree=test checkout FETCH_HEAD -- .
-            rm -rf test/.github test/tests test/controle
-            sed -i 's#<title>#<meta name="robots" content="noindex"><title>#' test/index.html || true
-          fi
+          for b in $(git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | grep -E '^test(-[a-z0-9-]+)?$'); do
+            git fetch --depth 1 origin "$b"
+            rm -rf "$b" && mkdir -p "$b" && git --work-tree="$b" checkout FETCH_HEAD -- .
+            git reset -q
+            rm -rf "$b/.github" "$b/tests" "$b/controle"
+            sed -i 's#<title>#<meta name="robots" content="noindex"><title>#' "$b/index.html" || true
+            python3 scripts/proef_fotos.py "$b"
+            echo "proefadres: /$b/"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
