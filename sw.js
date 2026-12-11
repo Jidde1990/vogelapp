@@ -1,5 +1,5 @@
 // Zorgt dat de app ook zonder bereik opent. Bij elke nieuwe versie het nummer ophogen.
-const VERSIE = 'vogelapp-v12';
+const VERSIE = 'vogelapp-v13';
 const BESTANDEN = ['./', 'index.html', 'style.css', 'app.js', 'lib/soortregel.css', 'lib/soortregel.js', 'lib/waarnemingen.js', 'lib/waarnemingen.css', 'manifest.webmanifest', 'icons/icon-192.png',
   'data/gebieden.json', 'data/soortenlijst.json', 'data/soorten.json', 'data/namen.json', 'data/landelijk.json', 'data/kans-landelijk.json', 'data/nu-bijzonder.json', 'data/exoten.json',
   'data/kennemerduinen/kansen.json', 'data/kennemerduinen/meldingen.json',
