@@ -78,6 +78,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .bk b{font-size:16px;font-weight:800}
 .bk p{margin:0;font-size:13px;line-height:1.4;color:#2E3252}
 .bk .bkf{font-size:12px;font-weight:700;color:#3445C4;margin-top:2px}
+.bk .bkp{margin-top:0;font-weight:600} /* plek waar hij gezien wordt: ook waarnemingsinfo, dus blauw (Jidde 11 dec) */
 .htabs{display:flex;gap:8px;margin-bottom:12px}
 .htabs button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:none;cursor:pointer;font:700 13px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#161A3A;box-shadow:0 0 0 1px #D5D8E6;transition:background .2s ease,color .2s ease}
 .htabs button.aan{background:#161A3A;color:#fff;box-shadow:none}
@@ -221,6 +222,25 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .hutnaam{font-size:12px;font-weight:700;color:#1F4436;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 6px;max-width:132px;line-height:1.25;pointer-events:none;box-shadow:0 1px 3px rgba(22,26,58,.12)}
 #toast{position:fixed;left:50%;bottom:96px;z-index:4;transform:translate(-50%,20px);background:#161A3A;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:center}
 #toast.aan{opacity:1;transform:translate(-50%,0)}
+/* bezoekerscentra (kaart-thread 11 dec): naamkaartje naast het oranje i-icoon + tikkaart */
+.bznaam{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:none;cursor:pointer;background:rgba(255,255,255,.96);border-radius:8px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(22,26,58,.16),inset 3px 0 0 #D9622B;font-family:'Plus Jakarta Sans',sans-serif;text-align:left;max-width:170px;opacity:0;animation:bzin .3s ease forwards}
+.bznaam b{font-size:12px;font-weight:700;color:#161A3A;line-height:1.25;white-space:normal}
+.bznaam small{font-size:10px;font-weight:600;color:#B4501F;line-height:1.2}
+@keyframes bzin{to{opacity:1}}
+#bzkaart{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:#fff;border-radius:18px;padding:14px 14px 14px 16px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
+#bzkaart.open{opacity:1;transform:none;pointer-events:auto}
+#bzkaart .bzk-kop{display:flex;align-items:flex-start;gap:12px}
+#bzkaart .bzk-kop img{width:34px;height:34px;flex:none}
+#bzkaart .bzk-t{flex:1;min-width:0}
+#bzkaart small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B4501F}
+#bzkaart b{display:block;font-size:16px;font-weight:800;color:#161A3A;line-height:1.25;margin-top:1px}
+#bzkaart .bzk-p{font-size:13px;font-weight:500;color:#565B7A;margin-top:2px}
+#bzkaart .bzk-x{flex:none;width:32px;height:32px;border:none;border-radius:16px;background:#F1F2F7;color:#161A3A;font-size:18px;line-height:32px;cursor:pointer;margin:-4px -4px 0 0}
+#bzkaart .bzk-knop{display:flex;gap:8px;margin-top:12px}
+#bzkaart .bzk-knop a,#bzkaart .bzk-knop button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:12px;font:700 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;border:none}
+#bzkaart .bzk-route{background:#161A3A;color:#fff}
+#bzkaart .bzk-geb{background:#EEF0FD;color:#3A4BC9}
+#bzkaart.open~.uitleg{opacity:0}
 .uitleg i.w{background:#fff;box-shadow:inset 0 0 0 2px #5466E8}
 .uitleg i.v{border-radius:3px;background:rgba(84,102,232,.18);box-shadow:inset 0 0 0 1.5px #5466E8}
 .uitleg .rij2{display:flex;gap:10px;flex-wrap:wrap}
@@ -325,12 +345,13 @@ body.rond #toast{bottom:170px}
   <a href="../#/daglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daglijst</a>
 </nav>
 <div id="toast" role="status"></div>
+<div id="bzkaart" role="dialog" aria-label="Bezoekerscentrum" aria-hidden="true"></div>
 <div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Soort"><div class="svin" id="svin"></div></div>
 <div class="pag" id="pag" role="dialog" aria-modal="true" aria-label="Gebiedspagina"><div class="blad" id="blad"></div><div class="cta"><button class="knop" id="startdag">Start je daglijst hier</button></div></div>
 <script src="../lib/maplibre/maplibre-gl.js"></script>
 <script>
 {
-const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12;
+const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12, NIV_BZ = 8.4, NIV_BZNAAM = 10.2;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D;
 let VANAF = 'home'; // 'home' of een gebied-id
@@ -435,6 +456,13 @@ function binnen(pt, ring) {
   return ins;
 }
 
+// naam van een bezoekerscentrum in tweeën: 'Bezoekerscentrum De Wieden' -> ['De Wieden', 'bezoekerscentrum']
+function bzKort(n) {
+  const m = n.match(/^(Bezoekerscentrum|Buitencentrum|Informatiecentrum|Infocentrum|Natuurcentrum|Biesboschcentrum)\s+(.+)$/);
+  if (m) return m[1] === 'Biesboschcentrum' ? [n, 'bezoekerscentrum'] : [m[2], m[1].toLowerCase()];
+  if (/^Schaapskooi en Bezoekerscentrum (.+)$/.test(n)) return ['Schaapskooi ' + n.split(' ').pop(), 'bezoekerscentrum'];
+  return [n, 'bezoekerscentrum'];
+}
 // namen van kijkhutten inkorten: 'Lauwersmeer - Rietzuivering - Vogelkijkhut' wordt 'Rietzuivering'
 function hutNaam(n) {
   if (!n) return '';
@@ -504,8 +532,11 @@ function start() {
     }
     punten.push({ type: 'Feature', properties: { id: g.id, status: g.status, vorm: g.vorm ? 1 : 0, nw: g.nw || 0, ns: g.ns || 0 }, geometry: { type: 'Point', coordinates: g.punt } });
     // kijkhutten en torens in dit gebied (OpenStreetMap)
+    g.bezoek = (g.bezoek_i || []).map(i => D.bezoek[i]);
     g.hutten = g.hut_i ? g.hut_i.map(i => D.hutten[i]) : D.hutten.filter(h => h[0] >= g.bbox[0] - 0.005 && h[0] <= g.bbox[2] + 0.005 && h[1] >= g.bbox[1] - 0.005 && h[1] <= g.bbox[3] + 0.005 && (!g.vorm || g.vorm.some(r => binnen(h, r))));
   });
+  // bezoekerscentra: eigen, gecontroleerde lijst (elk met 2 bronnen), niet meer uit de hutten
+  const bzFc = { type: 'FeatureCollection', features: (D.bezoek || []).map((b, i) => ({ type: 'Feature', id: i, properties: { i }, geometry: { type: 'Point', coordinates: [b[0], b[1]] } })) };
   const hutFc = { type: 'FeatureCollection', features: D.hutten.map((h, i) => ({ type: 'Feature', id: i, properties: { t: h[2], naam: hutNaam(h[3]) }, geometry: { type: 'Point', coordinates: [h[0], h[1]] } })) };
   
   // Basiskaart: OpenStreetMap-tegels (OpenFreeMap), ingepakt in een paar bestanden die pas laden als je daar kijkt
@@ -567,6 +598,7 @@ function start() {
     kaart.addSource('vlakken', { type: 'geojson', data: { type: 'FeatureCollection', features: vlakken } });
     kaart.addSource('punten', { type: 'geojson', data: { type: 'FeatureCollection', features: punten } });
     kaart.addSource('hutten', { type: 'geojson', data: hutFc });
+    kaart.addSource('bezoek', { type: 'geojson', data: bzFc });
     kaart.addSource('landschap', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     // landschap (OpenStreetMap), kleuren zoals op een wandelkaart
     const L = NIV_LAND;
@@ -603,6 +635,10 @@ function start() {
       'icon-size': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0.62, 12, 0.85, 14, 1], 'icon-allow-overlap': true, 'icon-padding': 0 },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0, NIV_HUT + 0.4, 1] } });
     kaart.addLayer({ id: 'parkeer', type: 'symbol', source: 'landschap', minzoom: 11.2, filter: ['==', ['get', 'k'], 'C'], layout: { 'icon-image': 'parkeer', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.55, 13, 0.75], 'icon-allow-overlap': false, 'icon-padding': 4 }, paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 11.6, 1] } });
+    // bezoekerscentra: al zichtbaar op gebiedsniveau, iets groter dan de hutten en altijd bovenop
+    kaart.addLayer({ id: 'bezoek', type: 'symbol', source: 'bezoek', minzoom: NIV_BZ, layout: {
+      'icon-image': 'bezoek', 'icon-size': ['interpolate', ['linear'], ['zoom'], NIV_BZ, 0.62, 10, 0.85, 12, 1, 14, 1.1], 'icon-allow-overlap': true, 'icon-ignore-placement': false },
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], NIV_BZ, 0, NIV_BZ + 0.4, 1] } });
 
     // landschap pas laden als je inzoomt
     let lcGeladen = false;
@@ -635,7 +671,7 @@ function start() {
     // Bij overlap gaan gebieden met veel nieuwe soorten voor.
     const namen = D.gebieden.map(g => ({ g, hul: maakKnop(g), prio: (g.ns >= 10 ? nwStap(g.nw || 0) : 0) * 1e8 + (g.status === 'bevestigd' ? 1e6 : 0) + (g.ha || 300) }));
     namen.forEach(n => { n.el = n.hul.firstChild; n.m = new maplibregl.Marker({ element: n.hul, anchor: 'center' }).setLngLat(n.g.punt).addTo(kaart); });
-    const hutnamen = [], plaatsnamen = [];
+    const hutnamen = [], plaatsnamen = [], bznamen = [];
     const botst = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
     function plaats() {
       const z = kaart.getZoom(), bezet = [], B = kaart.getBounds();
@@ -676,6 +712,19 @@ function start() {
           if (vrij(r)) { bezet.push(r); n.m.setOffset([x - p.x, y - p.y]); n.el.classList.add('aan'); }
         });
       }
+      // namen van bezoekerscentra: na de gebiedsnamen, voor plaatsnamen en hutnamen (Jidde 11 dec: duidelijk aangeven)
+      bznamen.forEach(m => m.remove()); bznamen.length = 0;
+      if (z >= NIV_BZNAAM) (D.bezoek || []).forEach((b, i) => {
+        if (!B.contains([b[0], b[1]])) return;
+        const p = kaart.project([b[0], b[1]]), [kort, soort] = bzKort(b[2]);
+        const el = document.createElement('button'); el.type = 'button'; el.className = 'bznaam';
+        el.innerHTML = `<b>${esc(kort)}</b><small>${esc(soort)}</small>`; el.setAttribute('aria-label', b[2]);
+        el.style.visibility = 'hidden'; document.body.appendChild(el); const w = el.offsetWidth, h = el.offsetHeight; el.remove(); el.style.visibility = '';
+        for (const [dx, dy] of [[17, -h / 2], [-17 - w, -h / 2], [-w / 2, 16], [-w / 2, -16 - h]]) {
+          const r = { x1: p.x + dx - 3, x2: p.x + dx + w + 3, y1: p.y + dy - 2, y2: p.y + dy + h + 2 };
+          if (vrij(r)) { bezet.push(r); el.addEventListener('click', e => { e.stopPropagation(); toonBezoek(i); }); bznamen.push(new maplibregl.Marker({ element: el, anchor: 'top-left', offset: [dx, dy] }).setLngLat([b[0], b[1]]).addTo(kaart)); break; }
+        }
+      });
       // plaatsnamen: steden eerst, dorpen pas als je verder inzoomt; nooit over een gebiedsnaam
       plaatsnamen.forEach(m => m.remove()); plaatsnamen.length = 0;
       if (window.__PL) {
@@ -736,10 +785,26 @@ function start() {
     }
     kaart.on('click', 'stip', e => kies(e.features[0].properties.id));
     kaart.on('click', 'vlak', e => { if (kaart.getZoom() >= NIV_GEBIED - 0.6) kies(e.features[0].properties.id, true); });
-    ['stip', 'vlak', 'hut'].forEach(l => {
+    ['stip', 'vlak', 'hut', 'bezoek'].forEach(l => {
       kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; });
       kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; });
     });
+    // tik op een bezoekerscentrum: kaartje met naam, plaats, route en het gebied
+    const bzk = document.getElementById('bzkaart');
+    const sluitBz = () => { bzk.classList.remove('open'); bzk.setAttribute('aria-hidden', 'true'); };
+    function toonBezoek(i) {
+      const b = D.bezoek[i]; if (!b) return; const [kort, soort] = bzKort(b[2]);
+      const geb = (b[4] || []).map(gebied).filter(Boolean)[0];
+      bzk.innerHTML = `<div class="bzk-kop"><img src="${IC.bezoek}" alt=""><div class="bzk-t"><small>${esc(soort)}</small><b>${esc(kort)}</b><div class="bzk-p">${esc(b[3])}</div></div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
+        + `<div class="bzk-knop"><a class="bzk-route" href="https://www.google.com/maps/dir/?api=1&destination=${b[1]},${b[0]}" target="_blank" rel="noopener">Route</a>${geb ? `<button class="bzk-geb" type="button" aria-label="Naar ${esc(geb.naam)}">Bekijk gebied ›</button>` : ''}</div>`;
+      bzk.querySelector('.bzk-x').onclick = sluitBz;
+      if (geb) bzk.querySelector('.bzk-geb').onclick = () => { sluitBz(); pagina(geb.id); };
+      bzk.classList.add('open'); bzk.setAttribute('aria-hidden', 'false');
+    }
+    window.__bezoek = toonBezoek;
+    window.__toonBezoekOpKaart = i => { const b = D.bezoek[i]; if (!b) return; kaart.flyTo({ center: [b[0], b[1]], zoom: Math.max(kaart.getZoom(), 12.5), duration: 1200 }); kaart.once('moveend', () => toonBezoek(i)); };
+    kaart.on('click', 'bezoek', e => { e.preventDefault(); toonBezoek(e.features[0].properties.i); });
+    kaart.on('click', e => { if (!e.defaultPrevented && !kaart.queryRenderedFeatures(e.point, { layers: ['bezoek'] }).length) sluitBz(); });
     kaart.on('click', 'hut', e => { const f = e.features[0]; toast(({ h: 'Vogelkijkhut', b: 'Bezoekerscentrum', t: 'Uitkijktoren' }[f.properties.t] || 'Uitkijktoren') + (f.properties.naam ? ': ' + f.properties.naam : '')); });
 
     // Zoeken: plaats of gebied. Een plaats brengt je naar de gebieden eromheen (Jidde 10 dec).
@@ -1074,7 +1139,7 @@ function toonHome() {
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
         <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:9px;height:9px;border-radius:5px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:12px;height:12px;border-radius:6px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
     <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
-      <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
+      <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span>${b.plek ? `<span class="bkf bkp">${esc(b.plek)}</span>` : ''}</div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
       <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste nieuwe soorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
@@ -1114,8 +1179,8 @@ function pagina(id) {
   const nieuwFoto = metFoto(nieuw).slice(0, 8);
   const mnd = new Date().getMonth(), mx = Math.max(...g.best);
   const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => MAANDLANG[x[1]]);
-  const nHut = (g.hutten || []).filter(h => h[2] === 'h').length, nToren = (g.hutten || []).filter(h => h[2] === 't').length, bezoek = (g.hutten || []).find(h => h[2] === 'b');
-  const km2 = g.ha ? (g.ha >= 1000 ? Math.round(g.ha / 100).toLocaleString('nl-NL') + ' km²' : (g.ha / 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 }) + ' km²') : '';
+  const nHut = (g.hutten || []).filter(h => h[2] === 'h').length, nToren = (g.hutten || []).filter(h => h[2] === 't').length, bezoek = (g.bezoek || [])[0];
+  // Oppervlakte niet meer tonen: komt uit onze eigen gebiedsgrens en klopt vaak niet met het echte park (Jidde 11 dec, n88: 52 i.p.v. ~38 km²).
   const BRON = { D: 'Dagjeindenatuur', N: 'Natuurmonumenten', S: 'Staatsbosbeheer', A: 'ANWB', V: 'IVN en VVV' };
   const bronnen = [...(g.bron || '')].map(k => BRON[k]).filter(Boolean);
   const mv = (n, een, meer) => n === 1 ? '1 ' + een : n + ' ' + meer;
@@ -1128,7 +1193,7 @@ function pagina(id) {
   <div class="held" style="${foto(held)}">
     <div class="bovenin"><button class="rond" id="terug" aria-label="Terug naar de kaart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="bewaar${bewaard.has(id) ? ' aan' : ''}" id="bewaar" aria-pressed="${bewaard.has(id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="${bewaard.has(id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>${bewaard.has(id) ? 'Bewaard' : 'Bewaar'}</span></button></div>
-    <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}${km2 ? ' · ' + km2 : ''}</div></div>
+    <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}</div></div>
   </div>
   <div class="inhoud">
     <div class="blokjes">${weinig ? '' : `<button class="blok d" data-naar="s-lijst"><b>${g.ns || 0}</b><span>soorten in december</span></button>`}
@@ -1140,7 +1205,7 @@ function pagina(id) {
     <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
         ${nHut + nToren ? `<button class="tip klik" data-naar="kaart">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span><em>Op de kaart ${PIJL}</em></button>` : `<div class="tip">${ICOON.hut}<b>Kijkhutten</b><span>${esc(hutTekst)}</span></div>`}
-        ${bezoek ? `<button class="tip klik" data-naar="kaart">${ICOON.start}<b>Begin bij</b><span>${esc(bezoek[3] || 'Het bezoekerscentrum')}</span><em>Op de kaart ${PIJL}</em></button>` : km2 ? `<div class="tip">${ICOON.start}<b>Grootte</b><span>${esc(km2)}</span></div>` : ''}
+        ${bezoek ? `<button class="tip klik" data-naar="kaart" data-bz="${g.bezoek_i[0]}">${ICOON.start}<b>Begin bij</b><span>${esc(bezoek[2])}, ${esc(bezoek[3])}</span><em>Op de kaart ${PIJL}</em></button>` : ''}
       </div>
     </div>
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Wat kan je hier zien?</h3><div id="kanslijst"></div></div>
@@ -1160,6 +1225,7 @@ function pagina(id) {
   blad.onclick = e => {
     const v = e.target.closest('[data-soort]'); if (v) { soortVel(v.dataset.soort, !gezien.has(v.dataset.soort)); return; }
     const n = e.target.closest('[data-naar]'); if (!n) return;
+    if (n.dataset.naar === 'kaart' && n.dataset.bz) { VANAF = id; document.getElementById('home').classList.add('weg'); dicht(); window.__toonBezoekOpKaart(+n.dataset.bz); return; }
     if (n.dataset.naar === 'kaart') { VANAF = id; document.getElementById('home').classList.add('weg'); dicht(); window.__toonGebied(id); return; }
     if (n.dataset.ksortnaar) { KL.sort = n.dataset.ksortnaar; const kb = document.querySelector(`[data-ksort="${n.dataset.ksortnaar}"]`); if (kb) kb.click(); }
     const doel = document.getElementById(n.dataset.naar);
