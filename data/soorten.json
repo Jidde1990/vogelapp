@@ -3390,6 +3390,10 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Eten jatten van de meerkoet",
+    "tekst": "Een krakeend wacht soms tot een meerkoet bovenkomt met een snavel vol waterplanten. Dan pikt hij snel een deel af."
+   },
+   {
     "titel": "Van zeldzaam naar overal",
     "tekst": "Tot ongeveer 1960 was de krakeend een zeldzame broedvogel. In 2018-2020 broedden er 26.000 tot 32.000 paar."
    },
@@ -3475,6 +3479,11 @@
   "_groep": "Watervogels",
   "lijkt_op_credits": "Wilde eend: gianluigi (CC0); Smient: Mikhail Nevsky (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Eten jatten van de meerkoet",
+    "tekst": "Een krakeend wacht soms tot een meerkoet bovenkomt met een snavel vol waterplanten. Dan pikt hij snel een deel af.",
+    "lijst": "Pikt waterplanten af van meerkoeten die net bovenkomen."
+   },
    {
     "titel": "Van zeldzaam naar overal",
     "tekst": "Tot ongeveer 1960 was de krakeend een zeldzame broedvogel. In 2018-2020 broedden er 26.000 tot 32.000 paar.",
@@ -3627,6 +3636,10 @@
    {
     "titel": "Duikelen in de lucht",
     "tekst": "In het voorjaar duikelt, zwenkt en zigzagt het mannetje kievit luid roepend door de lucht. Zo maakt hij indruk op de vrouwtjes."
+   },
+   {
+    "titel": "Hij roept zijn eigen naam",
+    "tekst": "De kievit dankt zijn naam aan zijn roep. Ook in het Engels heet hij naar zijn roep: peewit."
    }
   ],
   "kenmerken": {
@@ -3715,6 +3728,11 @@
     "titel": "Duikelen in de lucht",
     "tekst": "In het voorjaar duikelt, zwenkt en zigzagt het mannetje kievit luid roepend door de lucht. Zo maakt hij indruk op de vrouwtjes.",
     "lijst": "Het mannetje duikelt en zigzagt in het voorjaar door de lucht."
+   },
+   {
+    "titel": "Hij roept zijn eigen naam",
+    "tekst": "De kievit dankt zijn naam aan zijn roep. Ook in het Engels heet hij naar zijn roep: peewit.",
+    "lijst": "Dankt zijn naam aan zijn roep, in het Engels ook: peewit."
    }
   ],
   "zo_reist": {
@@ -4241,6 +4259,10 @@
    {
     "titel": "Ontsnapt uit een tuin",
     "tekst": "De nijlgans komt oorspronkelijk uit Afrika. In Nederland stammen ze af van siervogels die ontsnapten of werden losgelaten. In 1967 broedde de eerste in het wild, nu zijn er zo'n 8.000 tot 13.000 paar."
+   },
+   {
+    "titel": "Een vroege broeder",
+    "tekst": "Een nijlgans houdt zich niet aan het voorjaar. Hij kan bijna het hele jaar broeden en begint vaak al heel vroeg in het jaar."
    }
   ],
   "kenmerken": {
@@ -4344,6 +4366,11 @@
     "titel": "Ontsnapt uit een tuin",
     "tekst": "De nijlgans komt oorspronkelijk uit Afrika. In Nederland stammen ze af van siervogels die ontsnapten of werden losgelaten. In 1967 broedde de eerste in het wild, nu zijn er zo'n 8.000 tot 13.000 paar.",
     "lijst": "Stamt af van ontsnapte siervogels. Broedt hier sinds 1967."
+   },
+   {
+    "titel": "Een vroege broeder",
+    "tekst": "Een nijlgans houdt zich niet aan het voorjaar. Hij kan bijna het hele jaar broeden en begint vaak al heel vroeg in het jaar.",
+    "lijst": "Kan bijna het hele jaar broeden, vaak al heel vroeg."
    }
   ]
  },
@@ -4707,6 +4734,10 @@
    {
     "titel": "Samen ruien op het wad",
     "tekst": "Na het broeden vliegen bergeenden uit heel Noordwest-Europa naar de Waddenzee om hun veren te vernieuwen. Soms zitten er meer dan 100.000 tegelijk."
+   },
+   {
+    "titel": "Kinderopvang op het water",
+    "tekst": "Jonge bergeenden van verschillende nesten klitten vaak samen tot een groep van tientallen kuikens. Een paar volwassen bergeenden past dan op de hele crèche."
    }
   ],
   "kenmerken": {
@@ -4795,6 +4826,11 @@
     "titel": "Samen ruien op het wad",
     "tekst": "Na het broeden vliegen bergeenden uit heel Noordwest-Europa naar de Waddenzee om hun veren te vernieuwen. Soms zitten er meer dan 100.000 tegelijk.",
     "lijst": "In de nazomer ruien soms meer dan 100.000 bergeenden samen op de Waddenzee."
+   },
+   {
+    "titel": "Kinderopvang op het water",
+    "tekst": "Jonge bergeenden van verschillende nesten klitten vaak samen tot een groep van tientallen kuikens. Een paar volwassen bergeenden past dan op de hele crèche.",
+    "lijst": "Tientallen kuikens samen in een crèche, met een paar volwassen oppassers."
    }
   ]
  },
@@ -5882,6 +5918,10 @@
    {
     "titel": "Een nieuwe route naar Engeland",
     "tekst": "Sinds de jaren vijftig vliegt een deel van de Duitse en Oostenrijkse zwartkoppen in de herfst niet naar Spanje, maar naar Engeland. Daar overleven ze de winter dankzij voedertafels in tuinen."
+   },
+   {
+    "titel": "Het vrouwtje is een bruinkop",
+    "tekst": "Alleen het mannetje zwartkop heeft een zwart petje. Het vrouwtje draagt een roestbruin petje."
    }
   ],
   "kenmerken": {
@@ -5976,6 +6016,11 @@
     "titel": "Een nieuwe route naar Engeland",
     "tekst": "Sinds de jaren vijftig vliegt een deel van de Duitse en Oostenrijkse zwartkoppen in de herfst niet naar Spanje, maar naar Engeland. Daar overleven ze de winter dankzij voedertafels in tuinen.",
     "lijst": "Een deel van de Duitse zwartkoppen overwintert nu in Engelse tuinen in plaats van Spanje."
+   },
+   {
+    "titel": "Het vrouwtje is een bruinkop",
+    "tekst": "Alleen het mannetje zwartkop heeft een zwart petje. Het vrouwtje draagt een roestbruin petje.",
+    "lijst": "Alleen het mannetje heeft een zwart petje; dat van het vrouwtje is roestbruin."
    }
   ],
   "zo_reist": {
@@ -7096,6 +7141,10 @@
    {
     "titel": "Een driekwart miljoen in de winter",
     "tekst": "In de winter zitten er in Nederland zo'n 700.000 tot 870.000 brandganzen. Ze komen van ver: van het Oostzeegebied tot Nova Zembla, een eiland hoog in het noorden van Rusland."
+   },
+   {
+    "titel": "Van wintergast naar broedvogel",
+    "tekst": "Brandganzen kwamen hier vroeger alleen 's winters. Sinds de jaren tachtig broeden ze ook in Nederland."
    }
   ],
   "kenmerken": {
@@ -7199,6 +7248,11 @@
     "titel": "Een driekwart miljoen in de winter",
     "tekst": "In de winter zitten er in Nederland zo'n 700.000 tot 870.000 brandganzen. Ze komen van ver: van het Oostzeegebied tot Nova Zembla, een eiland hoog in het noorden van Rusland.",
     "lijst": "'s Winters zitten hier zo'n driekwart miljoen brandganzen."
+   },
+   {
+    "titel": "Van wintergast naar broedvogel",
+    "tekst": "Brandganzen kwamen hier vroeger alleen 's winters. Sinds de jaren tachtig broeden ze ook in Nederland.",
+    "lijst": "Sinds de jaren tachtig ook broedvogel in Nederland."
    }
   ],
   "zo_reist": {
@@ -7499,6 +7553,10 @@
    {
     "titel": "'s Winters veel drukker",
     "tekst": "In de zomer broeden er maar 3.300 tot 4.100 paar wulpen in Nederland. In de winter zitten er 140.000 tot 170.000."
+   },
+   {
+    "titel": "De grootste steltloper",
+    "tekst": "De wulp is de grootste steltloper die je bij ons kunt zien. Je herkent hem aan zijn lange, naar beneden gebogen snavel."
    }
   ],
   "kenmerken": {
@@ -7587,6 +7645,11 @@
     "titel": "'s Winters veel drukker",
     "tekst": "In de zomer broeden er maar 3.300 tot 4.100 paar wulpen in Nederland. In de winter zitten er 140.000 tot 170.000.",
     "lijst": "'s Winters zijn hier zo'n twintig keer zoveel wulpen als in de zomer."
+   },
+   {
+    "titel": "De grootste steltloper",
+    "tekst": "De wulp is de grootste steltloper die je bij ons kunt zien. Je herkent hem aan zijn lange, naar beneden gebogen snavel.",
+    "lijst": "De grootste steltloper die je bij ons ziet."
    }
   ],
   "zo_reist": {
@@ -7626,6 +7689,10 @@
    {
     "titel": "De weg naar Afrika leren",
     "tekst": "Onderzoekers brachten jonge Friese grutto's naar Polen. Die vlogen daarna de oostelijke route van Poolse grutto's naar Afrika: de weg zit dus niet in hun genen, maar wordt aangeleerd."
+   },
+   {
+    "titel": "Rijst eten in Afrika",
+    "tekst": "Na de zomer vliegt de grutto naar West-Afrika, onder meer naar Senegal. Daar eet hij rijstkorrels in de rijstvelden."
    },
    {
     "titel": "Onze nationale vogel",
@@ -7718,6 +7785,11 @@
     "titel": "De weg naar Afrika leren",
     "tekst": "Onderzoekers brachten jonge Friese grutto's naar Polen. Die vlogen daarna de oostelijke route van Poolse grutto's naar Afrika: de weg zit dus niet in hun genen, maar wordt aangeleerd.",
     "lijst": "Jonge grutto's leren hun trekroute, die is niet aangeboren."
+   },
+   {
+    "titel": "Rijst eten in Afrika",
+    "tekst": "Na de zomer vliegt de grutto naar West-Afrika, onder meer naar Senegal. Daar eet hij rijstkorrels in de rijstvelden.",
+    "lijst": "Overwintert in West-Afrika en eet daar rijst."
    },
    {
     "titel": "Onze nationale vogel",
@@ -8215,6 +8287,10 @@
    {
     "titel": "De metselaar",
     "tekst": "Hij nestelt in oude spechtengaten en metselt de ingang met modder kleiner. Zo past hij er zelf nog net door, maar grotere rovers en concurrenten niet."
+   },
+   {
+    "titel": "Een echte thuisblijver",
+    "tekst": "Een volwassen boomklever blijft het hele jaar in zijn eigen territorium. Ook in de winter trekt hij niet weg."
    }
   ],
   "kenmerken": {
@@ -8293,6 +8369,11 @@
     "titel": "De metselaar",
     "tekst": "Hij nestelt in oude spechtengaten en metselt de ingang met modder kleiner. Zo past hij er zelf nog net door, maar grotere rovers en concurrenten niet.",
     "lijst": "Metselt de ingang van zijn nest met modder kleiner, tegen rovers."
+   },
+   {
+    "titel": "Een echte thuisblijver",
+    "tekst": "Een volwassen boomklever blijft het hele jaar in zijn eigen territorium. Ook in de winter trekt hij niet weg.",
+    "lijst": "Blijft het hele jaar in zijn eigen territorium."
    }
   ]
  },
@@ -8659,6 +8740,10 @@
    {
     "titel": "Tot het puntje van Afrika",
     "tekst": "De meeste visdieven overwinteren langs de kust van West-Afrika. Een klein deel vliegt nog veel verder, helemaal tot het zuidelijkste puntje van Afrika."
+   },
+   {
+    "titel": "Stilhangen en dan duiken",
+    "tekst": "Een visdief blijft vaak even stil boven het water hangen. Ziet hij een visje, dan duikt hij er in één keer op af."
    }
   ],
   "kenmerken": {
@@ -8752,6 +8837,11 @@
     "titel": "Tot het puntje van Afrika",
     "tekst": "De meeste visdieven overwinteren langs de kust van West-Afrika. Een klein deel vliegt nog veel verder, helemaal tot het zuidelijkste puntje van Afrika.",
     "lijst": "Sommige visdieven vliegen 's winters tot het puntje van Afrika."
+   },
+   {
+    "titel": "Stilhangen en dan duiken",
+    "tekst": "Een visdief blijft vaak even stil boven het water hangen. Ziet hij een visje, dan duikt hij er in één keer op af.",
+    "lijst": "Hangt stil boven het water en duikt dan op een visje."
    }
   ],
   "zo_reist": {
@@ -10712,6 +10802,10 @@
    {
     "titel": "Haagse parkieten",
     "tekst": "In 1968 broedden de eerste wilde halsbandparkieten in Den Haag, waarschijnlijk ontsnapte kooivogels. Nu slapen er in de winter zo'n 28.000 in Nederlandse steden."
+   },
+   {
+    "titel": "Samen in de slaapboom",
+    "tekst": "Buiten de broedtijd slapen halsbandparkieten samen in grote groepen in bomen. Op zo'n slaapplaats kunnen er honderden zitten."
    }
   ],
   "kenmerken": {
@@ -10785,6 +10879,11 @@
     "titel": "Haagse parkieten",
     "tekst": "In 1968 broedden de eerste wilde halsbandparkieten in Den Haag, waarschijnlijk ontsnapte kooivogels. Nu slapen er in de winter zo'n 28.000 in Nederlandse steden.",
     "lijst": "Begon in 1968 met ontsnapte kooivogels in Den Haag. Nu zo'n 28.000."
+   },
+   {
+    "titel": "Samen in de slaapboom",
+    "tekst": "Buiten de broedtijd slapen halsbandparkieten samen in grote groepen in bomen. Op zo'n slaapplaats kunnen er honderden zitten.",
+    "lijst": "Slaapt 's winters met honderden samen in bomen."
    }
   ]
  },
@@ -12518,6 +12617,10 @@
    {
     "titel": "Een huis van modder",
     "tekst": "Een huiszwaluw metselt zijn nest onder de dakrand van een huis. Elke klodder modder voert hij apart aan in zijn snavel."
+   },
+   {
+    "titel": "Witte sokjes",
+    "tekst": "Kijk eens goed naar de pootjes van een huiszwaluw. Die zijn helemaal bedekt met witte veertjes, tot op de tenen."
    }
   ],
   "kenmerken": {
@@ -12626,6 +12729,11 @@
     "titel": "Een huis van modder",
     "tekst": "Een huiszwaluw metselt zijn nest onder de dakrand van een huis. Elke klodder modder voert hij apart aan in zijn snavel.",
     "lijst": "Metselt een nest van modderklodders onder de dakrand."
+   },
+   {
+    "titel": "Witte sokjes",
+    "tekst": "Kijk eens goed naar de pootjes van een huiszwaluw. Die zijn helemaal bedekt met witte veertjes, tot op de tenen.",
+    "lijst": "Heeft pootjes vol witte veertjes, tot op de tenen."
    }
   ],
   "zo_reist": {
@@ -15828,8 +15936,8 @@
     "tekst": "In een proef van Cambridge gooiden roeken steentjes in een buis met water, tot een drijvende worm binnen bereik kwam. Ze kozen na een tijdje zelfs liever grote stenen, die het water sneller laten stijgen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In 2025 broedden er 57.000 tot 59.500 paar roeken in Nederland. In de winter zijn het er veel meer: 150.000 tot 175.000 (2012/13-2014/15)."
+    "titel": "Een lichte snavel",
+    "tekst": "Een roek lijkt op een zwarte kraai, maar heeft een lichtgrijze snavelbasis. Ook is zijn snavel dunner en puntiger."
    }
   ],
   "kenmerken": {
@@ -15905,6 +16013,11 @@
     "titel": "Slimmer dan het fabeltje",
     "tekst": "In een proef van Cambridge gooiden roeken steentjes in een buis met water, tot een drijvende worm binnen bereik kwam. Ze kozen na een tijdje zelfs liever grote stenen, die het water sneller laten stijgen.",
     "lijst": "Gooit steentjes in water om een drijvende worm te pakken."
+   },
+   {
+    "titel": "Een lichte snavel",
+    "tekst": "Een roek lijkt op een zwarte kraai, maar heeft een lichtgrijze snavelbasis. Ook is zijn snavel dunner en puntiger.",
+    "lijst": "Lijkt op een kraai, maar met een lichtgrijze snavelbasis."
    }
   ]
  },
@@ -17825,6 +17938,10 @@
    {
     "titel": "Een knappe comeback",
     "tekst": "De grauwe klauwier was in Nederland bijna verdwenen, maar heeft zich daarna sterk hersteld. In 2024 broedden er weer zo'n 1.600 tot 1.950 paar."
+   },
+   {
+    "titel": "Een omweg naar Afrika",
+    "tekst": "De grauwe klauwier overwintert in zuidelijk Afrika. Zelfs klauwieren uit Spanje vliegen er niet rechtstreeks heen, maar maken een omweg via het oosten."
    }
   ],
   "kenmerken": {
@@ -17918,6 +18035,11 @@
     "titel": "Een knappe comeback",
     "tekst": "De grauwe klauwier was in Nederland bijna verdwenen, maar heeft zich daarna sterk hersteld. In 2024 broedden er weer zo'n 1.600 tot 1.950 paar.",
     "lijst": "Was bijna verdwenen, nu weer zo'n 1.600 tot 1.950 paar."
+   },
+   {
+    "titel": "Een omweg naar Afrika",
+    "tekst": "De grauwe klauwier overwintert in zuidelijk Afrika. Zelfs klauwieren uit Spanje vliegen er niet rechtstreeks heen, maar maken een omweg via het oosten.",
+    "lijst": "Overwintert in zuidelijk Afrika, via een omweg over het oosten."
    }
   ],
   "zo_reist": {
