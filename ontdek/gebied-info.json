@@ -105,7 +105,7 @@
    ]
   },
   "n122": {
-   "tekst": "De Westerschelde is een zeearm met eb en vloed, slikken en schorren. Aan de oostkant ligt het Verdronken Land van Saeftinghe, een groot brak schor dat ontstond toen in de 16e eeuw dijken doorbraken. Daar zitten in de winter grote groepen ganzen en eenden.",
+   "tekst": "De Westerschelde is een zeearm met eb en vloed, slikken en schorren. Het bekendste vogelgebied ligt aan de oostkant: het Verdronken Land van Saeftinghe, waar in de winter grote groepen ganzen en eenden zitten.",
    "tips": [
     {
      "label": "Beste vogelplek",
@@ -114,7 +114,7 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Bezoekerscentrum Saeftinghe. Hier beginnen de excursies."
+     "tekst": "Bezoekerscentrum Saeftinghe aan de Emmaweg. Hier beginnen de excursies."
     }
    ],
    "bronnen": [
@@ -249,6 +249,227 @@
     "https://www.natuurmonumenten.nl/projecten/natuurherstel-tiengemeten/english",
     "https://www.dagjeweg.nl/activiteit/37914049/Ontdek-de-waterrijke-natuur-van-het-eiland-Tiengemeten",
     "https://www.natuurmonumenten.nl/pdf/aanvragen/vogelsspotten"
+   ]
+  },
+  "x3": {
+   "tekst": "Westkapelle ligt op de westpunt van Walcheren, met aan drie kanten zee. In de herfst is de zeedijk een bekende plek om zeevogeltrek te tellen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogeltelpost op de zeedijk bij de lage vuurtoren, met uitzicht over zee en natuurgebied Noordervroon."
+    }
+   ],
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Westkapelle,_Netherlands",
+    "https://birdingplaces.eu/birdingplaces/netherlands/zeedijk-westkapelle",
+    "https://domburg.com/en/viewpoint/10233/vogeltelpost-westkapelle.html"
+   ]
+  },
+  "n118b": {
+   "tekst": "Ontstaan bij de watersnood van 1953: een dijkdoorbraak sloeg hier een diepe kreek uit, die daarna met een ringdijk en caissons werd afgesloten. Ook in de winter zitten er veel watervogels.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De uitkijktoren op de laatste caisson. Er is een parkeerplaats aan de Serooskerkseweg."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://renesse.com/en/sight/10169/creek-area-de-schelphoek.html",
+    "https://fietsnetwerk.nl/en/places/watchtower-schelphoek-serooskerke-schouwen"
+   ]
+  },
+  "n92": {
+   "tekst": "Een veenweidegebied vlak boven Amsterdam, met sloten, vaarten, rietlanden en honderden eilandjes van trillend veen.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Het mooist bekijk je het gebied vanaf het water. In de zomer kun je bij het bezoekerscentrum een bootje huren."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Ilperveld, aan de Kanaaldijk in Landsmeer.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Ilperveld"
+    }
+   ],
+   "beheer": "Landschap Noord-Holland",
+   "bronnen": [
+    "https://www.birdingplaces.eu/es/birdingplaces/netherlands/het-ilperveld",
+    "https://www.dagjeweg.nl/tip/9202/Bezoekerscentrum-Ilperveld",
+    "https://www.rodi.nl/oostzaan/uit/499462/unieke-ervaring-vaar-langs-meer-dan-600-eilandjes-vaarten-en-sloten-vanaf-ilperveld"
+   ]
+  },
+  "n78": {
+   "tekst": "Een groot moeras in Flevoland. De polder lag zo laag dat er water bleef staan, en zo ontstond vanzelf natuur. Edelherten, konikpaarden en heckrunderen grazen er. In de winter zit hier zo'n 8% van alle grauwe ganzen ter wereld, en er broeden zeearenden.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Kijkhut De Grauwe Gans, volgens Staatsbosbeheer de meest bezochte vogelkijkhut van Nederland."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Oostvaardersplassen, aan de Kitsweg in Lelystad. Hier begint een fietsroute van zo'n 35 km.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Oostvaardersplassen"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/oostvaardersplassen/oostvaardersplassen-fietsroute.pdf"
+   ]
+  },
+  "n8": {
+   "tekst": "Tot 1969 een zeearm van de Waddenzee, daarna afgesloten. Sinds 2003 is het een nationaal park. In de winter komen er duizenden brandganzen, en met wat geluk zie je een zeearend.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Lauwersnest in Lauwersoog.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Lauwersnest"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Lauwersmeer_National_Park",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-lauwersmeer",
+    "https://birdingplaces.eu/birdingplaces/netherlands/ezumakeeg-in-national-park-lauwersmeer"
+   ]
+  },
+  "x19": {
+   "tekst": "De Prunje is het bekendste deel van Plan Tureluur: nieuwe natuur langs de zuidkust van Schouwen, aangelegd tussen 1991 en 2015. Bij hoogwater rusten hier steltlopers zoals wulpen en rosse grutto's, die bij eb weer naar de slikken van de Oosterschelde vliegen.",
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://renesse.com/en/sight/10171/de-prunje-prunjepolder.html",
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2024/10/plan-tureluur-vervult-dagelijks-hotelfunctie-voor-duizenden-vogels",
+    "https://www.staatsbosbeheer.nl/-/media/biesbosch/zuidwestelijke-delta-vogelkaart.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/vogels-pendelen-tussen-zandplaten-en-plan-tureluur"
+   ]
+  },
+  "n122a": {
+   "tekst": "Een van de grootste brakke schorren van Nederland, zo'n 3.500 hectare. Het land verdronk in de 16e eeuw door stormvloeden en doordat dijken in de Tachtigjarige Oorlog werden doorgestoken. In de winter zitten er grote groepen ganzen en eenden.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Het schor zelf in mag alleen met een gids, want het getij is er gevaarlijk. Een deel bij het bezoekerscentrum is vrij toegankelijk."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Saeftinghe aan de Emmaweg. Hier beginnen de excursies van Het Zeeuwse Landschap."
+    }
+   ],
+   "beheer": "Het Zeeuwse Landschap",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Saeftinghe",
+    "https://www.zeeland.com/en/visit/2721_en/drowned-land-of-saeftinghe",
+    "https://birdingplaces.eu/pl/birdingplaces/netherlands/verdronken-land-van-saeftinghe",
+    "https://go-kids.nl/zeeland/erop-uit/het-verdronken-land-van-saeftinghe"
+   ]
+  },
+  "n88a": {
+   "tekst": "Duinen tussen Zandvoort en Noordwijk, zo'n 3.400 hectare. Sinds 1853 wordt hier water voor Amsterdam gezuiverd, nu ongeveer twee derde van het Amsterdamse drinkwater. Je komt er vaak damherten tegen. Je hebt een toegangskaart nodig.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "De Oranjekom in een oud pompgebouw, zo'n 250 meter van de ingang Oranjekom/Oase bij Vogelenzang.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Oranjekom"
+    }
+   ],
+   "beheer": "Waternet",
+   "bronnen": [
+    "https://awd.waternet.nl/bezoek/bezoekerscentrum/",
+    "https://www.anwb.nl/wandelen/routes/water-en-herten-in-de-amsterdamse-waterleidingduinen"
+   ]
+  },
+  "n87a": {
+   "tekst": "Het noordelijke deel van het Noordhollands Duinreservaat, dat van Wijk aan Zee tot de Schoorlse duinen loopt. Duinen, strand en bos aan de binnenduinrand. Je hebt een duinkaart van PWN nodig.",
+   "beheer": "PWN",
+   "bronnen": [
+    "https://en.egmondonline.nl/north-holland-dune-reserve-egmond/",
+    "https://noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Noord-Hollands%20Duinreservaat.pdf",
+    "https://www.anwb.nl/fietsroutes/routes/duinwater"
+   ]
+  },
+  "n38d": {
+   "tekst": "Uiterwaarden langs de Nederrijn en de Lek.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Rivieroeverreservaat De Blauwe Kamer van Utrechts Landschap. Galloways en konikpaarden lopen er vrij rond, en via een vlonderpad kom je bij een vogelkijkhut. Er zijn meer dan 200 vogelsoorten gezien."
+    }
+   ],
+   "bronnen": [
+    "https://www.utrechtslandschap.nl/blauwe-kamer-english"
+   ]
+  },
+  "n20": {
+   "tekst": "Een ondiep meer met rietmoerassen, zomerpolders en natte graslanden op de grens van Groningen en Drenthe. In de winter slapen hier duizenden kolganzen en toendrarietganzen. Het is het belangrijkste gebied van Nederland voor de geoorde fuut, met zo'n 140 paar.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De uitkijktoren aan het eind van het pad bij Leijnwijk (Kropswolde), met uitzicht over zo'n 90 hectare riet."
+    }
+   ],
+   "beheer": "Het Groninger Landschap",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/sovon-nieuws_2020-2_p6-8_jan-beekman-zuidlaardermeergebied_albert-de-jong.pdf",
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/020/020_gebiedendocument_Zuidlaardermeergebied_november%202006.pdf"
+   ]
+  },
+  "n56": {
+   "tekst": "Een van de oudste polders van Nederland, aan de rand van de vroegere Zuiderzee bij Nijkerk. Open grasland met veel weidevogels.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Arkemheen in Nijkerk.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Arkemheen"
+    }
+   ],
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/15/2026/05/20260502-Arkemheen.pdf",
+    "https://www.birdingplaces.eu/nn/birdingplaces/netherlands/polder-arkemheen"
+   ]
+  },
+  "n97": {
+   "tekst": "Duinen bij Wassenaar, die al sinds eind 19e eeuw drinkwater leveren. Open duin, vochtige duinvalleien, plassen en dennenbos. Bij het bezoekerscentrum zit een vogelringstation dat duinvogels onderzoekt.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "De Tapuit, aan de Meijendelseweg in Wassenaar.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Tapuit"
+    }
+   ],
+   "beheer": "Dunea",
+   "bronnen": [
+    "https://denhaag.com/nl/locatie/12725/meijendel",
+    "https://www.dagjeweg.nl/tip/14209/De-Tapuit%3A-bezoekerscentrum-Dunea"
+   ]
+  },
+  "u35": {
+   "tekst": "Een beekdal ten zuiden van Assen. Volgens het nationaal park is de Drentsche Aa de best bewaarde laaglandbeek van West-Europa. Zo'n 17.000 hectare is beschermd natuurgebied.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "Belvedère Kymmelsberg bij Schipborg."
+    },
+    {
+     "label": "Startpunten",
+     "tekst": "De toegangspoorten Wedbroeken bij Tynaarlo en Deurze bij Rolde."
+    }
+   ],
+   "beheer": "Staatsbosbeheer, Het Drentse Landschap en Natuurmonumenten",
+   "bronnen": [
+    "https://www.drentscheaa.nl/publish/library/486/np23030101-w2302_283-op_stap_krant_2023_lr.pdf"
+   ]
+  },
+  "n76": {
+   "tekst": "Ondiepe meren tussen Flevoland en de Veluwe: Drontermeer, Veluwemeer, Wolderwijd en Nuldernauw, ontstaan bij de drooglegging van Flevoland vanaf 1957. Kranswiervelden houden het water helder. In de winter zitten er tafeleenden, kuifeenden, brilduikers, nonnetjes en krooneenden.",
+   "beheer": "onder meer Staatsbosbeheer, Rijkswaterstaat en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/076/076_gebiedendocument_Veluwerandmeren_november%202006.pdf"
    ]
   }
  }
