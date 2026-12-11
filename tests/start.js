@@ -22,7 +22,7 @@ const { chromium } = require('playwright-core');
   const n = await p.evaluate(() => ({ rijen: document.querySelectorAll('.krij').length, meer: !!document.getElementById('kmeer'), titel: [...document.querySelectorAll('#blad h3')].map(h => h.textContent) }));
   if (n.rijen > 15) f.push('soortenlijst gebied toont ' + n.rijen + ' (max 15)');
   if (!n.meer) f.push('geen knop Laad meer');
-  if (!n.titel.some(t => /Wat kan je hier zien/.test(t))) f.push('titel Wat kan je hier zien? ontbreekt');
+  if (!n.titel.some(t => /Wat kan je hier zien|Alle vogels in dit gebied/.test(t))) f.push('titel Alle vogels in dit gebied ontbreekt');
   if (n.titel.some(t => /vaakst gezien|Nieuw voor jou hier/i.test(t))) f.push('dubbele slider staat er weer (I3)');
   UIT('Start, menu en gebiedslijst (N4, N5, I3, I4)', f); await b.close();
 })();
