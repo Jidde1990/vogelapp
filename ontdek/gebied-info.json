@@ -26,8 +26,10 @@
     "https://wisenten.nl/en/nieuws/2016/bison-cattle-and-horse-grazing-together-kraansvlak",
     "https://www.nhnieuws.nl/nieuws/322777/schotse-hooglanders-kwamen-om-de-natuur-een-handje-te-helpen-nu-blijkt-het-tegendeel",
     "https://www.ivn.nl/app/uploads/sites/23/2023/04/Wandelkaart-1-Het-Vogelmeer-IVNZK.pdf",
-    "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland"
-   ]
+    "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland",
+    "https://www.dagjeindenatuur.nl/zomeravonden-in-de-kennemerduinen/"
+   ],
+   "meer": "Op het Vogelmeer broeden geoorde futen en dodaars. In de late lente en vroege zomer zingen 's avonds nachtegalen en blauwborsten in de duinen."
   },
   "n112b": {
    "tekst": "Het noordelijkste deel van Nationaal Park De Biesbosch. De Biesbosch ontstond na de Sint-Elisabethsvloed van 1421, is sinds 1994 nationaal park en is het grootste zoetwatergetijdengebied van Europa. In de hele Biesbosch leven zo'n 300 bevers.",
@@ -195,10 +197,11 @@
    "beheer": "Staatsbosbeheer (Millingerwaard)"
   },
   "x2": {
-   "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers en steenlopers naar voedsel. Na een stevige storm vliegen hier vaak bijzondere zeevogels langs.",
+   "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers, steenlopers en oeverpiepers naar voedsel. Langs de pier vliegen zeekoeten en alken. Na een stevige storm komen hier vaak bijzondere zeevogels langs.",
    "bronnen": [
     "https://birdingplaces.eu/fr/birdingplaces/netherlands/zuidpier-ijmuiden",
-    "https://www.nhnieuws.nl/nieuws/344738/de-zeldzaamste-vogels-pierewaaien-in-ijmuiden"
+    "https://www.nhnieuws.nl/nieuws/344738/de-zeldzaamste-vogels-pierewaaien-in-ijmuiden",
+    "https://www.dagjeindenatuur.nl/de-zuidpier-van-ijmuiden-het-heilige-brok-beton/"
    ]
   },
   "n115": {
@@ -379,8 +382,11 @@
    "beheer": "Waternet",
    "bronnen": [
     "https://awd.waternet.nl/bezoek/bezoekerscentrum/",
-    "https://www.anwb.nl/wandelen/routes/water-en-herten-in-de-amsterdamse-waterleidingduinen"
-   ]
+    "https://www.anwb.nl/wandelen/routes/water-en-herten-in-de-amsterdamse-waterleidingduinen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/amsterdamse-waterleiding-duinen",
+    "https://www.dagjeindenatuur.nl/vijf-redenen-om-deze-winter-vogels-te-kijken-in-de-amsterdamse-waterleidingduinen/"
+   ],
+   "meer": "Op de infiltratieplassen zie je eenden als krooneend, brilduiker en grote zaagbek. Langs het heldere water vliegt vaak een ijsvogel."
   },
   "n87a": {
    "tekst": "Het noordelijke deel van het Noordhollands Duinreservaat, dat van Wijk aan Zee tot de Schoorlse duinen loopt. Duinen, strand en bos aan de binnenduinrand. Je hebt een duinkaart van PWN nodig.",
