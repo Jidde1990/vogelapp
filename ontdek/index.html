@@ -1207,9 +1207,10 @@ function waaromNoor(g) {
 // Beste tijd uit het aantal vogelsoorten per maand (g.best). Nooit afraden: alleen 'Nu de beste tijd' of 'Beste tijd: ...' (Jidde 11 dec).
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 function besteMaanden(g) {
-  if (!g.best || g.best.length !== 12) return null;
-  const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]).sort((a, b) => a - b);
-  return { top, nu: g.best[new Date().getMonth()] >= Math.max(...g.best) * 0.95 };
+  const R = g.ns_m || g.best; // echte aantallen per maand als die er zijn (thread maanddata)
+  if (!R || R.length !== 12) return null;
+  const top = R.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]).sort((a, b) => a - b);
+  return { top, nu: R[new Date().getMonth()] >= Math.max(...R) * 0.95 };
 }
 function besteTijd(g) {
   const b = besteMaanden(g); if (!b) return '';
