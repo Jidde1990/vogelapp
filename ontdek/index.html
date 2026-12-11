@@ -953,7 +953,7 @@ function kanslijst(g, gezien) {
     doos.querySelector('#kres').innerHTML = (html || '<p class="kleeg">Geen soort gevonden met die naam.</p>') + (!perGroep && totaal > KL.max ? `<button class="meer" id="kmeer">Laad meer <small>(nog ${totaal - KL.max})</small></button>` : '');
     doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
     const km = doos.querySelector('#kmeer'); if (km) km.onclick = () => { KL.max += 15; teken(); };
-    doos.querySelectorAll('[data-ksort]').forEach(b => b.classList.toggle('aan', b.dataset.ksort === KL.sort));
+    doos.querySelectorAll('[data-ksort]').forEach(b => { b.classList.toggle('aan', b.dataset.ksort === KL.sort); b.setAttribute('aria-pressed', b.dataset.ksort === KL.sort); }); // keuzeknop: de actieve knop hoeft niets te doen
     doos.querySelector('#klabel').textContent = lab[KL.sort];
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
