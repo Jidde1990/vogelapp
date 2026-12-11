@@ -62,7 +62,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .hbalk{width:28px;height:3px;border-radius:2px;background:#F28C47;margin-bottom:10px}
 .hsec h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .hsec h2.mu{margin-bottom:4px}
-.hsec .hsub{margin:0 0 12px;font-size:14px;line-height:1.4;color:#2E3252}
+.hsec .hsub{margin:0 0 12px;font-size:12px;line-height:1.4;color:#2E3252}
 .hzoek{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;background:#fff;border-radius:23px;box-shadow:0 0 0 1px #D5D8E6;border:none;width:100%;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#565B7A;cursor:pointer;text-align:left}
 .hkaart{position:relative;display:block;width:100%;aspect-ratio:714/700;border-radius:26px;overflow:hidden;background:#B4CFF5 url('kaart/start-basis.png') center/cover;border:none;padding:0;cursor:pointer}
 .hdots{position:absolute;inset:0;width:100%;height:100%}
@@ -1154,6 +1154,27 @@ function vraagPlekVoorHome(knop) {
     () => { if (knop) knop.classList.remove('zoekt'); toast('We kunnen je locatie niet zien. Zoek een plaats, bijvoorbeeld Zwolle.'); }, { timeout: 8000, maximumAge: 600000 });
 }
 let HOME_TAB = 'dichtbij';
+// Regel onder een gebied, vanuit Noor (Jidde 11 dec): wat voor plek is het en welke opvallende vogels zie je er nu vaak (geen "grote kans": die term is voor ≥50%).
+const HABITAT_TEKST = { bos: 'Bos', moeras: 'Moeras en riet', water: 'Plassen en meren', polder: 'Weilanden en polder', kust: 'Kust en wad', rivier: 'Rivier en uiterwaarden', duin: 'Duinen' };
+const OVERAL = new Set(['Wilde eend', 'Meerkoet', 'Zwarte kraai', 'Koolmees', 'Pimpelmees', 'Merel', 'Ekster', 'Kauw', 'Houtduif', 'Roodborst', 'Winterkoning', 'Heggenmus', 'Huismus', 'Spreeuw', 'Stadsduif', 'Kokmeeuw', 'Zilvermeeuw', 'Vink', 'Turkse tortel', 'Waterhoen', 'Grauwe gans', 'Knobbelzwaan', 'Aalscholver', 'Blauwe reiger', 'Kuifeend', 'Halsbandparkiet', 'Nijlgans', 'Kolgans', 'Brandgans', 'Fazant', 'Grote bonte specht', 'Boomkruiper', 'Staartmees', 'Goudhaan', 'Kleine mantelmeeuw', 'Stormmeeuw', 'Zanglijster', 'Gaai', 'Graspieper', 'Kievit', 'Wulp', 'Wintertaling', 'Smient', 'Krakeend', 'Slobeend', 'Buizerd', 'Fuut']);
+function waaromNoor(g) {
+  const hab = HABITAT_TEKST[g.habitat];
+  const volg = g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || []);
+  const top = volg.filter(n => !OVERAL.has(n)).slice(0, 3).map(n => n.toLowerCase());
+  if (!hab || top.length < 2) return '';
+  return `${hab}. Nu te zien: ${top.slice(0, -1).join(', ')} en ${top[top.length - 1]}. ${besteTijd(g)}`.trim();
+}
+// Beste tijd uit het aantal vogelsoorten per maand (g.best). Nooit afraden: alleen 'Nu de beste tijd' of 'Beste tijd: ...' (Jidde 11 dec).
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+function besteMaanden(g) {
+  if (!g.best || g.best.length !== 12) return null;
+  const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]).sort((a, b) => a - b);
+  return { top, nu: g.best[new Date().getMonth()] >= Math.max(...g.best) * 0.95 };
+}
+function besteTijd(g) {
+  const b = besteMaanden(g); if (!b) return '';
+  return b.nu ? 'Nu de beste tijd.' : `Beste tijd: ${MAANDEN[b.top[0]]} en ${MAANDEN[b.top[1]]}.`;
+}
 function toonHome() {
   const S = D.start; if (!S) return;
   const h = document.getElementById('home');
@@ -1163,13 +1184,13 @@ function toonHome() {
   const bekend = Object.fromEntries([...(S.dichtbij || []), ...(S.nieuw || [])].map(x => [x.id, x]));
   const kandidaten = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25);
   const kaartje = (g, km) => ({ ...(bekend[g.id] || {}), id: g.id, naam: g.naam, km, ns: g.soorten.length, nw: g.nw ?? g.soorten.length,
-    waarom: (bekend[g.id] || {}).waarom || g.waarom || '', vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) });
+    waarom: waaromNoor(g) || (bekend[g.id] || {}).waarom || g.waarom || '', vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) });
   const metKm = plek ? kandidaten.map(g => ({ g, km: kmGebied(plek, g) })) : [];
   // Dichtstbij: vanaf jouw eigen plek (geen vaste plaats). Zonder plek vragen we erom.
   const dichtbij = plek ? [...metKm].sort((a, b) => a.km - b.km).slice(0, 4).map(x => kaartje(x.g, Math.max(0, Math.round(x.km)))) : null;
   // Meeste nieuwe soorten: alle gebieden in Nederland, geen afstandsgrens (Jidde 10 dec).
   const meestNieuw = (plek ? metKm : kandidaten.map(g => ({ g, km: null }))).map(x => kaartje(x.g, x.km == null ? null : Math.max(0, Math.round(x.km))))
-    .sort((a, b) => b.nw - a.nw || (a.km ?? 0) - (b.km ?? 0)).slice(0, 4);
+    .sort((a, b) => b.ns - a.ns || (a.km ?? 0) - (b.km ?? 0)).slice(0, 4);
   // Nieuw voor jou, vlak bij huis: soorten uit de gebieden rond jouw plek die je nog niet zag
   const nieuwBij = (() => {
     if (!plek) return [];
@@ -1184,20 +1205,20 @@ function toonHome() {
   })();
   const kmTxt = km => km == null ? '' : km < 1 ? 'hier' : km + ' km';
   const plekNaam = plek ? plaatsBij(plek) : '';
-  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} soorten</span><span><i></i>${g.nw} nieuw voor jou</span></span></span></button>`;
+  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} vogelsoorten</span>${g.nw < g.ns ? `<span><i></i>${g.nw} nieuw voor jou</span>` : ''}</span></span></button>`;
   const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
     <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
     <div><div class="hbalk"></div><h1 class="hh1">Waar kan je nu<br><span>veel vogels zien?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
-    <section class="hsec"><h2 class="mu">Vogelgebieden op de kaart</h2><p class="hsub">Hoe donkerder groen, hoe meer soorten die je nog nooit zag. Tik op een gebied.</p>
+    <section class="hsec"><h2 class="mu">Vogelgebieden op de kaart</h2><p class="hsub">De beste plekken om vogels te kijken en welke vogels er nu zijn.</p>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
-        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:9px;height:9px;border-radius:5px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:12px;height:12px;border-radius:6px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i></span>Meer soorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
-    <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
+        <span class="leg"><span><span style="display:flex;align-items:center;gap:2px"><i style="width:6px;height:6px;border-radius:3px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:9px;height:9px;border-radius:5px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i><i style="width:12px;height:12px;border-radius:6px;background:${NW_KLEUREN[2]};box-shadow:0 0 0 1.5px ${PALET.rand}"></i></span>Meer vogelsoorten</span><span>${nwLegenda()}Meer nieuw voor jou</span></span></button></section>
+    <section class="hsec"><h2 class="mu">Nu bijzonder in Nederland</h2><p class="hsub">Zeldzame vogels die nu in Nederland gezien worden.</p>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span>${b.plek ? `<span class="bkf bkp">${esc(b.plek)}</span>` : ''}</div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
-      <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste nieuwe soorten</button></div>
+      <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste vogelsoorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
     ${nieuwBij.length ? `<section class="hsec"><h2>Nieuw voor jou, vlak bij huis</h2>
       <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}"></span><span class="tx"><span class="nwk"><i></i>Nieuw voor jou</span><b>${esc(v.naam)}</b><span class="w">${v.status ? esc(v.status) + ' · ' : ''}in ${v.aantal} ${v.aantal === 1 ? 'gebied' : 'gebieden'}</span><span class="w">Dichtstbij: ${esc(kortNaam(v.gebied))}, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
