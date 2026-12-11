@@ -1715,6 +1715,36 @@
    "bronnen": [
     "https://natura2000.nl/sites/default/files/documenten/gebieden/089/089_gebiedendocument_eilandspolder.pdf"
    ]
+  },
+  "n102": {
+   "tekst": "Een kleine, open veenweidepolder in het Groene Hart. In de winter grazen er smienten en komen er kleine zwanen.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/102/102_gebiedendocument_de_wilck.pdf"
+   ]
+  },
+  "n98": {
+   "tekst": "Kalkrijke duinen aan de rand van Den Haag, met grijze duinen, duinheide, struweel en duinbos. Wapendal is een kleiner duingebied midden tussen de huizen.",
+   "beheer": "Gemeente Den Haag",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/098/098_gebiedendocument_Westduinpark%20en%20Wapendal_november%202006.pdf"
+   ]
+  },
+  "x18": {
+   "tekst": "Een duingebied op de noordwestpunt van Walcheren, bij Vrouwenpolder, met bos, struweel, duingrasland en oude waterwinkanalen. Damherten en grazers houden het open. In de herfst komen er veel trekvogels af op de bessen.",
+   "beheer": "Het Zeeuwse Landschap",
+   "bronnen": [
+    "https://www.zeeland.com/en/visit/2689_en/nature-reserve-oranjezon",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/oranjezon"
+   ]
+  },
+  "u48": {
+   "tekst": "Een oude kalksteengroeve in de Sint-Pietersberg bij Maastricht, met steile wanden. Sinds 1997 broedt hier de oehoe, als eerste plek in Nederland nadat de soort eind negentiende eeuw was verdwenen. Nu de winning is gestopt, wordt de groeve natuur.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-geluid-van-de-oehoe",
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1580397101/2020-01/plan_van_transformatie_enci-gebied.pdf"
+   ]
   }
  }
 }
