@@ -74,6 +74,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .hkaart .leg span{display:flex;align-items:center;gap:6px}
 .hstrip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-padding-inline:18px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hstrip::-webkit-scrollbar{display:none}
+.kmstrip{margin-top:10px}.kmk{flex:none;width:136px;scroll-snap-align:start;background:#fff;border:0;border-radius:16px;padding:0 0 10px;text-align:left;cursor:pointer;overflow:hidden;font:inherit;color:inherit}.kmk .ft{display:block;height:100px;background-size:cover;background-color:#DDE3CF}.kmk b{display:block;margin:8px 10px 2px;font-size:14px;font-weight:800;color:#1B1E3A}.kmk small{display:block;margin:0 10px;font-size:12px;font-weight:700;color:#3445C4}.kmk small.nl{font-weight:500;color:#565B7A}
 .bk{flex:none;width:220px;cursor:pointer;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
 .bk .ft{height:130px;background-size:cover;background-position:center;position:relative;background-color:#DDE3CF}
 .bk .lab{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:8px;color:#161A3A}
@@ -1060,10 +1061,16 @@ function soortVel(naam, isNieuw) {
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
 fetch('gebied-info.json').then(r => r.json()).then(x => { APPDATA.info = x.gebieden || {}; }).catch(() => {});
-['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
+['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kans-landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
 const KL = { q: '', sort: 'kans', max: 15, open: new Set() }; // Jidde 11 dec (na gesprek Sharon): bouwen vanuit Noor, dus standaard Grootste kans; daarna Nog nooit gezien, Per groep
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
 function kansWoord(k) { return k >= 50 ? 'grote kans' : k >= 20 ? 'goede kans' : k >= 5 ? 'met wat geluk' : 'bijzonder'; }
+// Kenmerkend voor dit gebied (Jidde 11 dec 14:07): goede kans hier (>=20%) en hier veel vaker dan gemiddeld in Nederland (>=1,5x). Max 5, met foto.
+function kenmerkend(g) {
+  const NL = (APPDATA['kans-landelijk'] || {}).kans; if (!g.kans || !NL) return [];
+  return Object.entries(g.kans).filter(([n, k]) => k >= 20 && D.fotos[n]).map(([n, k]) => ({ n, k, l: NL[n] || 0.5, r: k / (NL[n] || 0.5) }))
+    .filter(x => x.r >= 1.5).sort((a, b) => b.r - a.r).slice(0, 5);
+}
 function kanslijst(g, gezien) {
   const doos = document.getElementById('kanslijst'); if (!doos) return;
   const vast = (APPDATA.soortenlijst || {}).soorten || {}, namen = APPDATA.namen || {};
@@ -1366,6 +1373,7 @@ function pagina(id) {
     <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
+    ${(() => { const km = kenmerkend(g); return km.length >= 3 ? `<div class="sectie" id="s-kenmerk"><div class="balk"></div><h3>Kenmerkend voor dit gebied</h3><p class="secuitleg">Hier heb je een goede kans op deze vogels, en ze worden hier vaker gezien dan gemiddeld in Nederland.</p><div class="hstrip kmstrip">${km.map(x => `<button class="kmk" data-soort="${esc(x.n)}"><span class="ft" style="${foto(x.n)}"></span><b>${esc(x.n)}</b><small>${Math.round(x.k)}% kans hier</small><small class="nl">${Math.round(x.l)}% in heel Nederland</small></button>`).join('')}</div></div>` : ''; })()}
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Wat kan je hier zien?</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div id="kanslijst"></div></div>
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     ${INFO ? '' : `    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
