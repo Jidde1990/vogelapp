@@ -1,16 +1,16 @@
 {
- "bijgewerkt": "2026-12-10",
+ "bijgewerkt": "2026-12-11",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
  "soorten": [
   {
    "cellen": [
     {
-     "eerste": "2026-11-26",
+     "eerste": "2026-11-27",
      "la": 52.29,
      "laatst": "2026-12-06",
      "lo": 5.329,
-     "n": 118,
+     "n": 109,
      "plek": "Zeewolde"
     },
     {
@@ -68,35 +68,27 @@
      "lo": 4.818,
      "n": 1,
      "plek": "Brabantse Biesbosch"
-    },
-    {
-     "eerste": "2026-11-26",
-     "la": 51.75,
-     "laatst": "2026-11-26",
-     "lo": 4.891,
-     "n": 1,
-     "plek": "Nieuwendijk (NB)"
     }
    ],
    "door": "Вячеслав Юсупов (CC BY)",
    "foto": "fotos/nb-steppekiekendief.jpg",
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
-   "mensen": 141,
-   "n": 161,
+   "mensen": 133,
+   "n": 151,
    "naam": "Steppekiekendief",
    "plek": "Zeewolde (Flevoland)",
-   "plekken": 10,
+   "plekken": 9,
    "wet": "Circus macrourus"
   },
   {
    "cellen": [
     {
-     "eerste": "2026-11-26",
+     "eerste": "2026-11-28",
      "la": 51.21,
      "laatst": "2026-12-05",
      "lo": 5.986,
-     "n": 22,
+     "n": 21,
      "plek": "Roermond"
     }
    ],
@@ -105,31 +97,11 @@
    "laatst": "2026-12-05",
    "label": "ZELDZAAM",
    "mensen": 19,
-   "n": 22,
+   "n": 21,
    "naam": "Witwangstern",
    "plek": "Roermond (Limburg)",
    "plekken": 1,
    "wet": "Chlidonias hybrida"
-  },
-  {
-   "cellen": [
-    {
-     "eerste": "2026-11-26",
-     "la": 53.19,
-     "laatst": "2026-12-01",
-     "lo": 6.497,
-     "n": 10,
-     "plek": "De Onlanden"
-    }
-   ],
-   "laatst": "2026-12-01",
-   "label": "ZELDZAAM",
-   "mensen": 7,
-   "n": 10,
-   "naam": "Grijze wouw",
-   "plek": "De Onlanden (Drenthe)",
-   "plekken": 1,
-   "wet": "Elanus caeruleus"
   },
   {
    "cellen": [
@@ -150,6 +122,26 @@
    "plek": "Ouddorp (Zuid-Holland)",
    "plekken": 1,
    "wet": "Charadrius morinellus"
+  },
+  {
+   "cellen": [
+    {
+     "eerste": "2026-11-27",
+     "la": 53.19,
+     "laatst": "2026-12-01",
+     "lo": 6.497,
+     "n": 6,
+     "plek": "De Onlanden"
+    }
+   ],
+   "laatst": "2026-12-01",
+   "label": "ZELDZAAM",
+   "mensen": 5,
+   "n": 6,
+   "naam": "Grijze wouw",
+   "plek": "De Onlanden (Drenthe)",
+   "plekken": 1,
+   "wet": "Elanus caeruleus"
   },
   {
    "cellen": [
@@ -262,39 +254,33 @@
   {
    "cellen": [
     {
-     "eerste": "2026-12-06",
-     "la": 52.92,
-     "laatst": "2026-12-06",
-     "lo": 6.862,
+     "eerste": "2026-12-02",
+     "la": 51.75,
+     "laatst": "2026-12-02",
+     "lo": 3.796,
      "n": 1,
-     "plek": "Buinerveen"
+     "plek": "Scharendijke"
     },
     {
-     "eerste": "2026-11-26",
-     "la": 50.94,
-     "laatst": "2026-11-26",
-     "lo": 5.913,
+     "eerste": "2026-12-02",
+     "la": 53.235,
+     "laatst": "2026-12-02",
+     "lo": 6.059,
      "n": 1,
-     "plek": "Doenrade"
-    },
-    {
-     "eerste": "2026-11-26",
-     "la": 52.245,
-     "laatst": "2026-11-26",
-     "lo": 6.132,
-     "n": 1,
-     "plek": "Deventer"
+     "plek": "Twijzel"
     }
    ],
-   "laatst": "2026-12-06",
+   "door": "Griha Hasanov (CC BY)",
+   "foto": "fotos/nb-siberische-boompieper.jpg",
+   "laatst": "2026-12-02",
    "label": "ZELDZAAM",
-   "mensen": 3,
-   "n": 3,
-   "naam": "Grauwe gors",
-   "plek": "Buinerveen (Drenthe)",
-   "plekken": 3,
-   "wet": "Emberiza calandra"
+   "mensen": 2,
+   "n": 2,
+   "naam": "Siberische boompieper",
+   "plek": "Scharendijke (Zeeland)",
+   "plekken": 2,
+   "wet": "Anthus hodgsoni"
   }
  ],
- "van": "2026-11-26"
+ "van": "2026-11-27"
 }
