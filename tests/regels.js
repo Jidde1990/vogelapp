@@ -74,6 +74,16 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   if (/Kennemer|Zuidpier/i.test(tekst)) f4.push('daglijst buiten een gebied noemt nog een vast gebied');
   if (!/Centrum, Haarlem/.test(tekst)) f4.push('daglijst noemt de eigen plek niet');
   await c2.close();
+  // I12 ook op het beginscherm van Ontdek: plaats en Dichtstbij komen van jouw plek (hier Zwolle), zonder plek vragen we erom.
+  for (const [geo, moet] of [[{ latitude: 52.512, longitude: 6.094 }, 'Zwolle'], [null, 'Bepaal je plek']]) {
+    const c3 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...(geo ? { geolocation: geo, permissions: ['geolocation'] } : {}) });
+    const p3 = await c3.newPage(); await p3.goto(BASE + '/ontdek/'); await p3.waitForTimeout(3500);
+    const r = await p3.evaluate(() => ({ pil: (document.querySelector('.hplek') || {}).textContent || '', km: [...document.querySelectorAll('#hgeb .gk .km')].map(x => parseInt(x.textContent) || 0), vraag: !!document.querySelector('#hgeb .hvraag') }));
+    if (!r.pil.includes(moet)) f4.push(`beginscherm toont "${r.pil}" i.p.v. "${moet}"`);
+    if (geo && (!r.km.length || Math.max(...r.km) > 30)) f4.push('Dichtstbij gaat niet uit van jouw plek: ' + r.km.join(','));
+    if (!geo && !r.vraag) f4.push('zonder plek vraagt Dichtstbij niet om je locatie');
+    await c3.close();
+  }
   UIT('Geen vaste gebiedsnaam (I12)', f4);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);

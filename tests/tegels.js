@@ -6,7 +6,9 @@ const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fou
 const { chromium } = require('playwright-core');
 const fs = require('fs');
 (async () => {
-  const ids = JSON.parse(fs.readFileSync(ROOT + '/ontdek/data.json')).gebieden.map(g => g.id);
+  let ids = JSON.parse(fs.readFileSync(ROOT + '/ontdek/data.json')).gebieden.filter(g => !g.openwater).map(g => g.id);
+  // DEEL=2/4 test alleen het tweede kwart (zo past elke ronde binnen 10 minuten)
+  if (process.env.DEEL) { const [i, n] = process.env.DEEL.split('/').map(Number); const st = Math.ceil(ids.length / n); ids = ids.slice((i - 1) * st, i * st); }
   const b = await chromium.launch({ executablePath: CHROME, args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers:'block' })).newPage();
   const errs=[]; p.on('pageerror', e => errs.push(e.message));

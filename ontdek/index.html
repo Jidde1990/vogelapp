@@ -56,7 +56,8 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .hw{max-width:480px;margin:0 auto;padding:16px 18px 110px;display:flex;flex-direction:column;gap:26px}
 .hkop{display:flex;justify-content:space-between;align-items:center}
 .hkop .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}.hkop .logo span{color:#F28C47}
-.hplek{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#3445C4;background:#E9ECFD;border-radius:12px;padding:5px 10px}
+.hplek{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#3445C4;background:#E9ECFD;border-radius:12px;padding:5px 10px;cursor:pointer}
+.gk.hvraag{padding:14px 16px}.gk.hvraag .c span{color:#3445C4}.zoekt{opacity:.6}
 .hh1{margin:0;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.03em}.hh1 span{color:#5466E8}
 .hbalk{width:28px;height:3px;border-radius:2px;background:#F28C47;margin-bottom:10px}
 .hsec h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
@@ -342,8 +343,9 @@ const MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt
 async function nuBijzonder(d) {
   try {
     const [nb, sl] = await Promise.all(['../data/nu-bijzonder.json', '../data/soortenlijst.json'].map(u => fetch(u).then(r => r.ok ? r.json() : null)));
+    if (sl && sl.soorten) d.statussen = Object.fromEntries(Object.entries(sl.soorten).map(([k, v]) => [k, v.status]));
     if (!nb || !(nb.soorten || []).length) return d;
-    const vast = (sl && sl.soorten) || {}, oud = Object.fromEntries((d.start.bijzonder || []).map(b => [b.naam, b]));
+    const vast = (sl && sl.soorten) || {}; d.statussen = Object.fromEntries(Object.entries(vast).map(([k, v]) => [k, v.status])); const oud = Object.fromEntries((d.start.bijzonder || []).map(b => [b.naam, b]));
     d.start.bijzonder = nb.soorten.map(x => { const v = vast[x.naam] || {}, o = oud[x.naam] || {};
       const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
       const [j, m, dg] = (x.laatst || '').split('-').map(Number);
@@ -739,7 +741,7 @@ function start() {
       const q = norm(zoek.value); if (q.length < 2) { res.classList.remove('open'); return; }
       await laadPlaatsen();
       const geb = D.gebieden.filter(g => norm(g.naam).includes(q) || (g.deel_van && norm(g.deel_van).includes(q))).slice(0, 6).map(g => ({ t: 'g', g })); // deel_van: 'Veluwe' vindt ook de Veluwe-delen
-      const pl = PL.filter(p => norm(p[0]).startsWith(q)).sort((a, b) => b[4] - a[4] || a[0].length - b[0].length).slice(0, Math.max(2, 6 - geb.length)).map(p => ({ t: 'p', p }));
+      const pl = PL.filter(p => norm(p[0]).startsWith(q)).sort((a, b) => b[3] - a[3] || a[0].length - b[0].length).slice(0, Math.max(2, 6 - geb.length)).map(p => ({ t: 'p', p }));
       treffers = [...geb, ...pl];
       res.innerHTML = treffers.length ? treffers.map((x, i) => x.t === 'g'
         ? `<button data-i="${i}"><i class="g">${VGL}</i><span>${esc(x.g.naam)}<small>Vogelgebied · ${x.g.deel_van && x.g.deel_van !== x.g.naam ? esc(x.g.deel_van) + ' · ' : ''}${esc(x.g.provincie)}</small></span></button>`
@@ -787,7 +789,7 @@ function start() {
     function zoekMij(stil) {
       if (!navigator.geolocation) { if (!stil) toast('Je locatie is hier niet beschikbaar. Zoek een plaats.'); return; }
       mijn.classList.add('zoekt');
-      navigator.geolocation.getCurrentPosition(p => { mijn.classList.remove('zoekt');
+      navigator.geolocation.getCurrentPosition(p => { mijn.classList.remove('zoekt'); bewaarOntdekPlek(p.coords);
         // Sta je in een vogelgebied? Dan opent de app vanzelf die gebiedspagina (één keer per bezoek).
         if (stil && !sessionStorage.getItem('vogelapp.autogebied')) {
           const x = p.coords.longitude, y = p.coords.latitude;
@@ -802,7 +804,7 @@ function start() {
     const diep = (location.hash.match(/[#&]g=([\w-]+)/) || location.search.match(/[?&]g=([\w-]+)/) || [])[1];
     if (diep && gebied(diep)) setTimeout(() => { window.__toonGebied(diep); pagina(diep); }, 300);
     else if (!window.__T) zoekMij(true);
-    window.__rondom = rondom;
+    window.__rondom = rondom; window.__zoekMij = zoekMij;
     window.__kies = id => kies(id); window.__pagina = pagina;
     window.__toonGebied = id => { const g = gebied(id); if (!g) return; kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['==', ['get', 'id'], id]);
       kaart.fitBounds([[g.bbox[0], g.bbox[1]], [g.bbox[2], g.bbox[3]]], { padding: { top: 120, bottom: 90, left: 30, right: 30 }, maxZoom: 13, duration: 1200 });
@@ -983,27 +985,68 @@ function hStippen() {
   return `<svg class="hdots" viewBox="0 0 714 809" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gb.map(g => { const r = g.soorten.length >= 100 ? 15 : g.soorten.length >= 60 ? 11.5 : 8;
     return `<circle cx="${X(g.punt[0]).toFixed(1)}" cy="${Y(g.punt[1]).toFixed(1)}" r="${r}" fill="${kleur(g.nw || 0)}" stroke="${PALET.rand}" stroke-width="2.5"/>`; }).join('')}</svg>`;
 }
+// Jouw plek voor het beginscherm: nooit een vaste plaats (regel I12). Bewaard op de telefoon.
+function bewaarOntdekPlek(c) {
+  try { localStorage.setItem('vogelapp.ontdekplek', JSON.stringify({ lon: +c.longitude.toFixed(4), lat: +c.latitude.toFixed(4), t: Date.now() })); } catch (e) {}
+  const h = document.getElementById('home'); if (h && h.innerHTML) toonHome();
+}
+function ontdekPlek() {
+  for (const k of ['vogelapp.ontdekplek', 'vogelapp.plek']) { try { const p = JSON.parse(localStorage.getItem(k) || 'null'); if (p && p.lat && p.lon) return p; } catch (e) {} }
+  return null;
+}
+const kmTot = (ref, lo, la) => Math.hypot((lo - ref.lon) * 111.3 * Math.cos(ref.lat * Math.PI / 180), (la - ref.lat) * 111.3);
+function kmGebied(ref, g) { // 0 als je erin staat, anders afstand tot de rand
+  if (!g.vorm) return kmTot(ref, ...g.punt);
+  if (g.vorm.some(r => binnen([ref.lon, ref.lat], r))) return 0;
+  let m = 1e9; g.vorm.forEach(r => { for (let i = 0; i < r.length; i += 3) { const d = kmTot(ref, r[i][0], r[i][1]); if (d < m) m = d; } }); return m;
+}
+function plaatsBij(ref) { // dichtstbijzijnde plaatsnaam, grotere plaatsen tellen iets zwaarder
+  const PLx = window.__PL; if (!PLx) return '';
+  let best = null, bs = 1e9; PLx.forEach(p => { const d = kmTot(ref, p[1], p[2]) - Math.log10(Math.max(10, p[3] || 10)) * 0.4; if (d < bs) { bs = d; best = p; } });
+  return best && kmTot(ref, best[1], best[2]) < 15 ? best[0] : '';
+}
+function vraagPlekVoorHome(knop) {
+  if (!navigator.geolocation) { toast('Je locatie is hier niet beschikbaar. Zoek een plaats.'); return; }
+  if (knop) knop.classList.add('zoekt');
+  navigator.geolocation.getCurrentPosition(p => bewaarOntdekPlek(p.coords),
+    () => { if (knop) knop.classList.remove('zoekt'); toast('We kunnen je locatie niet zien. Zoek een plaats, bijvoorbeeld Zwolle.'); }, { timeout: 8000, maximumAge: 600000 });
+}
+let HOME_TAB = 'dichtbij';
 function toonHome() {
   const S = D.start; if (!S) return;
   const h = document.getElementById('home');
   const PIJL2 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b><span class="km">${g.km} km</span></span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} soorten</span><span><i></i>${g.nw} nieuw voor jou</span></span></span></button>`;
-  let tab = 'dichtbij';
-  // Meeste nieuwe soorten: alle gebieden in Nederland, gesorteerd op wat voor jou nieuw is (eigen lijst, soorten van deze maand). Geen afstandsgrens (Jidde 10 dec).
-  const meestNieuw = (() => {
-    let ref = null; try { const pl = JSON.parse(localStorage.getItem('vogelapp.plek') || 'null'); if (pl && pl.lat) ref = [pl.lon, pl.lat]; } catch (e) {}
-    if (!ref) { const g0 = D.gebieden.find(g => g.id === (S.dichtbij[0] || {}).id); ref = g0 ? g0.punt : [4.6462, 52.3874]; }
-    const km = p => Math.round(Math.hypot((p[0] - ref[0]) * 111.3 * Math.cos(ref[1] * Math.PI / 180), (p[1] - ref[1]) * 111.3));
-    const bekend = Object.fromEntries([...S.dichtbij, ...S.nieuw].map(x => [x.id, x]));
-    const l = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25)
-      .map(g => ({ ...(bekend[g.id] || {}), id: g.id, naam: g.naam, km: Math.max(1, (bekend[g.id] || {}).km ?? km(g.punt)), ns: g.soorten.length, nw: g.nw ?? g.soorten.length,
-        waarom: (bekend[g.id] || {}).waarom || g.waarom || '', vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) }))
-      .sort((a, b) => b.nw - a.nw || a.km - b.km).slice(0, 4);
-    return l.length ? l : S.nieuw;
+  let tab = HOME_TAB;
+  const plek = ontdekPlek();
+  const bekend = Object.fromEntries([...(S.dichtbij || []), ...(S.nieuw || [])].map(x => [x.id, x]));
+  const kandidaten = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25);
+  const kaartje = (g, km) => ({ ...(bekend[g.id] || {}), id: g.id, naam: g.naam, km, ns: g.soorten.length, nw: g.nw ?? g.soorten.length,
+    waarom: (bekend[g.id] || {}).waarom || g.waarom || '', vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) });
+  const metKm = plek ? kandidaten.map(g => ({ g, km: kmGebied(plek, g) })) : [];
+  // Dichtstbij: vanaf jouw eigen plek (geen vaste plaats). Zonder plek vragen we erom.
+  const dichtbij = plek ? [...metKm].sort((a, b) => a.km - b.km).slice(0, 4).map(x => kaartje(x.g, Math.max(0, Math.round(x.km)))) : null;
+  // Meeste nieuwe soorten: alle gebieden in Nederland, geen afstandsgrens (Jidde 10 dec).
+  const meestNieuw = (plek ? metKm : kandidaten.map(g => ({ g, km: null }))).map(x => kaartje(x.g, x.km == null ? null : Math.max(0, Math.round(x.km))))
+    .sort((a, b) => b.nw - a.nw || (a.km ?? 0) - (b.km ?? 0)).slice(0, 4);
+  // Nieuw voor jou, vlak bij huis: soorten uit de gebieden rond jouw plek die je nog niet zag
+  const nieuwBij = (() => {
+    if (!plek) return [];
+    const gezien = new Set(D.gezien_voorbeeld || []), st = D.statussen || {};
+    const rond = [...metKm].sort((a, b) => a.km - b.km).filter((x, i) => i < 3 || x.km < 30).slice(0, 10);
+    const tel = {};
+    rond.forEach(({ g, km }) => g.soorten.forEach(n => { if (gezien.has(n) || !D.fotos[n]) return; const t = tel[n] || (tel[n] = { naam: n, aantal: 0, gid: g.id, gebied: g.naam, km: Math.max(0, Math.round(km)) }); t.aantal++; }));
+    const landelijk = {}; D.gebieden.forEach(g => (g.soorten || []).forEach(n => { landelijk[n] = (landelijk[n] || 0) + 1; }));
+    const nG = kandidaten.length || 1;
+    return Object.values(tel).map(t => ({ ...t, status: st[t.naam] || '' }))
+      .sort((a, b) => ((landelijk[a.naam] || 0) / nG > 0.6) - ((landelijk[b.naam] || 0) / nG > 0.6) || b.aantal - a.aantal || a.km - b.km).slice(0, 6);
   })();
-  const lijst = () => (tab === 'dichtbij' ? S.dichtbij : meestNieuw).map(gk).join('');
+  const kmTxt = km => km == null ? '' : km < 1 ? 'hier' : km + ' km';
+  const plekNaam = plek ? plaatsBij(plek) : '';
+  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span><span class="w">${esc(g.waarom)}</span><span class="c"><span>${g.ns} soorten</span><span><i></i>${g.nw} nieuw voor jou</span></span></span></button>`;
+  const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
+  const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
-    <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(S.plaats)}</span></div>
+    <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
     <div><div class="hbalk"></div><h1 class="hh1">Waar ga je<br><span>vogelen?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden in Nederland</h2>
@@ -1012,21 +1055,23 @@ function toonHome() {
     <section class="hsec"><h2>Nu bijzonder in Nederland</h2>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span><p>${esc(b.plek)}</p></div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
-      <div class="htabs" role="tablist"><button class="aan" data-tab="dichtbij" role="tab">Dichtstbij</button><button data-tab="nieuw" role="tab">Meeste nieuwe soorten</button></div>
+      <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste nieuwe soorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
-    <section class="hsec"><h2>Nieuw voor jou, vlak bij huis</h2>
-      <div class="hstrip">${S.soorten.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}"></span><span class="tx"><span class="nwk"><i></i>Nieuw voor jou</span><b>${esc(v.naam)}</b><span class="w">${esc(v.status)} · in ${v.aantal} gebieden</span><span class="w">Dichtstbij: ${esc(kortNaam(v.gebied))}, ${v.km} km</span></span></button>`).join('')}</div></section>
+    ${nieuwBij.length ? `<section class="hsec"><h2>Nieuw voor jou, vlak bij huis</h2>
+      <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}"></span><span class="tx"><span class="nwk"><i></i>Nieuw voor jou</span><b>${esc(v.naam)}</b><span class="w">${v.status ? esc(v.status) + ' · ' : ''}in ${v.aantal} ${v.aantal === 1 ? 'gebied' : 'gebieden'}</span><span class="w">Dichtstbij: ${esc(kortNaam(v.gebied))}, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
   </div>`;
   const weg = () => { VANAF = 'home'; h.classList.add('weg'); };
   document.getElementById('hkaart').onclick = weg;
   document.getElementById('hzoek').onclick = () => { weg(); setTimeout(() => document.getElementById('zoek').focus(), 350); };
-  h.addEventListener('click', e => {
+  h.onclick = e => {
+    const pk = e.target.closest('[data-plek]'); if (pk) { vraagPlekVoorHome(pk); return; }
     const t = e.target.closest('[data-tab]');
-    if (t) { tab = t.dataset.tab; h.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('aan', b === t)); const hg = document.getElementById('hgeb'); hg.classList.remove('wissel'); hg.innerHTML = lijst(); void hg.offsetWidth; hg.classList.add('wissel'); return; }
+    if (t) { tab = HOME_TAB = t.dataset.tab; h.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('aan', b === t)); const hg = document.getElementById('hgeb'); hg.classList.remove('wissel'); hg.innerHTML = lijst(); void hg.offsetWidth; hg.classList.add('wissel'); return; }
     const g = e.target.closest('[data-gebied]'); if (g) { window.__toonGebied && window.__toonGebied(g.dataset.gebied); pagina(g.dataset.gebied); return; }
     const bk = e.target.closest('.bk'); if (bk) { HUIDIG = null; soortVel(bk.dataset.soort, !new Set(D.gezien_voorbeeld).has(bk.dataset.soort)); return; }
     const v = e.target.closest('.vk'); if (v) { const gg = D.gebieden.find(x => x.id === v.dataset.gid); HUIDIG = gg ? { id: gg.id, soorten: gg.soorten } : null; soortVel(v.dataset.soort, true); }
-  });
+  };
+  if (!window.__PL) fetch('plaatsen.json').then(r => r.json()).then(d => { window.__PL = d; if (plek && h.innerHTML) toonHome(); }).catch(() => {});
 }
 window.__home = () => document.getElementById('home').classList.remove('weg');
 document.getElementById('kaartterug').onclick = () => {
