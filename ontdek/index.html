@@ -1374,7 +1374,7 @@ function pagina(id) {
   </div>
   <div class="inhoud">
     ${(() => { const km = kenmerkend(g); return km.length >= 3 ? `<div class="sectie" id="s-kenmerk"><div class="balk"></div><h3>Kenmerkend voor dit gebied</h3><p class="secuitleg">Hier heb je deze maand een goede kans op deze vogels, en ze worden hier vaker gezien dan gemiddeld in Nederland.</p><div class="hstrip kmstrip">${km.map(x => `<button class="kmk" data-soort="${esc(x.n)}"><span class="ft" style="${foto(x.n)}"></span><b>${esc(x.n)}</b><small>${Math.round(x.k)}% kans hier</small><small class="nl">${Math.round(x.l)}% in heel Nederland</small></button>`).join('')}</div></div>` : ''; })()}
-    <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Wat kan je hier zien?</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div id="kanslijst"></div></div>
+    <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div id="kanslijst"></div></div>
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     ${INFO ? '' : `    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
