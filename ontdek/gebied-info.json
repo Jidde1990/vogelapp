@@ -1,0 +1,31 @@
+{
+ "let_op": "Korte gebiedsinformatie per gebied, in eigen woorden. Elk feit staat in minstens 2 bronnen en is gecontroleerd door Ruud (verslag: claude/gebiedsinfo/ruud-zuid-kennemerland.md). Opzet: eerst alleen n88.",
+ "gebieden": {
+  "n88": {
+   "tekst": "Duinen tussen Zandvoort en IJmuiden, sinds 1995 een nationaal park van zo'n 3.800 hectare. Natte duinvalleien, duinmeren en aan de oostrand bos en oude buitenplaatsen zoals Elswout. Schotse hooglanders en konikpaarden grazen vrij rond; in het afgesloten Kraansvlak lopen sinds 2007 wisenten.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Het Vogelmeer, een duinmeer met een kijkhut aan de zuidkant. Er loopt een rondje van ruim 5 km vanaf parkeerplaats Parnassia bij Overveen."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "De Kennemerduinen, aan de Zeeweg bij Overveen (ingang Koevlak)."
+    }
+   ],
+   "beheer": "PWN, Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://www.np-zuidkennemerland.nl/wp-content/uploads/2026/07/Jaarverslag-2025-Nationaal-Park-Zuid-Kennemerland.pdf",
+    "https://en.wikipedia.org/wiki/Zuid-Kennemerland_National_Park",
+    "https://www.np-zuidkennemerland.nl/?p=595",
+    "https://np-zuidkennemerland.nl/14357/national-park-zuidkennemerland/plan/visitors-centre",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-zuid-kennemerland",
+    "https://www.wisenten.nl/en/node/24",
+    "https://wisenten.nl/en/nieuws/2016/bison-cattle-and-horse-grazing-together-kraansvlak",
+    "https://www.nhnieuws.nl/nieuws/322777/schotse-hooglanders-kwamen-om-de-natuur-een-handje-te-helpen-nu-blijkt-het-tegendeel",
+    "https://www.ivn.nl/app/uploads/sites/23/2023/04/Wandelkaart-1-Het-Vogelmeer-IVNZK.pdf",
+    "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland"
+   ]
+  }
+ }
+}

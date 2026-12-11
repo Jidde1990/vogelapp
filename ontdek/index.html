@@ -150,6 +150,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .kaartje{background:#fff;border-radius:22px;padding:16px 16px 18px;margin-top:14px}
 .kaartje h3,.sectie h3{margin:0 0 10px;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .sectie{margin-top:26px}
+.ginfo{font-size:15px;line-height:1.55;color:#2E3252;margin:0}.gtips{margin:14px 0 0;background:#fff;border-radius:18px;padding:4px 16px}.gtip{padding:12px 0}.gtip+.gtip{border-top:1px solid #E4E6EF}.gtip b{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#3445C4}.gtip p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#2E3252}.gbeheer{font-size:13px;color:#565B7A;margin:12px 0 0}.gbeheer b{font-weight:800;color:#161A3A;margin-right:4px}
 .sectie h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .sectie h3 small{font-size:14px;font-weight:600;color:#5466E8}
 .balk{width:28px;height:3px;border-radius:2px;background:#F28C47;margin-bottom:8px}
@@ -909,6 +910,7 @@ function soortVel(naam, isNieuw) {
 // ---------- kanslijst op de gebiedspagina (was 'Vandaag te zien') ----------
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
+fetch('gebied-info.json').then(r => r.json()).then(x => { APPDATA.info = x.gebieden || {}; }).catch(() => {});
 ['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
 const KL = { q: '', sort: 'nieuw', max: 15, open: new Set() }; // volgorde knoppen (Jidde 11 dec): Nieuw voor jou, Grootste kans, Per groep
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
@@ -1135,6 +1137,7 @@ function pagina(id) {
       ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
       ${weinig ? '' : `<button class="blok ${bijz ? 'w' : 'o'}" data-naar="s-lijst" data-ksortnaar="nieuw"><b>${nieuw.length}</b><span><span class="stip"></span>nieuw voor jou</span></button>`}
       ${bijz || (weinig && !(nHut + nToren)) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nToren ? (nHut + nToren === 1 ? 'uitkijktoren' : 'kijkhutten en torens') : (nHut === 1 ? 'kijkhut' : 'kijkhutten')}</span></button>`}</div>
+    ${(APPDATA.info || {})[g.id] ? (I => `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(I.tekst)}</p>${(I.tips || []).length ? `<div class="gtips">${I.tips.map(t => `<div class="gtip"><b>${esc(t.label)}</b><p>${esc(t.tekst)}</p></div>`).join('')}</div>` : ''}${I.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(I.beheer)}</p>` : ''}</div>`)(APPDATA.info[g.id]) : ''}
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><div id="bijzhier"></div></div>
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.deze_week}× gezien deze week</span></span></div>`).join('')}</div>` : ''}
     <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
