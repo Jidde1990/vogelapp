@@ -1630,6 +1630,91 @@
    "bronnen": [
     "https://www.natura2000.nl/sites/default/files/documenten/gebieden/138/138_gebiedendocument_Weerter-%20en%20Budelerbergen%20en%20Ringselven_november%202006.pdf"
    ]
+  },
+  "n86": {
+   "tekst": "Een brede strook duinen tussen Bergen en de Hondsbossche Zeewering, met de hoogste duinen van Nederland: tot 58 meter boven zeeniveau. Er liggen kalkarme en kalkrijke duinen naast elkaar. Aan de zeekant groeien jonge duintjes op het strand.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Schoorlse Duinen in Schoorl.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Schoorlse Duinen"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/086/086_gebiedendocument_Schoorlse%20Duinen_november%202006.pdf"
+   ]
+  },
+  "n33": {
+   "tekst": "Het grootste overgebleven hoogveen van Nederland, in Zuidoost-Drenthe tegen de Duitse grens. Er zijn verlande meren, plassen uit de turftijd en veen dat met dammen wordt hersteld. Er broeden onder meer geoorde fuut, blauwborst, paapje, roodborsttapuit en grauwe klauwier. In de winter slapen er grote groepen toendrarietganzen.",
+   "bronnen": [
+    "https://www.rvo.nl/natura-2000-gebieden/bargerveen"
+   ]
+  },
+  "n103": {
+   "tekst": "Een groot laagveenmoeras tussen Nieuwkoop, Alphen en Woerden, met plassen, rietland en graslanden. In het riet broeden roerdomp, purperreiger en snor, en op het water zwarte sterns. In de winter zie je er grote zilverreigers, kolganzen en smienten.",
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/103/103_gebiedendocument_nieuwkoopse_plassen_en_de_haeck.pdf"
+   ]
+  },
+  "n105": {
+   "tekst": "Een lange, smalle boezem tussen de Alblasserwaard en de Vijfheerenlanden, met water en riet. Er broeden purperreiger, zwarte stern en porseleinhoen, en ook roerdomp en snor komen er voor.",
+   "beheer": "Zuid-Hollands Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/105/105_gebiedendocument_zouweboezem.pdf"
+   ]
+  },
+  "n100": {
+   "tekst": "Een jong duingebied op Voorne met twee grote duinmeren, het Breede Water en het Quackjeswater, en natte duinvalleien, bos en grasland. Er broeden veel aalscholvers en lepelaars. Ook de geoorde fuut broedt er.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Tenellaplas in Rockanje.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Tenellaplas"
+    }
+   ],
+   "beheer": "Natuurmonumenten en Zuid-Hollands Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/100/100_gebiedendocument_Voornes%20Duin_november%202006.pdf"
+   ]
+  },
+  "n11": {
+   "tekst": "Een heel open gebied naast het Sneekermeer, met plassen uit de turftijd, vaarten, zomerpolders, graslanden en moeras. In het winterhalfjaar zitten er veel ganzen, smienten en krakeenden, en tijdens de trek rusten er kemphanen en grutto's.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/011/011_gebiedendocument_Witte%20en%20Zwarte%20Brekken_november%202006.pdf"
+   ]
+  },
+  "n9": {
+   "tekst": "Plassen, moeras en graslanden bij Leeuwarden, waar zand, veen en klei elkaar raken. Er broeden porseleinhoen en kemphaan. In de winter komen er kolganzen, brandganzen en smienten.",
+   "beheer": "It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/009/009_gebiedendocument_Groote%20Wielen_november%202006.pdf"
+   ]
+  },
+  "u23": {
+   "tekst": "Een hoogveen dat in een laagte bij Winterswijk is gegroeid, gevoed door kwelwater uit de omgeving. Kenners noemen dat een komhoogveen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/061/061_gebiedendocument_korenburgerveen.pdf"
+   ]
+  },
+  "n14": {
+   "tekst": "Plassen uit de turftijd en rietland langs de vroegere benedenloop van de Boorne, bij Heerenveen. Er broeden bruine kiekendief en zwarte stern. In de winter zitten er grauwe ganzen, smienten en nonnetjes.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/014/014_gebiedendocument_Deelen_november%202006.pdf"
+   ]
+  },
+  "n89": {
+   "tekst": "Een open veenweidegebied met veel water tussen De Rijp en de Schermer. In de winter en tijdens de trek zitten er smienten, wintertalingen, goudplevieren, kieviten en grutto's. Ook lepelaars zoeken er voedsel.",
+   "beheer": "Staatsbosbeheer en Landschap Noord-Holland",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/089/089_gebiedendocument_eilandspolder.pdf"
+   ]
   }
  }
 }
