@@ -361,10 +361,9 @@ function schermSoort(slug, vanGebied) {
       <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
     </div>
     <div class="soort-body">
-      <div class="duo trio">
+      <div class="duo">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
         ${kansTegel(p, vanGebied)}
-        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div>${vergelijkGrootte(p.grootte, p.naam) ? `<div class="tegel-klein">${esc(vergelijkGrootte(p.grootte, p.naam))}</div>` : ''}</div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
       </div>
       <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
