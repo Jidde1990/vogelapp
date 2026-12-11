@@ -4402,6 +4402,221 @@
    "feitjes": [
     "Mannetje met grijze kop en zwart rond de snavel."
    ]
+  },
+  "Porseleinhoen": {
+   "groep": "Rallen",
+   "status": "Zomergast",
+   "status_extra": "zeer zeldzame broedvogel, april tot september",
+   "foto": "fotos/ebacbb32edb595b8cc71f74a69853743.jpg",
+   "pos": "50% 45%",
+   "door": "Борис Георги",
+   "lic": "CC BY",
+   "pagina": "porseleinhoen",
+   "feitjes": [
+    "Je hoort hem 's nachts: een ritmisch 'kwiet', als een zweepslag.",
+    "Kleine ral, bezaaid met witte stippen."
+   ]
+  },
+  "Grauwe kiekendief": {
+   "groep": "Roofvogels",
+   "status": "Zomergast",
+   "status_extra": "zeldzaam, april tot september",
+   "foto": "fotos/60424b4dd7a1a0d986a6129cd0b5add5.jpg",
+   "pos": "50% 45%",
+   "door": "luckilucki",
+   "lic": "CC0",
+   "pagina": "grauwe-kiekendief",
+   "feitjes": [
+    "Broedt op de grond, nu vooral in akkers.",
+    "Slank, grijs mannetje met een zwarte streep over de vleugel.",
+    "Overwintert in Afrika ten zuiden van de Sahara."
+   ]
+  },
+  "Dwergstern": {
+   "groep": "Meeuwen en sterns",
+   "status": "Zomergast",
+   "status_extra": "april tot september, langs de kust",
+   "foto": "fotos/12f6db3820b2a9efb8825d783aa39f38.jpg",
+   "pos": "50% 45%",
+   "door": "Gael y Christophe Lagadec",
+   "lic": "CC BY",
+   "pagina": "dwergstern",
+   "feitjes": [
+    "Kleinste stern, met wit voorhoofd en gele snavel.",
+    "Broedt in kolonies, met een kuiltje in het kale zand als nest.",
+    "Bidt boven het water en duikt dan op een visje."
+   ]
+  },
+  "Roodpootvalk": {
+   "groep": "Roofvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral mei en augustus-september",
+   "foto": "fotos/8d4fbba43a655007290edd9ed3bd292f.jpg",
+   "pos": "50% 45%",
+   "door": "egorbirder",
+   "lic": "CC BY",
+   "pagina": "roodpootvalk",
+   "feitjes": [
+    "Broedt in oude roekennesten, vaak in kolonies.",
+    "Eet bijna alleen insecten, vaak in de vlucht gevangen."
+   ]
+  },
+  "Grote karekiet": {
+   "groep": "Zangvogels",
+   "status": "Zomergast",
+   "status_extra": "zeldzaam, mei tot augustus",
+   "foto": "fotos/4016467b406372d5dfee7a757636f83c.jpg",
+   "pos": "50% 45%",
+   "door": "rober025",
+   "lic": "CC BY",
+   "pagina": "grote-karekiet",
+   "feitjes": [
+    "Zingt luid en rauw: 'karre-karre-kiet'.",
+    "Lijkt op een kleine karekiet, maar veel groter."
+   ]
+  },
+  "Fluiter": {
+   "groep": "Zangvogels",
+   "status": "Zomergast",
+   "status_extra": "april tot september",
+   "foto": "fotos/b728eb0bbf685739d3cbc33bf8fb4fe2.jpg",
+   "pos": "50% 45%",
+   "door": "Михаил Голомысов",
+   "lic": "CC BY",
+   "pagina": "fluiter",
+   "feitjes": [
+    "Zijn zang klinkt als een tollend muntje, met een triller aan het eind.",
+    "Citroengele keel en borst, spierwitte buik.",
+    "Overwintert in Afrika, ten zuiden van de Sahara."
+   ]
+  },
+  "Duinpieper": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, april-mei en augustus-september",
+   "foto": "fotos/5e0286f5b4d08571074d114e46d89b56.jpg",
+   "pos": "50% 45%",
+   "door": "Bastien Le Mort",
+   "lic": "CC BY",
+   "pagina": "duinpieper",
+   "feitjes": [
+    "Zandkleurig en bijna ongestreept, donker vlekje voor het oog.",
+    "Overwintert in de Sahel, ten zuiden van de Sahara."
+   ]
+  },
+  "Ortolaan": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, mei en augustus-september",
+   "foto": "fotos/fc1c32754ee2cde37aed597076792b96.jpg",
+   "pos": "50% 45%",
+   "door": "Сергей Неклюдов",
+   "lic": "CC BY",
+   "pagina": "ortolaan",
+   "feitjes": [
+    "Grijsgroene kop, gele keel en snor, oranjebruine buik.",
+    "Overwintert in Afrika, ten zuiden van de Sahara."
+   ]
+  },
+  "Nachtzwaluw": {
+   "groep": "Overige vogels",
+   "status": "Zomergast",
+   "status_extra": "mei tot september, actief in de schemer",
+   "foto": "fotos/ab806066bd63744e303f56b4020153c8.jpg",
+   "pos": "50% 45%",
+   "door": "Вячеслав Юсупов",
+   "lic": "CC BY",
+   "pagina": "nachtzwaluw",
+   "feitjes": [
+    "Bouwt geen nest: de eieren liggen op de kale grond.",
+    "Zingt een lang ratelend gesnor en klapt met zijn vleugels.",
+    "Mannetje heeft witte vlekken op vleugels en staart."
+   ]
+  },
+  "Roodmus": {
+   "groep": "Zangvogels",
+   "status": "Zomergast",
+   "status_extra": "zeer zeldzaam, eind mei tot augustus",
+   "foto": "fotos/eb8497270759785450f3620655ec903d.jpg",
+   "pos": "50% 45%",
+   "door": "Вячеслав Юсупов",
+   "lic": "CC BY",
+   "pagina": "roodmus",
+   "feitjes": [
+    "Fluit een kort deuntje: 'pleased to meet you'.",
+    "Overwintert niet in Afrika, maar in India.",
+    "Mannetje rood, vrouwtje en jongen bruin."
+   ]
+  },
+  "Orpheusspotvogel": {
+   "groep": "Zangvogels",
+   "status": "Zomergast",
+   "status_extra": "zeer zeldzaam, mei tot augustus",
+   "foto": "fotos/cf383e817c63f5f5797cf387e642421e.jpg",
+   "pos": "50% 45%",
+   "door": "euqirneto",
+   "lic": "CC BY",
+   "pagina": "orpheusspotvogel",
+   "feitjes": [
+    "Zingt snel, met mussenachtig geratel ertussen.",
+    "Overwintert in tropisch Afrika."
+   ]
+  },
+  "Kleine vliegenvanger": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeer zeldzaam, voorjaar en najaar",
+   "foto": "fotos/644ecc1b4bc6e94b7e513213eef37639.jpg",
+   "pos": "50% 45%",
+   "door": "Константин Селивёрстов",
+   "lic": "CC BY",
+   "pagina": "kleine-vliegenvanger",
+   "feitjes": [
+    "Overwintert niet in Afrika, maar in India.",
+    "Oranje keel en een zwart-witte staart die vaak omhoog staat."
+   ]
+  },
+  "Kleinste jager": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral september, langs de kust",
+   "foto": "fotos/1aa0bdda910834f1fe60718659173726.jpg",
+   "pos": "50% 45%",
+   "door": "Лариса Артемьева",
+   "lic": "CC0",
+   "pagina": "kleinste-jager",
+   "feitjes": [
+    "Jaagt in de zomer op lemmingen op de toendra.",
+    "Extreem lange staartpennen en een vlucht als een stern.",
+    "Overwintert op de Atlantische Oceaan, ver op het zuidelijk halfrond."
+   ]
+  },
+  "Krekelzanger": {
+   "groep": "Zangvogels",
+   "status": "Zeldzame gast",
+   "status_extra": "zingende mannetjes, half mei tot juni",
+   "foto": "fotos/14976ef3017af1295513352e19c40c3a.jpg",
+   "pos": "50% 45%",
+   "door": "Константин Селивёрстов",
+   "lic": "CC BY",
+   "pagina": "krekelzanger",
+   "feitjes": [
+    "Zingt als een krekel of cicade."
+   ]
+  },
+  "Waterrietzanger": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeer zeldzaam, eind juli tot begin september",
+   "foto": "fotos/1f679fa5abf1c2d47424637d7438ad3b.jpg",
+   "pos": "50% 45%",
+   "door": "Quentin Benet-Cibois",
+   "lic": "CC BY",
+   "pagina": "waterrietzanger",
+   "feitjes": [
+    "Zijn wintergebied in West-Afrika werd pas in 2007 ontdekt.",
+    "Lijkt op een rietzanger, met een lichte streep over de kruin."
+   ]
   }
  }
 }
