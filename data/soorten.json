@@ -28687,7 +28687,16 @@
   "status": "Doortrekker",
   "status_extra": "zeldzaam, in de herfst",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Lemmingenjager",
+    "tekst": "In de zomer op de toendra leeft de middelste jager bijna alleen van lemmingen. Buiten de broedtijd eet hij vooral vis."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De middelste jager broedt niet in Nederland. Hij trekt in klein aantal langs de kust, vooral in de herfst. In het voorjaar zie je hem minder vaak."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/a74b893c989a6b8fa771239df6bae941.jpg",
@@ -28771,7 +28780,13 @@
   "zo_vind_je": "Zeldzaam. Alleen in de herfst langs de kust, later dan de kleine jager. In jaren met veel lemmingen in het hoge noorden zie je er meer, vooral jonge vogels.",
   "_groep": "Zeevogels",
   "lijkt_op_credits": "Kleine jager: Pål A. Olsvik (CC BY); Grote jager: gwynmwilliams (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Lemmingenjager",
+    "tekst": "In de zomer op de toendra leeft de middelste jager bijna alleen van lemmingen. Buiten de broedtijd eet hij vooral vis.",
+    "lijst": "Leeft in de zomer bijna alleen van lemmingen."
+   }
+  ]
  },
  "grote-jager": {
   "slug": "grote-jager",
@@ -28883,7 +28898,16 @@
   "status": "Doortrekker",
   "status_extra": "mei en augustus tot oktober",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Op hun eerste reis",
+    "tekst": "De kleine strandlopers die je in de nazomer en herfst ziet, zijn vooral jonge vogels. Ze zijn op weg van de toendra in het hoge noorden naar Afrika."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De kleine strandloper broedt niet in Nederland. Hij trekt hier vooral van juli tot oktober in klein aantal door. In het voorjaar zie je hem veel minder."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/635fbc92d813341a6c4d5800617156bc.jpg",
@@ -28981,7 +29005,13 @@
   "zo_vind_je": "Op beschutte delen van het wad en in het binnenland op natte, ondergelopen velden, zoals bollenvelden. Het meest in het najaar.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Bonte strandloper: Donald Davesne (CC BY); Drieteenstrandloper: Edoardo Nardelli (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Op hun eerste reis",
+    "tekst": "De kleine strandlopers die je in de nazomer en herfst ziet, zijn vooral jonge vogels. Ze zijn op weg van de toendra in het hoge noorden naar Afrika.",
+    "lijst": "In de herfst vooral jonge vogels, op weg van de toendra naar Afrika."
+   }
+  ]
  },
  "monniksparkiet": {
   "slug": "monniksparkiet",
@@ -29083,7 +29113,16 @@
   "status": "Wintergast",
   "status_extra": "zeer zeldzaam, langs de kust",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zomer zwart, winter wit",
+    "tekst": "In de zomer is de zwarte zeekoet helemaal zwart met een grote witte vlek op zijn vleugel. In de winter is hij van onderen bijna wit, en ziet hij er heel anders uit."
+   },
+   {
+    "titel": "Knalrode poten",
+    "tekst": "Een zwarte zeekoet heeft felrode poten. In de zomer, als hij zwart is, herken je hem daar meteen aan."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/d90b1eea4b1f34666ddba9b28c4ee81d.jpg",
@@ -29172,7 +29211,18 @@
   "zo_vind_je": "Zeer zeldzaam. Broedt op rotskusten in het noorden en blijft daar meestal. Een enkele keer zit er in de winter een op zee langs onze kust.",
   "_groep": "Zeevogels",
   "lijkt_op_credits": "Zeekoet: Diego González Dopico (CC BY); Grote zee-eend: Сергей Грабчак (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zomer zwart, winter wit",
+    "tekst": "In de zomer is de zwarte zeekoet helemaal zwart met een grote witte vlek op zijn vleugel. In de winter is hij van onderen bijna wit, en ziet hij er heel anders uit.",
+    "lijst": "'s Zomers zwart met witte vleugelvlek, 's winters van onderen wit."
+   },
+   {
+    "titel": "Knalrode poten",
+    "tekst": "Een zwarte zeekoet heeft felrode poten. In de zomer, als hij zwart is, herken je hem daar meteen aan.",
+    "lijst": "Herken hem aan zijn felrode poten."
+   }
+  ]
  },
  "amerikaanse-smient": {
   "slug": "amerikaanse-smient",
@@ -31152,6 +31202,2330 @@
   "zo_vind_je": "Zeer zeldzaam. Zit op open terrein en akkers, graag hoog op een paaltje, steen of draad. Let op het zwart-witte staartpatroon.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Tapuit: Сергей Неклюдов (CC BY); Zwarte roodstaart: Dario Taraborelli (CC0)",
+  "feitjes_pool": []
+ },
+ "hop": {
+  "slug": "hop",
+  "naam": "Hop",
+  "hero": {
+   "foto": "fotos/fef2689736fde0b7d561d5a3d451af97.jpg",
+   "pos": "50% 45%",
+   "door": "David F. Belmonte",
+   "lic": "CC BY"
+  },
+  "status": "Zomergast",
+  "status_extra": "zeldzaam, een paar broedparen",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Hoep-hoep-hoep",
+    "tekst": "In het voorjaar roept de hop een zacht en laag \"hoep-hoep-hoep\". Dat geluid draagt verrassend ver."
+   },
+   {
+    "titel": "Kuif omhoog",
+    "tekst": "De hop heeft een grote kuif. Als hij opgewonden is, zet hij die als een waaier rechtop."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "800/1000",
+   "foto": "fotos/371700e2a2d0e0d139d89625dfe5a0bd.jpg",
+   "alt": "Hop met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 750\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M125.1 185.8 L214.6 187.1\"/><path d=\"M210.0 278.6 L210.0 289.6\"/><path d=\"M375.2 273.1 L370.7 263.1\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M125.1 185.8 L214.6 187.1\"/><path d=\"M210.0 278.6 L210.0 289.6\"/><path d=\"M375.2 273.1 L370.7 263.1\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"228.1,187.3 214.7,179.5 214.5,194.8\"/><polygon points=\"210.0,303.1 217.6,289.6 202.4,289.6\"/><polygon points=\"365.0,250.8 363.7,266.3 377.6,259.9\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 22.6,
+     "tekst": "grote kuif"
+    },
+    {
+     "x": 2.0,
+     "y": 32.8,
+     "tekst": "zwart-wit gebandeerde vleugels"
+    },
+    {
+     "x": 59.7,
+     "y": 36.4,
+     "tekst": "lange, gebogen snavel"
+    }
+   ],
+   "credit": "Diego González Dopico · CC BY · labels toegevoegd"
+  },
+  "grootte": "26 tot 28 cm, spanwijdte 44 tot 48 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Rozebruin, met zwart-wit gebandeerde vleugels en een kuif.",
+    "img": "fotos/5f696bed70c55ea5c3720dae13098cdc.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/5f696bed70c55ea5c3720dae13098cdc.jpg",
+      "cap": "Zoekt op de grond.",
+      "by": "Vsevolod Rudyi",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/cc651b3648475a432455874119183ee8.jpg",
+      "cap": "Kuif opgezet.",
+      "by": "Zoltán Stekkelpak",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Zomer",
+    "tip": "Fladdert als een grote vlinder.",
+    "img": "fotos/2cf0d698816b86eb59b5f9a887f97a69.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/2cf0d698816b86eb59b5f9a887f97a69.jpg",
+      "cap": "Zwart-witte vleugels.",
+      "by": "Dario Taraborelli",
+      "lic": "CC0"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/864846d8e2ed17a1ad874e45a1c2d3a9.jpg",
+    "pos": "50% 40%",
+    "naam": "Gaai",
+    "kop": "Ook bont in de vlucht",
+    "tekst": "Geen kuif en geen lange snavel; blauw in de vleugel."
+   },
+   {
+    "foto": "fotos/0c2b5e65e3a5e04cc8eba29c8b4b5902.jpg",
+    "pos": "50% 45%",
+    "naam": "Kuifleeuwerik",
+    "kop": "Ook een kuif",
+    "tekst": "Grijsbruin en gestreept, met een korte snavel."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam, maar hij maakt een voorzichtige comeback. Zoekt op de grond naar grote insecten en larven, in schrale, open terreinen en licht bemeste graslanden. In de broedtijd hoor je zijn ver dragende \"hoep-hoep-hoep\".",
+  "_groep": "Overige vogels",
+  "lijkt_op_credits": "Gaai: Rhys (CC BY); Kuifleeuwerik: SteveM4560 (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Hoep-hoep-hoep",
+    "tekst": "In het voorjaar roept de hop een zacht en laag \"hoep-hoep-hoep\". Dat geluid draagt verrassend ver.",
+    "lijst": "Zijn zachte \"hoep-hoep-hoep\" draagt verrassend ver."
+   },
+   {
+    "titel": "Kuif omhoog",
+    "tekst": "De hop heeft een grote kuif. Als hij opgewonden is, zet hij die als een waaier rechtop.",
+    "lijst": "Zet zijn kuif als een waaier op als hij opgewonden is."
+   }
+  ],
+  "zo_reist": {
+   "foto": "fotos/db58c5e484eaf88eaf75229923c6b09f.png",
+   "alt": "Kaart: broedt vooral rond de Middellandse Zee, overwintert in Afrika ten zuiden van de Sahara",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "De meeste Europese hoppen overwinteren in Afrika ten zuiden van de Sahara. In het voorjaar schieten ze op de terugweg soms door tot in Nederland en Engeland.",
+   "bronnen": "Bird Migration Atlas (EURING/CMS); RSPB"
+  }
+ },
+ "kleine-plevier": {
+  "slug": "kleine-plevier",
+  "naam": "Kleine plevier",
+  "hero": {
+   "foto": "fotos/b8e08d4ca932f9fd7b078a71bb429469.jpg",
+   "pos": "50% 45%",
+   "door": "Олеся",
+   "lic": "CC BY"
+  },
+  "status": "Zomergast",
+  "status_extra": "maart tot september",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Gele bril",
+    "tekst": "Van dichtbij zie je dat de kleine plevier een felgele ring om zijn oog heeft. Daaraan herken je hem het makkelijkst."
+   },
+   {
+    "titel": "Broedt in grindgaten",
+    "tekst": "De kleine plevier zoekt kale plekken om te broeden. Hij is daardoor vaak te vinden op plekken die mensen hebben gemaakt, zoals grindgaten."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/e4c194692036ea314d8d11d2fc3fa065.jpg",
+   "alt": "Kleine plevier met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M401.2 232.2 L369.7 213.2\"/><path d=\"M448.4 149.7 L367.4 148.4\"/><path d=\"M439.0 191.1 L417.5 177.6\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M401.2 232.2 L369.7 213.2\"/><path d=\"M448.4 149.7 L367.4 148.4\"/><path d=\"M439.0 191.1 L417.5 177.6\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"358.1,206.1 365.8,219.7 373.7,206.6\"/><polygon points=\"353.9,148.2 367.3,156.0 367.5,140.8\"/><polygon points=\"406.0,170.3 413.4,184.0 421.6,171.1\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 66.9,
+     "y": 54.0,
+     "tekst": "zwarte borstband"
+    },
+    {
+     "x": 74.7,
+     "y": 33.4,
+     "tekst": "gele oogring"
+    },
+    {
+     "x": 73.2,
+     "y": 43.8,
+     "tekst": "zwarte snavel"
+    }
+   ],
+   "credit": "Константин Селивёрстов · CC BY · labels toegevoegd"
+  },
+  "grootte": "14 tot 15 cm, spanwijdte 42 tot 48 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Zwart-wit op kop en borst, met een gele oogring en lichtroze poten.",
+    "img": "fotos/8741c1dd22cc6d73cdebe63cfac7e78f.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/8741c1dd22cc6d73cdebe63cfac7e78f.jpg",
+      "cap": "Tussen het gras.",
+      "by": "Donsky",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/dc693ad9c471d9d63379d7d31c387774.jpg",
+      "cap": "In ondiep water.",
+      "by": "Jan Ebr & Ivana Ebrová",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer",
+    "tip": "Minder scherp getekend dan de ouders.",
+    "img": "fotos/cddfb78de3f850cdf5fcbac222c957e8.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/cddfb78de3f850cdf5fcbac222c957e8.jpg",
+      "cap": "Op een stam.",
+      "by": "Сергей Неклюдов",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/bc9be24b1eeff221d245cf296bab380a.jpg",
+    "pos": "50% 40%",
+    "naam": "Bontbekplevier",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Oranje snavelbasis, oranje poten en geen gele oogring; vooral aan de kust."
+   },
+   {
+    "foto": "fotos/ab6441a67bd20c7e82fed196de7f42b2.jpg",
+    "pos": "50% 45%",
+    "naam": "Strandplevier",
+    "kop": "Ook een klein pleviertje",
+    "tekst": "Veel lichter, zonder hele borstband."
+   }
+  ],
+  "zo_vind_je": "Een vogel van het binnenland. Broedt op kale grond met wat water in de buurt: grindgaten, opgespoten terrein, bouwplaatsen en kale oevers van plassen en rivieren. Je hoort hem aan zijn aflopende \"tié-joe\".",
+  "_groep": "Steltlopers",
+  "lijkt_op_credits": "Bontbekplevier: Ged Tranter (CC BY); Strandplevier: Jennifer Frey (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Gele bril",
+    "tekst": "Van dichtbij zie je dat de kleine plevier een felgele ring om zijn oog heeft. Daaraan herken je hem het makkelijkst.",
+    "lijst": "Herken hem aan de felgele ring om zijn oog."
+   },
+   {
+    "titel": "Broedt in grindgaten",
+    "tekst": "De kleine plevier zoekt kale plekken om te broeden. Hij is daardoor vaak te vinden op plekken die mensen hebben gemaakt, zoals grindgaten.",
+    "lijst": "Broedt graag op kale plekken die mensen maken, zoals grindgaten."
+   }
+  ]
+ },
+ "kuifleeuwerik": {
+  "slug": "kuifleeuwerik",
+  "naam": "Kuifleeuwerik",
+  "hero": {
+   "foto": "fotos/0c2b5e65e3a5e04cc8eba29c8b4b5902.jpg",
+   "pos": "50% 45%",
+   "door": "SteveM4560",
+   "lic": "CC BY"
+  },
+  "status": "Jaarvogel",
+  "status_extra": "zeer zeldzaam, als broedvogel bijna verdwenen",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "De laatste woonde in een nieuwbouwwijk",
+    "tekst": "Tot 1975 was de kuifleeuwerik een vrij gewone broedvogel in Nederland. De laatste had in 2015 een territorium in een nieuwbouwwijk bij Den Bosch. Nu broedt hij hier waarschijnlijk niet meer."
+   },
+   {
+    "titel": "Waarom hij verdween",
+    "tekst": "De kuifleeuwerik broedt op droge, kale grond, in Nederland vooral tussen de huizen. Waarschijnlijk verdween hij doordat steden steeds minder braakliggende terreinen hebben. Het is een standvogel, dus nieuwe vogels komen hier zelden aan."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/61ef6168611d28a39635e9f4179ef169.jpg",
+   "alt": "Kuifleeuwerik met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M190.3 65.8 L214.6 66.6\"/><path d=\"M433.8 97.3 L361.4 98.6\"/><path d=\"M262.3 152.6 L264.8 164.1\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M190.3 65.8 L214.6 66.6\"/><path d=\"M433.8 97.3 L361.4 98.6\"/><path d=\"M262.3 152.6 L264.8 164.1\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"228.1,67.1 214.9,59.0 214.3,74.3\"/><polygon points=\"347.9,98.8 361.6,106.2 361.3,90.9\"/><polygon points=\"267.6,177.4 272.2,162.5 257.3,165.7\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 11.0,
+     "tekst": "lange, spitse kuif"
+    },
+    {
+     "x": 72.3,
+     "y": 18.0,
+     "tekst": "stevige snavel"
+    },
+    {
+     "x": 2.0,
+     "y": 26.7,
+     "tekst": "weinig strepen op de borst"
+    }
+   ],
+   "credit": "Andrew Bazdyrev · CC BY · labels toegevoegd"
+  },
+  "grootte": "17 tot 19 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Het hele jaar",
+    "tip": "Grijsbruin, met een lange, spitse kuif.",
+    "img": "fotos/2471f17cca98dfe9d0674e3d9363be85.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/2471f17cca98dfe9d0674e3d9363be85.jpg",
+      "cap": "Op een dak.",
+      "by": "SteveM4560",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/14fc065afcf9cb89d531d8d0f6bb90cf.jpg",
+      "cap": "Op de dakpannen.",
+      "by": "SteveM4560",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/e93b5af8814d5a79cfdad571b3a9213c.jpg",
+      "cap": "Op de grond.",
+      "by": "Griha Hasanov",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/abdbcb35296ec211588ec4e313db772b.jpg",
+    "pos": "50% 40%",
+    "naam": "Veldleeuwerik",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Bruiner en sterker gestreept, met een witte vleugelachterrand en een korter kuifje."
+   },
+   {
+    "foto": "fotos/daef7c2209f830cf85765899925042db.jpg",
+    "pos": "50% 40%",
+    "naam": "Boomleeuwerik",
+    "kop": "Ook een leeuwerik",
+    "tekst": "Kortere staart en een opvallende lichte wenkbrauwstreep."
+   }
+  ],
+  "zo_vind_je": "Zeer zeldzaam. Leefde op kale en schaars begroeide grond, zoals bouwterreinen, opgespoten land en grinddaken. Als broedvogel is hij in Nederland waarschijnlijk uitgestorven.",
+  "_groep": "Zangvogels",
+  "lijkt_op_credits": "Veldleeuwerik: Paul Lewis (CC BY); Boomleeuwerik: Fyodor Pudovikov (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "De laatste woonde in een nieuwbouwwijk",
+    "tekst": "Tot 1975 was de kuifleeuwerik een vrij gewone broedvogel in Nederland. De laatste had in 2015 een territorium in een nieuwbouwwijk bij Den Bosch. Nu broedt hij hier waarschijnlijk niet meer.",
+    "lijst": "Tot 1975 vrij gewoon, de laatste zat in 2015 bij Den Bosch."
+   }
+  ]
+ },
+ "notenkraker": {
+  "slug": "notenkraker",
+  "naam": "Notenkraker",
+  "hero": {
+   "foto": "fotos/bbf78513fd234ffd2294a7ed16b5e395.jpg",
+   "pos": "50% 45%",
+   "door": "Vsevolod Rudyi",
+   "lic": "CC BY"
+  },
+  "status": "Wintergast",
+  "status_extra": "zeldzaam, alleen in invasiejaren",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "De grote invasie van 1968",
+    "tekst": "In 1968 trokken uitzonderlijk veel notenkrakers uit Siberië naar West-Europa. Het was de grootste invasie die ooit in Nederland is vastgesteld."
+   },
+   {
+    "titel": "Blijven hangen na een invasie",
+    "tekst": "De notenkraker is in Nederland een zeldzame wintergast. Na een grote invasie bleef er een paar keer een paartje achter dat hier ging broeden."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/e1afa06dded7ce504a6b7601c077f858.jpg",
+   "alt": "Notenkraker met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M228.8 156.4 L232.5 144.3\"/><path d=\"M403.9 113.7 L337.4 112.5\"/><path d=\"M430.1 221.7 L415.4 221.1\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M228.8 156.4 L232.5 144.3\"/><path d=\"M403.9 113.7 L337.4 112.5\"/><path d=\"M430.1 221.7 L415.4 221.1\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"236.5,131.3 225.2,142.1 239.8,146.5\"/><polygon points=\"323.9,112.2 337.3,120.1 337.6,104.8\"/><polygon points=\"401.9,220.5 415.1,228.7 415.7,213.5\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 39.1,
+     "tekst": "lange, krachtige snavel"
+    },
+    {
+     "x": 67.3,
+     "y": 24.4,
+     "tekst": "egaal bruine kruin"
+    },
+    {
+     "x": 71.7,
+     "y": 51.4,
+     "tekst": "witte druppels"
+    }
+   ],
+   "credit": "Gergely Nigg · CC BY · labels toegevoegd"
+  },
+  "grootte": "32 tot 34 cm, spanwijdte 49 tot 53 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Het hele jaar",
+    "tip": "Donkerbruin met witte druppels, en een witte onderstaart.",
+    "img": "fotos/9fbad00e6ec77dca7d0c7639775a8660.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/9fbad00e6ec77dca7d0c7639775a8660.jpg",
+      "cap": "Tussen de bladeren.",
+      "by": "Gergely Nigg",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/a1342823565220536625285799a73e17.jpg",
+      "cap": "In een boom.",
+      "by": "Viktor N. Chekan",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/000600b4ffab93186faf8d143761bd61.jpg",
+      "cap": "Op de grond.",
+      "by": "Anna Molnár",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Het hele jaar",
+    "tip": "Korte staart met een witte rand.",
+    "img": "fotos/d750ea986243d3a1e22eb2587c771f2f.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/d750ea986243d3a1e22eb2587c771f2f.jpg",
+      "cap": "Tussen de takken.",
+      "by": "Марина Садыкова",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/95d9fdd268801c4be61675f1821052ba.jpg",
+    "pos": "50% 40%",
+    "naam": "Spreeuw",
+    "kop": "Ook gespikkeld",
+    "tekst": "Veel kleiner, met een spitse gele of donkere snavel."
+   },
+   {
+    "foto": "fotos/864846d8e2ed17a1ad874e45a1c2d3a9.jpg",
+    "pos": "50% 40%",
+    "naam": "Gaai",
+    "kop": "Even groot",
+    "tekst": "Roze-bruin met blauw in de vleugel, zonder witte druppels."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Alleen in jaren met voedselschaarste in zijn broedgebied komt er een invasie. Dan kan hij in tuinen en parken opduiken. Vaak opvallend makkelijk te benaderen.",
+  "_groep": "Kraaien",
+  "lijkt_op_credits": "Spreeuw: egorbirder (CC BY); Gaai: Rhys (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "De grote invasie van 1968",
+    "tekst": "In 1968 trokken uitzonderlijk veel notenkrakers uit Siberië naar West-Europa. Het was de grootste invasie die ooit in Nederland is vastgesteld.",
+    "lijst": "In 1968 kwamen er ongekend veel uit Siberië naar West-Europa."
+   },
+   {
+    "titel": "Blijven hangen na een invasie",
+    "tekst": "De notenkraker is in Nederland een zeldzame wintergast. Na een grote invasie bleef er een paar keer een paartje achter dat hier ging broeden.",
+    "lijst": "Na een invasie bleef een paar keer een paartje hier broeden."
+   }
+  ]
+ },
+ "oehoe": {
+  "slug": "oehoe",
+  "naam": "Oehoe",
+  "hero": {
+   "foto": "fotos/3b1c71ba4611de40536cb6615c877dda.jpg",
+   "pos": "50% 45%",
+   "door": "Artemy Savko",
+   "lic": "CC0"
+  },
+  "status": "Jaarvogel",
+  "status_extra": "zeldzame broedvogel",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Eet zelfs andere uilen",
+    "tekst": "De oehoe eet wat er in de buurt veel te vangen is, vooral ratten en muizen. Maar ook roofvogels en andere uilen staan op zijn menu."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Sinds 1997 broedt de oehoe elk jaar in Nederland, eerst alleen in Zuid-Limburg. In 2025 waren er 130 tot 150 broedparen en het aantal groeit nog steeds."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/5947926be5d90fdba7b634685b03b241.jpg",
+   "alt": "Oehoe met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M141.2 56.8 L184.6 57.9\"/><path d=\"M229.0 211.1 L232.7 223.2\"/><path d=\"M198.2 98.5 L232.8 93.6\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M141.2 56.8 L184.6 57.9\"/><path d=\"M229.0 211.1 L232.7 223.2\"/><path d=\"M198.2 98.5 L232.8 93.6\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"198.1,58.2 184.8,50.2 184.4,65.5\"/><polygon points=\"236.6,236.1 240.0,221.0 225.4,225.4\"/><polygon points=\"246.3,91.7 231.8,86.0 233.9,101.1\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 9.0,
+     "tekst": "oorpluimen"
+    },
+    {
+     "x": 2.0,
+     "y": 39.7,
+     "tekst": "donkere lengtestrepen"
+    },
+    {
+     "x": 2.0,
+     "y": 18.3,
+     "tekst": "grote oranje ogen"
+    }
+   ],
+   "credit": "Susan Marley · CC BY · labels toegevoegd"
+  },
+  "grootte": "60 tot 75 cm, spanwijdte 1,6 tot 1,9 meter.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Het hele jaar",
+    "tip": "Roestbruin met donkere vlekken, grote oranje ogen en oorpluimen.",
+    "img": "fotos/df52364fbfefe9f260b410a9ca1c7778.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/df52364fbfefe9f260b410a9ca1c7778.jpg",
+      "cap": "Op een vensterbank.",
+      "by": "Aiken Lau",
+      "lic": "CC0"
+     },
+     {
+      "img": "fotos/ad4bcdc32b7e90da0bc50fdc8c641c6b.jpg",
+      "cap": "Tussen de bloemen.",
+      "by": "Stephen James McWilliam",
+      "lic": "CC0"
+     },
+     {
+      "img": "fotos/70c60c3492963bdc2b3fe78dd0731364.jpg",
+      "cap": "Op een paal.",
+      "by": "Konstantin Grebennikov",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Voorjaar en zomer",
+    "tip": "Pluizig en lichtbruin.",
+    "img": "fotos/6b52adc20ace438d1778b830998629f9.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/6b52adc20ace438d1778b830998629f9.jpg",
+      "cap": "Donzig jong.",
+      "by": "E. A.",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/e5309113a09aba970b47a16bf69215ed.jpg",
+      "cap": "Tussen het groen.",
+      "by": "Rafael Würtemberger",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/37ce0c9c465bd7b2676b7d54f136ed48.jpg",
+    "pos": "50% 40%",
+    "naam": "Ransuil",
+    "kop": "Ook oorpluimen en oranje ogen",
+    "tekst": "Veel kleiner en slanker."
+   },
+   {
+    "foto": "fotos/054719e9a767e338658a34b5a403af97.jpg",
+    "pos": "50% 40%",
+    "naam": "Velduil",
+    "kop": "Ook een bruine uil",
+    "tekst": "Veel kleiner, met korte oorpluimen en gele ogen."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Broedt sinds 1997 weer in Nederland. Leeft heel verschillend: in bossen, groeves en heuvels, en soms zelfs in de stad. Volwassen oehoes blijven hun hele leven in hetzelfde gebied.",
+  "_groep": "Roofvogels",
+  "lijkt_op_credits": "Ransuil: Ole N. (CC BY); Velduil: Лариса Артемьева (CC0)",
+  "feitjes_pool": [
+   {
+    "titel": "Eet zelfs andere uilen",
+    "tekst": "De oehoe eet wat er in de buurt veel te vangen is, vooral ratten en muizen. Maar ook roofvogels en andere uilen staan op zijn menu.",
+    "lijst": "Eet vooral ratten, maar ook roofvogels en andere uilen."
+   }
+  ]
+ },
+ "zwarte-ooievaar": {
+  "slug": "zwarte-ooievaar",
+  "naam": "Zwarte ooievaar",
+  "hero": {
+   "foto": "fotos/7da4dec12a1a10eeee50c39195f8c9a6.jpg",
+   "pos": "50% 45%",
+   "door": "Nik",
+   "lic": "CC BY"
+  },
+  "status": "Doortrekker",
+  "status_extra": "zeldzaam, vooral mei en augustus",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Wachten op het eerste nest",
+    "tekst": "De zwarte ooievaar heeft nog nooit aantoonbaar in Nederland gebroed. Zie je er tussen mei en juli een in een rustig, oud bos, dan is dat dus extra bijzonder."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Per jaar trekken er tot zo'n 100 zwarte ooievaars door Nederland. Je ziet ze in april en mei, en van juli tot in oktober."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/bbf8dea17b6d40c3847bd4d41fb51718.jpg",
+   "alt": "Zwarte ooievaar met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M141.8 121.7 L220.6 120.4\"/><path d=\"M216.0 193.7 L256.6 192.7\"/><path d=\"M461.5 313.7 L343.4 312.3\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M141.8 121.7 L220.6 120.4\"/><path d=\"M216.0 193.7 L256.6 192.7\"/><path d=\"M461.5 313.7 L343.4 312.3\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"234.1,120.2 220.5,112.8 220.7,128.0\"/><polygon points=\"270.1,192.3 256.4,185.0 256.8,200.3\"/><polygon points=\"329.9,312.1 343.3,319.9 343.5,304.7\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 26.4,
+     "tekst": "rode snavel"
+    },
+    {
+     "x": 2.0,
+     "y": 44.4,
+     "tekst": "groen-paarse glans"
+    },
+    {
+     "x": 76.9,
+     "y": 74.4,
+     "tekst": "rode poten"
+    }
+   ],
+   "credit": "Yehor Yatsiuk · CC0 · labels toegevoegd"
+  },
+  "grootte": "95 tot 100 cm, spanwijdte 1,45 tot 1,55 meter.",
+  "kleden": [
+   {
+    "label": "Vlucht",
+    "season": "Voorjaar en zomer",
+    "tip": "Zwarte hals en een witte buik.",
+    "img": "fotos/90bd5f86916d1a8914b24b9bb9851098.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/90bd5f86916d1a8914b24b9bb9851098.jpg",
+      "cap": "Zwart-wit van onderen.",
+      "by": "Diego González Dopico",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/710f84d1184b3140cfab5f1d41df7881.jpg",
+      "cap": "Op de thermiek.",
+      "by": "SteveM4560",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer",
+    "tip": "Grijsgroene snavel en poten in plaats van rode.",
+    "img": "fotos/e875091f151c7f4be6e08886377de11d.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/e875091f151c7f4be6e08886377de11d.jpg",
+      "cap": "Op een tak.",
+      "by": "Antoine Thivolle",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/d36bc8576163bbebb4a5d64090a2d024.jpg",
+      "cap": "In het water.",
+      "by": "Katerina Kalogerini",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/1201b14922ace8d4e729756ab7a5ec1a.jpg",
+    "pos": "50% 40%",
+    "naam": "Ooievaar",
+    "kop": "Ook een ooievaar",
+    "tekst": "Wit met zwarte vleugels."
+   },
+   {
+    "foto": "fotos/359380cf09e03ee9937b315f2fd711c1.jpg",
+    "pos": "50% 30%",
+    "naam": "Aalscholver",
+    "kop": "Ook groot en zwart",
+    "tekst": "Kortere poten, zwemt en duikt, met een haaksnavel."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam, maar steeds vaker. Vooral jonge vogels die rondzwerven, in mei en augustus. Zoekt vis en kikkers in ondiepe plassen in besloten landschap. Kan minutenlang op de thermiek zweven.",
+  "_groep": "Overige vogels",
+  "lijkt_op_credits": "Ooievaar: Вячеслав Юсупов (CC BY); Aalscholver: Frank Sengpiel (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Wachten op het eerste nest",
+    "tekst": "De zwarte ooievaar heeft nog nooit aantoonbaar in Nederland gebroed. Zie je er tussen mei en juli een in een rustig, oud bos, dan is dat dus extra bijzonder.",
+    "lijst": "Nooit aantoonbaar in Nederland gebroed: in de zomer extra bijzonder."
+   }
+  ]
+ },
+ "zwarte-wouw": {
+  "slug": "zwarte-wouw",
+  "naam": "Zwarte wouw",
+  "hero": {
+   "foto": "fotos/0fed3207850a4787677a40c97ed03053.jpg",
+   "pos": "50% 45%",
+   "door": "Thorsten Hackbarth",
+   "lic": "CC BY"
+  },
+  "status": "Doortrekker",
+  "status_extra": "zeldzaam, vooral in het voorjaar; een paar broedparen",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Plastic in het nest",
+    "tekst": "De zwarte wouw bouwt een nest van takken. Vaak versiert hij het met rommel, zoals vodden of plastic."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Sinds 2009 broedt de zwarte wouw elk jaar in Nederland, maar in klein aantal: 8 paren in 2025. Doortrekkers zie je vooral in april en mei."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/80d9b70cdc2a27c586439677e47620b0.jpg",
+   "alt": "Zwarte wouw met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M210.0 220.1 L210.0 231.1\"/><path d=\"M454.7 196.3 L355.4 197.7\"/><path d=\"M468.5 325.6 L462.4 314.7\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M210.0 220.1 L210.0 231.1\"/><path d=\"M454.7 196.3 L355.4 197.7\"/><path d=\"M468.5 325.6 L462.4 314.7\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"210.0,244.6 217.6,231.1 202.4,231.1\"/><polygon points=\"341.9,197.8 355.5,205.3 355.3,190.0\"/><polygon points=\"455.8,302.9 455.7,318.4 469.1,311.0\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 41.7,
+     "tekst": "ondiep gevorkte staart"
+    },
+    {
+     "x": 75.8,
+     "y": 40.0,
+     "tekst": "lichtere kop"
+    },
+    {
+     "x": 75.3,
+     "y": 72.3,
+     "tekst": "donkerbruin"
+    }
+   ],
+   "credit": "Сергей Неклюдов · CC BY · labels toegevoegd"
+  },
+  "grootte": "44 tot 66 cm, spanwijdte 1,2 tot 1,5 meter.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Voorjaar en zomer",
+    "tip": "Donkerbruin, met een wat lichtere kop.",
+    "img": "fotos/716ef7ae5ca4893367a7c477ade49289.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/716ef7ae5ca4893367a7c477ade49289.jpg",
+      "cap": "In een boom.",
+      "by": "joba102",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/73547520b46d8b7743c29bcc0bbe05a5.jpg",
+      "cap": "Bovenin een struik.",
+      "by": "Лариса Артемьева",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Voorjaar en zomer",
+    "tip": "Korte, ondiep gevorkte staart.",
+    "img": "fotos/a4cbb842bb8f99e4a898ba4a592a1094.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/a4cbb842bb8f99e4a898ba4a592a1094.jpg",
+      "cap": "Van onderen.",
+      "by": "Шальнов Кирилл",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/e46dea5c3f0102266a94adb90013a36f.jpg",
+      "cap": "Zwevend.",
+      "by": "Diego González Dopico",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/ed7ddc56b0b1562f84f5389d6d551094.jpg",
+    "pos": "50% 40%",
+    "naam": "Rode wouw",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Roder en bonter, met een diep gevorkte staart en langere vleugels."
+   },
+   {
+    "foto": "fotos/49f6279ff184a722670b186ee59c3b03.jpg",
+    "pos": "50% 40%",
+    "naam": "Bruine kiekendief",
+    "kop": "Ook een bruine roofvogel",
+    "tekst": "Laat de vleugels in een V; vliegt laag over het riet."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Trekt vooral in het voorjaar door. Sinds 2009 broeden er elk jaar een paar paren, in rivierdalen met ooibos en moerassen. Plukt kleine visjes met zijn poten van het water.",
+  "_groep": "Roofvogels",
+  "lijkt_op_credits": "Rode wouw: Dr. Sven Gippner (CC BY); Bruine kiekendief: Сергей Неклюдов (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Plastic in het nest",
+    "tekst": "De zwarte wouw bouwt een nest van takken. Vaak versiert hij het met rommel, zoals vodden of plastic.",
+    "lijst": "Versiert zijn nest vaak met vodden of plastic."
+   }
+  ]
+ },
+ "strandplevier": {
+  "slug": "strandplevier",
+  "naam": "Strandplevier",
+  "hero": {
+   "foto": "fotos/ab6441a67bd20c7e82fed196de7f42b2.jpg",
+   "pos": "50% 45%",
+   "door": "Jennifer Frey",
+   "lic": "CC BY"
+  },
+  "status": "Zomergast",
+  "status_extra": "zeer schaars, langs de kust",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Een nestje van schelpjes",
+    "tekst": "Het nest van de strandplevier is niet meer dan een kuiltje in kaal zand. Hij bekleedt het met wat schelpjes of steentjes."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2025 broedden er 165 tot 185 paren in Nederland, vooral in de Delta. Sinds de jaren zeventig zijn het er veel minder geworden, onder meer doordat drukke stranden te veel verstoring geven."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "821/547",
+   "foto": "fotos/0473ddd1c5c21ca083b857bad588be32.jpg",
+   "alt": "Strandplevier met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M282.0 89.9 L282.0 102.6\"/><path d=\"M280.3 216.4 L282.7 204.9\"/><path d=\"M425.7 113.7 L337.4 112.4\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M282.0 89.9 L282.0 102.6\"/><path d=\"M280.3 216.4 L282.7 204.9\"/><path d=\"M425.7 113.7 L337.4 112.4\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"282.0,116.1 289.6,102.6 274.4,102.6\"/><polygon points=\"285.5,191.6 275.3,203.3 290.2,206.5\"/><polygon points=\"323.9,112.2 337.3,120.0 337.5,104.8\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 14.4,
+     "tekst": "zwart vlekje op het voorhoofd"
+    },
+    {
+     "x": 2.0,
+     "y": 54.1,
+     "tekst": "zijborstvlek, geen borstband"
+    },
+    {
+     "x": 70.9,
+     "y": 24.4,
+     "tekst": "bruingeel petje"
+    }
+   ],
+   "credit": "Sylvain Montagner · CC BY · labels toegevoegd"
+  },
+  "grootte": "15 tot 17 cm, spanwijdte 42 tot 45 cm.",
+  "kleden": [
+   {
+    "label": "Mannetje",
+    "season": "Zomer",
+    "tip": "Bruingeel petje, zwart vlekje op het voorhoofd en zwarte zijborstvlekken.",
+    "img": "fotos/437e453f8544e0b0f828380bc09ecaaf.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/437e453f8544e0b0f828380bc09ecaaf.jpg",
+      "cap": "In ondiep water.",
+      "by": "Katerina Kalogerini",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/c95b93d8b38a65f00310dd68861c0cb3.jpg",
+      "cap": "Op het zand.",
+      "by": "Quentin Benet-Cibois",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vrouwtje",
+    "season": "Zomer",
+    "tip": "Minder opvallend getekend dan het mannetje.",
+    "img": "fotos/746255b8c89c7d7ac5e8158d127a466d.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/746255b8c89c7d7ac5e8158d127a466d.jpg",
+      "cap": "Op het strand.",
+      "by": "Diego González Dopico",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/7a722ccac922758bd2ac157fbbbd6603.jpg",
+      "cap": "Tussen de planten.",
+      "by": "Katerina Kalogerini",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer",
+    "tip": "Licht en zandkleurig.",
+    "img": "fotos/a1f5387c7f5fdc3bf32a94c2956ad716.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/a1f5387c7f5fdc3bf32a94c2956ad716.jpg",
+      "cap": "Aan de waterlijn.",
+      "by": "Katerina Kalogerini",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/984fae3e5af260e671e9cc6de7aeaaea.jpg",
+      "cap": "Op het zand.",
+      "by": "Edoardo Nardelli",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/bc9be24b1eeff221d245cf296bab380a.jpg",
+    "pos": "50% 40%",
+    "naam": "Bontbekplevier",
+    "kop": "Ook een plevier aan de kust",
+    "tekst": "Donkerder, met een hele zwarte borstband en oranje poten."
+   },
+   {
+    "foto": "fotos/b8e08d4ca932f9fd7b078a71bb429469.jpg",
+    "pos": "50% 45%",
+    "naam": "Kleine plevier",
+    "kop": "Ook een klein pleviertje",
+    "tekst": "Hele borstband en een gele oogring."
+   }
+  ],
+  "zo_vind_je": "Zeer schaars en sterk afgenomen. Broedt op open, zandige plekken langs de kust, zoals stranden en zandplaten. Rent lange stukken en stopt dan ineens.",
+  "_groep": "Steltlopers",
+  "lijkt_op_credits": "Bontbekplevier: Ged Tranter (CC BY); Kleine plevier: Олеся (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Een nestje van schelpjes",
+    "tekst": "Het nest van de strandplevier is niet meer dan een kuiltje in kaal zand. Hij bekleedt het met wat schelpjes of steentjes.",
+    "lijst": "Zijn nest is een kuiltje in het zand, bekleed met schelpjes."
+   }
+  ]
+ },
+ "papegaaiduiker": {
+  "slug": "papegaaiduiker",
+  "naam": "Papegaaiduiker",
+  "hero": {
+   "foto": "fotos/d32969fdb3f7f2c6bd8ca27dfd5a43e0.jpg",
+   "pos": "50% 45%",
+   "door": "nbasargin",
+   "lic": "CC BY"
+  },
+  "status": "Wintergast",
+  "status_extra": "schaars, op zee langs de kust",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Bonte snavel alleen in de zomer",
+    "tekst": "Na het broedseizoen verliest de papegaaiduiker de felle kleuren van zijn snavel. In Nederland zie je hem vooral in herfst en winter, en dan dus zonder die bekende bonte snavel."
+   },
+   {
+    "titel": "Eén ei in een hol",
+    "tekst": "De papegaaiduiker broedt onder de grond, in een hol aan het eind van een gang. Daar legt hij meestal maar één ei per jaar."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/feffda4876d1dcb3113bc8edaa532aa5.jpg",
+   "alt": "Papegaaiduiker met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M168.6 196.4 L172.4 184.3\"/><path d=\"M230.8 61.9 L234.0 75.3\"/><path d=\"M330.0 241.9 L330.0 254.6\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M168.6 196.4 L172.4 184.3\"/><path d=\"M230.8 61.9 L234.0 75.3\"/><path d=\"M330.0 241.9 L330.0 254.6\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"176.5,171.3 165.1,182.0 179.7,186.5\"/><polygon points=\"237.2,88.5 241.4,73.5 226.6,77.1\"/><polygon points=\"330.0,268.1 337.6,254.6 322.4,254.6\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 49.1,
+     "tekst": "lichtgrijs gezicht"
+    },
+    {
+     "x": 2.0,
+     "y": 7.4,
+     "tekst": "\"eyeliner\" rond het oog"
+    },
+    {
+     "x": 48.5,
+     "y": 52.4,
+     "tekst": "rood-geel-blauwgrijze snavel"
+    }
+   ],
+   "credit": "steve b · CC0 · labels toegevoegd"
+  },
+  "grootte": "26 tot 36 cm, spanwijdte 47 tot 63 cm.",
+  "kleden": [
+   {
+    "label": "Zomerkleed",
+    "season": "Zomer",
+    "tip": "Lichtgrijs gezicht en een felgekleurde snavel.",
+    "img": "fotos/c24ecd7bb117da6f1556a65d3c477ce6.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/c24ecd7bb117da6f1556a65d3c477ce6.jpg",
+      "cap": "Op de rotsen.",
+      "by": "Huey",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/2be3b09c5a024a986362088868384be1.jpg",
+      "cap": "Met vis.",
+      "by": "Ioannis Magouras",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/64c6a471ace9ff4f8df55206bb463f40.jpg",
+      "cap": "In de kolonie.",
+      "by": "Pierre Tellier",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Het hele jaar",
+    "tip": "Smalle vleugels, snelle slagen.",
+    "img": "fotos/1b95c92703e84380717aa105d5e592c8.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/1b95c92703e84380717aa105d5e592c8.jpg",
+      "cap": "Landend.",
+      "by": "Frank Sengpiel",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/ecfb4dbbb0d7f3592ddd4ebc2ead2d76.jpg",
+    "pos": "50% 40%",
+    "naam": "Alk",
+    "kop": "Ook een alk",
+    "tekst": "Groter, met een dikke zwarte snavel met een witte streep."
+   },
+   {
+    "foto": "fotos/f78c0fee193c4d44cc9d7aefea2c36b4.jpg",
+    "pos": "50% 40%",
+    "naam": "Zeekoet",
+    "kop": "Ook zwart-wit op zee",
+    "tekst": "Groter, met een lange spitse snavel."
+   }
+  ],
+  "zo_vind_je": "Broedt op rotseilanden in de Atlantische Oceaan. Bij ons alleen langs de kust bij harde aanlandige wind, bijna nooit in het binnenland. Buiten de broedtijd leeft hij op open zee.",
+  "_groep": "Zeevogels",
+  "lijkt_op_credits": "Alk: Stanley Davis (CC BY); Zeekoet: Diego González Dopico (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Bonte snavel alleen in de zomer",
+    "tekst": "Na het broedseizoen verliest de papegaaiduiker de felle kleuren van zijn snavel. In Nederland zie je hem vooral in herfst en winter, en dan dus zonder die bekende bonte snavel.",
+    "lijst": "Verliest na het broeden de felle kleuren van zijn snavel."
+   },
+   {
+    "titel": "Eén ei in een hol",
+    "tekst": "De papegaaiduiker broedt onder de grond, in een hol aan het eind van een gang. Daar legt hij meestal maar één ei per jaar.",
+    "lijst": "Broedt in een hol en legt meestal maar één ei."
+   }
+  ]
+ },
+ "noordse-stern": {
+  "slug": "noordse-stern",
+  "naam": "Noordse stern",
+  "hero": {
+   "foto": "fotos/aa0ada5e52eb1737b57eb36582441d1d.jpg",
+   "pos": "50% 45%",
+   "door": "egorbirder",
+   "lic": "CC BY"
+  },
+  "status": "Zomergast",
+  "status_extra": "schaars, langs de kust",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Van pool naar pool",
+    "tekst": "Geen vogel trekt verder dan de noordse stern. Hij broedt in het noorden en vliegt elk jaar helemaal naar het zuidpoolgebied, waar het dan zomer is."
+   },
+   {
+    "titel": "Ruim 30 jaar oud",
+    "tekst": "Een noordse stern kan meer dan 30 jaar oud worden. Pas als hij een jaar of drie, vier is, gaat hij broeden."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/831",
+   "foto": "fotos/b3cc14b9089e9e62e750596928a8d91f.jpg",
+   "alt": "Noordse stern met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 499\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M192.0 189.7 L192.0 204.1\"/><path d=\"M144.5 299.4 L250.6 299.4\"/><path d=\"M455.7 149.7 L433.4 149.7\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M192.0 189.7 L192.0 204.1\"/><path d=\"M144.5 299.4 L250.6 299.4\"/><path d=\"M455.7 149.7 L433.4 149.7\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"192.0,217.6 199.6,204.1 184.4,204.1\"/><polygon points=\"264.1,299.4 250.6,291.8 250.6,307.0\"/><polygon points=\"419.9,149.7 433.4,157.3 433.4,142.1\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 31.6,
+     "tekst": "rode snavel zonder zwarte punt"
+    },
+    {
+     "x": 2.0,
+     "y": 56.8,
+     "tekst": "korte poten"
+    },
+    {
+     "x": 75.9,
+     "y": 26.8,
+     "tekst": "lange staart"
+    }
+   ],
+   "credit": "Nicolás Tamargo · CC0 · labels toegevoegd"
+  },
+  "grootte": "33 tot 36 cm, spanwijdte 76 tot 85 cm.",
+  "kleden": [
+   {
+    "label": "Vlucht",
+    "season": "Zomer",
+    "tip": "Smalle vleugels en lange staartpunten.",
+    "img": "fotos/6a1aef0be906e1941416d810a5f76a9f.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/6a1aef0be906e1941416d810a5f76a9f.jpg",
+      "cap": "Biddend.",
+      "by": "Paolo Zucca",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/f6b01ea10fe471ce13d592333a397038.jpg",
+      "cap": "Van onderen.",
+      "by": "Rosario Douglas",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer",
+    "tip": "Witte voorhoofd en een donkere snavel.",
+    "img": "fotos/6f4f84aeaa1d820463cca62956703ef6.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/6f4f84aeaa1d820463cca62956703ef6.jpg",
+      "cap": "Op het strand.",
+      "by": "Christoph Moning",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/64e4d7971a5cc22432dea80a61bbe4d0.jpg",
+      "cap": "Op de grond.",
+      "by": "Donald Davesne",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/c93431d0a86f5f59d70674aebe6bc5f2.jpg",
+    "pos": "50% 40%",
+    "naam": "Visdief",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Snavel meestal met een zwarte punt, langere poten en een kortere staart."
+   },
+   {
+    "foto": "fotos/273c42d28e2be848c2bcb6ee6fe4081b.jpg",
+    "pos": "50% 40%",
+    "naam": "Grote stern",
+    "kop": "Ook een witte stern",
+    "tekst": "Groter, met een zwarte snavel met gele punt."
+   }
+  ],
+  "zo_vind_je": "Schaars. Broedt langs de kust; Nederland ligt aan de zuidgrens van zijn broedgebied. Hij overwintert in het zuidpoolgebied en vliegt per jaar alleen al op trek de wereld rond.",
+  "_groep": "Meeuwen en sterns",
+  "lijkt_op_credits": "Visdief: Barry Stewart (CC BY); Grote stern: eloise kerroux (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Van pool naar pool",
+    "tekst": "Geen vogel trekt verder dan de noordse stern. Hij broedt in het noorden en vliegt elk jaar helemaal naar het zuidpoolgebied, waar het dan zomer is.",
+    "lijst": "Vliegt elk jaar naar het zuidpoolgebied: geen vogel trekt verder."
+   },
+   {
+    "titel": "Ruim 30 jaar oud",
+    "tekst": "Een noordse stern kan meer dan 30 jaar oud worden. Pas als hij een jaar of drie, vier is, gaat hij broeden.",
+    "lijst": "Kan meer dan 30 jaar oud worden."
+   }
+  ],
+  "zo_reist": {
+   "foto": "fotos/dcae3f69b33268bc5c2ae8ce72b38c50.png",
+   "alt": "Kaart: broedt in het noorden, overwintert in het zuidpoolgebied",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Broedt van Nederland tot ver in het noordpoolgebied en overwintert bij het zuidpoolgebied: 15.000 tot 20.000 kilometer van de broedplaats. Zo vliegt hij elk jaar alleen al op trek de wereld rond.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "noordse-stormvogel": {
+  "slug": "noordse-stormvogel",
+  "naam": "Noordse stormvogel",
+  "hero": {
+   "foto": "fotos/dc7895123f2ac277063109395d22cad5.jpg",
+   "pos": "50% 45%",
+   "door": "Helen Bovill",
+   "lic": "CC BY"
+  },
+  "status": "Wintergast",
+  "status_extra": "en doortrekker, op zee; vooral september tot december",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "602/601",
+   "foto": "fotos/1dfaffc30b954201aa94f9ddffe4d57c.jpg",
+   "alt": "Noordse stormvogel met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 599\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M144.0 219.5 L144.0 232.2\"/><path d=\"M375.6 239.9 L367.3 247.0\"/><path d=\"M133.3 289.2 L190.6 288.0\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M144.0 219.5 L144.0 232.2\"/><path d=\"M375.6 239.9 L367.3 247.0\"/><path d=\"M133.3 289.2 L190.6 288.0\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"144.0,245.7 151.6,232.2 136.4,232.2\"/><polygon points=\"357.0,255.9 372.3,252.8 362.3,241.3\"/><polygon points=\"204.1,287.7 190.4,280.4 190.7,295.6\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 31.3,
+     "tekst": "korte, dikke snavel"
+    },
+    {
+     "x": 62.6,
+     "y": 37.4,
+     "tekst": "grijze rug en vleugels"
+    },
+    {
+     "x": 2.0,
+     "y": 45.6,
+     "tekst": "stierennek"
+    }
+   ],
+   "credit": "Yaron Budowski · CC BY · labels toegevoegd"
+  },
+  "grootte": "43 tot 52 cm, spanwijdte 1,0 tot 1,1 meter.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Het hele jaar",
+    "tip": "Grijswit, met weinig contrast en een dik lijf.",
+    "img": "fotos/572347129120a15c34bd2ac1fbccebad.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/572347129120a15c34bd2ac1fbccebad.jpg",
+      "cap": "Grijze rug, witte kop.",
+      "by": "Luke Lythgoe",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/4c13edf038d3d415febc0c8b92538c9e.jpg",
+      "cap": "Korte, dikke snavel.",
+      "by": "Wouter Van Landuyt",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Het hele jaar",
+    "tip": "Stijve, rechte vleugels; scheert kantelend laag over de golven.",
+    "img": "fotos/1f256da70c89c951fc74f4d3f9b218c2.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/1f256da70c89c951fc74f4d3f9b218c2.jpg",
+      "cap": "Boven zee.",
+      "by": "Nathan Sarrazin",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/c385dca786434479bb491a33af1e1a3a.jpg",
+      "cap": "Stijve vleugels.",
+      "by": "andygpos",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/d97d558cf7ebbeaaf475892829b1edfd.jpg",
+    "pos": "55% 50%",
+    "naam": "Zilvermeeuw",
+    "kop": "Ook grijs met wit",
+    "tekst": "Slanker, met een lange gele snavel; vliegt met soepele vleugelslagen."
+   },
+   {
+    "foto": "fotos/60cd646ec986a868a601465bdf0da316.jpg",
+    "pos": "50% 40%",
+    "naam": "Drieteenmeeuw",
+    "kop": "Ook boven zee",
+    "tekst": "Zwarte vleugelpunten en een gele snavel."
+   }
+  ],
+  "zo_vind_je": "Een vogel van open zee. Vanaf de kust zie je hem bij stevige aanlandige wind, van september tot december soms met duizenden tegelijk. Komt alleen aan land om te broeden.",
+  "_groep": "Zeevogels",
+  "lijkt_op_credits": "Zilvermeeuw: Donald Davesne (CC BY); Drieteenmeeuw: Christoph Moning (CC BY)",
+  "feitjes_pool": []
+ },
+ "ralreiger": {
+  "slug": "ralreiger",
+  "naam": "Ralreiger",
+  "hero": {
+   "foto": "fotos/bc37ceff84c22e0944f925c337b84660.jpg",
+   "pos": "50% 45%",
+   "door": "Diego González Dopico",
+   "lic": "CC BY"
+  },
+  "status": "Zeldzame gast",
+  "status_extra": "vooral eind mei tot begin juli",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/f55afabba6226919b1ca1367a3d9d0b1.jpg",
+   "alt": "Ralreiger met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M222.0 139.1 L222.0 150.1\"/><path d=\"M445.6 232.3 L385.4 233.5\"/><path d=\"M464.9 313.3 L451.4 313.9\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M222.0 139.1 L222.0 150.1\"/><path d=\"M445.6 232.3 L385.4 233.5\"/><path d=\"M464.9 313.3 L451.4 313.9\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"222.0,163.6 229.6,150.1 214.4,150.1\"/><polygon points=\"371.9,233.8 385.6,241.1 385.3,225.9\"/><polygon points=\"437.9,314.5 451.7,321.5 451.1,306.3\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 23.7,
+     "tekst": "snavel met zwarte punt"
+    },
+    {
+     "x": 74.3,
+     "y": 48.0,
+     "tekst": "perzikkleurig"
+    },
+    {
+     "x": 77.5,
+     "y": 66.0,
+     "tekst": "gele poten"
+    }
+   ],
+   "credit": "Andrew Bazdyrev · CC BY · labels toegevoegd"
+  },
+  "grootte": "42 tot 47 cm, spanwijdte 80 tot 92 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Zacht perzik-oranje, met een gestreepte kop.",
+    "img": "fotos/400074418d5b6ebfbb3e73b55c9fa7b5.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/400074418d5b6ebfbb3e73b55c9fa7b5.jpg",
+      "cap": "Tussen de planten.",
+      "by": "Andrew Bazdyrev",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/10ee1c7d08429b387bd19c2da1580e7f.jpg",
+      "cap": "Wacht op een prooi.",
+      "by": "Christoph Moning",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Zomer",
+    "tip": "Opeens helemaal witte vleugels.",
+    "img": "fotos/2762bf6ff04abb6bf6194d2ff3d56223.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/2762bf6ff04abb6bf6194d2ff3d56223.jpg",
+      "cap": "Witte vleugels.",
+      "by": "Jan Ebr & Ivana Ebrová",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/b1424f1e9206059f153c5ecd61e849ae.jpg",
+      "cap": "Vliegt op.",
+      "by": "avocat",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/1e5056f9b013374554c248c127dfe7cf.jpg",
+    "pos": "50% 40%",
+    "naam": "Roerdomp",
+    "kop": "Ook een bruine reiger in het riet",
+    "tekst": "Veel groter en donkerder gestreept, zonder witte vleugels."
+   },
+   {
+    "foto": "fotos/9f52092910c5ab2f0137779741d42bf3.jpg",
+    "pos": "50% 40%",
+    "naam": "Kwak",
+    "kop": "Ook een kleine, gedrongen reiger",
+    "tekst": "Volwassen zwart-grijs; jongen bruin met witte druppels."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam, maar de laatste jaren steeds vaker. De beste kans heb je van eind mei tot begin juli in natte natuurgebieden met veel begroeiing. Wacht tussen waterplanten en riet op prooi.",
+  "_groep": "Overige vogels",
+  "lijkt_op_credits": "Roerdomp: Gergely Nigg (CC BY); Kwak: Tomas Broucek (CC BY)",
+  "feitjes_pool": [],
+  "zo_reist": {
+   "foto": "fotos/2b1919d21f8d687304a7b30f3d3215d4.png",
+   "alt": "Kaart: broedt in Zuid- en Oost-Europa, overwintert in Afrika ten zuiden van de Sahara",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Europese ralreigers trekken van augustus tot november over de Middellandse Zee en de Sahara naar Afrika, vooral de Sahel. In april en mei komen ze terug; soms schiet er een door tot in Nederland.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "roze-spreeuw": {
+  "slug": "roze-spreeuw",
+  "naam": "Roze spreeuw",
+  "hero": {
+   "foto": "fotos/5992d8a6511a9dc90c64881c8e163cef.jpg",
+   "pos": "50% 45%",
+   "door": "egorbirder",
+   "lic": "CC BY"
+  },
+  "status": "Zeldzame gast",
+  "status_extra": "jaarlijks een paar, vaak jonge vogels",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "645/705",
+   "foto": "fotos/771e426eccd774cb18659b233f445045.jpg",
+   "alt": "Roze spreeuw met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 656\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M137.0 65.6 L202.6 65.6\"/><path d=\"M102.0 335.0 L102.0 320.6\"/><path d=\"M178.4 262.4 L226.6 262.4\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M137.0 65.6 L202.6 65.6\"/><path d=\"M102.0 335.0 L102.0 320.6\"/><path d=\"M178.4 262.4 L226.6 262.4\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"216.1,65.6 202.6,58.0 202.6,73.2\"/><polygon points=\"102.0,307.1 94.4,320.6 109.6,320.6\"/><polygon points=\"240.1,262.4 226.6,254.8 226.6,270.0\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 7.5,
+     "tekst": "zwarte kuif"
+    },
+    {
+     "x": 2.0,
+     "y": 51.1,
+     "tekst": "zwarte vleugels"
+    },
+    {
+     "x": 2.0,
+     "y": 37.5,
+     "tekst": "roze buik en rug"
+    }
+   ],
+   "credit": "Кучкаев Марат · CC BY · labels toegevoegd"
+  },
+  "grootte": "21,5 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Roze met zwart, met een afhangende kuif.",
+    "img": "fotos/84a3e02fcf531a2619fa03336a5f2cea.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/84a3e02fcf531a2619fa03336a5f2cea.jpg",
+      "cap": "Roze en zwart.",
+      "by": "Ульяна Лалак",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/4da694862bd0657110b1a0e33482fa58.jpg",
+      "cap": "Met kuif.",
+      "by": "Лариса Артемьева",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer en najaar",
+    "tip": "Lichtbruin, met een gelige snavel; de meeste in Nederland zijn jong.",
+    "img": "fotos/4956c34e4e7dc94a8df01bb8b75e1806.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/4956c34e4e7dc94a8df01bb8b75e1806.jpg",
+      "cap": "Lichtbruin.",
+      "by": "Johannes S.",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/04dba638d6d2fb019862bcc986dd4b3c.jpg",
+      "cap": "Gelige snavel.",
+      "by": "Morgan Caygill",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/95d9fdd268801c4be61675f1821052ba.jpg",
+    "pos": "50% 40%",
+    "naam": "Spreeuw",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Glanzend zwart of gespikkeld; jonge spreeuwen zijn egaal grijsbruin met een donkere snavel."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam, maar tegenwoordig elk jaar. Zit vaak tussen groepen spreeuwen, langs de kust en in open landschap, soms ook in tuinen. In sommige jaren komen er veel meer.",
+  "_groep": "Zangvogels",
+  "lijkt_op_credits": "Spreeuw: egorbirder (CC BY)",
+  "feitjes_pool": []
+ },
+ "temmincks-strandloper": {
+  "slug": "temmincks-strandloper",
+  "naam": "Temmincks strandloper",
+  "hero": {
+   "foto": "fotos/6bbe794a88e5e631e9b09cb76d4962f5.jpg",
+   "pos": "50% 45%",
+   "door": "Andrew Simon",
+   "lic": "CC BY"
+  },
+  "status": "Doortrekker",
+  "status_extra": "zeer schaars, vooral eind april en mei",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/0ae6c2ce731f3f10ca1f7b886e95a151.jpg",
+   "alt": "Temmincks strandloper met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M232.3 221.7 L256.6 220.9\"/><path d=\"M464.9 265.7 L355.4 264.3\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M232.3 221.7 L256.6 220.9\"/><path d=\"M464.9 265.7 L355.4 264.3\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"270.1,220.4 256.3,213.2 256.9,228.5\"/><polygon points=\"341.9,264.1 355.3,271.9 355.5,256.7\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 51.4,
+     "tekst": "grijsbruine borstband"
+    },
+    {
+     "x": 77.5,
+     "y": 62.4,
+     "tekst": "gele poten"
+    }
+   ],
+   "credit": "Ирина Хохрякова · CC BY · labels toegevoegd"
+  },
+  "grootte": "13,5 tot 15 cm, spanwijdte 34 tot 37 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Voorjaar",
+    "tip": "Grijsbruin, met wat zwarte veren met oranje rand.",
+    "img": "fotos/cd711f74d916f486004824a89e730e56.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/cd711f74d916f486004824a89e730e56.jpg",
+      "cap": "Op de oever.",
+      "by": "Сергей Неклюдов",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/e312e98d9a73f8d685137fbe2da21e20.jpg",
+      "cap": "Op de modder.",
+      "by": "Pål A. Olsvik",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Najaar",
+    "tip": "Egaler grijsbruin, met een donkerdere borstband.",
+    "img": "fotos/a7f979eaf7c2a5e61068b98e09564dd9.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/a7f979eaf7c2a5e61068b98e09564dd9.jpg",
+      "cap": "Op de modder.",
+      "by": "Phil James",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/b56fe8ec7f9052eeaa0c112d9ea32593.jpg",
+    "pos": "50% 45%",
+    "naam": "Kleine strandloper",
+    "kop": "Even klein",
+    "tekst": "Zwarte poten en een witte borst, roestkleurig in de zomer."
+   },
+   {
+    "foto": "fotos/b2d3e9c64cc835f3eebf16a4c8112e00.jpg",
+    "pos": "50% 40%",
+    "naam": "Bonte strandloper",
+    "kop": "Ook een strandloper",
+    "tekst": "Groter, met zwarte poten en een langere, gebogen snavel."
+   }
+  ],
+  "zo_vind_je": "Zeer schaars en onopvallend. Sluipt laag over schaars begroeide modder in het binnenland, bij zoet water, langs oevers en in plas-drasgebieden. Niet op het wad. De beste tijd is eind april en mei.",
+  "_groep": "Steltlopers",
+  "lijkt_op_credits": "Kleine strandloper: Jan Ebr & Ivana Ebrová (CC BY); Bonte strandloper: Donald Davesne (CC BY)",
+  "feitjes_pool": [],
+  "zo_reist": {
+   "foto": "fotos/7b7d95bd42d280e27be843855a636dd8.png",
+   "alt": "Kaart: broedt in het hoge noorden, overwintert in Afrika ten noorden van de evenaar",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Broedt op de toendra, van Noord-Scandinavië tot ver in Siberië. Trekt al vanaf eind juni weg, naar Afrika ten zuiden van de Sahara. In Nederland zie je hem vooral eind april en mei.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "taigarietgans": {
+  "slug": "taigarietgans",
+  "naam": "Taigarietgans",
+  "hero": {
+   "foto": "fotos/9b8ae1cd4e81aa119836528ccf965833.jpg",
+   "pos": "50% 45%",
+   "door": "Markus Lampinen",
+   "lic": "CC BY"
+  },
+  "status": "Wintergast",
+  "status_extra": "zeldzaam",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/669",
+   "foto": "fotos/a7dbe69f4ce18defeab8fe5891678982.jpg",
+   "alt": "Taigarietgans met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 401\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M432.0 74.2 L432.0 86.9\"/><path d=\"M480.0 200.8 L480.0 189.8\"/><path d=\"M152.6 302.5 L262.6 301.1\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M432.0 74.2 L432.0 86.9\"/><path d=\"M480.0 200.8 L480.0 189.8\"/><path d=\"M152.6 302.5 L262.6 301.1\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"432.0,100.4 439.6,86.9 424.4,86.9\"/><polygon points=\"480.0,176.3 472.4,189.8 487.6,189.8\"/><polygon points=\"276.1,300.9 262.5,293.5 262.7,308.7\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 63.7,
+     "y": 10.5,
+     "tekst": "donkere kop en hals"
+    },
+    {
+     "x": 57.9,
+     "y": 50.1,
+     "tekst": "veel oranje op de snavel"
+    },
+    {
+     "x": 2.0,
+     "y": 71.4,
+     "tekst": "oranje poten"
+    }
+   ],
+   "credit": "Dmitry Kulakov · CC BY · labels toegevoegd"
+  },
+  "grootte": "66 tot 89 cm, spanwijdte 1,4 tot 1,75 meter.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Winter",
+    "tip": "Bruingrijs met een donkere kop en hals en oranje poten.",
+    "img": "fotos/497a995adf7723611dbcb5e82a036660.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/497a995adf7723611dbcb5e82a036660.jpg",
+      "cap": "In het gras.",
+      "by": "Константин Селивёрстов",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Winter",
+    "tip": "Donkere vleugels van boven.",
+    "img": "fotos/c8d06dfb5097b409117952386dd3d805.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/c8d06dfb5097b409117952386dd3d805.jpg",
+      "cap": "In de lucht.",
+      "by": "Лариса Артемьева",
+      "lic": "CC0"
+     },
+     {
+      "img": "fotos/8aab1d6f421b9b784a7154a356ad442b.jpg",
+      "cap": "Vliegt over.",
+      "by": "Сергей Неклюдов",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/a7643bca48696a062ccbbfa68291c754.jpg",
+    "pos": "50% 40%",
+    "naam": "Toendrarietgans",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Kleiner, met een kortere snavel met veel minder oranje."
+   },
+   {
+    "foto": "fotos/5d17435b2806e9a3d0e447a713b6a419.jpg",
+    "pos": "50% 40%",
+    "naam": "Kolgans",
+    "kop": "Ook een grijze gans",
+    "tekst": "Witte bles en zwarte strepen op de buik."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Ongeveer 5% van alle taigarietganzen overwintert in Nederland. Zoek in hoogveen, grasland en op akkers. In strenge winters komen er meer.",
+  "_groep": "Watervogels",
+  "lijkt_op_credits": "Toendrarietgans: Валерия Ковалева (CC BY); Kolgans: Вячеслав Юсупов (CC BY)",
+  "feitjes_pool": [],
+  "zo_reist": {
+   "foto": "fotos/919864bf4d399adea939cb791eaa18af.png",
+   "alt": "Kaart: broedt in de taiga, overwintert rond de Oostzee en in Nederland",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Broedt in de taiga van Scandinavië tot de Oeral en trekt naar het zuidwesten. De meeste overwinteren rond de Oostzee, vooral in Zweden. Een klein deel trekt door naar Nederland; in strenge winters meer.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "roodkeelpieper": {
+  "slug": "roodkeelpieper",
+  "naam": "Roodkeelpieper",
+  "hero": {
+   "foto": "fotos/89e8a3de5de73122fb9a87a15a940ff2.jpg",
+   "pos": "50% 45%",
+   "door": "Олеся",
+   "lic": "CC BY"
+  },
+  "status": "Doortrekker",
+  "status_extra": "zeldzaam, vooral begin mei en eind september",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/8ce4194a9a5097c72f0b5bd9b831881c.jpg",
+   "alt": "Roodkeelpieper met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M234.0 267.1 L246.9 252.8\"/><path d=\"M409.7 222.1 L399.6 209.1\"/><path d=\"M349.4 299.1 L346.8 286.0\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M234.0 267.1 L246.9 252.8\"/><path d=\"M409.7 222.1 L399.6 209.1\"/><path d=\"M349.4 299.1 L346.8 286.0\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"256.0,242.8 241.3,247.7 252.6,257.9\"/><polygon points=\"391.3,198.4 393.6,213.7 405.6,204.4\"/><polygon points=\"344.2,272.6 339.3,287.4 354.3,284.5\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 59.3,
+     "tekst": "lichte strepen op de rug"
+    },
+    {
+     "x": 65.5,
+     "y": 49.3,
+     "tekst": "baksteenrode keel"
+    },
+    {
+     "x": 55.4,
+     "y": 66.5,
+     "tekst": "zwaar gestreepte flanken"
+    }
+   ],
+   "credit": "Yves Bas · CC BY · labels toegevoegd"
+  },
+  "grootte": "14 tot 15 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Voorjaar",
+    "tip": "Baksteenrode keel, gezicht en borst.",
+    "img": "fotos/4accf66a2fb2a97850cc9b18b0766632.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/4accf66a2fb2a97850cc9b18b0766632.jpg",
+      "cap": "Rode keel.",
+      "by": "Paolo Zucca",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/0861297df4b91e85d36847095b86c83b.jpg",
+      "cap": "Op de grond.",
+      "by": "Борис Георги",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/ed9bb497bf08a0182b44b92fa9c45c6e.jpg",
+      "cap": "Gestreepte flanken.",
+      "by": "Mikhail Nevsky",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/a57e8dde9ad7e2a7990e9f4bb86fc0bb.jpg",
+    "pos": "50% 40%",
+    "naam": "Graspieper",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Geen rode keel en een minder zwaar gestreepte stuit."
+   },
+   {
+    "foto": "fotos/ef7f75643755495e169b803cc7283fc7.jpg",
+    "pos": "50% 40%",
+    "naam": "Boompieper",
+    "kop": "Ook een pieper",
+    "tekst": "Geelbruine borst en een andere roep."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam en vooral te horen: een zuiver, lang \"psiiii\" van een overvliegende vogel. De beste tijd zijn de eerste twee weken van mei en de laatste week van september.",
+  "_groep": "Zangvogels",
+  "lijkt_op_credits": "Graspieper: David F. Belmonte (CC BY); Boompieper: agujaceratops (CC BY)",
+  "feitjes_pool": []
+ },
+ "sperwergrasmus": {
+  "slug": "sperwergrasmus",
+  "naam": "Sperwergrasmus",
+  "hero": {
+   "foto": "fotos/7e90966662b83f900289228f1ac87734.jpg",
+   "pos": "50% 45%",
+   "door": "Николай Ильин",
+   "lic": "CC BY"
+  },
+  "status": "Zeldzame gast",
+  "status_extra": "vooral vanaf half augustus",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/0dd87404c0e6d2479a1b9c60e153d1bb.jpg",
+   "alt": "Sperwergrasmus met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M121.7 133.3 L172.6 134.4\"/><path d=\"M300.0 188.6 L300.0 199.6\"/><path d=\"M455.7 304.3 L433.4 305.1\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M121.7 133.3 L172.6 134.4\"/><path d=\"M300.0 188.6 L300.0 199.6\"/><path d=\"M455.7 304.3 L433.4 305.1\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"186.1,134.7 172.8,126.8 172.4,142.1\"/><polygon points=\"300.0,213.1 307.6,199.6 292.4,199.6\"/><polygon points=\"419.9,305.6 433.7,312.7 433.1,297.5\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 26.0,
+     "tekst": "grijsbruin"
+    },
+    {
+     "x": 43.4,
+     "y": 34.7,
+     "tekst": "lichte randen aan de vleugelveren"
+    },
+    {
+     "x": 75.9,
+     "y": 64.0,
+     "tekst": "lange staart"
+    }
+   ],
+   "credit": "gwynmwilliams · CC BY · labels toegevoegd"
+  },
+  "grootte": "15,5 cm, spanwijdte 23 tot 27 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Grijs, met een gele iris en een gebandeerde onderkant.",
+    "img": "fotos/4406f4e78821c6afb17d8f41ca4ea6ac.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/4406f4e78821c6afb17d8f41ca4ea6ac.jpg",
+      "cap": "Gebandeerde borst.",
+      "by": "Вячеслав Юсупов",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/1f99b08bfb0d4c34147fdbd1c043177b.jpg",
+      "cap": "Gele iris.",
+      "by": "Михаил Голомысов",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Najaar",
+    "tip": "Grijsbruin, met lichte randen aan de vleugelveren.",
+    "img": "fotos/2cf143e4e4427b0dad90fb1d5958562a.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/2cf143e4e4427b0dad90fb1d5958562a.jpg",
+      "cap": "Tussen de bessen.",
+      "by": "Anthony McDonald",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/63b643707060383e64cfd9953dab53fa.jpg",
+    "pos": "50% 40%",
+    "naam": "Tuinfluiter",
+    "kop": "Lijkt op een jonge vogel",
+    "tekst": "Kleiner en egaler, zonder lichte veerranden."
+   },
+   {
+    "foto": "fotos/a5f8d9900378e20689a51df4a7779060.jpg",
+    "pos": "50% 40%",
+    "naam": "Grasmus",
+    "kop": "Ook een grasmus",
+    "tekst": "Kleiner, met roestbruine vleugels en een witte keel."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Een van de eerste zeldzaamheden in de najaarstrek, vanaf half augustus, vooral op de Waddeneilanden. Zit diep in struiken met bessen. Je vindt hem vaak aan zijn ratelende roep.",
+  "_groep": "Zangvogels",
+  "lijkt_op_credits": "Tuinfluiter: Donald Davesne (CC BY); Grasmus: Paul Lewis (CC BY)",
+  "feitjes_pool": [],
+  "zo_reist": {
+   "foto": "fotos/c383eb51158955e47cec5550ad126559.png",
+   "alt": "Kaart: broedt in Midden- en Oost-Europa, overwintert in Oost-Afrika",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Broedt van Midden-Europa tot Centraal-Azië, maar overwintert in een klein gebied in Oost-Afrika, vooral Kenia. Vertrekt al vanaf juli. In Nederland zie je vooral jonge vogels, vanaf half augustus.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "stormvogeltje": {
+  "slug": "stormvogeltje",
+  "naam": "Stormvogeltje",
+  "hero": {
+   "foto": "fotos/a4caf973e2df7468b5dbac7febd0c4dd.jpg",
+   "pos": "50% 45%",
+   "door": "franciscodocampo",
+   "lic": "CC BY"
+  },
+  "status": "Zeldzame gast",
+  "status_extra": "alleen bij harde noordwesterstorm, oktober tot februari",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "925/891",
+   "foto": "fotos/9251210beff25d51019f49e7704f4529.jpg",
+   "alt": "Stormvogeltje met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 578\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M120.0 446.8 L120.0 435.8\"/><path d=\"M199.8 325.4 L244.6 324.3\"/><path d=\"M470.7 417.9 L373.4 416.6\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M120.0 446.8 L120.0 435.8\"/><path d=\"M199.8 325.4 L244.6 324.3\"/><path d=\"M470.7 417.9 L373.4 416.6\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"120.0,422.3 112.4,435.8 127.6,435.8\"/><polygon points=\"258.1,324.0 244.4,316.7 244.8,331.9\"/><polygon points=\"359.9,416.4 373.3,424.2 373.5,408.9\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 77.3,
+     "tekst": "dun snaveltje"
+    },
+    {
+     "x": 2.0,
+     "y": 53.5,
+     "tekst": "witte vleugelbaan"
+    },
+    {
+     "x": 78.4,
+     "y": 69.5,
+     "tekst": "witte stuit"
+    }
+   ],
+   "credit": "Morgan Caygill · CC BY · labels toegevoegd"
+  },
+  "grootte": "14 tot 18 cm, spanwijdte 36 tot 39 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Het hele jaar",
+    "tip": "Zwart, met een witte stuit; niet groter dan een spreeuw.",
+    "img": "fotos/84144773a50ba06775156a99e1488b56.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/84144773a50ba06775156a99e1488b56.jpg",
+      "cap": "Witte stuit.",
+      "by": "franciscodocampo",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/3ce2ae0aa451941fff703bad5f892301.jpg",
+      "cap": "Op het broedeiland.",
+      "by": "Jason Thompson",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Het hele jaar",
+    "tip": "Fladdert als een vlinder laag over de golven.",
+    "img": "fotos/c6706b5256573b6a8b4d39b66d22da51.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/c6706b5256573b6a8b4d39b66d22da51.jpg",
+      "cap": "Boven het water.",
+      "by": "Sidonio Paes",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/c97fbf5d7612e794045f0e73e304b809.jpg",
+    "pos": "50% 40%",
+    "naam": "Zwarte stern",
+    "kop": "Ook klein en donker boven het water",
+    "tekst": "Grijze vleugels, langere snavel en geen witte stuit."
+   },
+   {
+    "foto": "fotos/9dcd43218d6a84e3acf1be279a0b815b.jpg",
+    "pos": "50% 40%",
+    "naam": "Huiszwaluw",
+    "kop": "Ook zwart met een witte stuit",
+    "tekst": "Witte buik; vliegt boven land, niet op zee."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Leeft op open zee. Vanaf de kust heb je alleen kans tijdens of na een harde noordwesterstorm, van oktober tot in februari.",
+  "_groep": "Zeevogels",
+  "lijkt_op_credits": "Zwarte stern: Валерия Ковалева (CC BY); Huiszwaluw: Laura Mae (CC BY)",
+  "feitjes_pool": []
+ },
+ "noordse-pijlstormvogel": {
+  "slug": "noordse-pijlstormvogel",
+  "naam": "Noordse pijlstormvogel",
+  "hero": {
+   "foto": "fotos/21882c050b5314eccf3ceadccf0de9fa.jpg",
+   "pos": "50% 45%",
+   "door": "Jason Thompson",
+   "lic": "CC0"
+  },
+  "status": "Doortrekker",
+  "status_extra": "schaars, op zee, vooral september",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/667",
+   "foto": "fotos/de7188dd9269ced6cc97659f232a29d3.jpg",
+   "alt": "Noordse pijlstormvogel met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 400\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M214.3 174.9 L218.3 184.5\"/><path d=\"M359.9 89.7 L349.4 89.2\"/><path d=\"M418.2 225.7 L325.4 224.4\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M214.3 174.9 L218.3 184.5\"/><path d=\"M359.9 89.7 L349.4 89.2\"/><path d=\"M418.2 225.7 L325.4 224.4\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"223.5,197.0 225.3,181.6 211.2,187.4\"/><polygon points=\"335.9,88.6 349.0,96.8 349.8,81.6\"/><polygon points=\"311.9,224.2 325.3,232.0 325.5,216.7\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 35.7,
+     "tekst": "bruinzwart van boven"
+    },
+    {
+     "x": 60.0,
+     "y": 18.4,
+     "tekst": "smalle, spitse vleugels"
+    },
+    {
+     "x": 69.7,
+     "y": 52.4,
+     "tekst": "wit van onderen"
+    }
+   ],
+   "credit": "Charlotte Kirchner · CC BY · labels toegevoegd"
+  },
+  "grootte": "30 tot 38 cm, spanwijdte 75 tot 89 cm.",
+  "kleden": [
+   {
+    "label": "Vlucht",
+    "season": "Najaar",
+    "tip": "Kantelt op stijve vleugels laag over de golven, afwisselend zwart en wit.",
+    "img": "fotos/fbff32170b083c9f4bba45fbcb07e26a.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/fbff32170b083c9f4bba45fbcb07e26a.jpg",
+      "cap": "Boven zee.",
+      "by": "Edoardo Nardelli",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/7f445352447348b9c0e84d241c809543.jpg",
+      "cap": "Laag over het water.",
+      "by": "bitsandbugs",
+      "lic": "CC0"
+     },
+     {
+      "img": "fotos/472ef5e7a2015cf0972133b6e40e775a.jpg",
+      "cap": "Stijve vleugels.",
+      "by": "Echo Severs",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/1fad624bff0150b2ded024e5b6bfcd57.jpg",
+    "pos": "50% 45%",
+    "naam": "Grauwe pijlstormvogel",
+    "kop": "Ook een pijlstormvogel",
+    "tekst": "Groter en bruiner, zonder zwart-wit contrast."
+   },
+   {
+    "foto": "fotos/4e037b238fe03c58151fd6a98b9ac5c9.jpg",
+    "pos": "50% 45%",
+    "naam": "Kleine jager",
+    "kop": "Ook donker boven zee",
+    "tekst": "Achtervolgt meeuwen en sterns, met spitse middelste staartveren."
+   }
+  ],
+  "zo_vind_je": "Schaars. Een vogel van open zee die bij harde aanlandige wind dichter langs de kust komt. Trekt vooral in september langs. In stormachtige jaren zie je er meer.",
+  "_groep": "Zeevogels",
+  "lijkt_op_credits": "Grauwe pijlstormvogel: Jason Thompson (CC0); Kleine jager: Pål A. Olsvik (CC BY)",
+  "feitjes_pool": [],
+  "zo_reist": {
+   "foto": "fotos/71a6bb5e8074406a96601e3ca1fe0550.png",
+   "alt": "Kaart: broedt in het noorden van de Atlantische Oceaan, overwintert voor Zuid-Amerika",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Broedt op eilanden in het noorden van de Atlantische Oceaan, vooral langs de westkust van Groot-Brittannië. Trekt in september en oktober over de evenaar en overwintert voor de oostkust van Zuid-Amerika. Van februari tot april komt hij terug.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "vorkstaartmeeuw": {
+  "slug": "vorkstaartmeeuw",
+  "naam": "Vorkstaartmeeuw",
+  "hero": {
+   "foto": "fotos/e741fc9ff9f04c1a00e52d3319681a58.jpg",
+   "pos": "50% 45%",
+   "door": "Paul Lewis",
+   "lic": "CC BY"
+  },
+  "status": "Zeldzame gast",
+  "status_extra": "vooral september en oktober",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [],
+  "kenmerken": {
+   "ratio": "1000/750",
+   "foto": "fotos/ef4aab385b8a3242197b6a772d7ab85a.jpg",
+   "alt": "Vorkstaartmeeuw met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 450\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M184.9 236.8 L226.6 237.9\"/><path d=\"M336.0 98.6 L336.0 109.6\"/><path d=\"M432.0 303.6 L432.0 290.9\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M184.9 236.8 L226.6 237.9\"/><path d=\"M336.0 98.6 L336.0 109.6\"/><path d=\"M432.0 303.6 L432.0 290.9\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"240.1,238.2 226.8,230.2 226.4,245.5\"/><polygon points=\"336.0,123.1 343.6,109.6 328.4,109.6\"/><polygon points=\"432.0,277.4 424.4,290.9 439.6,290.9\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 49.0,
+     "tekst": "grijze achterhals"
+    },
+    {
+     "x": 52.5,
+     "y": 14.7,
+     "tekst": "witte driehoek in de vleugel"
+    },
+    {
+     "x": 37.9,
+     "y": 67.5,
+     "tekst": "gevorkte staart met zwarte eindband"
+    }
+   ],
+   "credit": "Shane Austin · CC BY · labels toegevoegd"
+  },
+  "grootte": "27 tot 31 cm, spanwijdte 81 tot 87 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Zomer",
+    "tip": "Donkergrijze kopkap en een zwarte snavel met gele punt.",
+    "img": "fotos/5b545ca1281160fc52b4d4a87733ce2c.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/5b545ca1281160fc52b4d4a87733ce2c.jpg",
+      "cap": "Grijze kopkap.",
+      "by": "Stuart Fisher",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/382fc2fc66d49dfe5a78c8f0bca7025d.jpg",
+      "cap": "Gele snavelpunt.",
+      "by": "gjecology",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vlucht",
+    "season": "Het hele jaar",
+    "tip": "Zwart, grijs en wit: drie driehoeken in de vleugel.",
+    "img": "fotos/f293f3d60da5a91da5781c39b594cd82.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/f293f3d60da5a91da5781c39b594cd82.jpg",
+      "cap": "Vleugelpatroon.",
+      "by": "Alexis Lours",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/a9c795d85774850abd42f161b2a2dd67.jpg",
+      "cap": "Gevorkte staart.",
+      "by": "Andrew Simon",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Najaar",
+    "tip": "Bruin geschubd van boven, met een zwarte eindband op de staart.",
+    "img": "fotos/a51ef8a0eab295483c70a0604376081d.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/a51ef8a0eab295483c70a0604376081d.jpg",
+      "cap": "Jonge vogel.",
+      "by": "gjecology",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/60cd646ec986a868a601465bdf0da316.jpg",
+    "pos": "50% 40%",
+    "naam": "Drieteenmeeuw",
+    "kop": "Ook zwart-wit in de vleugel",
+    "tekst": "Groter; jongen hebben een zwarte W op de vleugels."
+   },
+   {
+    "foto": "fotos/321235dc6f210188a74ac01405585eca.jpg",
+    "pos": "50% 40%",
+    "naam": "Dwergmeeuw",
+    "kop": "Ook een kleine meeuw",
+    "tekst": "Donkere ondervleugels en geen gevorkte staart."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Leeft op de Atlantische Oceaan. In Nederland zie je hem vooral in september en oktober vanaf de kust, bij een aanlandige noordwesterstorm. Meestal zijn het jonge vogels.",
+  "_groep": "Meeuwen en sterns",
+  "lijkt_op_credits": "Drieteenmeeuw: Christoph Moning (CC BY); Dwergmeeuw: Вячеслав Юсупов (CC BY)",
   "feitjes_pool": []
  }
 }

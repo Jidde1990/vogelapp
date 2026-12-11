@@ -3279,7 +3279,9 @@
    "door": "Alex Shepherd",
    "lic": "CC0",
    "pagina": "middelste-jager",
-   "feitjes": []
+   "feitjes": [
+    "Leeft in de zomer bijna alleen van lemmingen."
+   ]
   },
   "Grote jager": {
    "groep": "Zeevogels",
@@ -3301,7 +3303,9 @@
    "door": "Jan Ebr & Ivana Ebrová",
    "lic": "CC BY",
    "pagina": "kleine-strandloper",
-   "feitjes": []
+   "feitjes": [
+    "In de herfst vooral jonge vogels, op weg van de toendra naar Afrika."
+   ]
   },
   "Monniksparkiet": {
    "groep": "Overige vogels",
@@ -3323,7 +3327,10 @@
    "door": "William Stephens",
    "lic": "CC BY",
    "pagina": "zwarte-zeekoet",
-   "feitjes": []
+   "feitjes": [
+    "'s Zomers zwart met witte vleugelvlek, 's winters van onderen wit.",
+    "Herken hem aan zijn felrode poten."
+   ]
   },
   "Amerikaanse smient": {
    "groep": "Watervogels",
@@ -3532,6 +3539,251 @@
    "door": "Лариса Артемьева",
    "lic": "CC0",
    "pagina": "bonte-tapuit",
+   "feitjes": []
+  },
+  "Hop": {
+   "groep": "Overige vogels",
+   "status": "Zomergast",
+   "status_extra": "zeldzaam, een paar broedparen",
+   "foto": "fotos/fef2689736fde0b7d561d5a3d451af97.jpg",
+   "pos": "50% 45%",
+   "door": "David F. Belmonte",
+   "lic": "CC BY",
+   "pagina": "hop",
+   "feitjes": [
+    "Zijn zachte \"hoep-hoep-hoep\" draagt verrassend ver.",
+    "Zet zijn kuif als een waaier op als hij opgewonden is."
+   ]
+  },
+  "Kleine plevier": {
+   "groep": "Steltlopers",
+   "status": "Zomergast",
+   "status_extra": "maart tot september",
+   "foto": "fotos/b8e08d4ca932f9fd7b078a71bb429469.jpg",
+   "pos": "50% 45%",
+   "door": "Олеся",
+   "lic": "CC BY",
+   "pagina": "kleine-plevier",
+   "feitjes": [
+    "Herken hem aan de felgele ring om zijn oog.",
+    "Broedt graag op kale plekken die mensen maken, zoals grindgaten."
+   ]
+  },
+  "Kuifleeuwerik": {
+   "groep": "Zangvogels",
+   "status": "Jaarvogel",
+   "status_extra": "zeer zeldzaam, als broedvogel bijna verdwenen",
+   "foto": "fotos/0c2b5e65e3a5e04cc8eba29c8b4b5902.jpg",
+   "pos": "50% 45%",
+   "door": "SteveM4560",
+   "lic": "CC BY",
+   "pagina": "kuifleeuwerik",
+   "feitjes": [
+    "Tot 1975 vrij gewoon, de laatste zat in 2015 bij Den Bosch."
+   ]
+  },
+  "Notenkraker": {
+   "groep": "Kraaien",
+   "status": "Wintergast",
+   "status_extra": "zeldzaam, alleen in invasiejaren",
+   "foto": "fotos/bbf78513fd234ffd2294a7ed16b5e395.jpg",
+   "pos": "50% 45%",
+   "door": "Vsevolod Rudyi",
+   "lic": "CC BY",
+   "pagina": "notenkraker",
+   "feitjes": [
+    "In 1968 kwamen er ongekend veel uit Siberië naar West-Europa.",
+    "Na een invasie bleef een paar keer een paartje hier broeden."
+   ]
+  },
+  "Oehoe": {
+   "groep": "Roofvogels",
+   "status": "Jaarvogel",
+   "status_extra": "zeldzame broedvogel",
+   "foto": "fotos/3b1c71ba4611de40536cb6615c877dda.jpg",
+   "pos": "50% 45%",
+   "door": "Artemy Savko",
+   "lic": "CC0",
+   "pagina": "oehoe",
+   "feitjes": [
+    "Eet vooral ratten, maar ook roofvogels en andere uilen."
+   ]
+  },
+  "Zwarte ooievaar": {
+   "groep": "Overige vogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral mei en augustus",
+   "foto": "fotos/7da4dec12a1a10eeee50c39195f8c9a6.jpg",
+   "pos": "50% 45%",
+   "door": "Nik",
+   "lic": "CC BY",
+   "pagina": "zwarte-ooievaar",
+   "feitjes": [
+    "Nooit aantoonbaar in Nederland gebroed: in de zomer extra bijzonder."
+   ]
+  },
+  "Zwarte wouw": {
+   "groep": "Roofvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral in het voorjaar; een paar broedparen",
+   "foto": "fotos/0fed3207850a4787677a40c97ed03053.jpg",
+   "pos": "50% 45%",
+   "door": "Thorsten Hackbarth",
+   "lic": "CC BY",
+   "pagina": "zwarte-wouw",
+   "feitjes": [
+    "Versiert zijn nest vaak met vodden of plastic."
+   ]
+  },
+  "Strandplevier": {
+   "groep": "Steltlopers",
+   "status": "Zomergast",
+   "status_extra": "zeer schaars, langs de kust",
+   "foto": "fotos/ab6441a67bd20c7e82fed196de7f42b2.jpg",
+   "pos": "50% 45%",
+   "door": "Jennifer Frey",
+   "lic": "CC BY",
+   "pagina": "strandplevier",
+   "feitjes": [
+    "Zijn nest is een kuiltje in het zand, bekleed met schelpjes."
+   ]
+  },
+  "Papegaaiduiker": {
+   "groep": "Zeevogels",
+   "status": "Wintergast",
+   "status_extra": "schaars, op zee langs de kust",
+   "foto": "fotos/d32969fdb3f7f2c6bd8ca27dfd5a43e0.jpg",
+   "pos": "50% 45%",
+   "door": "nbasargin",
+   "lic": "CC BY",
+   "pagina": "papegaaiduiker",
+   "feitjes": [
+    "Verliest na het broeden de felle kleuren van zijn snavel.",
+    "Broedt in een hol en legt meestal maar één ei."
+   ]
+  },
+  "Noordse stern": {
+   "groep": "Meeuwen en sterns",
+   "status": "Zomergast",
+   "status_extra": "schaars, langs de kust",
+   "foto": "fotos/aa0ada5e52eb1737b57eb36582441d1d.jpg",
+   "pos": "50% 45%",
+   "door": "egorbirder",
+   "lic": "CC BY",
+   "pagina": "noordse-stern",
+   "feitjes": [
+    "Vliegt elk jaar naar het zuidpoolgebied: geen vogel trekt verder.",
+    "Kan meer dan 30 jaar oud worden."
+   ]
+  },
+  "Noordse stormvogel": {
+   "groep": "Zeevogels",
+   "status": "Wintergast",
+   "status_extra": "en doortrekker, op zee; vooral september tot december",
+   "foto": "fotos/dc7895123f2ac277063109395d22cad5.jpg",
+   "pos": "50% 45%",
+   "door": "Helen Bovill",
+   "lic": "CC BY",
+   "pagina": "noordse-stormvogel",
+   "feitjes": []
+  },
+  "Ralreiger": {
+   "groep": "Overige vogels",
+   "status": "Zeldzame gast",
+   "status_extra": "vooral eind mei tot begin juli",
+   "foto": "fotos/bc37ceff84c22e0944f925c337b84660.jpg",
+   "pos": "50% 45%",
+   "door": "Diego González Dopico",
+   "lic": "CC BY",
+   "pagina": "ralreiger",
+   "feitjes": []
+  },
+  "Roze spreeuw": {
+   "groep": "Zangvogels",
+   "status": "Zeldzame gast",
+   "status_extra": "jaarlijks een paar, vaak jonge vogels",
+   "foto": "fotos/5992d8a6511a9dc90c64881c8e163cef.jpg",
+   "pos": "50% 45%",
+   "door": "egorbirder",
+   "lic": "CC BY",
+   "pagina": "roze-spreeuw",
+   "feitjes": []
+  },
+  "Temmincks strandloper": {
+   "groep": "Steltlopers",
+   "status": "Doortrekker",
+   "status_extra": "zeer schaars, vooral eind april en mei",
+   "foto": "fotos/6bbe794a88e5e631e9b09cb76d4962f5.jpg",
+   "pos": "50% 45%",
+   "door": "Andrew Simon",
+   "lic": "CC BY",
+   "pagina": "temmincks-strandloper",
+   "feitjes": []
+  },
+  "Taigarietgans": {
+   "groep": "Watervogels",
+   "status": "Wintergast",
+   "status_extra": "zeldzaam",
+   "foto": "fotos/9b8ae1cd4e81aa119836528ccf965833.jpg",
+   "pos": "50% 45%",
+   "door": "Markus Lampinen",
+   "lic": "CC BY",
+   "pagina": "taigarietgans",
+   "feitjes": []
+  },
+  "Roodkeelpieper": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral begin mei en eind september",
+   "foto": "fotos/89e8a3de5de73122fb9a87a15a940ff2.jpg",
+   "pos": "50% 45%",
+   "door": "Олеся",
+   "lic": "CC BY",
+   "pagina": "roodkeelpieper",
+   "feitjes": []
+  },
+  "Sperwergrasmus": {
+   "groep": "Zangvogels",
+   "status": "Zeldzame gast",
+   "status_extra": "vooral vanaf half augustus",
+   "foto": "fotos/7e90966662b83f900289228f1ac87734.jpg",
+   "pos": "50% 45%",
+   "door": "Николай Ильин",
+   "lic": "CC BY",
+   "pagina": "sperwergrasmus",
+   "feitjes": []
+  },
+  "Stormvogeltje": {
+   "groep": "Zeevogels",
+   "status": "Zeldzame gast",
+   "status_extra": "alleen bij harde noordwesterstorm, oktober tot februari",
+   "foto": "fotos/a4caf973e2df7468b5dbac7febd0c4dd.jpg",
+   "pos": "50% 45%",
+   "door": "franciscodocampo",
+   "lic": "CC BY",
+   "pagina": "stormvogeltje",
+   "feitjes": []
+  },
+  "Noordse pijlstormvogel": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "schaars, op zee, vooral september",
+   "foto": "fotos/21882c050b5314eccf3ceadccf0de9fa.jpg",
+   "pos": "50% 45%",
+   "door": "Jason Thompson",
+   "lic": "CC0",
+   "pagina": "noordse-pijlstormvogel",
+   "feitjes": []
+  },
+  "Vorkstaartmeeuw": {
+   "groep": "Meeuwen en sterns",
+   "status": "Zeldzame gast",
+   "status_extra": "vooral september en oktober",
+   "foto": "fotos/e741fc9ff9f04c1a00e52d3319681a58.jpg",
+   "pos": "50% 45%",
+   "door": "Paul Lewis",
+   "lic": "CC BY",
+   "pagina": "vorkstaartmeeuw",
    "feitjes": []
   }
  }

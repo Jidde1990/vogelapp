@@ -944,7 +944,7 @@ function kanslijst(g, gezien) {
     const perGroep = KL.sort === 'groep'; // per groep: groepen ingeklapt, tik op een groep klapt hem open (Jidde 11 dec)
     const html = perGroep
       ? groepen.map(gr => { const open = !!q || KL.open.has(gr.n); const nw = gr.s.filter(x => x.nieuw).length;
-          return `<div class="kgr${open ? ' open' : ''}"><button class="kgroep" data-kgroep="${esc(gr.n)}" aria-expanded="${open}"><span>${esc(gr.n)}</span><small>${gr.s.length}${nw ? ` · <i></i>${nw} nieuw` : ''}</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="kgrin">${open ? gr.s.map(rij).join('') : ''}</div></div>`; }).join('')
+          return `<div class="kgr${open ? ' open' : ''}"><button class="kgroep" data-kgroep="${esc(gr.n)}" aria-expanded="${open}"><span>${esc(gr.n)}</span><small>${gr.s.length} soorten${nw ? ` · <i></i>${nw === gr.s.length ? 'alle nieuw' : nw + ' nieuw'}` : ''}</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="kgrin">${open ? gr.s.map(rij).join('') : ''}</div></div>`; }).join('')
       : groepen.map(gr => { if (over <= 0) return ''; const deel = gr.s.slice(0, over); over -= deel.length; return deel.map(rij).join(''); }).join('');
     doos.querySelector('#kres').innerHTML = (html || '<p class="kleeg">Geen soort gevonden met die naam.</p>') + (!perGroep && totaal > KL.max ? `<button class="meer" id="kmeer">Laad meer <small>(nog ${totaal - KL.max})</small></button>` : '');
     doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
@@ -976,7 +976,7 @@ function bijzondereHier(g, gezien) {
   const echtSchaars = n => !EXOOT.has(n) && !gev.has(n) && A[n] != null && (status(n) !== 'Jaarvogel' ? A[n] < 0.35 : A[n] < 0.08);
   // Overal: recente meldingen in dit gebied (elke nacht, 30 dagen), met linkje naar waar en wanneer (Jidde 11 dec).
   const GM = ((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id];
-  if (GM) GM.filter(x => x.n >= 2 && !gev.has(x.naam) && !EXOOT.has(x.naam)).slice(0, 6)
+  if (GM) GM.filter(x => x.n >= 2 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (status(x.naam) !== 'Jaarvogel' || (A[x.naam] ?? 0) < 0.08)).slice(0, 6)
     .forEach(x => kies.push({ naam: x.naam, regel: `${x.n}× gezien in 30 dagen`, waar: g.id + '|' + x.naam }));
   else if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen'] && APPDATA['kennemerduinen/kansen']) {
     const namen = APPDATA.namen || {}, M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(new Date().getMonth() + 1)] || M['12'], kans = {};
