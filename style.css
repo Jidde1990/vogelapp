@@ -268,18 +268,3 @@ body.op-soort .scherm{padding-bottom:110px}
 .tel-knoppen .tel-plus,.tel-knoppen .tel-min{width:32px;height:32px;border-radius:16px;font-size:17px}
 .tellijst .telrij.krij{margin-top:0}
 .soort-naam h1.lang{hyphens:manual;overflow-wrap:normal;word-break:normal}
-.soort-naam .teaser{font-size:16px;font-weight:600;line-height:1.3;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-/* Soortpagina compacter (Jidde 11 dec): kleinere tegels, 1 feitje open, rest uitklappen */
-.soort-body .trio{gap:6px}
-.soort-body .trio .tegel{padding:8px 10px;border-radius:14px}
-.soort-body .trio .tegel-kop{font-size:9.5px;letter-spacing:.05em}
-.soort-body .trio .tegel-groot{font-size:13.5px;margin-top:1px;line-height:1.2}
-.soort-body .trio .tegel-getal{font-size:19px;margin-top:1px}
-.soort-body .trio .tegel-klein{font-size:10.5px;line-height:1.3}
-.meer-feitjes summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;font-size:14px;font-weight:700;color:var(--blauw,#4457d6)}
-.meer-feitjes summary::-webkit-details-marker{display:none}
-.meer-feitjes .pijl-neer{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s ease}
-.meer-feitjes[open] .pijl-neer{transform:rotate(-135deg) translateY(-2px)}
-.meer-feitjes[open] .feitjes{animation:feitIn .3s ease}
-@keyframes feitIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.meer-feitjes .open,.meer-feitjes[open] .dicht{display:none}.meer-feitjes[open] .open{display:inline}
