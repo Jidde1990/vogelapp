@@ -1114,7 +1114,7 @@ function kanslijst(g, gezien) {
     doos.querySelector('#klabel').textContent = q ? lab[KL.sort] : `${g.ns || lijst.length} vogelsoorten ${new Date().getMonth() === 11 ? 'deze maand' : 'in december'}, ${lab[KL.sort].charAt(0).toLowerCase() + lab[KL.sort].slice(1)}`; // aantal hier i.p.v. blokje (Jidde 11 dec 14:03)
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
-    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Niet in je kijklijst</button><button data-ksort="groep">Per groep</button></div>
+    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button><button data-ksort="nieuw">Niet in je kijklijst</button></div>
     <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in december gemeld worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
