@@ -81,6 +81,24 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .bk .tx{padding:11px 14px 14px;display:flex;flex-direction:column;gap:4px}
 .bk b{font-size:16px;font-weight:800}
 .bk p{margin:0;font-size:13px;line-height:1.4;color:#2E3252}
+.lmeer{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;font-weight:700;color:#3445C4;cursor:pointer}
+.artvel{position:fixed;inset:0;z-index:20;background:rgba(22,26,58,0);display:flex;align-items:flex-end;transition:background .25s ease}
+.artvel[hidden]{display:none}
+.artvel.open{background:rgba(22,26,58,.45)}
+.artblad{position:relative;width:100%;max-width:480px;margin:0 auto;max-height:88%;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .3s ease}
+.artvel.open .artblad{transform:none}
+.artft{height:190px;background-size:cover;background-position:center;background-color:#DDE3CF}
+.arttx{padding:16px 20px 32px}.arttx h3{margin:4px 0 10px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.arttx p{margin:0 0 12px;font-size:15px;line-height:1.55;color:#2E3252}
+.arttx h4{margin:18px 0 8px;font-size:16px;font-weight:800}
+.artsrt{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.artrij{display:flex;gap:12px;align-items:center;background:#F3F4F8;border-radius:16px;padding:8px;cursor:pointer}
+.artfoto{width:64px;height:64px;border-radius:12px;flex:none;background-size:cover;background-color:#DDE3CF}
+.artrij b{display:block;font-size:15px;font-weight:800;color:#3445C4}.artrij small{display:block;font-size:13px;line-height:1.4;color:#2E3252}
+.artlees{font-size:12px;font-weight:700;color:#565B7A}
+.artdicht{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:19px;border:none;background:#fff;color:#161A3A;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(22,26,58,.18);cursor:pointer}
+@media (prefers-reduced-motion: reduce){.artblad,.artvel{transition:none}}
+.bk.mk2 .mkn{font-size:12px;color:#2E3252;margin-top:4px;line-height:1.4}
 .bk .bkf{font-size:12px;font-weight:700;color:#3445C4;margin-top:2px}
 .bk .bkp{margin-top:0;font-weight:600} /* plek waar hij gezien wordt: ook waarnemingsinfo, dus blauw (Jidde 11 dec) */
 .htabs{display:flex;gap:8px;margin-bottom:12px}
@@ -1197,8 +1215,56 @@ function wanneerTekst(g) {
   const nu = gr.length ? ` Nu zie je vooral ${gr.join(' en ')}.` : '';
   return b.nu ? `Nu de beste tijd: deze maand zie je hier de meeste vogelsoorten.${nu}` : `Beste tijd: ${MAANDEN[b.top[0]]} en ${MAANDEN[b.top[1]]}.${nu}`;
 }
+// Deze maand: wat maakt de maand bijzonder en waar ga je dan heen (idee Jidde 11 dec). CONCEPT: teksten nog door Ruud (2 bronnen).
+const MAAND_BLOK = {
+  11: { kop: 'Dit maakt december bijzonder', kaarten: [
+    { vogel: 'Kolgans', titel: 'Ganzen uit het hoge noorden', tekst: 'Honderdduizenden ganzen overwinteren in Nederland. Ze grazen in grote groepen op weilanden.', hab: ['polder'],
+      artikel: { lees: '2 min', alineas: [
+        'Zie je deze winter een weiland vol grijsbruine vogels? Grote kans dat het ganzen zijn uit het hoge noorden. In de zomer broeden ze op de toendra in Rusland en Scandinavië. Daar wordt het in de winter te koud, dus vliegen ze naar Nederland, waar genoeg gras is.',
+        { kop: 'Deze ganzen zie je het meest', soorten: [
+          ['Kolgans', 'Witte vlek rond de snavel en zwarte strepen op de buik.'],
+          ['Brandgans', 'Wit gezicht en een zwarte hals. Kleiner dan de andere ganzen.'],
+          ['Grauwe gans', 'Groot en grijsbruin met een oranje snavel. Blijft ook in de zomer.'] ] },
+        { kop: 'Zoek de bijzondere ertussen', soorten: [
+          ['Toendrarietgans', 'Donkere kop en een donkere snavel met een oranje bandje.'],
+          ['Dwerggans', 'Lijkt op een kleine kolgans, maar heeft een gele ring om het oog.'],
+          ['Roodhalsgans', 'Zeldzaam en heel kleurrijk. Zit meestal tussen brandganzen.'] ] },
+        'Zo vind je ze: zoek een groep die rustig graast en kijk met je verrekijker rij voor rij. Een kop of snavel met een andere kleur valt dan vanzelf op.'
+      ] } },
+    { vogel: 'Nonnetje', titel: 'Duikeenden op groot water', tekst: 'Nonnetjes, brilduikers en grote zaagbekken komen uit het noorden naar onze meren.', hab: ['water', 'rivier'] },
+    { vogel: 'Bonte strandloper', titel: 'Steltlopers op het wad', tekst: 'Bij laag water zoeken duizenden steltlopers voedsel op de kust en het wad.', hab: ['kust'] },
+    { vogel: 'Grote bonte specht', titel: 'Kale bomen, spechten in beeld', tekst: 'Zonder blad zie je spechten en mezen veel makkelijker in het bos.', hab: ['bos'] }
+  ] }
+};
+function maandBlok(plek, kandidaten, kmGeb, foto) {
+  const m = MAAND_BLOK[new Date().getMonth()] || MAAND_BLOK[11];
+  const kaart = (k, i) => `<div class="bk mk2" data-soort="${esc(k.vogel)}" role="button" tabindex="0"><div class="ft" style="${foto(k.vogel)}"></div><div class="tx"><b>${esc(k.titel)}</b><p>${esc(k.tekst)}</p>${k.artikel ? `<span class="lmeer" data-artikel="${i}" role="button" tabindex="0">Lees meer <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>` : ''}</div></div>`;
+  const fotoS = n => { const v = ((APPDATA.soortenlijst || {}).soorten || {})[n]; return v && v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(n); };
+  const naamLinks = t => esc(t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, n, w) => `<span class="naamlink" data-soort="${n}" role="link" tabindex="0">${w || n}</span>`);
+  const artikel = (k, i) => k.artikel ? `<div class="artvel" id="art${i}" hidden role="dialog" aria-label="${esc(k.titel)}"><div class="artblad"><button class="artdicht" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="artft" style="${foto(k.vogel)}"></div><div class="arttx"><span class="artlees">${esc(m.kop.replace('Dit maakt ', '').replace(' bijzonder', ''))} · ${esc(k.artikel.lees)} lezen</span><h3>${esc(k.titel)}</h3>${k.artikel.alineas.map(a => typeof a === 'string' ? `<p>${naamLinks(a)}</p>` : `<h4>${esc(a.kop)}</h4><div class="artsrt">${a.soorten.map(([n, t]) => `<div class="artrij" data-soort="${esc(n)}" role="button" tabindex="0"><span class="artfoto" style="${fotoS(n)}"></span><span><b>${esc(n)}</b><small>${esc(t)}</small></span></div>`).join('')}</div>`).join('')}${(k.artikel.soorten || []).length ? `<div class="artsrt">${k.artikel.soorten.map(x => `<div class="artrij" data-soort="${esc(x.vogel)}" role="button" tabindex="0"><span class="artfoto" style="${fotoS(x.vogel)}"></span><span><b>${esc(x.kop || x.vogel)}</b><small>${esc(x.herken)}${x.tip ? ' ' + esc(x.tip) : ''}</small></span></div>`).join('')}</div>` : ''}${k.artikel.slot ? `<p>${naamLinks(k.artikel.slot)}</p>` : ''}</div></div></div>` : '';
+  return `<section class="hsec"><h2 class="mu">${esc(m.kop)}</h2><p class="hsub">Waarom bepaalde gebieden juist nu goed zijn om vogels te kijken.</p><div class="hstrip">${m.kaarten.map(kaart).join('')}</div>${m.kaarten.map(artikel).join('')}</section>`;
+}
+function openArtikel(i) {
+  const v = document.getElementById('art' + i); if (!v) return;
+  document.querySelectorAll('body > .artvel').forEach(x => { if (x !== v) x.remove(); });
+  if (v.parentNode !== document.body) document.body.appendChild(v); // buiten #home, anders zit hij vast in de sectie
+  const dicht = () => { v.classList.remove('open'); setTimeout(() => { v.hidden = true; }, 250); };
+  v.onclick = e => {
+    if (e.target === v || e.target.closest('.artdicht')) { dicht(); return; }
+    const n = e.target.closest('[data-soort]'); if (n) { dicht(); HUIDIG = null; soortVel(n.dataset.soort, !new Set(D.gezien_voorbeeld).has(n.dataset.soort)); }
+  };
+  v.hidden = false; requestAnimationFrame(() => v.classList.add('open'));
+}
+// Foto bij een gebied (Jidde 11 dec): geen zeldzaamheid, maar een leuke vogel die je er déze maand echt kunt zien.
+// Kiest de soort met de grootste kans nu, zonder alledaagse soorten; elke foto maar één keer per lijst.
+const BLIK_GEBRUIKT = new Set();
+function blikvanger(g) {
+  const volg = g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || []);
+  const n = volg.find(n => D.fotos[n] && !OVERAL.has(n) && !BLIK_GEBRUIKT.has(n)) || volg.find(n => D.fotos[n]);
+  if (n) BLIK_GEBRUIKT.add(n); return n;
+}
 function toonHome() {
-  const S = D.start; if (!S) return;
+  const S = D.start; if (!S) return; BLIK_GEBRUIKT.clear();
   const h = document.getElementById('home');
   const PIJL2 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   let tab = HOME_TAB;
@@ -1206,7 +1272,7 @@ function toonHome() {
   const bekend = Object.fromEntries([...(S.dichtbij || []), ...(S.nieuw || [])].map(x => [x.id, x]));
   const kandidaten = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length >= 25);
   const kaartje = (g, km) => ({ ...(bekend[g.id] || {}), id: g.id, naam: g.naam, km, ns: g.soorten.length, nw: g.nw ?? g.soorten.length,
-    hab: HABITAT_TEKST[g.habitat] || '', tijd: besteMaanden(g), vogel: (bekend[g.id] || {}).vogel || g.soorten.find(n => D.fotos[n]) });
+    hab: HABITAT_TEKST[g.habitat] || '', tijd: besteMaanden(g), vogel: blikvanger(g) });
   const metKm = plek ? kandidaten.map(g => ({ g, km: kmGebied(plek, g) })) : [];
   // Dichtstbij: vanaf jouw eigen plek (geen vaste plaats). Zonder plek vragen we erom.
   const dichtbij = plek ? [...metKm].sort((a, b) => a.km - b.km).slice(0, 4).map(x => kaartje(x.g, Math.max(0, Math.round(x.km)))) : null;
@@ -1238,7 +1304,8 @@ function toonHome() {
     <section class="hsec"><h2>Vogelgebieden op de kaart</h2><p class="huitleg">De beste plekken om vogels te kijken en welke vogels er nu zijn.</p>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
         <span class="leg"><span>${nwLegenda()}Meer vogelsoorten deze maand</span></span></button></section>
-    <section class="hsec"><h2 class="mu">Nu bijzonder in Nederland</h2><p class="hsub">Zeldzame vogels die nu in Nederland gezien worden.</p>
+    ${maandBlok(plek, kandidaten, kmGebied, foto)}
+    <section class="hsec"><h2 class="mu">Zeldzame vogels nu in Nederland</h2><p class="hsub">Zie hier hun recente waarnemingen.</p>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span>${b.plek ? `<span class="bkf bkp">${esc(b.plek)}</span>` : ''}</div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
       <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste vogelsoorten</button></div>
@@ -1250,6 +1317,7 @@ function toonHome() {
   document.getElementById('hkaart').onclick = weg;
   document.getElementById('hzoek').onclick = () => { weg(); setTimeout(() => document.getElementById('zoek').focus(), 350); };
   h.onclick = e => {
+    const am = e.target.closest('[data-artikel]'); if (am) { openArtikel(am.dataset.artikel); return; }
     const pk = e.target.closest('[data-plek]'); if (pk) { vraagPlekVoorHome(pk); return; }
     const t = e.target.closest('[data-tab]');
     if (t) { tab = HOME_TAB = t.dataset.tab; h.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('aan', b === t)); const hg = document.getElementById('hgeb'); hg.classList.remove('wissel'); hg.innerHTML = lijst(); void hg.offsetWidth; hg.classList.add('wissel'); return; }
