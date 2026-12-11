@@ -85,7 +85,8 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
     await c3.close();
   }
   UIT('Geen vaste gebiedsnaam (I12)', f4);
-  // I13: nooit een vogel zonder volledige soortpagina (Jidde 11 dec). Eerst de data, dan het scherm.
+  // I13 (Jidde 11 dec): een vogel wordt altijd getoond, ook zonder soortpagina; die pagina moet er zsm komen.
+  // Fout = een vogel verdwijnt omdat hij geen pagina heeft, of tikken erop doet niets. Soorten zonder pagina gaan als werklijst in het rapport.
   const f5 = [], sl = lees('data/soortenlijst.json').soorten, sp = lees('data/soorten.json'), spg = sp.soorten || sp;
   const heeft = n => sl[n] && sl[n].pagina && spg[sl[n].pagina];
   const od = lees('ontdek/data.json'), nbz = lees('data/nu-bijzonder.json');
@@ -93,22 +94,18 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   od.gebieden.forEach(g => { (g.soorten || []).forEach(n => genoemd.add(n)); Object.keys(g.kans || {}).forEach(n => genoemd.add(n)); (g.bijzonder || []).forEach(x => genoemd.add(x.naam || x)); });
   ['bijzonder', 'soorten'].forEach(k => (od.start[k] || []).forEach(x => genoemd.add(x.naam)));
   (nbz.soorten || []).forEach(x => genoemd.add(x.naam));
-  [...genoemd].filter(n => !heeft(n)).forEach(n => f5.push('zonder soortpagina in de data: ' + n));
+  const zonder = [...genoemd].filter(n => !heeft(n));
+  if (zonder.length) console.log('WERKLIJST soortpagina maken (getoond, nog zonder pagina): ' + zonder.join(', '));
   const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', geolocation: { latitude: 52.381, longitude: 4.637 }, permissions: ['geolocation'] });
   await c4.route('https://nominatim.openstreetmap.org/**', r => r.fulfill({ json: { address: { suburb: 'Centrum', city: 'Haarlem' } } }));
-  await c4.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '5959231', count: 90 }, { name: '2493095', count: 80 }, { name: '2490719', count: 50 }] }] } }));
+  await c4.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2493095', count: 80 }, { name: '2490719', count: 50 }] }] } }));
   const p4 = await c4.newPage();
   await p4.addInitScript(() => localStorage.removeItem('vogelapp.omgeving'));
   await p4.goto(BASE + '/#/daglijst'); await p4.waitForTimeout(1500); await p4.locator('[data-actie=plek]').click(); await p4.waitForTimeout(3000);
-  const namen4 = await p4.evaluate(() => [...document.querySelectorAll('[data-soort], .telrij [data-naam], .krij')].map(e => e.dataset.soort || e.dataset.naam || '').filter(Boolean));
   const tekst4 = await p4.evaluate(() => document.body.innerText);
-  ['Blauw-gele ara', 'Bladkoning'].forEach(n => { if (tekst4.includes(n)) f5.push('daglijst toont soort zonder pagina: ' + n); });
-  if (!tekst4.includes('Merel')) f5.push('daglijst toont de gewone soort (Merel) niet meer');
-  namen4.filter(n => !heeft(n)).forEach(n => f5.push('daglijst: zonder pagina ' + n));
-  await p4.goto(BASE + '/ontdek/'); await p4.waitForTimeout(3500);
-  (await p4.evaluate(() => [...document.querySelectorAll('[data-soort]')].map(e => e.dataset.soort))).filter(n => !heeft(n)).forEach(n => f5.push('Ontdek: zonder pagina ' + n));
+  ['Bladkoning', 'Merel'].forEach(n => { if (!tekst4.includes(n)) f5.push('daglijst laat ' + n + ' weg'); });
   await c4.close();
-  UIT('Nooit een vogel zonder soortpagina (I13)', [...new Set(f5)]);
+  UIT('Elke vogel getoond, ook zonder soortpagina (I13)', f5);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

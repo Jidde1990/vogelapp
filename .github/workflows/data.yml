@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       wat:
-        description: "meldingen, bijzonder of kansen"
+        description: "meldingen, bijzonder, gebieden of kansen"
         default: meldingen
 permissions:
   contents: write
@@ -25,6 +25,9 @@ jobs:
       - name: Nu bijzonder in Nederland
         if: github.event_name == 'schedule' && github.event.schedule == '15 2 * * *' || inputs.wat == 'meldingen' || inputs.wat == 'bijzonder'
         run: python scripts/nu_bijzonder.py
+      - name: Bijzondere vogels per gebied
+        if: github.event_name == 'schedule' && github.event.schedule == '15 2 * * *' || inputs.wat == 'meldingen' || inputs.wat == 'gebieden'
+        run: python scripts/meldingen_gebieden.py
       - name: Kansen uitrekenen
         if: github.event_name == 'schedule' && github.event.schedule == '0 3 1 2 *' || inputs.wat == 'kansen'
         run: python scripts/ververs_data.py kansen

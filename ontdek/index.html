@@ -350,14 +350,18 @@ async function nuBijzonder(d) {
       const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
       const [j, m, dg] = (x.laatst || '').split('-').map(Number);
       return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, cellen: x.cellen || [], laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
-        uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto && vast[b.naam] && vast[b.naam].pagina); // nooit een vogel zonder soortpagina (Jidde 11 dec)
-    if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud).filter(b => vast[b.naam] && vast[b.naam].pagina);
+        uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto); // ook zonder soortpagina tonen; die wordt dan zsm gemaakt (Jidde 11 dec)
+    if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud);
   } catch (e) { /* terugval: vaste lijst */ }
   return d;
 }
 // Tik op '× gezien': kaartje met waar en wanneer (hokjes van ~5 km, gevoelige soorten nooit).
 function waarVan(naam) {
   const gev = new Set(((typeof APPDATA !== 'undefined' && APPDATA.gevoelig) || {}).soorten || []);
+  if (naam.includes('|')) { // bijzondere vogel in een gebied: 'gebied-id|naam'
+    const [gid, n] = naam.split('|'), x = ((((typeof APPDATA !== 'undefined' && APPDATA['gebied-meldingen']) || {}).gebieden || {})[gid] || []).find(y => y.naam === n);
+    return { naam: n, totaal: x ? x.n : null, cellen: x ? x.cellen || [] : [], dagen: 30, gevoelig: gev.has(n) };
+  }
   const b = ((D && D.start && D.start.bijzonder) || []).find(x => x.naam === naam && x.cellen && x.cellen.length);
   if (b) return { naam, totaal: b.n, cellen: b.cellen, dagen: 14, gevoelig: gev.has(naam) };
   const m = Object.values(((typeof APPDATA !== 'undefined' && APPDATA['kennemerduinen/meldingen']) || {}).soorten || {}).find(x => x.naam === naam);
@@ -897,7 +901,7 @@ function soortVel(naam, isNieuw) {
 // ---------- kanslijst op de gebiedspagina (was 'Vandaag te zien') ----------
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
-['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
+['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
 const KL = { q: '', sort: 'groep', max: 15 };
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
 function kansWoord(k) { return k >= 50 ? 'grote kans' : k >= 20 ? 'goede kans' : k >= 5 ? 'met wat geluk' : 'bijzonder'; }
@@ -959,7 +963,11 @@ function bijzondereHier(g, gezien) {
   const status = n => (vast[n] || {}).status || '';
   // geen gewone jaarvogels: een jaarvogel is alleen bijzonder als hij in heel weinig gebieden zit
   const echtSchaars = n => !EXOOT.has(n) && !gev.has(n) && A[n] != null && (status(n) !== 'Jaarvogel' ? A[n] < 0.35 : A[n] < 0.08);
-  if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen'] && APPDATA['kennemerduinen/kansen']) {
+  // Overal: recente meldingen in dit gebied (elke nacht, 30 dagen), met linkje naar waar en wanneer (Jidde 11 dec).
+  const GM = ((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id];
+  if (GM) GM.filter(x => x.n >= 2 && !gev.has(x.naam) && !EXOOT.has(x.naam)).slice(0, 6)
+    .forEach(x => kies.push({ naam: x.naam, regel: `${x.n}× gezien in 30 dagen`, waar: g.id + '|' + x.naam }));
+  else if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen'] && APPDATA['kennemerduinen/kansen']) {
     const namen = APPDATA.namen || {}, M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(new Date().getMonth() + 1)] || M['12'], kans = {};
     Object.entries(m.kans).forEach(([k, p]) => { if (namen[k]) kans[namen[k]] = p; });
     Object.values(APPDATA['kennemerduinen/meldingen'].soorten || {}).filter(x => x.naam && x.gezien >= 2 && (kans[x.naam] ?? 0) < 5 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (A[ALIAS[x.naam] || x.naam] ?? 1) < 0.5)
@@ -968,7 +976,7 @@ function bijzondereHier(g, gezien) {
   }
   (g.soorten || []).filter(n => echtSchaars(n) && !kies.some(k => k.naam === n))
     .sort((a, b) => A[a] - A[b]).slice(0, 6 - kies.length)
-    .forEach(n => kies.push({ naam: n, regel: `In ${Math.max(1, Math.round(A[n] * 102))} van de 102 gebieden` }));
+    .forEach(n => kies.push({ naam: n, regel: `Gemeld in ${Math.max(1, Math.round(A[n] * 100))}% van de vogelgebieden` }));
   if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('../${esc(v.foto)}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
     return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;

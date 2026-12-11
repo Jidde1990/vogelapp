@@ -3200,6 +3200,227 @@
    "feitjes": [
     "Nest tussen waterplanten, gevoelig voor een veranderende waterstand."
    ]
+  },
+  "Bladkoning": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "eind september tot eind oktober, soms in de winter",
+   "foto": "fotos/206f5cedc3a8afbe96e9f13d940051b4.jpg",
+   "pos": "50% 45%",
+   "door": "Olivier Morel",
+   "lic": "CC BY",
+   "pagina": "bladkoning",
+   "feitjes": [
+    "Een Siberische vogel die steeds vaker in West-Europa opduikt.",
+    "Piepklein, maar vliegt van Siberië naar Zuidoost-Azië."
+   ]
+  },
+  "Bruine boszanger": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, oktober en november, soms in de winter",
+   "foto": "fotos/3ccc96ec1b21e4d4ad7e0e3fd62d163f.jpg",
+   "pos": "50% 45%",
+   "door": "Morgan Caygill",
+   "lic": "CC BY",
+   "pagina": "bruine-boszanger",
+   "feitjes": [
+    "Steeds vaker gezien, en blijft soms de hele winter.",
+    "Gast uit Siberië, vooral aan de kust in de herfst."
+   ]
+  },
+  "Grote kruisbek": {
+   "groep": "Zangvogels",
+   "status": "Wintergast",
+   "status_extra": "zeldzaam, alleen in invasiejaren",
+   "foto": "fotos/7fc79e13dc3e9a2d5f0b06b0346db2d2.jpg",
+   "pos": "50% 45%",
+   "door": "Fred Derks",
+   "lic": "CC BY",
+   "pagina": "grote-kruisbek",
+   "feitjes": [
+    "Komt in invasiejaren, als er in het noorden te weinig voedsel is.",
+    "Dikke gekruiste snavel, als van een papegaai."
+   ]
+  },
+  "Kleine alk": {
+   "groep": "Zeevogels",
+   "status": "Wintergast",
+   "status_extra": "vanaf november, langs de kust",
+   "foto": "fotos/fb873e95bec297942d390c5d0a1f5b18.jpg",
+   "pos": "50% 45%",
+   "door": "Christoph Moning",
+   "lic": "CC BY",
+   "pagina": "kleine-alk",
+   "feitjes": [
+    "Zo groot als een spreeuw, broedt in het Noordpoolgebied.",
+    "Vooral te zien bij storm, langs de kust."
+   ]
+  },
+  "Kleine jager": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "vooral in de herfst, langs de kust",
+   "foto": "fotos/4e037b238fe03c58151fd6a98b9ac5c9.jpg",
+   "pos": "50% 45%",
+   "door": "Pål A. Olsvik",
+   "lic": "CC BY",
+   "pagina": "kleine-jager",
+   "feitjes": []
+  },
+  "Middelste jager": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, in de herfst",
+   "foto": "fotos/6ec10386db0595155e8303cbf7172496.jpg",
+   "pos": "50% 45%",
+   "door": "Alex Shepherd",
+   "lic": "CC0",
+   "pagina": "middelste-jager",
+   "feitjes": []
+  },
+  "Grote jager": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "vooral in de herfst, langs de kust",
+   "foto": "fotos/2e71871ad990659e8042f7bbe4f31171.jpg",
+   "pos": "50% 45%",
+   "door": "gwynmwilliams",
+   "lic": "CC BY",
+   "pagina": "grote-jager",
+   "feitjes": []
+  },
+  "Kleine strandloper": {
+   "groep": "Steltlopers",
+   "status": "Doortrekker",
+   "status_extra": "mei en augustus tot oktober",
+   "foto": "fotos/b56fe8ec7f9052eeaa0c112d9ea32593.jpg",
+   "pos": "50% 45%",
+   "door": "Jan Ebr & Ivana Ebrová",
+   "lic": "CC BY",
+   "pagina": "kleine-strandloper",
+   "feitjes": []
+  },
+  "Monniksparkiet": {
+   "groep": "Overige vogels",
+   "status": "Jaarvogel",
+   "status_extra": "zeldzaam, een paar kolonies",
+   "foto": "fotos/62c41f94a0abb7f94ca8ba1250cb50f6.jpg",
+   "pos": "50% 45%",
+   "door": "nbasargin",
+   "lic": "CC BY",
+   "pagina": "monniksparkiet",
+   "feitjes": []
+  },
+  "Zwarte zeekoet": {
+   "groep": "Zeevogels",
+   "status": "Wintergast",
+   "status_extra": "zeer zeldzaam, langs de kust",
+   "foto": "fotos/4fa05fd9c7654859ab03b67a028c8b5a.jpg",
+   "pos": "50% 45%",
+   "door": "William Stephens",
+   "lic": "CC BY",
+   "pagina": "zwarte-zeekoet",
+   "feitjes": []
+  },
+  "Amerikaanse smient": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast uit Noord-Amerika, vooral in de winter",
+   "foto": "fotos/2a412374f15db9c1c364e7f16d050c48.jpg",
+   "pos": "50% 45%",
+   "door": "Phil James",
+   "lic": "CC BY",
+   "pagina": "amerikaanse-smient",
+   "feitjes": []
+  },
+  "Amerikaanse wintertaling": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast uit Noord-Amerika, vooral in de winter",
+   "foto": "fotos/93b82a767e3d887257d8a7d3ed9641ec.jpg",
+   "pos": "50% 45%",
+   "door": "Shane Austin",
+   "lic": "CC BY",
+   "pagina": "amerikaanse-wintertaling",
+   "feitjes": []
+  },
+  "Blauwstaart": {
+   "groep": "Zangvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, eind september tot half november",
+   "foto": "fotos/1703e0e92f3e019fcd1ca29226facb5b.jpg",
+   "pos": "50% 45%",
+   "door": "Михаил Голомысов",
+   "lic": "CC BY",
+   "pagina": "blauwstaart",
+   "feitjes": []
+  },
+  "Buidelmees": {
+   "groep": "Zangvogels",
+   "status": "Zomergast",
+   "status_extra": "zeer schaars, maart tot september",
+   "foto": "fotos/86070a1660a267a2f4c69ea879666df4.jpg",
+   "pos": "50% 45%",
+   "door": "Алина Урусова",
+   "lic": "CC BY",
+   "pagina": "buidelmees",
+   "feitjes": []
+  },
+  "Kwartel": {
+   "groep": "Overige vogels",
+   "status": "Zomergast",
+   "status_extra": "mei tot september, vooral te horen",
+   "foto": "fotos/7c1cc19a4c7cdc7ae28d0560e446d476.jpg",
+   "pos": "50% 45%",
+   "door": "Christoph Moning",
+   "lic": "CC BY",
+   "pagina": "gewone-kwartel",
+   "feitjes": []
+  },
+  "Grauwe franjepoot": {
+   "groep": "Steltlopers",
+   "status": "Doortrekker",
+   "status_extra": "zeer zeldzaam, vooral augustus en september",
+   "foto": "fotos/6857572b3c115cca054342da4d4301f9.jpg",
+   "pos": "50% 45%",
+   "door": "Piotr Lukasik",
+   "lic": "CC BY",
+   "pagina": "grauwe-franjepoot",
+   "feitjes": []
+  },
+  "Grauwe pijlstormvogel": {
+   "groep": "Zeevogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral augustus tot oktober, op zee",
+   "foto": "fotos/1fad624bff0150b2ded024e5b6bfcd57.jpg",
+   "pos": "50% 45%",
+   "door": "Jason Thompson",
+   "lic": "CC0",
+   "pagina": "grauwe-pijlstormvogel",
+   "feitjes": []
+  },
+  "Havik": {
+   "groep": "Roofvogels",
+   "status": "Jaarvogel",
+   "status_extra": "vrij schaars, in bossen en steeds vaker in steden",
+   "foto": "fotos/1978ab24f8c44426d09b89f70354e88a.jpg",
+   "pos": "50% 45%",
+   "door": "richyfourtytwo",
+   "lic": "CC BY",
+   "pagina": "havik",
+   "feitjes": []
+  },
+  "Heilige ibis": {
+   "groep": "Overige vogels",
+   "status": "Zeldzame gast",
+   "status_extra": "losse vogels, waarschijnlijk uit Frankrijk",
+   "foto": "fotos/fa20703249e10f6d39fc6277caebb1c0.jpg",
+   "pos": "50% 45%",
+   "door": "Christoph Moning",
+   "lic": "CC BY",
+   "pagina": "heilige-ibis",
+   "feitjes": []
   }
  }
 }
