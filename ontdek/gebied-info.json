@@ -1267,6 +1267,149 @@
     "https://www.noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Polder%20Westzaan.pdf",
     "https://www.natura2000.nl/sites/default/files/documenten/gebieden/091/091_gebiedendocument_polder_westzaan.pdf"
    ]
+  },
+  "n36": {
+   "tekst": "Uiterwaarden ten noorden van Zwolle, waar de Overijsselse Vecht en het Zwarte Water samenkomen. In de natte graslanden en het riet broeden roerdomp, porseleinhoen, kwartelkoning en zwarte stern. In de winter rusten er kleine zwanen, kolganzen, smienten en pijlstaarten.",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/036/036_gebiedendocument_Uiterwaarden%20Zwarte%20water%20en%20Vecht_november%202006.pdf"
+   ]
+  },
+  "n139": {
+   "tekst": "Restanten van het grote hoogveen op de grens van Brabant en Limburg. In het veen broeden blauwborst, roodborsttapuit, dodaars en nachtzwaluw. In de winter slapen er ganzen. Sinds een paar jaar broeden er ook kraanvogels.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Delen van de Mariapeel zijn afgesloten, zodat de kraanvogels rust hebben."
+    }
+   ],
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/139/139_gebiedendocument_Deurnsche%20Peel%20%26%20Mariapeel_november%202006.pdf",
+    "https://nos.nl/l/2440800"
+   ]
+  },
+  "u31": {
+   "tekst": "Een nieuwe geul tussen de IJssel en het Drontermeer, ten zuiden van Kampen. Bij hoogwater voert hij IJsselwater af, zodat Kampen droog blijft. Langs de geul ligt nieuw nat gebied met plassen en rietland.",
+   "bronnen": [
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2026/10/tussen-sluisdeuren-en-zwaluwnesten-het-werk-van-ecoloog-gerben-haasnoot",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/reevediep"
+   ]
+  },
+  "u6": {
+   "tekst": "Een groot polderbos op klei, aan de rand van Amsterdam, met natte en droge stukken, graslanden, rietland en open water. Er leven roofvogels als buizerd, havik, sperwer en bruine kiekendief. Bij het water zie je ijsvogels, in het riet zingen kleine karekiet en snor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Boswinkel.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Boswinkel"
+    }
+   ],
+   "bronnen": [
+    "https://amsterdamsebos.nl/english/nature/",
+    "https://www.iamsterdam.com/zien-en-doen/natuur-en-actief/vogelspotten"
+   ]
+  },
+  "u37": {
+   "tekst": "Ruim 1.700 hectare nieuwe natuur ten oosten van de stad Groningen, van Kolham tot het Schildmeer. Plassen, rietmoeras en graslanden trekken roerdomp, blauwborst en baardman.",
+   "tips": [
+    {
+     "label": "Beste moment",
+     "tekst": "In de winter zie je bij de uitkijktoren van Tetjehorn duizenden spreeuwen."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/roegwold/roegwold-folder-resultaten-10-jaar-natuurontwikkeling-juni2015.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/10-jaar-t-roegwold-van-veldleeuwerik-tot-koereiger"
+   ]
+  },
+  "x11": {
+   "tekst": "Rivierduinen, heide en tientallen ondiepe vennen bij Nijmegen. Na de ijstijd blies de wind hier zand uit de Maas tot hoge duinen. Een kleilaag houdt het regenwater in de vennen vast. Sinds 2013 is een deel van het dennenbos weer heide geworden.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/rijk-van-nijmegen/folder-overasseltse-hatertse-vennen.pdf"
+   ]
+  },
+  "u28": {
+   "tekst": "Een groot loofbos bij Zeewolde. In het hart, de Stille Kern, grazen konikpaarden tussen bos, grasland en moeras. Op het water zie je lepelaars, zwanen en veel eenden, en soms een zeearend. In september is de vogeltrek op zijn hoogtepunt.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "In de Stille Kern mag je van de paden af. Blijf wel op afstand van de paarden."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/horsterwold/boswachterspad-stille-kern.pdf",
+    "https://www.visitflevoland.nl/en/flevoland/story-of-flevoland/new-nature/horsterwold"
+   ]
+  },
+  "u29": {
+   "tekst": "Jong stadsbos en moeras aan de zuidkant van Almere, langs het Gooimeer. In het Kromslootpark kronkelen dijkjes langs de Kromme Sloot, door moeras, riet en bos. Staatsbosbeheer maakte het waterpeil er natuurlijker.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/14-over-staatsbosbeheer/factsheet-staatsbosbeheer-flevoland-almere.pdf",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/kromslootpark"
+   ]
+  },
+  "n57a": {
+   "tekst": "Heide, stuifzand en bos midden op de Veluwe, beheerd door een eigen stichting. Op de heide en het zand broeden tapuit, roodborsttapuit en veldleeuwerik, in het bos zwarte specht en wespendief. Ook de grauwe klauwier komt er voor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Hoge Veluwe, midden in het park.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Hoge Veluwe"
+    }
+   ],
+   "beheer": "Stichting Het Nationale Park De Hoge Veluwe",
+   "bronnen": [
+    "https://www.hogeveluwe.nl/en/plan-your-trip/wildlife-spotting",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-hoge-veluwe"
+   ]
+  },
+  "n57b": {
+   "tekst": "Het oudste nationale park van Nederland, ten oosten van Arnhem. Bos, heide, stuifzand en landgoederen liggen op een stuwwal uit de voorlaatste ijstijd. Daardoor zijn er flinke hoogteverschillen; de Posbank ligt zo'n 90 meter boven zeeniveau.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Veluwezoom in Rheden, op loopafstand van de Posbank.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Veluwezoom"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-veluwezoom",
+    "https://www.natuurmonumenten.nl/bezoekerscentrum-veluwezoom/bezienswaardigheden"
+   ]
+  },
+  "n13": {
+   "tekst": "Een laagveenmoeras bij Earnewâld met plassen, rietland, ruigte en moerasbos, ontstaan door vroegere turfwinning. Er broeden meer dan honderd vogelsoorten. Sinds 2017 broedt er met succes een paar zeearenden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Alde Feanen in Earnewâld.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Alde Feanen"
+    }
+   ],
+   "beheer": "It Fryske Gea",
+   "bronnen": [
+    "https://www.np-aldefeanen.nl/en/about-the-park/general-information/",
+    "https://en.wikipedia.org/wiki/De_Alde_Feanen_National_Park",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-zeearenden-van-beleef-de-lente-het-succesverhaal-van-de-alde-feanen"
+   ]
+  },
+  "n40": {
+   "tekst": "Een van de weinige plekken in Nederland waar nog levend hoogveen groeit, in Twente bij de Duitse grens. Het veen ligt hoger dan de omgeving, omdat het land eromheen is afgegraven. De geoorde fuut broedt er. In de herfst trekken er kraanvogels en ganzen langs.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.overijssel.nl/onderwerpen/natuur-en-landschap/natura-2000-n2000/alle-natura-2000-gebieden-in-overijssel/engbertsdijksvenen/addmire-life-restoration-of-the-engbertsdijksvenen-raised-bog",
+    "https://www.natura2000.nl/sites/default/files/PAS/Gebiedsanalyses_vigerend/040_Engbertsdijksvenen_gebiedsanalyse_31-10-17_OV.pdf",
+    "https://www.dagjeweg.nl/activiteit/37931782/Trekvogels-van-de-Engbertsdijksvenen"
+   ]
   }
  }
 }
