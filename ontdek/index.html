@@ -13,6 +13,7 @@
 <link href="../lib/maplibre/maplibre-gl.css" rel="stylesheet">
 <link href="../lib/soortregel.css" rel="stylesheet">
 <script src="../lib/soortregel.js"></script>
+<script src="../lib/maand.js"></script>
 <link href="../lib/waarnemingen.css" rel="stylesheet">
 <script src="../lib/waarnemingen.js"></script>
 <style>
@@ -439,7 +440,7 @@ document.addEventListener('click', e => {
   Waarnemingen.toon(waarVan(w.dataset.waar));
 }, true);
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-waar]')) { e.preventDefault(); e.target.click(); } }, true);
-fetch('data.json').then(r => r.json()).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
+Promise.all([fetch('data.json').then(r => r.json()), Maand.laad('../')]).then(([d]) => { Maand.zet(d.gebieden); if (Maand.data && Maand.data.fotos) d.fotos = { ...Maand.data.fotos, ...d.fotos }; return d; }).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
 
 // fotopaden: de foto's staan in de app in ../fotos/
 function naarApp(x) {
@@ -1072,7 +1073,7 @@ function kanslijst(g, gezien) {
   if (eigenKans) Object.entries(g.kans).forEach(([n, p]) => { if (p >= 1) kans[n] = p; });
   if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen']) Object.values(APPDATA['kennemerduinen/meldingen'].soorten || {}).forEach(x => { if (x.naam) meld[x.naam] = x.gezien; });
   if (!eigenKans && metKans) {
-    const M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(new Date().getMonth() + 1)] || M['12'];
+    const M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(Maand.nr)] || M['12'];
     Object.entries(m.kans).forEach(([k, p]) => { if (namen[k] && p >= 1) kans[namen[k]] = p; });
     Object.values((APPDATA['kennemerduinen/meldingen'] || {}).soorten || {}).forEach(x => { if (x.naam) meld[x.naam] = x.gezien; });
   }
@@ -1106,7 +1107,7 @@ function kanslijst(g, gezien) {
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
     <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Nog nooit gezien</button><button data-ksort="groep">Per groep</button></div>
-    <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in december gemeld worden.</p>'}
+    <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gemeld worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
   doos.querySelector('#kq').oninput = e => { KL.q = e.target.value; KL.max = 15; teken(); };
@@ -1115,10 +1116,10 @@ function kanslijst(g, gezien) {
 }
 // ---------- Bijzondere vogels hier (Jidde 10 dec, i.p.v. 'Typisch voor hier') ----------
 // 1) recent gemeld én hier zelden op lijsten (alleen waar we meldingen hebben), 2) aangevuld met soorten die hier
-// in december gemeld worden maar in weinig andere gebieden: landelijk schaars. Nooit gevoelige soorten.
+// in deze maand gemeld worden maar in weinig andere gebieden: landelijk schaars. Nooit gevoelige soorten.
 function bijzondereHier(g, gezien) {
   const doos = document.getElementById('bijzhier'); if (!doos) return;
-  const A = (APPDATA.landelijk || {}).aandeel || {}, gev = new Set((APPDATA.gevoelig || {}).soorten || []);
+  const A = (Maand.data && Maand.data.aandeel) || (APPDATA.landelijk || {}).aandeel || {}, gev = new Set((APPDATA.gevoelig || {}).soorten || []);
   const vast = (APPDATA.soortenlijst || {}).soorten || {};
   const kies = [];
   const EXOOT = new Set(['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Rotgans x', 'Muskuseend', 'Soepgans', 'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant']);
@@ -1131,7 +1132,7 @@ function bijzondereHier(g, gezien) {
   if (GM) GM.filter(x => x.n >= 2 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (status(x.naam) !== 'Jaarvogel' || (A[x.naam] ?? 0) < 0.08)).slice(0, 6)
     .forEach(x => kies.push({ naam: x.naam, regel: `${x.n}× gezien in 30 dagen`, waar: g.id + '|' + x.naam }));
   else if (APPGEBIED[g.id] && APPDATA['kennemerduinen/meldingen'] && APPDATA['kennemerduinen/kansen']) {
-    const namen = APPDATA.namen || {}, M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(new Date().getMonth() + 1)] || M['12'], kans = {};
+    const namen = APPDATA.namen || {}, M = APPDATA['kennemerduinen/kansen'].maanden, m = M[String(Maand.nr)] || M['12'], kans = {};
     Object.entries(m.kans).forEach(([k, p]) => { if (namen[k]) kans[namen[k]] = p; });
     Object.values(APPDATA['kennemerduinen/meldingen'].soorten || {}).filter(x => x.naam && x.gezien >= 2 && (kans[x.naam] ?? 0) < 5 && !gev.has(x.naam) && !EXOOT.has(x.naam) && (A[ALIAS[x.naam] || x.naam] ?? 1) < 0.5)
       .sort((a, b) => (A[ALIAS[a.naam] || a.naam] ?? 0) - (A[ALIAS[b.naam] || b.naam] ?? 0)).slice(0, 3)
@@ -1142,7 +1143,7 @@ function bijzondereHier(g, gezien) {
     .forEach(n => { const m = (GM || []).find(x => x.naam === n); kies.push(m ? { naam: n, regel: `${m.n}× gezien in 30 dagen`, waar: g.id + '|' + n } : { naam: n, regel: `Gemeld in ${Math.max(1, Math.round(A[n] * 100))}% van de vogelgebieden` }); });
   if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
   const ui = document.getElementById('bijzuitleg');
-  if (ui) ui.textContent = kies.every(k => k.waar) ? 'Zeldzame soorten die de afgelopen 30 dagen hier gemeld zijn.' : kies.some(k => k.waar) ? 'Zeldzame soorten die hier de afgelopen 30 dagen of in eerdere decembers gemeld zijn.' : 'Zeldzame soorten die hier in eerdere decembers gemeld zijn.';
+  if (ui) ui.textContent = kies.every(k => k.waar) ? 'Zeldzame soorten die de afgelopen 30 dagen hier gemeld zijn.' : kies.some(k => k.waar) ? `Zeldzame soorten die hier de afgelopen 30 dagen of in ${Maand.welke()} in eerdere jaren gemeld zijn.` : `Zeldzame soorten die hier in ${Maand.welke()} in eerdere jaren gemeld zijn.`;
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
     return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
@@ -1200,7 +1201,7 @@ const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli',
 function besteMaanden(g) {
   if (!g.best || g.best.length !== 12) return null;
   const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]).sort((a, b) => a - b);
-  return { top, nu: g.best[new Date().getMonth()] >= Math.max(...g.best) * 0.95 };
+  return { top, nu: g.best[Maand.index] >= Math.max(...g.best) * 0.95 };
 }
 function besteTijd(g) {
   const b = besteMaanden(g); if (!b) return '';
@@ -1237,7 +1238,7 @@ const MAAND_BLOK = {
   ] }
 };
 function maandBlok(plek, kandidaten, kmGeb, foto) {
-  const m = MAAND_BLOK[new Date().getMonth()] || MAAND_BLOK[11];
+  const m = MAAND_BLOK[Maand.index] || MAAND_BLOK[11];
   const kaart = (k, i) => `<div class="bk mk2" data-soort="${esc(k.vogel)}" role="button" tabindex="0"><div class="ft" style="${foto(k.vogel)}"></div><div class="tx"><b>${esc(k.titel)}</b><p>${esc(k.tekst)}</p>${k.artikel ? `<span class="lmeer" data-artikel="${i}" role="button" tabindex="0">Lees meer <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>` : ''}</div></div>`;
   const fotoS = n => { const v = ((APPDATA.soortenlijst || {}).soorten || {})[n]; return v && v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(n); };
   const naamLinks = t => esc(t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_, n, w) => `<span class="naamlink" data-soort="${n}" role="link" tabindex="0">${w || n}</span>`);
@@ -1346,7 +1347,7 @@ function pagina(id) {
   const held = s.bijzonder.map(b => b.naam).find(n => D.fotos[n]) || MOOI.find(n => s.soorten.slice(0, 15).includes(n) && D.fotos[n]) || metFoto(s.soorten)[0];
   const zeker = metFoto(s.soorten).slice(0, 10);
   const nieuwFoto = metFoto(nieuw).slice(0, 8);
-  const mnd = new Date().getMonth(), mx = Math.max(...g.best);
+  const mnd = Maand.index, mx = Math.max(...g.best);
   const top = g.best.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => MAANDLANG[x[1]]);
   const nHut = (g.hutten || []).filter(h => h[2] === 'h').length, nToren = (g.hutten || []).filter(h => h[2] === 't').length, bezoek = (g.bezoek || [])[0];
   // Oppervlakte niet meer tonen: komt uit onze eigen gebiedsgrens en klopt vaak niet met het echte park (Jidde 11 dec, n88: 52 i.p.v. ~38 km²).
@@ -1371,10 +1372,10 @@ function pagina(id) {
     <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
-    <div class="blokjes">${weinig ? '' : `<button class="blok d breed" data-uitleg="soorten" aria-expanded="false" title="Waar komt dit getal vandaan?"><span class="bkvraag" aria-hidden="true">i</span><span class="bk1">${mnd === 11 ? 'Deze maand' : 'In december'}</span><b>± ${g.ns || 0} <small>soorten te zien</small></b>${eigenLijst && nieuw.length < s.soorten.length ? `<span class="bk2"><span class="stip"></span>waarvan ${nieuw.length} nog nooit gezien</span>` : ''}</button>`}
+    <div class="blokjes">${weinig ? '' : `<button class="blok d breed" data-uitleg="soorten" aria-expanded="false" title="Waar komt dit getal vandaan?"><span class="bkvraag" aria-hidden="true">i</span><span class="bk1">${Maand.actief() || mnd === 11 ? 'Deze maand' : 'In december'}</span><b>± ${g.ns || 0} <small>soorten te zien</small></b>${eigenLijst && nieuw.length < s.soorten.length ? `<span class="bk2"><span class="stip"></span>waarvan ${nieuw.length} nog nooit gezien</span>` : ''}</button>`}
       ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
       ${bijz || !(nHut + nToren) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nToren ? (nHut + nToren === 1 ? 'uitkijktoren' : 'kijkhutten en torens') : (nHut === 1 ? 'kijkhut' : 'kijkhutten')}</span></button>`}</div>
-    ${weinig ? '' : `<p class="bkuitleg" id="bkuitleg" hidden>Zoveel soorten zijn hier de afgelopen tien jaar in december geregeld gemeld, op Waarneming.nl en eBird.</p>`}
+    ${weinig ? '' : `<p class="bkuitleg" id="bkuitleg" hidden>Zoveel soorten zijn hier de afgelopen tien jaar in ${Maand.welke()} geregeld gemeld, op Waarneming.nl en eBird.</p>`}
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.deze_week}× gezien deze week</span></span></div>`).join('')}</div>` : ''}
