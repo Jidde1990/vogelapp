@@ -303,6 +303,7 @@ button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer
 .pil{height:auto;min-height:32px;padding:5px 8px 5px 12px}
 .pil .pt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
 .pil small{font-size:11px;font-weight:600;color:#565B7A}
+.pil .pnu{margin-left:4px;font-size:10.5px;font-weight:700;color:#1D6B3A;background:#DDF3E4;border-radius:6px;padding:1px 6px}
 .res{position:fixed;left:12px;right:12px;top:62px;z-index:5;max-width:560px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(22,26,58,.2);overflow:hidden;display:none}
 .res.open{display:block}
 .res button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 14px;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#161A3A;text-align:left;cursor:pointer}
@@ -728,7 +729,7 @@ function start() {
       // Badge '+12' in dezelfde kleurstap als het gebied; de hoogste stap krijgt een rustig oranje randje (Jidde 10 dec).
       const st = g.ns >= 10 ? nwStap(g.ns || 0) : -1;
       if (st === 4) el.classList.add('veelnieuw');
-      el.innerHTML = `<span class="pt"><span class="pnaam">${esc(kortNaam(g.naam))}</span>${g.ns >= 10 ? `<small><i class="nsk" style="background:${NW_KLEUREN[Math.max(0, st)]}"></i>${g.ns} soorten${EIGEN() && g.nw != null && g.nw < g.soorten.length ? ` · <span class="nwp"><i></i>${g.nw} nieuw</span>` : ''}</small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+      el.innerHTML = `<span class="pt"><span class="pnaam">${esc(kortNaam(g.naam))}</span>${g.ns >= 10 ? `<small><i class="nsk" style="background:${NW_KLEUREN[Math.max(0, st)]}"></i>${g.ns} vogelsoorten${EIGEN() && g.nw != null && g.nw < g.soorten.length ? ` · <span class="nwp"><i></i>${g.nw} nieuw</span>` : ''}${besteMaanden(g)?.nu ? ' <span class="pnu">Nu de beste tijd</span>' : ''}</small>` : (nh ? `<small>${nh === 1 ? '1 hut' : nh + ' hutten'}</small>` : '')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
       el.addEventListener('click', e => { e.stopPropagation(); kies(g.id, true); });
       return hul;
     };
