@@ -1,5 +1,5 @@
 {
- "let_op": "Korte gebiedsinformatie per gebied, in eigen woorden. Elk feit staat in minstens 2 bronnen en is gecontroleerd door Ruud (verslag: claude/gebiedsinfo/ruud-zuid-kennemerland.md). Opzet: eerst alleen n88.",
+ "let_op": "Korte gebiedsinformatie per gebied, in eigen woorden. Elk feit staat in minstens 2 bronnen en is gecontroleerd door Ruud (verslagen: claude/gebiedsinfo/ruud-*.md).",
  "gebieden": {
   "n88": {
    "tekst": "Duinen tussen Zandvoort en IJmuiden, sinds 1995 een nationaal park van zo'n 3.800 hectare. Natte duinvalleien, duinmeren en aan de oostrand bos en oude buitenplaatsen zoals Elswout. Schotse hooglanders en konikpaarden grazen vrij rond; in het afgesloten Kraansvlak lopen sinds 2007 wisenten.",
@@ -11,7 +11,8 @@
     {
      "label": "Bezoekerscentrum",
      "tekst": "De Kennemerduinen, aan de Zeeweg bij Overveen (ingang Koevlak).",
-     "soort": "bezoek"
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Kennemerduinen"
     }
    ],
    "beheer": "PWN, Staatsbosbeheer en Natuurmonumenten",
@@ -26,6 +27,228 @@
     "https://www.nhnieuws.nl/nieuws/322777/schotse-hooglanders-kwamen-om-de-natuur-een-handje-te-helpen-nu-blijkt-het-tegendeel",
     "https://www.ivn.nl/app/uploads/sites/23/2023/04/Wandelkaart-1-Het-Vogelmeer-IVNZK.pdf",
     "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland"
+   ]
+  },
+  "n112b": {
+   "tekst": "Het noordelijkste deel van Nationaal Park De Biesbosch. De Biesbosch ontstond na de Sint-Elisabethsvloed van 1421, is sinds 1994 nationaal park en is het grootste zoetwatergetijdengebied van Europa. In de hele Biesbosch leven zo'n 300 bevers.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Veel plekken in dit deel bereik je alleen per boot."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg.",
+     "bz": "Biesboschcentrum Dordrecht"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Biesbos",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-biesbosch",
+    "https://www.beleefdebiesbosch.nl/english-information",
+    "https://birdingplaces.eu/birdingplaces/netherlands/sliedrechtse-biesbosch"
+   ]
+  },
+  "n112a": {
+   "tekst": "Het deel van de Biesbosch dat tegen Dordrecht aan ligt. Veel van de vroegere landbouwgrond is nieuwe natuur geworden, met moeras, plassen en wandelpaden, en verbindt nu de Sliedrechtse en de Brabantse Biesbosch. De Biesbosch is het grootste zoetwatergetijdengebied van Europa.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg.",
+     "bz": "Biesboschcentrum Dordrecht"
+    }
+   ],
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Biesbos",
+    "https://birdingplaces.eu/birdingplaces/netherlands/nieuwe-dordtse-biesbosch",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-biesbosch",
+    "https://www.beleefdebiesbosch.nl/english-information"
+   ]
+  },
+  "n112": {
+   "tekst": "Het Brabantse deel van Nationaal Park De Biesbosch, sinds 1994 nationaal park en het grootste zoetwatergetijdengebied van Europa. In de Biesbosch leven zo'n 300 bevers en je kunt er zeearenden zien. Veel wandelroutes begin je pas na een stukje varen.",
+   "tips": [
+    {
+     "label": "Bezoekerscentra",
+     "soort": "bezoek",
+     "tekst": "Biesboschcentrum Drimmelen (Biesboschweg) en het Biesbosch MuseumEiland bij Werkendam (Hilweg)."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Biesbos",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-biesbosch",
+    "https://www.beleefdebiesbosch.nl/english-information",
+    "https://www.dagjeweg.nl/tip/390/Nationaal-Park-De-Biesbosch---Bezoekerscentrum-Drimmelen"
+   ]
+  },
+  "n38b": {
+   "tekst": "De uiterwaarden langs de IJssel, de Rijntak die van Arnhem naar het IJsselmeer stroomt. Graslanden met kolken en strangen, en hier en daar ooibos. In de zomer is dit het belangrijkste gebied van Nederland voor de kwartelkoning.",
+   "beheer": "onder meer Staatsbosbeheer, Natuurmonumenten en Geldersch Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/038/038_gebiedendocument_Uiterwaarden_IJssel.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-ijsselvallei-waar-water-vrij-spel-krijgt",
+    "https://birdingplaces.eu/pl/birdingplaces/netherlands/ossenwaard-deventer",
+    "https://www.staatsbosbeheer.nl/-/media/10-wat-we-doen/water/water-streefbeeld-ijssel-2020-(1).pdf",
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/vreugderijkerwaard/route/laarzenpad-vreugderijkerwaard"
+   ]
+  },
+  "n118": {
+   "tekst": "Sinds 2002 het grootste nationaal park van Nederland, zo'n 37.000 hectare. De Oosterscheldekering staat meestal open, dus het getij stroomt nog in en uit. Bij eb vallen slikken en platen droog, waar steltlopers zoals scholeksters voedsel zoeken.",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Oosterschelde_National_Park",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-oosterschelde",
+    "https://www.internationalparks.org/the-netherlands/Oosterschelde"
+   ]
+  },
+  "n122": {
+   "tekst": "De Westerschelde is een zeearm met eb en vloed, slikken en schorren. Aan de oostkant ligt het Verdronken Land van Saeftinghe, een groot brak schor dat ontstond toen in de 16e eeuw dijken doorbraken. Daar zitten in de winter grote groepen ganzen en eenden.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Saeftinghe vanaf de dijk. Het schor zelf in mag alleen met een gids, want het getij is er gevaarlijk."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "Bezoekerscentrum Saeftinghe. Hier beginnen de excursies."
+    }
+   ],
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Saeftinghe",
+    "https://www.zeeland.com/en/visit/2721_en/drowned-land-of-saeftinghe",
+    "https://birdingplaces.eu/pl/birdingplaces/netherlands/verdronken-land-van-saeftinghe"
+   ]
+  },
+  "n97a": {
+   "tekst": "Duinen tussen Katwijk en Wassenaarse Slag, die samen met Meijendel een Natura 2000-gebied vormen. Open duin met natte duinvalleien, struweel en bos. Bij een telling in 2007 zaten er 334 zingende nachtegalen.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Berkheide",
+    "https://stats.sovon.nl/static/publicaties/inv2008-05 Berkheide Combi ZK.pdf"
+   ]
+  },
+  "n87": {
+   "tekst": "Het zuidelijke deel van het Noordhollands Duinreservaat, met duinen, duinbos, plassen en moeras. Hier wordt rivierwater de duinen in gelaten, dat later als drinkwater weer wordt opgepompt. Rond de plassen zie je veel aalscholvers.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Kijkhut 't Boetje aan een plas in het infiltratiegebied. Er loopt een wandelroute heen vanaf De Hoep."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "De Hoep, aan de Johannisweg in Castricum.",
+     "bz": "Bezoekerscentrum De Hoep"
+    }
+   ],
+   "bronnen": [
+    "https://www.anwb.nl/fietsroutes/routes/duinwater",
+    "https://birdingplaces.eu/en/birdingplaces/netherlands/infiltratiegebied-castricum",
+    "https://go-kids.nl/alkmaar/erop-uit/bezoekerscentrum-de-hoep"
+   ]
+  },
+  "n2": {
+   "tekst": "Het duingebied van Texel is sinds 2002 een nationaal park. Bekende delen zijn De Slufter, De Muy en De Geul. In De Muy broeden al sinds de jaren 40 lepelaars: de oudste bekende lepelaarkolonie van Texel.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "Ecomare, het natuurmuseum van Texel en bezoekerscentrum van het nationaal park.",
+     "bz": "Ecomare"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Duinen_van_Texel_National_Park",
+    "https://ecomare.nl/verdiep/leesvoer/waddengebied/nederlandse-wadden/texel/nationaal-park-duinen-texel",
+    "https://ecomare.nl/verdiep/leesvoer/waddengebied/nederlandse-wadden/texel/de-muy",
+    "https://www.texel.net/en/about-texel/explore-the-countryside/duinen-van-texel-national-park/"
+   ]
+  },
+  "n101": {
+   "tekst": "Duinen aan de westkant van Goeree-Overflakkee, met stuifduinen, bos, brede stranden en slikken. In het noordoosten ligt de Kwade Hoek, met kwelders en kreken die elke dag vollopen. De naam komt van de gevaarlijke stroming en zandbanken voor de kust.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/natuurgebieden/duinen-van-goeree/tip",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-verraderlijke-kwade-hoek",
+    "https://birdingplaces.eu/birdingplaces/netherlands/kwade-hoek"
+   ]
+  },
+  "n38": {
+   "tekst": "Het gebied tussen Arnhem, Nijmegen en de Duitse grens, waar de Rijn zich splitst. Uiterwaarden met plassen, moeras en ooibos, waar konikpaarden en runderen vrij grazen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De Millingerwaard bij Kekerdom. Je mag er overal struinen, tussen konikpaarden en galloways, en het gebied zit vol bevers. Bij hoog water lopen sommige paden onder."
+    }
+   ],
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-gelderse-poort",
+    "https://www.dagjeweg.nl/tip/9027/De-Gelderse-Poort",
+    "https://fietsnetwerk.nl/en/places/millingerwaard-kekerdom",
+    "https://www.staatsbosbeheer.nl/-/media/gelderse-poort/magazine-millingerwaard.pdf"
+   ],
+   "beheer": "Staatsbosbeheer (Millingerwaard)"
+  },
+  "x2": {
+   "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers en steenlopers naar voedsel. Na een stevige storm vliegen hier vaak bijzondere zeevogels langs.",
+   "bronnen": [
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/zuidpier-ijmuiden",
+    "https://www.nhnieuws.nl/nieuws/344738/de-zeldzaamste-vogels-pierewaaien-in-ijmuiden"
+   ]
+  },
+  "n115": {
+   "tekst": "Het grootste zoutwatermeer van West-Europa, zo'n 11.000 hectare water. Sinds de Brouwersdam in 1971 klaar was, staat het meer niet meer open naar zee en is het getij grotendeels verdwenen.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/natuurgebieden/grevelingen/english",
+    "https://www.dagjeweg.nl/tip/14726/Natuurgebied-Grevelingen",
+    "https://en.wikipedia.org/wiki/Grevelingen",
+    "https://www.staatsbosbeheer.nl/-/media/biesbosch/zuidwestelijke-delta-vogelkaart.pdf"
+   ],
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Uitkijkpunt Markenje, met parkeren aan de Kortedijk bij Goedereede. In de winter zie je er rotganzen, in mei en juni broeden er sterns."
+    }
+   ]
+  },
+  "n57": {
+   "tekst": "Een groot stuwwalgebied, ontstaan in de voorlaatste ijstijd. Bos, heide, vennen en stuifzand, met een van de grootste stuifzandgebieden van Europa.",
+   "bronnen": [
+    "https://www.rvo.nl/natura-2000-gebieden/veluwe",
+    "https://en.wikipedia.org/wiki/Veluwe"
+   ]
+  },
+  "n109": {
+   "tekst": "Een vroegere zeearm die sinds de Haringvlietdam van 1970 zoet water heeft. In het Haringvliet ligt het eiland Tiengemeten, waar vroegere landbouwgrond natuur is geworden. In de herfst komen daar duizenden wintertalingen en met wat geluk zie je een zeearend.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Vogelobservatorium Tij in de Scheelhoek bij Stellendam, een groot observatorium in de vorm van een ei. Er loopt een route van 4 km heen vanaf parkeerplaats Scheelhoekbos."
+    },
+    {
+     "label": "Tiengemeten",
+     "tekst": "Met de pont vanaf Nieuwendijk. Op het eiland loopt een rondje van 6,5 km langs uitzichtpunt de Vliedberg."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "soort": "bezoek",
+     "tekst": "Op Tiengemeten, vlak bij de aanlegplaats van de pont.",
+     "bz": "Bezoekerscentrum Tiengemeten"
+    }
+   ],
+   "beheer": "Natuurmonumenten (Tiengemeten)",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Haringvliet",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-haringvliet-met-tiengemeten-als-tussenstop-voor-vogels",
+    "https://www.natuurmonumenten.nl/projecten/natuurherstel-tiengemeten/english",
+    "https://www.dagjeweg.nl/activiteit/37914049/Ontdek-de-waterrijke-natuur-van-het-eiland-Tiengemeten",
+    "https://www.natuurmonumenten.nl/pdf/aanvragen/vogelsspotten"
    ]
   }
  }

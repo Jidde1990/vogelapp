@@ -1192,7 +1192,7 @@ function pagina(id) {
   const infoRijen = !INFO ? [] : [
     ...(INFO.tips || []).filter(t => t.soort !== 'bezoek').map(t => infoRij(t.label, t.tekst, false)),
     nHut + nToren ? infoRij(nToren ? 'Kijkhutten en torens' : 'Kijkhutten', hutTekst + ' in dit gebied.', true) : '',
-    ...(INFO.tips || []).filter(t => t.soort === 'bezoek').map(t => infoRij(t.label, t.tekst, !!bezoek, bezoek ? g.bezoek_i[0] : null))];
+    ...(INFO.tips || []).filter(t => t.soort === 'bezoek').map(t => { const bi = t.bz ? (D.bezoek || []).findIndex(b => b[2] === t.bz) : (bezoek ? g.bezoek_i[0] : -1); return infoRij(t.label, t.tekst, bi >= 0, bi >= 0 ? bi : null); })];
   const rij = (n, isNieuw) => `<div class="rij${isNieuw ? '' : ' gezien'}" data-soort="${esc(n)}" role="button" tabindex="0"><span class="l">${isNieuw ? '<span class="nw" aria-label="nieuw voor jou"></span>' : ''}${esc(n)}</span>${isNieuw ? '' : '<span class="vink">✓ gezien</span>'}</div>`;
   const getoond = [held, ...nieuwFoto, ...s.bijzonder.map(b => b.naam)].filter(n => (D.fotodoor || {})[n]);
   const credits = [...new Set(getoond.map(n => `${n}: ${D.fotodoor[n]}`))];
