@@ -1,4 +1,4 @@
-// N4/N5/I4: start op 'Waar ga je vogelen?', oude links ook, menu Ontdek + Daglijst, lijst max 15 + Laad meer.
+// N4/N5/I4: start op 'Waar kan je vogelen?', oude links ook, menu Ontdek + Daglijst, lijst max 15 + Laad meer.
 const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fouten }));
@@ -9,7 +9,7 @@ const { chromium } = require('playwright-core');
   const f = [];
   for (const pad of ['/', '/#/vandaag', '/#/', '/ontdek/']) {
     const p = await ctx.newPage(); await p.goto(BASE + pad); await p.waitForTimeout(3500);
-    const ok = await p.evaluate(() => { const h = document.getElementById('home'); return !!h && !h.classList.contains('weg') && /Waar ga je/.test(h.textContent) && !document.getElementById('pag')?.classList.contains('open'); });
+    const ok = await p.evaluate(() => { const h = document.getElementById('home'); return !!h && !h.classList.contains('weg') && /Waar (ga|kan) je/.test(h.textContent) && !document.getElementById('pag')?.classList.contains('open'); });
     if (!ok) f.push('opent niet op de startpagina: ' + pad);
     const menu = await p.evaluate(() => [...document.querySelectorAll('#appnav a')].map(a => a.textContent.trim()));
     if (menu.join('|') !== 'Ontdek|Daglijst') f.push('menu op ' + pad + ' is ' + menu.join(', '));
