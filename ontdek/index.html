@@ -1103,7 +1103,7 @@ function kanslijst(g, gezien) {
     doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
     const km = doos.querySelector('#kmeer'); if (km) km.onclick = () => { KL.max += 15; teken(); };
     doos.querySelectorAll('[data-ksort]').forEach(b => { b.classList.toggle('aan', b.dataset.ksort === KL.sort); b.setAttribute('aria-pressed', b.dataset.ksort === KL.sort); }); // keuzeknop: de actieve knop hoeft niets te doen
-    doos.querySelector('#klabel').textContent = lab[KL.sort];
+    doos.querySelector('#klabel').textContent = q ? lab[KL.sort] : `${g.ns || lijst.length} vogelsoorten ${new Date().getMonth() === 11 ? 'deze maand' : 'in december'}, ${lab[KL.sort].charAt(0).toLowerCase() + lab[KL.sort].slice(1)}`; // aantal hier i.p.v. blokje (Jidde 11 dec 14:03)
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
     <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Nog nooit gezien</button><button data-ksort="groep">Per groep</button></div>
@@ -1366,10 +1366,6 @@ function pagina(id) {
     <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
-    <div class="blokjes">${weinig ? '' : `<button class="blok d breed" data-uitleg="soorten" aria-expanded="false" title="Waar komt dit getal vandaan?"><span class="bkvraag" aria-hidden="true">i</span><span class="bk1">${mnd === 11 ? 'Deze maand' : 'In december'}</span><b>± ${g.ns || 0} <small>vogelsoorten te zien</small></b>${eigenLijst && nieuw.length < s.soorten.length ? `<span class="bk2"><span class="stip"></span>waarvan ${nieuw.length} nog nooit gezien</span>` : ''}</button>`}
-      ${bijz ? `<button class="blok o" data-naar="s-bijz"><b>${s.bijzonder.length}</b><span>bijzonder nu</span></button>` : ''}
-      ${bijz || !(nHut + nToren) ? '' : `<button class="blok w" data-naar="${nHut + nToren ? 'kaart' : 's-aanpak'}"><b>${nHut + nToren}</b><span>${nToren ? (nHut + nToren === 1 ? 'uitkijktoren' : 'kijkhutten en torens') : (nHut === 1 ? 'kijkhut' : 'kijkhutten')}</span></button>`}</div>
-    ${weinig ? '' : `<p class="bkuitleg" id="bkuitleg" hidden>Zoveel vogelsoorten zijn hier de afgelopen tien jaar in december geregeld gezien, volgens Waarneming.nl en eBird.</p>`}
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Wat kan je hier zien?</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div id="kanslijst"></div></div>
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     ${INFO ? '' : `    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
