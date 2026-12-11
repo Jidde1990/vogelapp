@@ -55,6 +55,8 @@ function bouwSoorten() {
     s.gezien = m.gezien; s.laatst = m.laatst; s.gevoelig = gevoelig.has(m.naam); s.plek = s.gevoelig ? null : grof(m.plek);
   }
   for (const n of Object.keys(vast)) zorg(n);
+  // Regel Jidde (11 dec): nooit een vogel zonder soortpagina. Alleen soorten uit de vaste lijst (die hebben allemaal een pagina).
+  for (const n of Object.keys(alle)) if (!(vast[n] && vast[n].pagina)) delete alle[n];
   D.alle = alle;
 }
 
@@ -424,7 +426,7 @@ function schermDaglijst() {
   const om = !pg && plek && GEB ? omgeving(plek) : null;
   const eigenData = !!gk;
   const namenHier = pg ? (gk ? Object.keys(gk).filter(n => gk[n] >= 1).sort((a, b) => gk[b] - gk[a]) : pg.soorten) : om ? om.soorten : [];
-  const verwacht = namenHier.filter(n => !dag[n])
+  const verwacht = namenHier.filter(n => !dag[n] && D.alle[n])
     .map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: gk ? gk[n] : null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
   let blokken;
   if (q) {

@@ -6329,8 +6329,8 @@
     "tekst": "In rietgorsnesten zitten vaak jongen die niet van het eigen mannetje zijn. Onderzoek laat zien dat mannetjes minder voeren in nesten met meer van die 'vreemde' jongen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 67.000 tot 125.000 paar rietgorzen (2018-2020). In de winter zijn er 20.000 tot 40.000 (2012/13-2014/15)."
+    "titel": "Zwarte kop alleen in de zomer",
+    "tekst": "In de broedtijd heeft het mannetje rietgors een zwarte kop met een witte halsband. In de winter verdwijnt het zwart grotendeels, en lijkt hij op het vrouwtje met haar gestreepte kop."
    }
   ],
   "kenmerken": {
@@ -6419,6 +6419,11 @@
     "titel": "Niet altijd de vader",
     "tekst": "In rietgorsnesten zitten vaak jongen die niet van het eigen mannetje zijn. Onderzoek laat zien dat mannetjes minder voeren in nesten met meer van die 'vreemde' jongen.",
     "lijst": "Veel jonge rietgorzen zijn niet van het mannetje dat ze voert."
+   },
+   {
+    "titel": "Zwarte kop alleen in de zomer",
+    "tekst": "In de broedtijd heeft het mannetje rietgors een zwarte kop met een witte halsband. In de winter verdwijnt het zwart grotendeels, en lijkt hij op het vrouwtje met haar gestreepte kop.",
+    "lijst": "Het mannetje heeft alleen in de zomer een zwarte kop."
    }
   ]
  },
@@ -7296,6 +7301,10 @@
    {
     "titel": "De fluiteend",
     "tekst": "Het mannetje smient roept met een vrolijk, ver dragend gefluit: wiéuw. Daarom heet hij ook wel fluiteend; een Engelse volksnaam is whistler."
+   },
+   {
+    "titel": "Wintergast uit het noorden",
+    "tekst": "De meeste smienten die je hier in de winter ziet, komen uit Scandinavië en Rusland."
    }
   ],
   "kenmerken": {
@@ -7395,6 +7404,11 @@
     "titel": "De fluiteend",
     "tekst": "Het mannetje smient roept met een vrolijk, ver dragend gefluit: wiéuw. Daarom heet hij ook wel fluiteend; een Engelse volksnaam is whistler.",
     "lijst": "Het mannetje fluit 'wiéuw'; daarom heet hij ook fluiteend."
+   },
+   {
+    "titel": "Wintergast uit het noorden",
+    "tekst": "De meeste smienten die je hier in de winter ziet, komen uit Scandinavië en Rusland.",
+    "lijst": "Broedt in Scandinavië en Rusland, overwintert hier."
    }
   ],
   "zo_reist": {
@@ -27757,6 +27771,293 @@
    ],
    "tekst": "Broedt op toendra en kale bergtoppen in het noorden. Hij overwintert in Noord-Afrika.",
    "bronnen": "Vogelbescherming (vogelgids); Sovon; Bird Migration Atlas (EURING/CMS)"
+  }
+ },
+ "steppekiekendief": {
+  "slug": "steppekiekendief",
+  "naam": "Steppekiekendief",
+  "hero": {
+   "foto": "fotos/28cce930b7a5d76e85654738b80e7960.jpg",
+   "pos": "50% 45%",
+   "door": "Katerina Kalogerini",
+   "lic": "CC BY"
+  },
+  "status": "Doortrekker",
+  "status_extra": "zeldzaam, vooral voorjaar en najaar, soms in de winter",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Een nest in een Groningse akker",
+    "tekst": "Het eerste Nederlandse nest van de steppekiekendief lag in 2017 midden in een akker in Groningen. Het paar bracht er met succes jongen groot."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2017 broedde voor het eerst een paartje steppekiekendieven in Nederland. In 2025 was er 1 broedpaar."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/668",
+   "foto": "fotos/d8c2df38df7a7fabaf91bfdb2a0e4803.jpg",
+   "alt": "Steppekiekendief met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 401\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M234.0 108.6 L234.0 97.6\"/><path d=\"M431.0 222.3 L325.4 220.9\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M234.0 108.6 L234.0 97.6\"/><path d=\"M431.0 222.3 L325.4 220.9\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"234.0,84.1 226.4,97.6 241.6,97.6\"/><polygon points=\"311.9,220.8 325.3,228.6 325.5,213.3\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 27.1,
+     "tekst": "smalle zwarte vleugelpunt"
+    },
+    {
+     "x": 71.8,
+     "y": 51.4,
+     "tekst": "bleek lichtgrijs"
+    }
+   ],
+   "credit": "Настя Бухвалова · CC BY · labels toegevoegd"
+  },
+  "grootte": "40 tot 48 cm, spanwijdte 1 tot 1,2 meter.",
+  "kleden": [
+   {
+    "label": "Mannetje",
+    "season": "Voorjaar en najaar",
+    "tip": "Bleek lichtgrijs, bijna als een meeuw, met alleen een smalle zwarte wig in de vleugel.",
+    "img": "fotos/e57e92be6f961e596b31fb4e071fa0e0.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/e57e92be6f961e596b31fb4e071fa0e0.jpg",
+      "cap": "Bijna wit van voren.",
+      "by": "Ксения Волянская",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/c92db617bc7452c9243f539537b606e9.jpg",
+      "cap": "Smalle zwarte vleugelpunten.",
+      "by": "Daniel Benák",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vrouwtje",
+    "season": "Voorjaar en najaar",
+    "tip": "Bruin met een gestreepte staart; lastig te onderscheiden van andere kiekendieven.",
+    "img": "fotos/24c1249227c55335a0477afaa54f0f3d.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/24c1249227c55335a0477afaa54f0f3d.jpg",
+      "cap": "Lichte halsring.",
+      "by": "Лариса Артемьева",
+      "lic": "CC0"
+     },
+     {
+      "img": "fotos/4e3c5df084514defd05456daa44f26af.jpg",
+      "cap": "In de vlucht.",
+      "by": "Сергей Неклюдов",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Najaar",
+    "tip": "Warm oranjebruin van onderen, zonder strepen, met een lichte halsring.",
+    "img": "fotos/db9d4a794fca122610a82205092427bc.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/db9d4a794fca122610a82205092427bc.jpg",
+      "cap": "Oranjebruin.",
+      "by": "Марат Адиев",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/04f5055e91e2a3837ccb9a532b812547.jpg",
+      "cap": "Ongestreepte onderkant.",
+      "by": "Вячеслав Юсупов",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/fe4d5a68576d34aadf17f4faca87a44e.jpg",
+    "pos": "50% 40%",
+    "naam": "Blauwe kiekendief",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Het mannetje heeft een witte stuit en een bredere zwarte vleugelpunt."
+   },
+   {
+    "foto": "fotos/d97d558cf7ebbeaaf475892829b1edfd.jpg",
+    "pos": "55% 50%",
+    "naam": "Zilvermeeuw",
+    "kop": "Ook zo bleek grijs",
+    "tekst": "Een meeuw: grotere kop en zwarte vleugelpunten met witte stippen."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Vooral op doortrek in het voorjaar en najaar, laag jagend boven open akkers en graslanden. Heeft in Groningen al gebroed.",
+  "_groep": "Roofvogels",
+  "lijkt_op_credits": "Blauwe kiekendief: Mikhail Nevsky (CC BY); Zilvermeeuw: Donald Davesne (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Een nest in een Groningse akker",
+    "tekst": "Het eerste Nederlandse nest van de steppekiekendief lag in 2017 midden in een akker in Groningen. Het paar bracht er met succes jongen groot.",
+    "lijst": "Eerste Nederlandse nest in 2017, in een Groningse akker."
+   }
+  ]
+ },
+ "witwangstern": {
+  "slug": "witwangstern",
+  "naam": "Witwangstern",
+  "hero": {
+   "foto": "fotos/8b92a69c3442551e34f52fb508966ea8.jpg",
+   "pos": "50% 45%",
+   "door": "Виктор",
+   "lic": "CC BY"
+  },
+  "status": "Zomergast",
+  "status_extra": "zeldzaam, vooral mei tot augustus",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Een nest op een wiebelige plek",
+    "tekst": "De witwangstern bouwt zijn nest tussen de waterplanten. Stijgt of daalt het water, dan kan het misgaan: soms laten ze het nest dan in de steek."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In 2025 broedden er 36 tot 40 paren witwangsterns in Nederland, vooral rond het Zuidlaardermeer. Daarvoor broedde hij hier maar af en toe."
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/1000",
+   "foto": "fotos/4209e611f0479ffdd0460a1c37875d90.jpg",
+   "alt": "Witwangstern met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 600\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M137.0 174.0 L256.6 174.0\"/><path d=\"M139.1 215.1 L244.6 211.0\"/><path d=\"M176.5 272.2 L177.8 286.7\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M137.0 174.0 L256.6 174.0\"/><path d=\"M139.1 215.1 L244.6 211.0\"/><path d=\"M176.5 272.2 L177.8 286.7\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"270.1,174.0 256.6,166.4 256.6,181.6\"/><polygon points=\"258.1,210.5 244.3,203.4 244.9,218.6\"/><polygon points=\"179.0,300.2 185.4,286.0 170.2,287.3\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 26.3,
+     "tekst": "zwarte kap"
+    },
+    {
+     "x": 2.0,
+     "y": 33.2,
+     "tekst": "witte wang"
+    },
+    {
+     "x": 2.0,
+     "y": 40.0,
+     "tekst": "donkergrijze buik"
+    }
+   ],
+   "credit": "Piotr Lukasik · CC BY · labels toegevoegd"
+  },
+  "grootte": "23 tot 29 cm, spanwijdte 64 tot 70 cm.",
+  "kleden": [
+   {
+    "label": "Zomerkleed",
+    "season": "Voorjaar en zomer",
+    "tip": "Zwarte kap, witte wangen en een donkergrijze buik.",
+    "img": "fotos/d64b4caf87d12d5dd61ae9b4748d1281.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/d64b4caf87d12d5dd61ae9b4748d1281.jpg",
+      "cap": "Met een prooi in de vlucht.",
+      "by": "Gergely Nigg",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Winterkleed",
+    "season": "Nazomer",
+    "tip": "Licht, met een donkere vlek achter het oog en een zwarte snavel.",
+    "img": "fotos/7e89a4a7d29e86f20e4ea47bb09f8aba.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/7e89a4a7d29e86f20e4ea47bb09f8aba.jpg",
+      "cap": "Op een paaltje.",
+      "by": "Edoardo Nardelli",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/cf9520e457ff09a87e3a8cc03828b2c1.jpg",
+      "cap": "Witte onderkant.",
+      "by": "S. Menéndez",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Zomer",
+    "tip": "Rug donker gevlekt met een geelbruine tint.",
+    "img": "fotos/660e6ea50ddc3cdce1a9447a0ba910c4.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/660e6ea50ddc3cdce1a9447a0ba910c4.jpg",
+      "cap": "Tussen de waterlelies.",
+      "by": "Joss Carr",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/9d3b734b9887c5dcc8a8223e7eeef2fc.jpg",
+      "cap": "Gevlekte rug.",
+      "by": "Paolo Zucca",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/c97fbf5d7612e794045f0e73e304b809.jpg",
+    "pos": "50% 40%",
+    "naam": "Zwarte stern",
+    "kop": "Ook een moerasstern",
+    "tekst": "In de zomer bijna helemaal zwart, in de winter met een donkere vlek op de zijborst."
+   },
+   {
+    "foto": "fotos/c93431d0a86f5f59d70674aebe6bc5f2.jpg",
+    "pos": "50% 40%",
+    "naam": "Visdief",
+    "kop": "Lijkt er ook op",
+    "tekst": "Witte buik en een lange, diep gevorkte witte staart."
+   }
+  ],
+  "zo_vind_je": "Zeldzaam. Broedt in een paar natte natuurgebieden in Groningen, met het nest op drijvende waterplanten. Vliegt laag boven zoet water en pikt insecten van het water.",
+  "_groep": "Meeuwen en sterns",
+  "lijkt_op_credits": "Zwarte stern: Валерия Ковалева (CC BY); Visdief: Barry Stewart (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Een nest op een wiebelige plek",
+    "tekst": "De witwangstern bouwt zijn nest tussen de waterplanten. Stijgt of daalt het water, dan kan het misgaan: soms laten ze het nest dan in de steek.",
+    "lijst": "Nest tussen waterplanten, gevoelig voor een veranderende waterstand."
+   }
+  ],
+  "zo_reist": {
+   "foto": "fotos/5486922a22b8bfcf62fa326905647476.png",
+   "alt": "Kaart: broedt in Zuid- en Oost-Europa en een beetje in Nederland, overwintert in West-Afrika",
+   "legenda": [
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #5466E8; opacity: 0.5",
+     "tekst": "Broedt"
+    },
+    {
+     "stijl": "width: 14px; height: 14px; border-radius: 4px; background: #F28C47; opacity: 0.85",
+     "tekst": "Overwintert"
+    },
+    {
+     "stijl": "width: 18px; height: 0; border-top: 2.5px dashed #161A3A",
+     "tekst": "Trekrichting"
+    }
+   ],
+   "tekst": "Witwangsterns uit West-Europa trekken in het najaar langs de kust naar Zuid-Europa en West-Afrika. Ze overwinteren vooral ten noorden van de evenaar.",
+   "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
   }
  }
 }

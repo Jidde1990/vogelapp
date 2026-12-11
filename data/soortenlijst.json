@@ -1053,7 +1053,8 @@
    "lic": "CC BY",
    "pagina": "rietgors",
    "feitjes": [
-    "Veel jonge rietgorzen zijn niet van het mannetje dat ze voert."
+    "Veel jonge rietgorzen zijn niet van het mannetje dat ze voert.",
+    "Het mannetje heeft alleen in de zomer een zwarte kop."
    ]
   },
   "Heggenmus": {
@@ -1154,7 +1155,8 @@
    "pagina": "smient",
    "feitjes": [
     "Rust overdag op het water en graast 's nachts in de polder.",
-    "Het mannetje fluit 'wiéuw'; daarom heet hij ook fluiteend."
+    "Het mannetje fluit 'wiéuw'; daarom heet hij ook fluiteend.",
+    "Broedt in Scandinavië en Rusland, overwintert hier."
    ]
   },
   "Fazant": {
@@ -3171,6 +3173,32 @@
     "Het mannetje broedt, het vrouwtje is het mooist gekleurd.",
     "Opvallend tam: hij laat je vaak dichtbij komen.",
     "Tankt in het voorjaar bij op kale akkers."
+   ]
+  },
+  "Steppekiekendief": {
+   "groep": "Roofvogels",
+   "status": "Doortrekker",
+   "status_extra": "zeldzaam, vooral voorjaar en najaar, soms in de winter",
+   "foto": "fotos/28cce930b7a5d76e85654738b80e7960.jpg",
+   "pos": "50% 45%",
+   "door": "Katerina Kalogerini",
+   "lic": "CC BY",
+   "pagina": "steppekiekendief",
+   "feitjes": [
+    "Eerste Nederlandse nest in 2017, in een Groningse akker."
+   ]
+  },
+  "Witwangstern": {
+   "groep": "Meeuwen en sterns",
+   "status": "Zomergast",
+   "status_extra": "zeldzaam, vooral mei tot augustus",
+   "foto": "fotos/8b92a69c3442551e34f52fb508966ea8.jpg",
+   "pos": "50% 45%",
+   "door": "Виктор",
+   "lic": "CC BY",
+   "pagina": "witwangstern",
+   "feitjes": [
+    "Nest tussen waterplanten, gevoelig voor een veranderende waterstand."
    ]
   }
  }

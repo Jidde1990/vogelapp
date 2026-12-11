@@ -350,8 +350,8 @@ async function nuBijzonder(d) {
       const foto = v.foto ? '../' + v.foto : o.foto || x.foto || (d.fotos || {})[x.naam] || '';
       const [j, m, dg] = (x.laatst || '').split('-').map(Number);
       return { naam: x.naam, label: x.label, n: x.n, mensen: x.mensen, cellen: x.cellen || [], laatst: dg ? dg + ' ' + MND[m - 1] : '', plek: x.plek, foto, pos: v.pos || o.pos,
-        uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto);
-    if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud);
+        uitleg: o.uitleg || (v.feitjes || [])[0] || '' }; }).filter(b => b.foto && vast[b.naam] && vast[b.naam].pagina); // nooit een vogel zonder soortpagina (Jidde 11 dec)
+    if (!d.start.bijzonder.length) d.start.bijzonder = Object.values(oud).filter(b => vast[b.naam] && vast[b.naam].pagina);
   } catch (e) { /* terugval: vaste lijst */ }
   return d;
 }
