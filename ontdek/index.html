@@ -562,8 +562,9 @@ const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['g
 const nwLegenda = () => `<small class="nwgetal">${NW_MIN}</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const EIGEN = () => (D.gezien_voorbeeld || []).length > 0; // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
 // Wanneer komt een gebied in beeld? Veel vogelsoorten = meteen, weinig = pas verder ingezoomd (Jidde 11 dec).
-const ZV = g => { const st = (g.ns || 0) >= 10 ? nwStap(g.ns) : 0; return st >= 3 ? 7.2 : st === 2 ? 8 : st === 1 ? 8.8 : 9.6; };
-const ZSTOP = [6.9, 7.2, 7.7, 8, 8.5, 8.8, 9.3, 9.6];
+const ZV = g => 7.4; // alle gebieden tegelijk van bolletje naar vorm (Jidde)
+const ZN = g => { const st = (g.ns || 0) >= 10 ? nwStap(g.ns) : 0; return st >= 3 ? 7.2 : st === 2 ? 8 : st === 1 ? 8.8 : 9.6; };
+const ZSTOP = [7.1, 7.4, 7.7];
 const kortNaam = n => n.replace(/ & .*$/, '').replace(/, .*$/, '');
 function start() {
   document.getElementById('laden').remove();
@@ -665,10 +666,10 @@ function start() {
     // vlak en rand per gebied pas vanaf zijn eigen zoom (zv); basis(z) = hoe sterk op zoom z
     const inBeeld = basis => ['interpolate', ['linear'], ['zoom'], ...[...ZSTOP, L - 0.8, L].sort((a, b) => a - b).filter((z, i, a) => a.indexOf(z) === i).flatMap(z => [z, ['case', ['<=', ['get', 'zv'], z], +basis(z).toFixed(3), 0]])];
     kaart.addLayer({ id: 'vlak', type: 'fill', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, paint: {
-      'fill-color': NW_KLEUR(), 'fill-opacity': inBeeld(z => z <= 7.6 ? 0.55 * Math.max(0, (z - 6.9) / 0.7) : z <= L - 0.8 ? 0.55 - 0.25 * (z - 7.6) / (L - 0.8 - 7.6) : 0.3 * Math.max(0, (L - z) / 0.8)) } });
+      'fill-color': NW_KLEUR(), 'fill-opacity': inBeeld(z => z <= 7.6 ? 0.55 * Math.max(0, (z - 7.1) / 0.5) : z <= L - 0.8 ? 0.55 - 0.25 * (z - 7.6) / (L - 0.8 - 7.6) : 0.3 * Math.max(0, (L - z) / 0.8)) } });
     kaart.addLayer({ id: 'rand', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, layout: { 'line-join': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3],
-      'line-opacity': inBeeld(z => 0.75 * Math.min(1, Math.max(0, (z - 6.9) / 0.3))) } });
+      'line-opacity': inBeeld(z => 0.75 * Math.min(1, Math.max(0, (z - 7.1) / 0.3))) } });
     kaart.addLayer({ id: 'rand2', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, filter: ['==', ['get', 'id'], '__geen'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3], 'line-dasharray': [2, 1.5],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
@@ -775,7 +776,7 @@ function start() {
       if (z >= NIV_GEBIED - 0.6) {
         namen.slice().sort((a, b) => b.prio - a.prio).forEach(n => {
           const bb = n.g.bbox, ingezoomd = z >= L && n.g.vorm;
-          if (z < ZV(n.g) + 1.6) return; // namen pas bij verder inzoomen, gebieden met weinig soorten nog later
+          if (z < ZN(n.g) + 1.6) return; // namen pas bij verder inzoomen, gebieden met weinig soorten nog later
           if (bb[2] < B.getWest() || bb[0] > B.getEast() || bb[3] < B.getSouth() || bb[1] > B.getNorth()) return;
           // ligt het middenpunt buiten beeld, zet de naam dan op het stuk van het gebied dat je wel ziet
           let anker = n.g.punt;
