@@ -1836,6 +1836,49 @@
     "https://www.natuurmonumenten.nl/pdf/natuurgebieden/empese-en-tondense-heide/route/wandelroute-empese-en-tondense-heide-bij-zutphen",
     "https://birdingplaces.eu/ru/birdingplaces/netherlands/empese-and-tondense-heide"
    ]
+  },
+  "u43": {
+   "tekst": "Een open heide ten zuiden van Middelbeers, tussen de beekdalen van de Kleine en de Groote Beerze, met droge en natte heide, negen vennen en bosranden. Op de vennen broeden dodaars en geoorde fuut. Op de heide zitten in de zomer nachtzwaluwen.",
+   "beheer": "Brabants Landschap",
+   "bronnen": [
+    "https://natuurtijdschriften.nl/pub/1029741/VWGK2024LandschotseHeide-broedvogels-2024.pdf",
+    "https://birdingplaces.eu/pl/birdingplaces/netherlands/landschotse-heide"
+   ]
+  },
+  "x8": {
+   "tekst": "Een open, vlakke polder bij Eemnes, langs het Eemmeer. In het natuurreservaat zet Natuurmonumenten in het voorjaar het water hoger en wordt later gemaaid, zodat grutto's en andere weidevogels hun jongen groot kunnen brengen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/succesvol-weidevogelbeheer-in-de-eempolder",
+    "https://birdingplaces.eu/birdingplaces/netherlands/eemland"
+   ]
+  },
+  "x24": {
+   "tekst": "Open veenweide met sloten en rietlanden, tot aan de dijk langs het Markermeer. In het voorjaar broeden er grutto, tureluur, kievit en scholekster, al is hun aantal sinds 2006 ongeveer gehalveerd. Gele kwikstaart, veldleeuwerik en graspieper broeden er ook.",
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Publiekssamenvatting%20ecologische%20visie%20Waterland-Oost.pdf"
+   ]
+  },
+  "u49": {
+   "tekst": "Een groot bos van zo'n 650 hectare op het plateau tussen Epen en Vaals, tot ruim 280 meter boven zeeniveau. Het is vooral loofbos met beuk en eik; ongeveer een kwart is naaldbos.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://backend.wur.nl/sites/default/files/2026-04/05-Vijlnerbos-tekst-NL.pdf",
+    "https://birdingplaces.eu/nl/birdingplaces/netherlands/vijlenerbos"
+   ]
+  },
+  "u17": {
+   "tekst": "Een open veenweidegebied in Zuid-Holland, met lange smalle percelen tussen de sloten. Hier wordt 2.250 hectare extra veenweidenatuur ingericht, onder meer zodat weidevogels er weer een thuis vinden.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/projecten-rijke/groen-index/groenprojecten/krimpenerwaard"
+   ]
+  },
+  "u39": {
+   "tekst": "Natte graslanden en rietland bij Twijzel, midden in de Noardlike Fryske Wâlden, het grootste coulisselandschap van West-Europa.",
+   "bronnen": [
+    "https://www.friesland.nl/en/locations/66418087/twijzelermieden-nature-reserve",
+    "https://birdingplaces.eu/birdingplaces/netherlands/twijzelermieden"
+   ]
   }
  }
 }
