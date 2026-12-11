@@ -212,11 +212,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .zeker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
 .zeker .ft{width:64px;height:64px;border-radius:32px;margin:0 auto 6px;background:#DDE0F0 center/cover no-repeat}
 .zeker span{font-size:13px;font-weight:600;line-height:1.25;display:block}
-.maanden{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:92px}
+.mgraf{position:relative;padding-left:30px}.mlijnen{position:absolute;left:0;right:0;top:0}.mlijnen div{position:absolute;left:30px;right:0;border-top:1px solid #E6E8F3}.mlijnen span{position:absolute;left:-30px;top:-8px;width:24px;text-align:right;font-size:11px;font-weight:600;color:#8A8FA8}
+.maanden{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:92px}
 .maanden div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
 .maanden i{display:block;width:100%;border-radius:6px;background:#D9DDF6}
 .maanden .nu i{background:#5466E8}
-.maanden span{font-size:12px;font-weight:600;color:#565B7A}
+.maanden span{display:block;height:17px;line-height:17px;font-size:12px;font-weight:600;color:#565B7A}
 .maanden .nu span{color:#161A3A;font-weight:800}
 .maandtekst{font-size:15px;margin:12px 0 0;line-height:1.45}
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1382,7 +1383,9 @@ function pagina(id) {
       </div>
     </div>`}
     ${(g.ns || 0) >= 10 ? '' : '<!--'}<div class="sectie"><div class="balk"></div><h3>Vogelsoorten per maand</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div class="kaartje" style="margin-top:0">
-      <div class="maanden" role="img" aria-label="Hoe goed per maand">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.round(14 + 58 * v / mx)}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div>
+      ${(() => { const stap = [10, 20, 25, 50, 100].find(t => mx / t <= 4) || 100, top = Math.ceil(mx / stap) * stap, H = 96; // hulplijnen met aantallen (Jidde 11 dec 14:25)
+        const lijnen = []; for (let v = 0; v <= top; v += stap) lijnen.push(v);
+        return `<div class="mgraf" role="img" aria-label="Aantal vogelsoorten per maand"><div class="mlijnen" style="height:${H}px">${lijnen.map(v => `<div style="bottom:${Math.round(H * v / top)}px"><span>${v}</span></div>`).join('')}</div><div class="maanden" style="height:${H + 22}px">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.max(2, Math.round(H * v / top))}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div></div>`; })()}
       </div></div>${(g.ns || 0) >= 10 ? '' : '-->'}
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><div id="kanslijst"></div></div>
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Recente bijzondere waarnemingen hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
