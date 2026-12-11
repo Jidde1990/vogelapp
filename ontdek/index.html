@@ -562,8 +562,7 @@ const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['g
 const nwLegenda = () => `<small class="nwgetal">${NW_MIN}</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const EIGEN = () => (D.gezien_voorbeeld || []).length > 0; // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
 // Wanneer komt een gebied in beeld? Veel vogelsoorten = meteen, weinig = pas verder ingezoomd (Jidde 11 dec).
-// tijdelijk op proefadres: ?naamzoom=0.9 om het moment van de namen te kiezen
-const NAAMZOOM = (() => { const v = parseFloat(new URLSearchParams(location.search).get('naamzoom')); return isFinite(v) ? v : 0.75; })();
+const NAAMZOOM = 0.9; // namen komen 0,9 zoomstap na hun eigen niveau (keuze Jidde 11 dec)
 const ZV = g => 7.4; // alle gebieden tegelijk van bolletje naar vorm (Jidde)
 const ZN = g => { const st = (g.ns || 0) >= 10 ? nwStap(g.ns) : 0; return st >= 3 ? 7.2 : st === 2 ? 8 : st === 1 ? 8.8 : 9.6; };
 const ZSTOP = [7.1, 7.4, 7.7];
