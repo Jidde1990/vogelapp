@@ -1086,7 +1086,7 @@ function kanslijst(g, gezien) {
   }
   const lijst = [...new Set([...(metKans ? Object.keys(kans) : []), ...(g.soorten || [])])].map((n, i) => {
     const v = vast[n] || {}; const f = v.feitjes || [];
-    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: !gezien.has(n) };
+    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: gezien.size > 0 && !gezien.has(n) }; // label Nieuw alleen met gevulde kijklijst (Jidde 11 dec 14:14)
   });
   if (!lijst.length) { const sec = document.getElementById('s-lijst'); if (sec) sec.remove(); return; }
   const rang = x => metKans ? -(x.kans ?? -1) : (x.rang < 0 ? 999 : x.rang);
@@ -1098,7 +1098,7 @@ function kanslijst(g, gezien) {
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
     const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, waar: !!x.gezien })}${PIJL}</div>`;
-    const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Nog nooit gezien eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
+    const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Niet in je kijklijst eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
     const perGroep = KL.sort === 'groep'; // per groep: groepen ingeklapt, tik op een groep klapt hem open (Jidde 11 dec)
@@ -1113,7 +1113,7 @@ function kanslijst(g, gezien) {
     doos.querySelector('#klabel').textContent = q ? lab[KL.sort] : `${g.ns || lijst.length} vogelsoorten ${new Date().getMonth() === 11 ? 'deze maand' : 'in december'}, ${lab[KL.sort].charAt(0).toLowerCase() + lab[KL.sort].slice(1)}`; // aantal hier i.p.v. blokje (Jidde 11 dec 14:03)
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
-    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Nog nooit gezien</button><button data-ksort="groep">Per groep</button></div>
+    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Niet in je kijklijst</button><button data-ksort="groep">Per groep</button></div>
     <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in december gemeld worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
@@ -1152,7 +1152,7 @@ function bijzondereHier(g, gezien) {
   const ui = document.getElementById('bijzuitleg');
   if (ui) ui.textContent = kies.every(k => k.waar) ? 'Zeldzame soorten die de afgelopen 30 dagen hier gemeld zijn.' : kies.some(k => k.waar) ? 'Zeldzame soorten die hier de afgelopen 30 dagen of in eerdere decembers gemeld zijn.' : 'Zeldzame soorten die hier in eerdere decembers gemeld zijn.';
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
-    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
+    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${!gezien.size || gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------
 // Startkaartje: ondergrond zonder stippen (kaart/start-basis.png, grenzen hieronder), stippen live uit je eigen lijst.
