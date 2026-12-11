@@ -332,35 +332,20 @@ function naamMaat(naam) {
   return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
 }
 
-function schermSoort(slug, vanGebied) {
+function schermSoort(slug, vanGebied, opt = {}) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
   const n = aantal(p.naam);
   const k = p.kenmerken;
-  return `
-  <div class="soort">
-    <div class="soort-held">
-      <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
-      <div class="held-verloop hoog"></div>
-      <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
-      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
-      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
-    </div>
-    <div class="soort-body">
-      <div class="duo trio">
-        <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
-        ${kansTegel(p, vanGebied)}
-        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div></div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
-      </div>
-      ${(p.feitjes || []).length ? `<div>
+  const FEIT = `      ${(p.feitjes || []).length ? `<div>
         <div class="streep"></div>
         <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
-      <section><h3>Zo herken je hem</h3>
+      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}`;
+  const HERK = `      <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
           ${k.svg}
@@ -378,7 +363,23 @@ function schermSoort(slug, vanGebied) {
           <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
             <div class="strip-tekst"><strong>${esc(l.naam)}${slugVan(l.naam) ? ` <span class="pijl-klein">${ICON.pijl}</span>` : ''}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></${slugVan(l.naam) ? 'a' : 'div'}>`).join('')}</div>
         ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
-      </section>` : ''}
+      </section>` : ''}`;
+  return `
+  <div class="soort">
+    <div class="soort-held">
+      <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
+      <div class="held-verloop hoog"></div>
+      <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
+      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
+      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${opt.teaser && (p.feitjes || []).length ? `<div class="teaser">${esc(p.feitjes[0].titel)}</div>` : ''}${nieuwTag(p.naam)}</div>
+    </div>
+    <div class="soort-body">
+      <div class="duo trio">
+        <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
+        ${kansTegel(p, vanGebied)}
+        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div></div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
+      </div>
+      ${opt.herkenEerst ? HERK + FEIT : FEIT + HERK}
       <div class="kaartje"><strong>Zo vind je hem hier</strong><span>${esc(p.zo_vind_je)}</span></div>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
@@ -593,7 +594,7 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, { herkenEerst: /^(herken|teaser)$/.test(new URLSearchParams(qs).get('v') || ''), teaser: new URLSearchParams(qs).get('v') === 'teaser' }) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
