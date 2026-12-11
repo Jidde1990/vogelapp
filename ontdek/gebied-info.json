@@ -1102,6 +1102,171 @@
    "bronnen": [
     "https://natura2000.nl/sites/default/files/documenten/gebieden/111/111_gebiedendocument_Hollands%20Diep_november%202006.pdf"
    ]
+  },
+  "n133": {
+   "tekst": "Een licht glooiend Brabants zandlandschap met heide, vennen, bossen en het beekdal van de Beerze. De Kampina is een overblijfsel van de vroegere Kempische heide. Op de vennen broedt de dodaars, op de heide de roodborsttapuit.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Oisterwijk van Natuurmonumenten.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Oisterwijk"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/133/133_gebiedendocument_%20Kampina%20en%20Oisterwijkse%20Vennen_novemb.pdf",
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1544088312/2018-12/Natuurmonumenten-Natuurvisie-Oisterwijk-Kampina-publieksversie_0.pdf"
+   ]
+  },
+  "n118d": {
+   "tekst": "Twee plekken aan de oostkant van de Oosterschelde. De Oesterdam verbindt Zuid-Beveland met Tholen; bij hoogwater rusten honderden steltlopers op de dijk, vooral scholeksters. De Rattekaai, ten noorden van Rilland, is een oud haventje met een zeldzaam schor en slikken.",
+   "tips": [
+    {
+     "label": "Beste moment",
+     "tekst": "Rond hoogwater, als de vogels van de slikken naar de dijk en het schor komen."
+    }
+   ],
+   "bronnen": [
+    "https://sr-ls4-29.hz.nl/deltaexpertise/images/c/c4/SB_Oesterdam_Noord.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/atlas-van-de-oosterschelde-rattenkaai",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/rattekaai"
+   ]
+  },
+  "n93": {
+   "tekst": "Een open, natte veenweidepolder tussen Warder, Middelie en Kwadijk, met lange smalle percelen en diepe kolken van oude dijkdoorbraken. In het winterhalfjaar zitten er veel ganzen en smienten, en ook kleine zwanen en goudplevieren. In het voorjaar broeden er weidevogels.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Paden door de weilanden zijn dicht in het broedseizoen."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Breek in Oosthuizen.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Breek"
+    }
+   ],
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Polder%20Zeevang.pdf",
+    "https://birdingplaces.eu/nn/birdingplaces/netherlands/polder-zeevang"
+   ]
+  },
+  "n74": {
+   "tekst": "Een groot, ondiep randmeer in de oude IJsseldelta, tussen de Noordoostpolder en het Kampereiland, met rietmoerassen, graslanden en het Vogeleiland. In het riet broeden roerdomp en grote karekiet. In de winter rusten er veel eenden, ganzen en kleine zwanen.",
+   "beheer": "Natuurmonumenten en Rijkswaterstaat",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/074/074_gebiedendocument_Zwarte%20Meer_november%202006.pdf"
+   ]
+  },
+  "u12": {
+   "tekst": "Een landgoed aan de westkant van Utrecht met graslanden, heggen en een jong bos, het Parkbos, op voormalige landbouwgrond. Er is een kolonie van aalscholvers en blauwe reigers. Ook ooievaar en ijsvogel broeden er.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rapportage_Haarzuilens_def-WEB.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/landgoed-haarzuilens"
+   ]
+  },
+  "x22": {
+   "tekst": "Een natuureiland dat je alleen met een pontje bereikt. Sinds 1997 is het van Natuurmonumenten; de boeren vertrokken en de natuur kreeg de ruimte. In het westen ligt ruige wildernis, in het midden moeras en in het oosten nog oud boerenland. De meeste vogels zie je in het moeras.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Tiengemeten, vlak bij de aanlegplaats van de pont.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Tiengemeten"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.naturescanner.nl/europa/nederland/tiengemeten",
+    "https://www.dagjeweg.nl/tip/11784/Vind-ongerepte-wildernis-op-het-mooie-eiland-Tiengemeten",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/tiengemeten-ontvolkt-terug-naar-de-natuur"
+   ]
+  },
+  "n27": {
+   "tekst": "Bos, stuifzand, heide en vennen op de grens van Drenthe en Friesland, met het Aekingerzand en het beekdal van de Vledder Aa. Er broeden boomleeuwerik, roodborsttapuit en zwarte specht. Het is ook een van de weinige plekken buiten de duinen waar de tapuit nog broedt.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Drents-Friese Wold in Appelscha.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Drents-Friese Wold"
+    }
+   ],
+   "beheer": "Staatsbosbeheer, Natuurmonumenten, Drents Landschap en It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/027/027_gebiedendocument_Drents-Friese%20Wold%20en%20Leggelderveld_no.pdf",
+    "https://www.provincie.drenthe.nl/publish/pages/138656/voortgangsverslag_2022_toekomst_voor_de_tapuit.pdf"
+   ]
+  },
+  "n15": {
+   "tekst": "Natte hooilanden en zeggemoerassen in het dal van het Koningsdiep, tussen Beetsterzwaag en Gorredijk. In de winter zoeken veel kolganzen hier hun voedsel. In het voorjaar broeden er weidevogels en zeldzamere soorten van natte graslanden.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-zeldzame-broedvogels-van-van-oordts-mersken",
+    "https://birdingplaces.eu/birdingplaces/netherlands/van-oordts-mersken",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/een-oude-friese-beek"
+   ]
+  },
+  "n127": {
+   "tekst": "Een meer met rietlanden en eilandjes bij Bergen op Zoom, ontstaan toen het in de jaren tachtig werd afgesloten van de Oosterschelde. Op een kunstmatig eiland broedt een grote kolonie lepelaars. Het is ook een belangrijke rust- en voedselplek voor eenden, ganzen en steltlopers.",
+   "beheer": "Brabants Landschap",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-lepelaar-van-het-markiezaat",
+    "https://commissiemer.nl/docs/mer/p29/p2938/2938-010visie-markiezaat-mattemburgh.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/markiezaatsmeer-kraaijenberg"
+   ]
+  },
+  "u14": {
+   "tekst": "Een oud landgoed in een bocht van de Kromme Rijn, vlak bij Utrecht. Bos op rivierklei is zeldzaam in Nederland. Het is een goede plek voor spechten, waaronder de middelste bonte specht, en voor appelvink en bosuil.",
+   "beheer": "Gemeente Utrecht",
+   "bronnen": [
+    "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/landgoed-amelisweerd-en-rhijnauwen/natuur-van-amelisweerd-en-rhijnauwen",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/amelisweerd"
+   ]
+  },
+  "n12": {
+   "tekst": "Open meren en plassen in het midden van Friesland, met rietkragen, moeras en grote graslandpolders. Het Sneekermeer, de Goëngarijpsterpoelen en de Terkaplesterpoelen horen erbij. In het winterhalfjaar zitten er veel ganzen, smienten en goudplevieren, in het voorjaar broeden er weidevogels.",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/012/012_gebiedendocument_Sneekermeergebied_november%202006.pdf"
+   ]
+  },
+  "n75": {
+   "tekst": "Twee grote zoetwatermeren bij de monding van de IJssel, tussen Kampen en de Noordoostpolder, met zand- en slikplaten en rietmoeras. In het riet broeden roerdomp en grote karekiet. In de winter rusten er veel duikeenden, zoals tafeleend, kuifeend en nonnetje.",
+   "beheer": "Staatsbosbeheer en Rijkswaterstaat",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/075/075_gebiedendocument_Ketelmeer%20en%20Vossemeer_november%202006.pdf"
+   ]
+  },
+  "x4": {
+   "tekst": "Een recreatiegebied direct ten noorden van Alkmaar, rond een plas uit zandwinning. Het Kleimeer in het midden is rietland en nat grasland van Staatsbosbeheer, met riet- en moerasvogels en weidevogels zoals grutto en kievit.",
+   "bronnen": [
+    "https://commissiemer.nl/docs/mer/p17/p1711/1711-02sn.pdf",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/geestmerambacht"
+   ]
+  },
+  "x5": {
+   "tekst": "Plassen, rietland en natte graslanden tussen Delft en Rotterdam. Er broeden weidevogels als grutto en tureluur en rietvogels als blauwborst. In de winter zitten er veel smienten en pijlstaarten.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Het gebied zelf is dicht om de vogels rust te geven. Een pad loopt eromheen."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Ackerdijkse_Plassen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/ackerdijkse-plassen",
+    "https://www.dagjeweg.nl/tip/14550/Ackerdijkse-Plassen"
+   ]
+  },
+  "u4": {
+   "tekst": "Een veenweidegebied bij Zaandam met brak water, iets wat in Nederland en Europa zeldzaam is. Vroeger liep de Zuiderzee hier regelmatig over het veen. Lange smalle percelen, sloten en rietland trekken weidevogels en moerasvogels.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Polder%20Westzaan.pdf",
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/091/091_gebiedendocument_polder_westzaan.pdf"
+   ]
   }
  }
 }
