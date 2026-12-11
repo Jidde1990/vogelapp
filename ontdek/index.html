@@ -1056,7 +1056,7 @@ function bijzondereHier(g, gezien) {
   }
   (g.soorten || []).filter(n => echtSchaars(n) && !kies.some(k => k.naam === n))
     .sort((a, b) => A[a] - A[b]).slice(0, 6 - kies.length)
-    .forEach(n => kies.push({ naam: n, regel: `Gemeld in ${Math.max(1, Math.round(A[n] * 100))}% van de vogelgebieden` }));
+    .forEach(n => { const m = (GM || []).find(x => x.naam === n); kies.push(m ? { naam: n, regel: `${m.n}× gezien in 30 dagen`, waar: g.id + '|' + n } : { naam: n, regel: `Gemeld in ${Math.max(1, Math.round(A[n] * 100))}% van de vogelgebieden` }); });
   if (!kies.length) { const sec = document.getElementById('s-bijzhier'); if (sec) sec.remove(); return; }
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
     return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;

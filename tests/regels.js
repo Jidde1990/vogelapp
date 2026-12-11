@@ -106,6 +106,18 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   ['Bladkoning', 'Merel'].forEach(n => { if (!tekst4.includes(n)) f5.push('daglijst laat ' + n + ' weg'); });
   await c4.close();
   UIT('Elke vogel getoond, ook zonder soortpagina (I13)', f5);
+  // I14: bijzondere vogels op een gebiedspagina met recente meldingen hebben de blauwe waarnemingslink (Jidde 11 dec).
+  const f6 = [], gmd = lees('data/gebied-meldingen.json').gebieden || {};
+  const p6 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  await p6.goto(BASE + '/ontdek/'); await p6.waitForFunction(() => window.__pagina); await p6.waitForTimeout(2500);
+  const ids6 = Object.keys(gmd).filter(i => gmd[i].some(x => x.n >= 2)).slice(0, 12);
+  if (!ids6.length) f6.push('geen gebieden met recente meldingen in data/gebied-meldingen.json');
+  for (const i of ids6) {
+    await p6.evaluate(x => window.__pagina(x), i); await p6.waitForTimeout(500);
+    const r6 = await p6.evaluate(() => [...document.querySelectorAll('#bijzhier [data-soort]')].map(e => [e.dataset.soort, !!e.querySelector('[data-waar]')]));
+    r6.filter(([n, link]) => !link && gmd[i].some(x => x.naam === n)).forEach(([n]) => f6.push(i + ': ' + n + ' heeft meldingen maar geen waarnemingslink'));
+  }
+  UIT('Bijzondere vogels hebben een waarnemingslink (I14)', f6);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
