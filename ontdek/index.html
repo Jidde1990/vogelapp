@@ -459,7 +459,7 @@ function binnen(pt, ring) {
 
 // naam van een bezoekerscentrum in tweeën: 'Bezoekerscentrum De Wieden' -> ['De Wieden', 'bezoekerscentrum']
 function bzKort(n) {
-  const m = n.match(/^(Bezoekerscentrum|Buitencentrum|Informatiecentrum|Infocentrum|Natuurcentrum|Biesboschcentrum)\s+(.+)$/);
+  const m = n.match(/^(Bezoekerscentrum|Buitencentrum|Informatiecentrum|Infocentrum|Natuurcentrum|Natuurpoort|Biesboschcentrum)\s+(.+)$/);
   if (m) return m[1] === 'Biesboschcentrum' ? [n, 'bezoekerscentrum'] : [m[2], m[1].toLowerCase()];
   if (/^Schaapskooi en Bezoekerscentrum (.+)$/.test(n)) return ['Schaapskooi ' + n.split(' ').pop(), 'bezoekerscentrum'];
   return [n, 'bezoekerscentrum'];
