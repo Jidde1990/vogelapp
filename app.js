@@ -390,7 +390,7 @@ function schermSoort(slug, vanGebied) {
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
       ${(() => { const fj = f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`, rest = p.feitjes.slice(1, 3); return `<div class="feitjes">${fj(p.feitjes[0])}</div>${rest.length ? `<details class="meerfeit"><summary>Nog ${rest.length} ${rest.length === 1 ? 'feitje' : 'feitjes'}</summary><div class="feitjes">${rest.map(fj).join('')}</div></details>` : ''}`; })()}` : ''}
-      <div class="kaartje"><strong>Zo vind je hem</strong><span>${esc(p.zo_vind_je)}</span></div>
+      <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
