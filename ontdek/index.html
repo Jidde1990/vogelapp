@@ -470,7 +470,7 @@ const PALETTEN = {
   zand: { stap: ['#F2EFE6', '#F4E3B4', '#E8C673', '#C99A3E', '#8E6420'], rand: '#5466E8', stip: '#5466E8', tekst: '#5A3E12', gekozen: '#F28C47' },
   blauw: { stap: ['#F1F2FC', '#D3D7FA', '#9EA6F3', '#5466E8', '#26309A'], rand: '#3445C4', stip: '#FFFFFF', tekst: '#1E2670', gekozen: '#161A3A' }
 };
-const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'oranje'] || PALETTEN.oranje;
+const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'groen'] || PALETTEN.groen; // groen gekozen door Jidde 11 dec (oranje voelde als een coronakaart)
 const NW_KLEUREN = PALET.stap;
 document.documentElement.style.setProperty('--nwtekst', PALET.tekst); document.documentElement.style.setProperty('--nwrand', PALET.stap[3]); document.documentElement.style.setProperty('--nwmid', PALET.stap[2]); document.documentElement.style.setProperty('--nwstip', PALET.rand);
 let NW_GRENS = [5, 15, 30, 60];
