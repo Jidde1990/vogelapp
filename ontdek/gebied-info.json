@@ -10,7 +10,8 @@
     },
     {
      "label": "Bezoekerscentrum",
-     "tekst": "De Kennemerduinen, aan de Zeeweg bij Overveen (ingang Koevlak)."
+     "tekst": "De Kennemerduinen, aan de Zeeweg bij Overveen (ingang Koevlak).",
+     "soort": "bezoek"
     }
    ],
    "beheer": "PWN, Staatsbosbeheer en Natuurmonumenten",
