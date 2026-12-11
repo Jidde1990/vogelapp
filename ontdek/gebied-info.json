@@ -1745,6 +1745,97 @@
     "https://www.bnnvara.nl/vroegevogels/artikelen/het-geluid-van-de-oehoe",
     "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1580397101/2020-01/plan_van_transformatie_enci-gebied.pdf"
    ]
+  },
+  "n57e": {
+   "tekst": "Bos langs de Leuvenumse Beek op de Noordwest-Veluwe, met oude beuken en eiken langs de beek en verder vooral open dennenbos. In het oude loofbos broeden boomklever, glanskop en bonte vliegenvanger. Het Hulshorsterzand ernaast is een groot stuifzand met heide, waar boomleeuwerik, roodborsttapuit en nachtzwaluw broeden.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De randen van het Hulshorsterzand, waar het zand overgaat in dennenbos: daar zitten de nachtzwaluwen."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Staverden.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Staverden"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2024-08_Broedvogels-van-het-centrale-deel-van-de-Leuvenumse-bossen-in-2023-S2021-005_WEB.pdf",
+    "https://pub.sovon.nl/static/publicaties/Rap_2022-111_Hulshorsterzand-2022_S2021-005-WEB.pdf"
+   ]
+  },
+  "n123": {
+   "tekst": "Een getijdengebied op de grens met België, het restant van een oude zeearm naar Brugge, met schorren, kreken en een geul die het getij binnenlaat. Aan de Belgische kant broeden al sinds de jaren zestig ooievaars. In de nazomer zijn er veel lepelaars, en vanaf oktober komen er ganzen uit het hoge noorden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Zwin Natuur Park, aan de Belgische kant.",
+     "soort": "bezoek",
+     "bz": "Zwin Natuur Park"
+    }
+   ],
+   "beheer": "Het Zeeuwse Landschap (Nederlandse deel)",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/123/123_gebiedendocument_zwin_en_kievittepolder.pdf",
+    "https://zwin.be/en/park/what-can-you-see-zwin/species",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/paradevogels-van-het-zwin-ooievaars"
+   ]
+  },
+  "n57c": {
+   "tekst": "Een bos- en heidegebied bij Deelen, aan de westkant van de A50. Het bos bestaat vooral uit grove den, met hier en daar eiken en berken. Er leven veel edelherten en damherten. Boompieper, kuifmees, boomkruiper en grote lijster zijn er gewone broedvogels.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2025-119_NM-Broedvogels_van_het_Deelerwoud_in_2025_WEB.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/deelerwoud-15-jaar-jachtvrij"
+   ]
+  },
+  "n57f": {
+   "tekst": "Een grote heide tussen Elspeet, Nunspeet en Vierhouten, vroeger een militair oefenterrein. Het noorden is heuvelig met oude, begroeide tanksporen, in het zuiden liggen stuifzandkoppen met eikenstruweel. Een schaapskudde houdt de heide open. Er broeden veel boompiepers, roodborsttapuiten, veldleeuweriken en boomleeuweriken, en ook nachtzwaluwen.",
+   "beheer": "Gemeente Nunspeet",
+   "bronnen": [
+    "https://stats.sovon.nl/static/publicaties/rap_2021-21_brv-heideveld-nunspeet-2020-zk.pdf"
+   ]
+  },
+  "u5": {
+   "tekst": "Bijna 3.000 hectare bos en heide in het Gooi, al sinds 1932 beschermd door een eigen stichting. Natuurbruggen verbinden de heides en bossen over wegen en spoor heen. Op de droge heide, zoals de Westerheide en de Bussummerheide, broeden boomleeuwerik, roodborsttapuit en veldleeuwerik.",
+   "beheer": "Goois Natuurreservaat",
+   "bronnen": [
+    "https://gnr.nl/wp-content/uploads/2024/04/Jaarverslag-GNR-2023.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/ontstaan-goois-natuurreservaat"
+   ]
+  },
+  "u54": {
+   "tekst": "Een nieuw natuurgebied in het dal van de Hunze. De kades zijn verlegd, zodat de rivier weer ruimte heeft. Zo ontstond een waterbergingsgebied met plassen, slikvelden, ruigte, moerasbos en nat grasland. Sindsdien komen er veel meer steltlopers en watervogels.",
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/194/2022/09/wandeling_hunzedal_tusschenwater.pdf",
+    "https://www.birdingplaces.eu/fr/birdingplaces/netherlands/tusschenwater"
+   ]
+  },
+  "u24": {
+   "tekst": "Een heuvelachtig landgoed bij Mook, met oud parkbos van eik en beuk en open heidevelden met twee oude schansen. Schotse hooglanders grazen op de heide. In het bos zitten onder meer groene en zwarte specht, en op de heide broeden roodborsttapuiten.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://bestanden.natuurmonumenten.nl/2021-04/20210421-brochure%20mookerheide%20versie%20april%202021-lowres.pdf",
+    "https://pub.sovon.nl/static/publicaties/inv2010-32 mookerhei combi ZK.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/landgoed-mookerheide"
+   ]
+  },
+  "u1": {
+   "tekst": "Een open veenweidepolder bij Ouderkerk aan de Amstel, een van de weinige polders waar het de grutto nog goed gaat. Op het Landje van Geijsel wordt elke winter land onder water gezet. Daar strijken in het vroege voorjaar grutto's neer die terugkomen uit het zuiden.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-landje-van-geijsel-1",
+    "https://www.nhnieuws.nl/nieuws/280881/natuurlijk-noord-holland-bezoekt-de-vogelhotspot-landje-van-geijsel"
+   ]
+  },
+  "u25": {
+   "tekst": "Een open gebied bij Zutphen met bloemrijke hooilanden, natte heide en struweel, gevoed door kalkrijk kwelwater. In de struwelen broeden grauwe klauwieren, die de winter in Afrika doorbrengen. Een vlonderpad loopt door de natte Tondense Heide.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/empese-en-tondense-heide/route/wandelroute-empese-en-tondense-heide-bij-zutphen",
+    "https://birdingplaces.eu/ru/birdingplaces/netherlands/empese-and-tondense-heide"
+   ]
   }
  }
 }
