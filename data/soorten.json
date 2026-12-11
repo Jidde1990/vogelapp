@@ -29444,7 +29444,16 @@
   "status": "Doortrekker",
   "status_extra": "zeldzaam, eind september tot half november",
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Steeds vaker uit het oosten",
+    "tekst": "De blauwstaart broedt in de taiga van Finland en Rusland en schuift langzaam op naar het westen. Daardoor duikt hij steeds vaker in West-Europa op, vooral in oktober."
+   },
+   {
+    "titel": "Ver uit koers",
+    "tekst": "Normaal trekt de blauwstaart in de herfst naar Zuid-China en Zuidoost-Azië. Wie er een in Nederland ziet, kijkt naar een vogel die duizenden kilometers van zijn gewone route zit."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/d6e3e2a268d0541d5dc3506f2832ac62.jpg",
@@ -29533,7 +29542,13 @@
   "zo_vind_je": "Zeldzaam, maar inmiddels bijna elk jaar. Vooral langs de kust en op de Waddeneilanden, van eind september tot half november, laag in struiken en bosjes.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Roodborst: Paul Lewis (CC BY); Gekraagde roodstaart: Viktor N. Chekan (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Steeds vaker uit het oosten",
+    "tekst": "De blauwstaart broedt in de taiga van Finland en Rusland en schuift langzaam op naar het westen. Daardoor duikt hij steeds vaker in West-Europa op, vooral in oktober.",
+    "lijst": "Broedgebied schuift naar het westen: steeds vaker hier."
+   }
+  ]
  },
  "buidelmees": {
   "slug": "buidelmees",
@@ -30291,7 +30306,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast, soms een tijd op dezelfde plek",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Aalscholver in het klein",
+    "tekst": "De dwergaalscholver lijkt op een aalscholver in het klein. Hij is veel kleiner dan onze eigen aalscholver."
+   },
+   {
+    "titel": "Waar hij leeft",
+    "tekst": "De dwergaalscholver leeft in grote moerassen, rietvelden en delta's in Zuidoost-Europa en Zuidwest-Azië. Hij nestelt in struiken, wilgen en rietvelden."
+   }
+  ],
   "kenmerken": {
    "ratio": "750/1000",
    "foto": "fotos/aa80bb08027c501bdde0150f1423c049.jpg",
@@ -30396,7 +30420,13 @@
   "zo_vind_je": "Een kleine aalscholver, ongeveer zo groot als een wilde eend. Broedt in moerassen en rivierdelta's met riet en struiken. Bij ons zie je hem een enkele keer bij zoet water met riet.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Aalscholver: Frank Sengpiel (CC BY); Kuifaalscholver: Antti Leväsaari (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Aalscholver in het klein",
+    "tekst": "De dwergaalscholver lijkt op een aalscholver in het klein. Hij is veel kleiner dan onze eigen aalscholver.",
+    "lijst": "Een aalscholver in het klein."
+   }
+  ]
  },
  "kleine-canadese-gans": {
   "slug": "kleine-canadese-gans",
@@ -30410,7 +30440,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast uit Noord-Amerika",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Pas sinds kort een eigen soort",
+    "tekst": "Lange tijd gold de kleine canadese gans als ondersoort van de Canadese gans. Pas vrij recent is hij als eigen soort erkend. Hij broedt in het noorden van Noord-Amerika."
+   },
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De kleine canadese gans lijkt op een Canadese gans in het klein. Zeker weten is lastig, want hij krijgt ook jongen met andere ganzen."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/fb153c5ce2dbad656b17b888e3fb9edd.jpg",
@@ -30485,7 +30524,18 @@
   "zo_vind_je": "Zeldzaam. Zit in de winter meestal tussen andere ganzen op graslanden. Let op een kleine gans met een korte hals en een stompe snavel. Ontsnapte vogels uit parken komen ook voor.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Brandgans: Diego González Dopico (CC BY); Rotgans: Andrey Gulivanov (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Pas sinds kort een eigen soort",
+    "tekst": "Lange tijd gold de kleine canadese gans als ondersoort van de Canadese gans. Pas vrij recent is hij als eigen soort erkend. Hij broedt in het noorden van Noord-Amerika.",
+    "lijst": "Pas sinds kort een eigen soort."
+   },
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De kleine canadese gans lijkt op een Canadese gans in het klein. Zeker weten is lastig, want hij krijgt ook jongen met andere ganzen.",
+    "lijst": ""
+   }
+  ]
  },
  "kleine-regenwulp": {
   "slug": "kleine-regenwulp",
@@ -30499,7 +30549,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast, zeer zeldzaam",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Wulp in zakformaat",
+    "tekst": "De kleine regenwulp is een wulp in zakformaat. Hij is ongeveer zo groot als een groenpootruiter."
+   },
+   {
+    "titel": "Van Siberië naar Australië",
+    "tekst": "De kleine regenwulp broedt in Oost-Siberië en trekt langs de kust van Oost-Azië naar Australië om te overwinteren. In Europa is hij een uiterst zeldzame dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/7e168da9478e8d45fc149f0756d6e682.jpg",
@@ -30583,7 +30642,13 @@
   "zo_vind_je": "Zeer zeldzaam. Zoekt voedsel op droge graslanden en akkers, en tijdens de trek op slikken langs de kust. De kleinste wulp, maar een beetje groter dan een watersnip.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Regenwulp: Jan Ebr & Ivana Ebrová (CC BY); Wulp: Thomas Ebner (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Wulp in zakformaat",
+    "tekst": "De kleine regenwulp is een wulp in zakformaat. Hij is ongeveer zo groot als een groenpootruiter.",
+    "lijst": "Een wulp in zakformaat."
+   }
+  ]
  },
  "kleine-trap": {
   "slug": "kleine-trap",
@@ -30847,6 +30912,10 @@
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Zo herken je hem",
+    "tekst": "De zwartkeellijster is iets groter dan een zanglijster. Het mannetje heeft een gitzwarte keel."
+   },
+   {
     "titel": "Zo vaak in Nederland",
     "tekst": "De zwartkeellijster is in Nederland een zeer zeldzame dwaalgast. Hij broedt ver weg in Azië, onder meer in Rusland en Mongolië."
    }
@@ -30923,7 +30992,13 @@
   "zo_vind_je": "Zeer zeldzaam. Een lijster van bossen. Het mannetje valt op door zijn zwarte keel en borst; het vrouwtje lijkt op een gestreepte, bruine lijster.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Kramsvogel: Paul Lewis (CC BY); Merel: Alex Press (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De zwartkeellijster is iets groter dan een zanglijster. Het mannetje heeft een gitzwarte keel.",
+    "lijst": "Iets groter dan een zanglijster, mannetje met zwarte keel."
+   }
+  ]
  },
  "amerikaanse-zee-eend": {
   "slug": "amerikaanse-zee-eend",
@@ -31066,7 +31141,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast, zeer zeldzaam",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Bijna een dubbelganger",
+    "tekst": "De aziatische goudplevier lijkt sterk op onze goudplevier en nog meer op de Amerikaanse goudplevier. Die twee zijn in het veld amper uit elkaar te houden."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De aziatische goudplevier broedt op de toendra aan weerszijden van de Beringstraat en is een echte langeafstandstrekker. In Nederland is hij een zeldzame gast, vooral in de herfst."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/a38ccec7df5ece08f6ba62bd5954e059.jpg",
@@ -31171,7 +31255,13 @@
   "zo_vind_je": "Zeer zeldzaam. Zit tussen goudplevieren op graslanden en slikken.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Goudplevier: egorbirder (CC BY); Zilverplevier: Donald Davesne (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Bijna een dubbelganger",
+    "tekst": "De aziatische goudplevier lijkt sterk op onze goudplevier en nog meer op de Amerikaanse goudplevier. Die twee zijn in het veld amper uit elkaar te houden.",
+    "lijst": "Bijna niet te onderscheiden van de Amerikaanse goudplevier."
+   }
+  ]
  },
  "blauwvleugeltaling": {
   "slug": "blauwvleugeltaling",
@@ -31185,7 +31275,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast uit Noord-Amerika",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Tot in Zuid-Amerika",
+    "tekst": "De blauwvleugeltaling broedt in Noord-Amerika. Sommige vliegen in de winter helemaal door tot in Zuid-Amerika."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "In West-Europa is de blauwvleugeltaling een zeldzame gast uit Noord-Amerika, vooral in de herfst. Herken hem aan de grote lichtblauwe vlek op zijn vleugel."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/848c3084a4788d38b9d3bd21bf9956cc.jpg",
@@ -31296,7 +31395,13 @@
   "zo_vind_je": "Zeldzaam. Zit in ondiepe moerassen en plassen, vaak tussen andere eenden zoals zomertalingen. In de vlucht valt de krijtblauwe vleugelvlek op.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Zomertaling: Jan Ebr & Ivana Ebrová (CC BY); Wintertaling: Mikhail Nevsky (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Tot in Zuid-Amerika",
+    "tekst": "De blauwvleugeltaling broedt in Noord-Amerika. Sommige vliegen in de winter helemaal door tot in Zuid-Amerika.",
+    "lijst": "Sommige overwinteren helemaal in Zuid-Amerika."
+   }
+  ]
  },
  "bonte-tapuit": {
   "slug": "bonte-tapuit",
@@ -31310,7 +31415,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast, zeer zeldzaam",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Tapuit in smoking",
+    "tekst": "Het mannetje van de bonte tapuit is opvallend zwart-wit, alsof hij een smoking draagt. Hij zit graag hoog op een draad of een steen."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De bonte tapuit broedt op droge, stenige hellingen en steppe in het zuidoosten van Europa en verder naar het oosten. De winter brengt hij door in Afrika. Naar het westen dwaalt hij maar zelden af."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/751",
    "foto": "fotos/27037a8bc5492dca8a697bff1f6417be.jpg",
@@ -31400,7 +31514,13 @@
   "zo_vind_je": "Zeer zeldzaam. Zit op open terrein en akkers, graag hoog op een paaltje, steen of draad. Let op het zwart-witte staartpatroon.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Tapuit: Сергей Неклюдов (CC BY); Zwarte roodstaart: Dario Taraborelli (CC0)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Tapuit in smoking",
+    "tekst": "Het mannetje van de bonte tapuit is opvallend zwart-wit, alsof hij een smoking draagt. Hij zit graag hoog op een draad of een steen.",
+    "lijst": "Mannetje opvallend zwart-wit, als in smoking."
+   }
+  ]
  },
  "hop": {
   "slug": "hop",
@@ -34461,7 +34581,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Waar hij leeft",
+    "tekst": "De grijze gors broedt op rotsige berghellingen met verspreide struiken en bomen in Zuid-Europa. De meeste blijven het hele jaar, alleen noordelijke vogels trekken soms weg. Naar het noordwesten dwaalt hij maar heel zelden af."
+   },
+   {
+    "titel": "Wat hij eet",
+    "tekst": "In de broedtijd eet de grijze gors vooral kleine insecten en andere ongewervelden. Buiten de broedtijd schakelt hij over op zaden."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/625",
    "foto": "fotos/1a2373984d0fd22b88daf3a21fa340fe.jpg",
@@ -34580,7 +34709,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Als een naaimachine",
+    "tekst": "De grote grijze snip zoekt voedsel door zijn lange snavel snel op en neer in de modder te prikken, als de naald van een naaimachine."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De grote grijze snip broedt op de toendra in het noorden van Alaska en Siberië. In West-Europa is hij een zeldzame maar jaarlijkse gast, vooral in september en oktober."
+   }
+  ],
   "kenmerken": {
    "ratio": "391/391",
    "foto": "fotos/298ae88fd5239d34ec515b803e7f5d02.jpg",
@@ -34670,7 +34808,13 @@
   "zo_vind_je": "Een gedrongen steltloper met een heel lange snavel. Lijkt sterk op de kleine grijze snip en is het beste te herkennen aan zijn hoge roep \"kiek!\". Bij ons een zeldzame dwaalgast.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Watersnip: Paulo Caseirito (CC0); Rosse grutto: egorbirder (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Als een naaimachine",
+    "tekst": "De grote grijze snip zoekt voedsel door zijn lange snavel snel op en neer in de modder te prikken, als de naald van een naaimachine.",
+    "lijst": "Prikt zijn snavel als een naaimachine in de modder."
+   }
+  ]
  },
  "grote-tafeleend": {
   "slug": "grote-tafeleend",
@@ -34685,6 +34829,10 @@
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De grote tafeleend lijkt op onze tafeleend, maar is groter. Het mannetje heeft een witte in plaats van grijze rug."
+   },
    {
     "titel": "Waar hij vandaan komt",
     "tekst": "De grote tafeleend is een duikeend uit Noord-Amerika. Daar broedt hij op meren en moerassen. In Europa is hij een zeer zeldzame dwaalgast."
@@ -34785,7 +34933,13 @@
   "zo_vind_je": "Broedt op meren en in moerassen. Overwintert op groot water met waterplanten. Duikt vaak naar planten en kleine dieren. Buiten de broedtijd vaak in grote groepen.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Tafeleend: SIA (CC BY); Krooneend: liam0066 (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De grote tafeleend lijkt op onze tafeleend, maar is groter. Het mannetje heeft een witte in plaats van grijze rug.",
+    "lijst": "Als een tafeleend, maar groter en met witte rug."
+   }
+  ]
  },
  "grote-trap": {
   "slug": "grote-trap",
@@ -35198,7 +35352,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De kaspische plevier is een slanke plevier die rechtop staat. Het mannetje heeft in de broedtijd een brede kastanjebruine band over de borst."
+   },
+   {
+    "titel": "Van Centraal-Azië naar Afrika",
+    "tekst": "De kaspische plevier broedt in Centraal-Azië en overwintert in Afrika. Dat hij in Nederland opduikt, is een grote uitzondering."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/911a4ee0e8cc43541b1fd973abf715d9.jpg",
@@ -35288,7 +35451,13 @@
   "zo_vind_je": "Een sierlijke plevier met een zachte blik. Broedt in open gebied bij water en overwintert in Afrika. In vlucht zie je een witte vleugelstreep. Roept kort en nasaal in de vlucht.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Morinelplevier: Лариса Артемьева (CC0); Goudplevier: egorbirder (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "De kaspische plevier is een slanke plevier die rechtop staat. Het mannetje heeft in de broedtijd een brede kastanjebruine band over de borst.",
+    "lijst": "Slank, rechtop, met kastanjebruine borstband."
+   }
+  ]
  },
  "kleine-geelpootruiter": {
   "slug": "kleine-geelpootruiter",
@@ -35302,7 +35471,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Snel minder geworden",
+    "tekst": "De kleine geelpootruiter neemt hard af: in vijftig jaar is meer dan de helft verdwenen. Wereldwijd staat hij nu op de Rode Lijst als kwetsbaar."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De kleine geelpootruiter komt uit Noord-Amerika. In West-Europa is hij een zeldzame gast, meestal van augustus tot oktober. Hij is ongeveer zo groot als een tureluur, maar slanker."
+   }
+  ],
   "kenmerken": {
    "ratio": "996/996",
    "foto": "fotos/ab46fd2be5756f30eaa66233e384ef19.jpg",
@@ -35392,7 +35570,13 @@
   "zo_vind_je": "Een slanke steltloper met felgele poten. Zoekt actief voedsel op slikplaten, in ondiepe plassen en moerassen. Roept een zacht gefloten \"tjoe\", meestal één of twee keer.",
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Groenpootruiter: Сергей Грабчак (CC BY); Bosruiter: Andrea Chemello (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Snel minder geworden",
+    "tekst": "De kleine geelpootruiter neemt hard af: in vijftig jaar is meer dan de helft verdwenen. Wereldwijd staat hij nu op de Rode Lijst als kwetsbaar.",
+    "lijst": "Meer dan de helft verdwenen, nu wereldwijd kwetsbaar."
+   }
+  ]
  },
  "koningseider": {
   "slug": "koningseider",
@@ -35796,7 +35980,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Dubbelganger van de grote pieper",
+    "tekst": "De mongoolse pieper lijkt sprekend op de grote pieper. Zelfs ervaren vogelaars hebben moeite om ze uit elkaar te houden."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De mongoolse pieper heeft een klein broedgebied, vooral in Mongolië. In Nederland is hij een zeldzame dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "850/660",
    "foto": "fotos/2e7a255acc31e20c32189b8950bab314.jpg",
@@ -35871,7 +36064,13 @@
   "zo_vind_je": "Een middelgrote, lichte pieper van graslanden. Lijkt heel sterk op andere grote piepers; de roep, een scherp \"sjpieuw\", helpt. Bij ons een zeldzame dwaalgast.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Graspieper: David F. Belmonte (CC BY); Boompieper: agujaceratops (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Dubbelganger van de grote pieper",
+    "tekst": "De mongoolse pieper lijkt sprekend op de grote pieper. Zelfs ervaren vogelaars hebben moeite om ze uit elkaar te houden.",
+    "lijst": "Lijkt sprekend op de grote pieper."
+   }
+  ]
  },
  "oosterse-tortel": {
   "slug": "oosterse-tortel",
@@ -35885,7 +36084,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Donkere neef van de zomertortel",
+    "tekst": "De oosterse tortel lijkt veel op onze zomertortel, maar is net iets donkerder van kleur."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De oosterse tortel broedt in grote delen van Azië en is daar algemeen. Naar Europa dwaalt hij maar heel zelden af."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/642",
    "foto": "fotos/a398277b6ca36697234efab96b0051db.jpg",
@@ -35955,7 +36163,13 @@
   "zo_vind_je": "Broedt in open loofbos en bosjes met veel ondergroei. Vrij schuw; houdt zich vaak verborgen in de boomkruinen. Roept twee hese en twee heldere tonen.",
   "_groep": "Duiven",
   "lijkt_op_credits": "Zomertortel: Lasse W. (CC BY); Turkse tortel: Kostas Zontanos (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Donkere neef van de zomertortel",
+    "tekst": "De oosterse tortel lijkt veel op onze zomertortel, maar is net iets donkerder van kleur.",
+    "lijst": "Als een zomertortel, maar iets donkerder."
+   }
+  ]
  },
  "provencaalse-grasmus": {
   "slug": "provencaalse-grasmus",
@@ -35969,7 +36183,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Bijna doodgevroren",
+    "tekst": "De provençaalse grasmus kan slecht tegen strenge winters. In Engeland waren er begin jaren zestig, na zulke winters, nog maar een paar paartjes over. Daarna herstelde hij weer."
+   },
+   {
+    "titel": "Zanger op de gaspeldoorn",
+    "tekst": "De provençaalse grasmus is een kleine, donkere grasmus die het hele jaar op de heide blijft. Om te zingen gaat hij boven op een gaspeldoornstruik zitten."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/d175f87164a086c40223679f8255b6ed.jpg",
@@ -36065,7 +36288,18 @@
   "zo_vind_je": "Leeft in dichte struiken, vooral heide met gaspeldoorn. Lastig te zien, maar in het voorjaar zingt hij soms bovenop een struik, met de lange staart wat omhoog.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Grasmus: Paul Lewis (CC BY); Braamsluiper: Ирина Хохрякова (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Bijna doodgevroren",
+    "tekst": "De provençaalse grasmus kan slecht tegen strenge winters. In Engeland waren er begin jaren zestig, na zulke winters, nog maar een paar paartjes over. Daarna herstelde hij weer.",
+    "lijst": "In Engeland na strenge winters bijna verdwenen, daarna hersteld."
+   },
+   {
+    "titel": "Zanger op de gaspeldoorn",
+    "tekst": "De provençaalse grasmus is een kleine, donkere grasmus die het hele jaar op de heide blijft. Om te zingen gaat hij boven op een gaspeldoornstruik zitten.",
+    "lijst": "Zingt boven op een gaspeldoornstruik."
+   }
+  ]
  },
  "ringsnavelmeeuw": {
   "slug": "ringsnavelmeeuw",
@@ -36079,7 +36313,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Eet bijna alles",
+    "tekst": "De ringsnavelmeeuw eet bijna alles: vis, insecten, wormen, graan, maar ook afval. Je vindt hem daarom niet alleen aan de kust, maar ook bij vuilnisbelten en in de stad."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De ringsnavelmeeuw is in West-Europa een schaarse gast uit Noord-Amerika, meestal in de winter. Hij is iets groter dan een stormmeeuw, waar hij op lijkt."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/667",
    "foto": "fotos/4682b6123aedaa02d71b3e137ff26cda.jpg",
@@ -36184,7 +36427,13 @@
   "zo_vind_je": "Een vrij kleine meeuw van meren, rivieren, plassen en stranden. Komt vaker in het binnenland dan veel andere meeuwen, ook op parkeerplaatsen en in de stad. Vaak in groepen.",
   "_groep": "Meeuwen en sterns",
   "lijkt_op_credits": "Stormmeeuw: Олеся (CC BY); Zilvermeeuw: Donald Davesne (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Eet bijna alles",
+    "tekst": "De ringsnavelmeeuw eet bijna alles: vis, insecten, wormen, graan, maar ook afval. Je vindt hem daarom niet alleen aan de kust, maar ook bij vuilnisbelten en in de stad.",
+    "lijst": "Eet bijna alles, ook afval, en komt graag in de stad."
+   }
+  ]
  },
  "siberische-taling": {
   "slug": "siberische-taling",
@@ -36198,7 +36447,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Samen in grote groepen",
+    "tekst": "In de winter zoekt de siberische taling elkaar op. In Oost-Azië overwinteren ze in grote, dichte groepen op meren, rivieren en akkers."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De siberische taling broedt in moerassige bossen en op de toendra van Siberië. Buiten Oost-Azië is hij zeldzaam; in Nederland is hij een dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/1000",
    "foto": "fotos/dac61af4738d92f25b40069d328a2044.jpg",
@@ -36294,7 +36552,13 @@
   "zo_vind_je": "Broedt in moerassige bossen en op de toendra. Overwintert in grote groepen in moerassen en riviermondingen in Oost-Azië. Daarbuiten vrij zeldzaam.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Wintertaling: Mikhail Nevsky (CC BY); Zomertaling: Jan Ebr & Ivana Ebrová (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Samen in grote groepen",
+    "tekst": "In de winter zoekt de siberische taling elkaar op. In Oost-Azië overwinteren ze in grote, dichte groepen op meren, rivieren en akkers.",
+    "lijst": "Overwintert in Oost-Azië in grote, dichte groepen."
+   }
+  ]
  },
  "sneeuwuil": {
   "slug": "sneeuwuil",
@@ -36428,7 +36692,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zwak voor tamarisk",
+    "tekst": "De vale spotvogel heeft een zwak voor tamarisk. Hij zoekt er graag zijn voedsel en bouwt er vaak zijn nest in."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De vale spotvogel broedt van Kroatië tot in China, vaak in bossen en bosjes langs rivieren."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/575",
    "foto": "fotos/e9587808444a765fba8343b458791d30.jpg",
@@ -36503,7 +36776,13 @@
   "zo_vind_je": "Een klein, vaal zangertje dat steeds met zijn staart wipt terwijl het door struiken en bomen hipt. Leeft in open bos, langs rivieren en in droge gebieden, vaak bij tamarisken. Roept een droog \"tsjak\".",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Spotvogel: Павел Кунгуров (CC BY); Kleine karekiet: michael_martinez64 (CC0)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zwak voor tamarisk",
+    "tekst": "De vale spotvogel heeft een zwak voor tamarisk. Hij zoekt er graag zijn voedsel en bouwt er vaak zijn nest in.",
+    "lijst": "Zoekt voedsel in tamarisk en nestelt er vaak in."
+   }
+  ]
  },
  "witkopeend": {
   "slug": "witkopeend",
@@ -36517,7 +36796,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Bedreigd door een Amerikaanse neef",
+    "tekst": "De grootste bedreiging voor de witkopeend is de rosse stekelstaart, een Amerikaanse eend die in Europa is uitgezet. In Spanje kruisen ze met elkaar, waardoor zuivere witkopeenden verdwijnen."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De witkopeend leeft verspreid in Zuid-Europa, Noord-Afrika en Azië. Wereldwijd staat hij op de Rode Lijst als kwetsbaar. In Nederland is hij een zeer zeldzame gast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/599",
    "foto": "fotos/4764d73f90ccb87485b836d029897afd.jpg",
@@ -36607,7 +36895,13 @@
   "zo_vind_je": "Een vreemd uitziende duikeend met een lange, vaak rechtopstaande staart. Zeldzaam; meestal op ondiep, open water met veel waterplanten. Vliegt weinig.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Tafeleend: SIA (CC BY); Kuifeend: Donald Davesne (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Bedreigd door een Amerikaanse neef",
+    "tekst": "De grootste bedreiging voor de witkopeend is de rosse stekelstaart, een Amerikaanse eend die in Europa is uitgezet. In Spanje kruisen ze met elkaar, waardoor zuivere witkopeenden verdwijnen.",
+    "lijst": "Bedreigd doordat hij kruist met de uitgezette rosse stekelstaart."
+   }
+  ]
  },
  "witkopgors": {
   "slug": "witkopgors",
@@ -36621,7 +36915,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Neef van de geelgors",
+    "tekst": "De witkopgors is nauw verwant aan de geelgors. Waar hun leefgebieden elkaar raken, krijgen ze geregeld samen jongen."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De witkopgors broedt aan bosranden en in open naaldbossen in Rusland. In Nederland is hij een zeldzame dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/725",
    "foto": "fotos/a5146021a0faf7a6dbdbb7a026accbc7.jpg",
@@ -36685,7 +36988,13 @@
   "zo_vind_je": "Een grote, bruine gors van open landschap: bosranden, open plekken, hellingen en akkers. Het mannetje heeft in de zomer een witte kruin en witte wangen.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Geelgors: Diego González Dopico (CC BY); Rietgors: Roland Godon (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Neef van de geelgors",
+    "tekst": "De witkopgors is nauw verwant aan de geelgors. Waar hun leefgebieden elkaar raken, krijgen ze geregeld samen jongen.",
+    "lijst": "Krijgt soms jongen met de geelgors."
+   }
+  ]
  },
  "witstuitbarmsijs": {
   "slug": "witstuitbarmsijs",
@@ -36699,7 +37008,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Geen eigen soort meer",
+    "tekst": "De witstuitbarmsijs telt sinds kort niet meer als aparte soort. Hij is samengevoegd met de andere barmsijzen tot één barmsijs die rond de hele Noordpool broedt."
+   },
+   {
+    "titel": "Komt bij zaadschaarste",
+    "tekst": "Barmsijzen trekken grillig. Mislukt de zaadoogst van berk en els, dan trekken ze in grote aantallen weg naar het zuiden."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/750",
    "foto": "fotos/ed07403737667cc8610ff97d6c4506c0.jpg",
@@ -36774,7 +37092,13 @@
   "zo_vind_je": "Een ijzig lichte vink van het hoge noorden, uit open bos en toendra met wilgen. Komt alleen in sommige jaren in groten getale naar het zuiden. Let op het tsjilpen van overvliegende groepjes.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Barmsijs: Andrey Gulivanov (CC BY); Kneu: Helen Bovill (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Geen eigen soort meer",
+    "tekst": "De witstuitbarmsijs telt sinds kort niet meer als aparte soort. Hij is samengevoegd met de andere barmsijzen tot één barmsijs die rond de hele Noordpool broedt.",
+    "lijst": "Telt sinds kort niet meer als eigen soort."
+   }
+  ]
  },
  "woestijntapuit": {
   "slug": "woestijntapuit",
@@ -36788,7 +37112,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Laatkomer",
+    "tekst": "Woestijntapuiten die naar Noordwest-Europa afdwalen, komen meestal laat. Je ziet ze vaak pas in november of zelfs in de winter, later dan andere tapuiten."
+   },
+   {
+    "titel": "Waar hij leeft",
+    "tekst": "De woestijntapuit leeft in droge, open gebieden met weinig planten, zoals steppen en stenige vlaktes. In West-Europa is hij een zeldzame dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/701",
    "foto": "fotos/6fdb928838963a45765b25a499719ff6.jpg",
@@ -36884,7 +37217,13 @@
   "zo_vind_je": "Een kleine tapuit van droge, open gebieden met weinig begroeiing. Zit graag op paaltjes, draden en hoopjes stenen. In de vlucht valt de witte stuit boven de zwarte staart op.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Tapuit: Сергей Неклюдов (CC BY); Zwarte roodstaart: Dario Taraborelli (CC0)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Laatkomer",
+    "tekst": "Woestijntapuiten die naar Noordwest-Europa afdwalen, komen meestal laat. Je ziet ze vaak pas in november of zelfs in de winter, later dan andere tapuiten.",
+    "lijst": "Dwaalt pas laat in het najaar hierheen, vaak in november."
+   }
+  ]
  },
  "maskergors": {
   "slug": "maskergors",
@@ -36898,7 +37237,16 @@
   "status": "Zeldzame gast",
   "status_extra": "dwaalgast",
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
-  "feitjes": [],
+  "feitjes": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "Het mannetje van de maskergors heeft een grijze kop en borst, met zwart rond de snavel. Het vrouwtje is bruiner en gestreept."
+   },
+   {
+    "titel": "Waar hij vandaan komt",
+    "tekst": "De maskergors broedt in vochtig struikgewas, vaak langs beken en rivieren, in het oosten van Azië. In Nederland is hij een zeer zeldzame dwaalgast."
+   }
+  ],
   "kenmerken": {
    "ratio": "1000/646",
    "foto": "fotos/81197ef3190ba876e7ff19df5f212e62.jpg",
@@ -36988,6 +37336,12 @@
   "zo_vind_je": "Zit vaak diep verscholen in struiken, maar zoekt vaker dan andere gorzen eten in het open. Een scherp \"dink\" verraadt hem vaak.",
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Rietgors: Roland Godon (CC BY); Geelgors: Diego González Dopico (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Zo herken je hem",
+    "tekst": "Het mannetje van de maskergors heeft een grijze kop en borst, met zwart rond de snavel. Het vrouwtje is bruiner en gestreept.",
+    "lijst": "Mannetje met grijze kop en zwart rond de snavel."
+   }
+  ]
  }
 }
