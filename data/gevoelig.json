@@ -1,4 +1,26 @@
 {
  "let_op": "Concept. Soorten die we niet als 'bijzonder' op de kaart zetten en nooit precies tonen. Gebaseerd op voorbeelden uit de NDFF Lijst Kwetsbare Soorten (toelichting juni 2026); volledige lijst nog opvragen bij NDFF.",
- "soorten": ["Bijeneter", "Hop", "Griel", "Strandplevier", "Steltkluut", "Ransuil", "Oehoe", "Zwarte ooievaar", "Draaihals", "Grauwe klauwier", "Kwartelkoning", "Roerdomp"]
+ "soorten": [
+  "Bijeneter",
+  "Hop",
+  "Griel",
+  "Strandplevier",
+  "Steltkluut",
+  "Ransuil",
+  "Oehoe",
+  "Zwarte ooievaar",
+  "Draaihals",
+  "Grauwe klauwier",
+  "Kwartelkoning",
+  "Roerdomp",
+  "Grauwe kiekendief",
+  "Porseleinhoen",
+  "Nachtzwaluw",
+  "Roodpootvalk",
+  "Dwergstern",
+  "Ortolaan",
+  "Roodmus",
+  "Krekelzanger",
+  "Kleine vliegenvanger"
+ ]
 }
