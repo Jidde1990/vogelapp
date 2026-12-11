@@ -3266,7 +3266,9 @@
    "door": "Pål A. Olsvik",
    "lic": "CC BY",
    "pagina": "kleine-jager",
-   "feitjes": []
+   "feitjes": [
+    "Jaagt sterns achterna tot ze hun visje laten vallen."
+   ]
   },
   "Middelste jager": {
    "groep": "Zeevogels",
@@ -3420,6 +3422,116 @@
    "door": "Christoph Moning",
    "lic": "CC BY",
    "pagina": "heilige-ibis",
+   "feitjes": []
+  },
+  "Dwergaalscholver": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, soms een tijd op dezelfde plek",
+   "foto": "fotos/8b0c7f781f393cc2a69c45f8bab6ba23.jpg",
+   "pos": "50% 45%",
+   "door": "Kostas Zontanos",
+   "lic": "CC BY",
+   "pagina": "dwergaalscholver",
+   "feitjes": []
+  },
+  "Kleine canadese gans": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast uit Noord-Amerika",
+   "foto": "fotos/a73b7c8307a70258f5389d0bf53b955b.jpg",
+   "pos": "50% 45%",
+   "door": "Justin Flint",
+   "lic": "CC BY",
+   "pagina": "kleine-canadese-gans",
+   "feitjes": []
+  },
+  "Kleine regenwulp": {
+   "groep": "Steltlopers",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, zeer zeldzaam",
+   "foto": "fotos/899058ca2e1e6b1e28bc596105c4fc34.jpg",
+   "pos": "50% 45%",
+   "door": "Kim, Hyun-tae",
+   "lic": "CC BY",
+   "pagina": "kleine-regenwulp",
+   "feitjes": []
+  },
+  "Kleine trap": {
+   "groep": "Overige vogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, zeer zeldzaam",
+   "foto": "fotos/d02da6b2c3b64652d4e79779b2b31187.jpg",
+   "pos": "50% 45%",
+   "door": "Лариса Артемьева",
+   "lic": "CC0",
+   "pagina": "kleine-trap",
+   "feitjes": []
+  },
+  "Ringsnaveleend": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast uit Noord-Amerika",
+   "foto": "fotos/56fd120bd66ec13dc5244adbc49c9a8e.jpg",
+   "pos": "50% 45%",
+   "door": "Neil Clark",
+   "lic": "CC0",
+   "pagina": "ringsnaveleend",
+   "feitjes": []
+  },
+  "Zwartkeellijster": {
+   "groep": "Zangvogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, zeer zeldzaam",
+   "foto": "fotos/4834b42ea48b79269b858dbae624c5e7.jpg",
+   "pos": "50% 45%",
+   "door": "Лариса Артемьева",
+   "lic": "CC0",
+   "pagina": "zwartkeellijster",
+   "feitjes": []
+  },
+  "Amerikaanse zee-eend": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, op zee langs de kust",
+   "foto": "fotos/3861c97bb71f7519ac56a25d278bade5.jpg",
+   "pos": "50% 45%",
+   "door": "Sunny Zhang 张迎新",
+   "lic": "CC0",
+   "pagina": "amerikaanse-zee-eend",
+   "feitjes": []
+  },
+  "Aziatische goudplevier": {
+   "groep": "Steltlopers",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, zeer zeldzaam",
+   "foto": "fotos/6e5c2010d8a7fd07a0f1eaa6f130a26b.jpg",
+   "pos": "50% 45%",
+   "door": "Damien Wallace",
+   "lic": "CC0",
+   "pagina": "aziatische-goudplevier",
+   "feitjes": []
+  },
+  "Blauwvleugeltaling": {
+   "groep": "Watervogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast uit Noord-Amerika",
+   "foto": "fotos/77b191573733bb0e8d455aca9d4fd8ee.jpg",
+   "pos": "50% 45%",
+   "door": "Vicki Miller",
+   "lic": "CC0",
+   "pagina": "blauwvleugeltaling",
+   "feitjes": []
+  },
+  "Bonte tapuit": {
+   "groep": "Zangvogels",
+   "status": "Zeldzame gast",
+   "status_extra": "dwaalgast, zeer zeldzaam",
+   "foto": "fotos/81fd3be88099fcb890ddb81d10d22e32.jpg",
+   "pos": "50% 45%",
+   "door": "Лариса Артемьева",
+   "lic": "CC0",
+   "pagina": "bonte-tapuit",
    "feitjes": []
   }
  }
