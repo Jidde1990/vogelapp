@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vogelapp: waar ga je vogelen?</title>
+<title>Vogelapp: waar kan je vogelen?</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#F3F4F8">
@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .vel{position:fixed;left:10px;right:10px;bottom:10px;z-index:3;background:#fff;border-radius:26px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(22,26,58,.22);transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto}
 .vel.open{transform:none}
 .vogel .ft{position:relative}.rang{position:absolute;left:8px;top:8px;min-width:24px;height:24px;border-radius:12px;background:#161A3A;color:#fff;font:800 12px/24px 'Plus Jakarta Sans',sans-serif;text-align:center;padding:0 6px;box-sizing:border-box}
-/* startscherm "Waar ga je vogelen?" */
+/* startscherm "Waar kan je vogelen?" */
 #home{position:fixed;inset:0;z-index:4;background:#F3F4F8;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .35s ease,transform .35s ease}
 #home.weg{opacity:0;transform:translateY(16px);pointer-events:none}
 #appnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));z-index:5;display:flex;gap:4px;background:#161A3A;border-radius:30px;padding:6px;transition:opacity .35s ease,transform .35s ease}
@@ -134,6 +134,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .pag.open .blad{transform:none}
 .held{position:relative;height:330px;background:#161A3A center/cover no-repeat;color:#fff}
 .held:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,58,.35) 0,rgba(22,26,58,0) 28%,rgba(22,26,58,0) 45%,rgba(22,26,58,.82) 100%)}
+.kaartheld{background:#E9EEE4;cursor:pointer}
+.heldkaart{position:absolute;inset:0}
+.kaartheld:after{background:linear-gradient(180deg,rgba(22,26,58,.16) 0,rgba(22,26,58,0) 24%,rgba(22,26,58,0) 52%,rgba(22,26,58,.6) 100%)}
+.kaartheld h1,.kaartheld .waar{text-shadow:0 1px 10px rgba(22,26,58,.45)}
+.held .opkaart{display:inline-flex;align-items:center;gap:3px;margin-left:10px;padding:2px 9px 2px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#161A3A;font-size:12px;font-weight:700;text-shadow:none;vertical-align:1px}
+.held .opkaart svg{width:12px;height:12px}
 .held .bovenin{position:absolute;z-index:1;left:14px;right:14px;top:14px;display:flex;justify-content:space-between}
 /* terug en bewaar blijven altijd in beeld, ook tijdens scrollen */
 .pag.open .held .bovenin{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top));left:max(14px,calc(50% - 216px));right:max(14px,calc(50% - 216px))}
@@ -340,7 +346,7 @@ body.rond #toast{bottom:170px}
 <div class="rondom" id="rondom"><div class="rkop"><b id="rtitel"></b><button id="rdicht" aria-label="Sluiten">×</button></div><div class="rlijst" id="rlijst"></div></div>
 <div class="tags"><span class="tag" id="niveau">Heel Nederland</span></div>
 <div class="uitleg" id="uitleg"></div>
-<div id="home" role="main" aria-label="Waar ga je vogelen?"></div>
+<div id="home" role="main" aria-label="Waar kan je vogelen?"></div>
 <nav id="appnav" aria-label="Hoofdmenu">
   <a href="./" class="actief" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Ontdek</a>
   <a href="../#/daglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daglijst</a>
@@ -569,7 +575,7 @@ function start() {
   window.__kaart = kaart;
 
   // pictogrammen tekenen we zelf (deze proef laadt niets van buiten)
-  const IC = {};
+  const IC = {}, IMG = {};
   function icoon(naam, teken, kleur) {
     const s = 2, w = 30 * s, c = document.createElement('canvas'); c.width = c.height = w; const x = c.getContext('2d');
     x.fillStyle = 'rgba(22,26,58,.22)'; x.beginPath(); x.arc(w / 2, w / 2 + 1.5 * s, 12.5 * s, 0, 7); x.fill();
@@ -577,7 +583,7 @@ function start() {
     x.fillStyle = kleur; x.beginPath(); x.arc(w / 2, w / 2, 11 * s, 0, 7); x.fill();
     x.strokeStyle = '#fff'; x.fillStyle = '#fff'; x.lineWidth = 1.8 * s; x.lineJoin = 'round'; x.lineCap = 'round';
     teken(x, w / 2, w / 2, s);
-    kaart.addImage(naam, x.getImageData(0, 0, w, w), { pixelRatio: s }); IC[naam] = c.toDataURL();
+    IMG[naam] = x.getImageData(0, 0, w, w); kaart.addImage(naam, IMG[naam], { pixelRatio: s }); IC[naam] = c.toDataURL();
   }
   const tekenHut = (x, cx, cy, s) => { // hut met kijkspleet
     x.beginPath(); x.moveTo(cx - 6 * s, cy - 1 * s); x.lineTo(cx, cy - 6 * s); x.lineTo(cx + 6 * s, cy - 1 * s); x.stroke();
@@ -643,8 +649,16 @@ function start() {
 
     // landschap pas laden als je inzoomt
     let lcGeladen = false;
-    const laadLandschap = () => {
-      if (lcGeladen || kaart.getZoom() < L - 1.5) return; lcGeladen = true;
+    let LCFS = null, mini = null, miniG = null;
+    // parkeerplaatsen van dit gebied: erin of vlak bij de rand (ingangen liggen vaak net buiten)
+    const miniPark = () => {
+      const g = miniG; if (!g || !mini || !mini.getSource('mpark')) return;
+      const dicht = c => !g.vorm ? Math.abs(c[0] - g.punt[0]) < 0.03 && Math.abs(c[1] - g.punt[1]) < 0.02
+        : g.vorm.some(r => binnen(c, r) || r.some(q => Math.abs(q[0] - c[0]) < 0.006 && Math.abs(q[1] - c[1]) < 0.004));
+      mini.getSource('mpark').setData({ type: 'FeatureCollection', features: (LCFS ? LCFS.features : []).filter(f => f.properties.k === 'C' && dicht(f.geometry.coordinates)) });
+    };
+    const laadLandschap = nu => {
+      if (lcGeladen || (!nu && kaart.getZoom() < L - 1.5)) return; lcGeladen = true;
       fetch('landschap.json').then(r => r.json()).then(lc => {
         const fs = [];
         Object.values(lc).forEach(str => str.split(' ').forEach(s => {
@@ -653,8 +667,42 @@ function start() {
           else if (k === 'C') fs.push({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: pts[0] } });
           else fs.push({ type: 'Feature', properties: { k }, geometry: { type: 'Polygon', coordinates: s.slice(1).split(';').map(r => ontcijfer(r, 5)).filter(r => r.length > 2).map(sluit) } });
         }));
-        kaart.getSource('landschap').setData({ type: 'FeatureCollection', features: fs });
+        LCFS = { type: 'FeatureCollection', features: fs };
+        kaart.getSource('landschap').setData(LCFS); if (mini && mini.getSource('landschap')) { mini.getSource('landschap').setData(LCFS); miniPark(); }
       });
+    };
+    // Kopbeeld van de gebiedspagina: een stilstaande uitsnede van dezelfde kaart (hutten, torens, bezoekerscentra, parkeren)
+    window.__heldKaart = (g, el) => {
+      laadLandschap(true);
+      const bb = g.bbox ? [[g.bbox[0], g.bbox[1]], [g.bbox[2], g.bbox[3]]] : [[g.punt[0] - 0.03, g.punt[1] - 0.02], [g.punt[0] + 0.03, g.punt[1] + 0.02]];
+      // ruimte onder voor de titel (soms twee regels), boven voor terug en bewaar
+      const onder = el.querySelector('.onder'), pad = { top: 72, bottom: (onder ? onder.offsetHeight : 70) + 30, left: 26, right: 26 };
+      const zet = () => {
+        el.prepend(mini.getContainer()); mini.resize();
+        miniG = g;
+        mini.setFilter('gekozen-vlak', ['==', ['get', 'id'], g.id]); mini.setFilter('gekozen-rand', ['==', ['get', 'id'], g.id]);
+        // alleen wat bij dit gebied hoort, net als op de gebiedspagina
+        mini.setFilter('hut', ['in', ['id'], ['literal', (g.hutten || []).map(h => D.hutten.indexOf(h))]]);
+        mini.setFilter('bezoek', ['in', ['id'], ['literal', g.bezoek_i || []]]);
+        miniPark();
+        mini.fitBounds(bb, { padding: pad, maxZoom: 13.5, animate: false });
+      };
+      if (mini) { zet(); return; }
+      const st = kaart.getStyle();
+      st.sources.landschap.data = LCFS || { type: 'FeatureCollection', features: [] };
+      st.sources.mpark = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } };
+      const weg = new Set(['stip', 'vlak', 'rand', 'rand2', 'provgrens']);
+      st.layers = st.layers.filter(l => !weg.has(l.id)).map(l => {
+        if (/^lc-|^paden$|^hut$|^parkeer$|^bezoek$/.test(l.id)) { delete l.minzoom; const o = l.type === 'symbol' ? 'icon-opacity' : l.type === 'line' ? 'line-opacity' : 'fill-opacity'; l.paint = { ...l.paint, [o]: l.id === 'paden' ? 0.6 : 1 }; }
+        if (l.id === 'parkeer') { l.source = 'mpark'; delete l.filter; l.layout = { ...l.layout, 'icon-size': 0.62 }; }
+        if (l.id === 'gekozen-vlak') l.paint = { 'fill-color': '#3F9A5C', 'fill-opacity': 0.2 };
+        if (l.id === 'gekozen-rand') { l.paint = { 'line-color': '#2C6B43', 'line-width': 2.4 }; l.layout = { 'line-join': 'round' }; }
+        return l;
+      });
+      const div = document.createElement('div'); div.className = 'heldkaart'; div.setAttribute('aria-hidden', 'true'); el.prepend(div);
+      mini = new maplibregl.Map({ container: div, style: st, bounds: bb, fitBoundsOptions: { padding: pad, maxZoom: 13.5 }, interactive: false, attributionControl: false, fadeDuration: 0 });
+      mini.on('styleimagemissing', e => { if (IMG[e.id] && !mini.hasImage(e.id)) mini.addImage(e.id, IMG[e.id], { pixelRatio: 2 }); });
+      mini.once('load', zet);
     };
 
     // Namen: witte knopjes met een pijltje, zodat je ziet dat je erop kunt tikken. Ze botsen nooit.
@@ -1135,7 +1183,7 @@ function toonHome() {
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
     <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
-    <div><div class="hbalk"></div><h1 class="hh1">Waar ga je<br><span>vogelen?</span></h1></div>
+    <div><div class="hbalk"></div><h1 class="hh1">Waar kan je<br><span>vogelen?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden in Nederland</h2>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
@@ -1194,14 +1242,14 @@ function pagina(id) {
     nHut + nToren ? infoRij(nToren ? 'Kijkhutten en torens' : 'Kijkhutten', hutTekst + ' in dit gebied.', true) : '',
     ...(INFO.tips || []).filter(t => t.soort === 'bezoek').map(t => infoRij(t.label, t.tekst, !!bezoek, bezoek ? g.bezoek_i[0] : null))];
   const rij = (n, isNieuw) => `<div class="rij${isNieuw ? '' : ' gezien'}" data-soort="${esc(n)}" role="button" tabindex="0"><span class="l">${isNieuw ? '<span class="nw" aria-label="nieuw voor jou"></span>' : ''}${esc(n)}</span>${isNieuw ? '' : '<span class="vink">✓ gezien</span>'}</div>`;
-  const getoond = [held, ...nieuwFoto, ...s.bijzonder.map(b => b.naam)].filter(n => (D.fotodoor || {})[n]);
+  const getoond = [...nieuwFoto, ...s.bijzonder.map(b => b.naam)].filter(n => (D.fotodoor || {})[n]);
   const credits = [...new Set(getoond.map(n => `${n}: ${D.fotodoor[n]}`))];
   const blad = document.getElementById('blad');
   blad.innerHTML = `
-  <div class="held" style="${foto(held)}">
+  <div class="held kaartheld" data-naar="kaart" role="button" aria-label="Open ${esc(g.naam)} op de kaart">
     <div class="bovenin"><button class="rond" id="terug" aria-label="Terug naar de kaart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="bewaar${bewaard.has(id) ? ' aan' : ''}" id="bewaar" aria-pressed="${bewaard.has(id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="${bewaard.has(id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>${bewaard.has(id) ? 'Bewaard' : 'Bewaar'}</span></button></div>
-    <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}</div></div>
+    <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
     <div class="blokjes">${weinig ? '' : `<button class="blok d" data-naar="s-lijst"><b>${g.ns || 0}</b><span>soorten in december</span></button>`}
@@ -1224,6 +1272,7 @@ function pagina(id) {
     ${credits.length ? `<details class="credits"><summary>Wie maakte de foto's?</summary><p>Via iNaturalist: ${credits.map(esc).join(', ')}.</p></details>` : ''}
   </div>`;
   blad.scrollTop = 0;
+  if (window.__heldKaart) window.__heldKaart(g, blad.querySelector('.held'));
   const pag = document.getElementById('pag');
   pag.classList.add('open');
   const dicht = () => { pag.classList.remove('open'); document.getElementById('uitleg').classList.remove('weg'); };
@@ -1233,6 +1282,7 @@ function pagina(id) {
   document.getElementById('bewaar').onclick = e => { const b = e.currentTarget, aan = !bewaard.has(id); aan ? bewaard.add(id) : bewaard.delete(id); b.classList.toggle('aan', aan); b.setAttribute('aria-pressed', aan); b.querySelector('svg').setAttribute('fill', aan ? 'currentColor' : 'none'); b.querySelector('span').textContent = aan ? 'Bewaard' : 'Bewaar'; };
   blad.onclick = e => {
     const v = e.target.closest('[data-soort]'); if (v) { soortVel(v.dataset.soort, !gezien.has(v.dataset.soort)); return; }
+    if (e.target.closest('.bovenin')) return;
     const n = e.target.closest('[data-naar]'); if (!n) return;
     if (n.dataset.naar === 'kaart' && n.dataset.bz) { VANAF = id; document.getElementById('home').classList.add('weg'); dicht(); window.__toonBezoekOpKaart(+n.dataset.bz); return; }
     if (n.dataset.naar === 'kaart') { VANAF = id; document.getElementById('home').classList.add('weg'); dicht(); window.__toonGebied(id); return; }
