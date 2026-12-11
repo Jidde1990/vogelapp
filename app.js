@@ -332,7 +332,8 @@ function naamMaat(naam) {
   return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
 }
 
-function schermSoort(slug, vanGebied, opt = {}) {
+// Volgorde (Jidde 11 dec, na interview Sharon): eerst herkennen, dan feitjes; eerste feitje als teaser onder de naam.
+function schermSoort(slug, vanGebied, opt = { herkenEerst: true, teaser: true }) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
   const s = D.alle[p.naam] || {};
@@ -371,7 +372,7 @@ function schermSoort(slug, vanGebied, opt = {}) {
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
-      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${opt.teaser && (p.feitjes || []).length ? `<div class="teaser">${esc(p.feitjes[0].titel)}</div>` : ''}${nieuwTag(p.naam)}</div>
+      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${opt.teaser && (p.feitjes || []).find(f => !f.info) ? `<div class="teaser">${esc(p.feitjes.find(f => !f.info).titel)}</div>` : ''}${nieuwTag(p.naam)}</div>
     </div>
     <div class="soort-body">
       <div class="duo trio">
@@ -594,7 +595,7 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, { herkenEerst: /^(herken|teaser)$/.test(new URLSearchParams(qs).get('v') || ''), teaser: new URLSearchParams(qs).get('v') === 'teaser' }) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
