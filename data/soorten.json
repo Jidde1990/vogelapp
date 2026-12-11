@@ -3144,6 +3144,10 @@
    {
     "titel": "Explosief gegroeid",
     "tekst": "Rond 1950 broedde de kuifeend nog maar weinig in Nederland. Daarna ging het explosief: nu broeden er 17.000 tot 20.500 paar, en in de winter zitten er 220.000 tot 280.000."
+   },
+   {
+    "titel": "Wintergasten uit het noorden",
+    "tekst": "In de winter krijgen onze kuifeenden gezelschap van soortgenoten uit Noord- en Centraal-Europa. Daardoor zie je er dan veel meer dan in de zomer."
    }
   ],
   "kenmerken": {
@@ -3238,6 +3242,11 @@
     "titel": "Explosief gegroeid",
     "tekst": "Rond 1950 broedde de kuifeend nog maar weinig in Nederland. Daarna ging het explosief: nu broeden er 17.000 tot 20.500 paar, en in de winter zitten er 220.000 tot 280.000.",
     "lijst": "Sinds 1950 explosief gegroeid; 's winters ruim 200.000."
+   },
+   {
+    "titel": "Wintergasten uit het noorden",
+    "tekst": "In de winter krijgen onze kuifeenden gezelschap van soortgenoten uit Noord- en Centraal-Europa. Daardoor zie je er dan veel meer dan in de zomer.",
+    "lijst": "'s Winters komen er kuifeenden uit Noord-Europa bij."
    }
   ]
  },
@@ -4492,6 +4501,10 @@
    {
     "titel": "Samen slapen, soms met honderden",
     "tekst": "Overdag scharrelt de witte kwikstaart rond, druk wippend met zijn staart. Maar 's avonds zoeken ze elkaar op en slapen ze samen, soms met honderden tegelijk."
+   },
+   {
+    "titel": "Overwintert tot in Marokko",
+    "tekst": "Onze witte kwikstaarten trekken in de herfst weg, sommige tot in Marokko. In maart komen ze massaal terug; in zachte winters blijven er maar een paar duizend achter."
    }
   ],
   "kenmerken": {
@@ -4595,6 +4608,11 @@
     "titel": "Samen slapen, soms met honderden",
     "tekst": "Overdag scharrelt de witte kwikstaart rond, druk wippend met zijn staart. Maar 's avonds zoeken ze elkaar op en slapen ze samen, soms met honderden tegelijk.",
     "lijst": "Slaapt 's nachts samen met soms honderden andere kwikstaarten."
+   },
+   {
+    "titel": "Overwintert tot in Marokko",
+    "tekst": "Onze witte kwikstaarten trekken in de herfst weg, sommige tot in Marokko. In maart komen ze massaal terug; in zachte winters blijven er maar een paar duizend achter.",
+    "lijst": "Overwintert tot in Noord-Afrika, terug in maart."
    }
   ],
   "zo_reist": {
@@ -4638,6 +4656,10 @@
    {
     "titel": "Alleen maar naar boven",
     "tekst": "Een boomkruiper klimt in een spiraal omhoog langs de stam; naar beneden kan hij niet. Is hij hoog genoeg, dan vliegt hij naar de voet van de volgende boom."
+   },
+   {
+    "titel": "Nest achter de schors",
+    "tekst": "De boomkruiper bouwt zijn nest het liefst achter een los stuk boomschors of in een smalle spleet in een stam. Daarin legt hij meestal 5 tot 7 eieren."
    }
   ],
   "kenmerken": {
@@ -4711,6 +4733,11 @@
     "titel": "Alleen maar naar boven",
     "tekst": "Een boomkruiper klimt in een spiraal omhoog langs de stam; naar beneden kan hij niet. Is hij hoog genoeg, dan vliegt hij naar de voet van de volgende boom.",
     "lijst": "Klimt alleen omhoog en vliegt dan naar de voet van de volgende boom."
+   },
+   {
+    "titel": "Nest achter de schors",
+    "tekst": "De boomkruiper bouwt zijn nest het liefst achter een los stuk boomschors of in een smalle spleet in een stam. Daarin legt hij meestal 5 tot 7 eieren.",
+    "lijst": "Nestelt achter losse boomschors."
    }
   ]
  },
@@ -6824,6 +6851,10 @@
    {
     "titel": "Ontsnapt uit het park",
     "tekst": "De grote Canadese gans komt oorspronkelijk uit Noord-Amerika. Onze ganzen stammen af van ontsnapte park- en volièrevogels: rond 2000 waren er zo'n 1.200 paar, in 2018-2020 al 12.000 tot 16.000."
+   },
+   {
+    "titel": "Vader houdt de wacht",
+    "tekst": "Bij de grote Canadese gans broedt alleen het vrouwtje, zo'n 26 tot 27 dagen, terwijl het mannetje de wacht houdt. Een dag of twee na het uitkomen verlaten de kuikens al met hun ouders het nest."
    }
   ],
   "kenmerken": {
@@ -6917,6 +6948,11 @@
     "titel": "Ontsnapt uit het park",
     "tekst": "De grote Canadese gans komt oorspronkelijk uit Noord-Amerika. Onze ganzen stammen af van ontsnapte park- en volièrevogels: rond 2000 waren er zo'n 1.200 paar, in 2018-2020 al 12.000 tot 16.000.",
     "lijst": "Stamt af van ontsnapte parkvogels en is nu met tienduizenden."
+   },
+   {
+    "titel": "Vader houdt de wacht",
+    "tekst": "Bij de grote Canadese gans broedt alleen het vrouwtje, zo'n 26 tot 27 dagen, terwijl het mannetje de wacht houdt. Een dag of twee na het uitkomen verlaten de kuikens al met hun ouders het nest.",
+    "lijst": "Vrouwtje broedt, mannetje houdt de wacht."
    }
   ]
  },
@@ -7852,6 +7888,10 @@
    {
     "titel": "Gered door een nieuwe polder",
     "tekst": "Tussen 1950 en 1970 ging de bruine kiekendief hard achteruit door landbouwgif: rond 1970 waren er nog maar zo'n 100 paar. Het net drooggelegde Zuidelijk Flevoland werd zijn redding."
+   },
+   {
+    "titel": "Meestal in Afrika, soms hier",
+    "tekst": "De bruine kiekendief is vooral een zomergast die in de herfst naar Afrika vertrekt. Toch blijft er tegenwoordig ook een klein aantal de hele winter in West-Europa."
    }
   ],
   "kenmerken": {
@@ -7940,6 +7980,11 @@
     "titel": "Gered door een nieuwe polder",
     "tekst": "Tussen 1950 en 1970 ging de bruine kiekendief hard achteruit door landbouwgif: rond 1970 waren er nog maar zo'n 100 paar. Het net drooggelegde Zuidelijk Flevoland werd zijn redding.",
     "lijst": "Was rond 1970 bijna weg; het nieuwe Flevoland werd zijn redding."
+   },
+   {
+    "titel": "Meestal in Afrika, soms hier",
+    "tekst": "De bruine kiekendief is vooral een zomergast die in de herfst naar Afrika vertrekt. Toch blijft er tegenwoordig ook een klein aantal de hele winter in West-Europa.",
+    "lijst": "Zomergast, maar een paar blijven 's winters hier."
    }
   ],
   "zo_reist": {
@@ -8076,8 +8121,8 @@
     "tekst": "De dodaars is onze kleinste fuut, maar in het voorjaar hoor je hem goed: hij roept met een luide, hinnikende triller, als een klein paardje. Schrikt hij, dan duikt hij weg en komt hij een flink eind verderop weer boven."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 2100 tot 3000 paar dodaarzen (2018-2020). In de winter zijn het er meer: 5800 tot 7700 (2016/17-2020/21)."
+    "titel": "Een drijvend nest",
+    "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes."
    }
   ],
   "kenmerken": {
@@ -8161,6 +8206,11 @@
     "titel": "Een hinnikend fuutje",
     "tekst": "De dodaars is onze kleinste fuut, maar in het voorjaar hoor je hem goed: hij roept met een luide, hinnikende triller, als een klein paardje. Schrikt hij, dan duikt hij weg en komt hij een flink eind verderop weer boven.",
     "lijst": "Roept met een hinnikende triller, als een klein paardje."
+   },
+   {
+    "titel": "Een drijvend nest",
+    "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes.",
+    "lijst": "Broedt op een drijvend vlot van waterplanten."
    }
   ]
  },
@@ -8411,6 +8461,10 @@
    {
     "titel": "Rood voor de lente",
     "tekst": "In de lente krijgt het mannetje kneu een karmijnrode borst en een rood voorhoofd. Na de broedtijd verbleekt dat rood weer tot roodbruin."
+   },
+   {
+    "titel": "In groepen over het boerenland",
+    "tekst": "In de winter zwerven kneuen in grote groepen over het boerenland, op zoek naar zaden. Je ziet ze dan vooral op plekken waar veel voer te vinden is."
    }
   ],
   "kenmerken": {
@@ -8499,6 +8553,11 @@
     "titel": "Rood voor de lente",
     "tekst": "In de lente krijgt het mannetje kneu een karmijnrode borst en een rood voorhoofd. Na de broedtijd verbleekt dat rood weer tot roodbruin.",
     "lijst": "Het mannetje kleurt in de lente karmijnrood."
+   },
+   {
+    "titel": "In groepen over het boerenland",
+    "tekst": "In de winter zwerven kneuen in grote groepen over het boerenland, op zoek naar zaden. Je ziet ze dan vooral op plekken waar veel voer te vinden is.",
+    "lijst": "'s Winters in grote groepen op zoek naar zaad."
    }
   ],
   "zo_reist": {
@@ -8638,6 +8697,10 @@
    {
     "titel": "Tien maanden zonder te landen",
     "tekst": "Zweedse onderzoekers volgden gierzwaluwen met minizendertjes: na de broedtijd zaten ze tien maanden lang 99 procent van de tijd in de lucht. Sommige landden geen enkele keer."
+   },
+   {
+    "titel": "Woningnood",
+    "tekst": "Gierzwaluwen broeden in gaten in gebouwen, zoals onder dakpannen en dakgoten. Steeds meer van die gaten verdwijnen, en dat is een van de redenen dat er minder gierzwaluwen zijn."
    }
   ],
   "kenmerken": {
@@ -8711,6 +8774,11 @@
     "titel": "Tien maanden zonder te landen",
     "tekst": "Zweedse onderzoekers volgden gierzwaluwen met minizendertjes: na de broedtijd zaten ze tien maanden lang 99 procent van de tijd in de lucht. Sommige landden geen enkele keer.",
     "lijst": "Kan tien maanden in de lucht blijven zonder één keer te landen."
+   },
+   {
+    "titel": "Woningnood",
+    "tekst": "Gierzwaluwen broeden in gaten in gebouwen, zoals onder dakpannen en dakgoten. Steeds meer van die gaten verdwijnen, en dat is een van de redenen dat er minder gierzwaluwen zijn.",
+    "lijst": "Verliest nestgaten in gebouwen, en wordt daardoor zeldzamer."
    }
   ],
   "zo_reist": {
@@ -9016,6 +9084,10 @@
    {
     "titel": "Verdreven door de vos",
     "tekst": "Stormmeeuwen broedden vroeger in grote kolonies in de duinen, bij Schoorl zelfs tot 6.500 paar. Toen de vos de duinen veroverde, verdwenen die kolonies en gingen stormmeeuwen ook op daken broeden."
+   },
+   {
+    "titel": "Wormen zoeken in het weiland",
+    "tekst": "De stormmeeuw zoekt veel van zijn eten in weilanden en op het boerenland. Hij eet regenwormen, insecten en andere kleine diertjes, maar ook vis en afval."
    }
   ],
   "kenmerken": {
@@ -9114,6 +9186,11 @@
     "titel": "Verdreven door de vos",
     "tekst": "Stormmeeuwen broedden vroeger in grote kolonies in de duinen, bij Schoorl zelfs tot 6.500 paar. Toen de vos de duinen veroverde, verdwenen die kolonies en gingen stormmeeuwen ook op daken broeden.",
     "lijst": "De vos verjoeg ze uit de duinen; nu broeden ze ook op daken."
+   },
+   {
+    "titel": "Wormen zoeken in het weiland",
+    "tekst": "De stormmeeuw zoekt veel van zijn eten in weilanden en op het boerenland. Hij eet regenwormen, insecten en andere kleine diertjes, maar ook vis en afval.",
+    "lijst": "Zoekt in het weiland naar wormen."
    }
   ]
  },
@@ -9137,6 +9214,10 @@
    {
     "titel": "De droogte die ver weg toesloeg",
     "tekst": "Eind jaren zestig stortte de grasmus in Nederland en Engeland ineens in. De oorzaak lag niet hier, maar in Afrika: een zware droogte in de Sahel, waar grasmussen overwinteren."
+   },
+   {
+    "titel": "Rupsen in de zomer, bessen voor de reis",
+    "tekst": "In de broedtijd eet de grasmus vooral insecten, zoals rupsen. Tegen de nazomer gaat hij ook bessen en ander fruit eten, vlak voor hij naar Afrika ten zuiden van de Sahara vertrekt."
    }
   ],
   "kenmerken": {
@@ -9210,6 +9291,11 @@
     "titel": "De droogte die ver weg toesloeg",
     "tekst": "Eind jaren zestig stortte de grasmus in Nederland en Engeland ineens in. De oorzaak lag niet hier, maar in Afrika: een zware droogte in de Sahel, waar grasmussen overwinteren.",
     "lijst": "Stortte eind jaren zestig in door droogte in Afrika."
+   },
+   {
+    "titel": "Rupsen in de zomer, bessen voor de reis",
+    "tekst": "In de broedtijd eet de grasmus vooral insecten, zoals rupsen. Tegen de nazomer gaat hij ook bessen en ander fruit eten, vlak voor hij naar Afrika ten zuiden van de Sahara vertrekt.",
+    "lijst": "Eet bessen voor zijn reis naar Afrika."
    }
   ],
   "zo_reist": {
@@ -9680,6 +9766,10 @@
    {
     "titel": "Ooit overal te horen",
     "tekst": "Rond 1975 was de veldleeuwerik een van de talrijkste broedvogels van Nederland, met een half miljoen paar of meer. Nu zijn het er nog 34.000 tot 44.000 (2018-2020), vooral door de intensieve landbouw."
+   },
+   {
+    "titel": "Een nest midden in het veld",
+    "tekst": "De veldleeuwerik broedt gewoon op de grond, midden in open terrein zoals akkers, heide en duinen. Hij kan meerdere keren per jaar jongen krijgen en eet insecten en zaden."
    }
   ],
   "kenmerken": {
@@ -9768,6 +9858,11 @@
     "titel": "Ooit overal te horen",
     "tekst": "Rond 1975 was de veldleeuwerik een van de talrijkste broedvogels van Nederland, met een half miljoen paar of meer. Nu zijn het er nog 34.000 tot 44.000 (2018-2020), vooral door de intensieve landbouw.",
     "lijst": "Zat rond 1975 bijna overal, nu is het overgrote deel verdwenen."
+   },
+   {
+    "titel": "Een nest midden in het veld",
+    "tekst": "De veldleeuwerik broedt gewoon op de grond, midden in open terrein zoals akkers, heide en duinen. Hij kan meerdere keren per jaar jongen krijgen en eet insecten en zaden.",
+    "lijst": "Broedt op de grond, midden in open veld."
    }
   ],
   "zo_reist": {
@@ -9811,6 +9906,10 @@
    {
     "titel": "Negen gram naar Afrika",
     "tekst": "Een volwassen fitis weegt gemiddeld nog geen 9 gram. Toch vliegt hij elk najaar over de Sahara naar Afrika, ten zuiden van de Sahel."
+   },
+   {
+    "titel": "Hoor het verschil met de tjiftjaf",
+    "tekst": "De fitis lijkt sprekend op de tjiftjaf; je hoort het verschil het makkelijkst aan de zang. De fitis zingt een zacht, aflopend riedeltje, de tjiftjaf zijn eigen naam."
    }
   ],
   "kenmerken": {
@@ -9884,6 +9983,11 @@
     "titel": "Negen gram naar Afrika",
     "tekst": "Een volwassen fitis weegt gemiddeld nog geen 9 gram. Toch vliegt hij elk najaar over de Sahara naar Afrika, ten zuiden van de Sahel.",
     "lijst": "Weegt 9 gram en vliegt toch over de Sahara."
+   },
+   {
+    "titel": "Hoor het verschil met de tjiftjaf",
+    "tekst": "De fitis lijkt sprekend op de tjiftjaf; je hoort het verschil het makkelijkst aan de zang. De fitis zingt een zacht, aflopend riedeltje, de tjiftjaf zijn eigen naam.",
+    "lijst": "Lijkt op de tjiftjaf, maar zingt een aflopend riedeltje."
    }
   ],
   "zo_reist": {
@@ -9927,6 +10031,10 @@
    {
     "titel": "Bijna een miljoen gasten uit Rusland",
     "tekst": "In de winter zitten er in Nederland 820.000 tot 990.000 kolganzen. Ze broeden in Noordwest-Rusland en Siberië en vliegen duizenden kilometers om bij ons op het gras te overwinteren."
+   },
+   {
+    "titel": "Witte bles en zwarte strepen",
+    "tekst": "Een volwassen kolgans herken je aan de witte bles rond de snavel en de zwarte dwarsstrepen op de buik."
    }
   ],
   "kenmerken": {
@@ -10035,6 +10143,11 @@
     "titel": "Bijna een miljoen gasten uit Rusland",
     "tekst": "In de winter zitten er in Nederland 820.000 tot 990.000 kolganzen. Ze broeden in Noordwest-Rusland en Siberië en vliegen duizenden kilometers om bij ons op het gras te overwinteren.",
     "lijst": "'s Winters zitten hier bijna een miljoen kolganzen uit Rusland."
+   },
+   {
+    "titel": "Witte bles en zwarte strepen",
+    "tekst": "Een volwassen kolgans herken je aan de witte bles rond de snavel en de zwarte dwarsstrepen op de buik.",
+    "lijst": "Witte bles rond de snavel, zwarte strepen op de buik."
    }
   ],
   "zo_reist": {
@@ -10695,6 +10808,10 @@
    {
     "titel": "Sinds 1994 elk jaar",
     "tekst": "Na één los broedgeval in 1979 broedt de kleine zilverreiger sinds 1994 elk jaar in Nederland. In 2025 ging het om zo'n 130 tot 150 paar."
+   },
+   {
+    "titel": "Buren van andere reigers",
+    "tekst": "Kleine zilverreigers broeden in kolonies, vaak samen met andere soorten zoals blauwe reigers en lepelaars. De nesten staan soms maar een paar meter van elkaar."
    }
   ],
   "kenmerken": {
@@ -10773,6 +10890,11 @@
     "titel": "Sinds 1994 elk jaar",
     "tekst": "Na één los broedgeval in 1979 broedt de kleine zilverreiger sinds 1994 elk jaar in Nederland. In 2025 ging het om zo'n 130 tot 150 paar.",
     "lijst": "Broedt hier pas sinds 1994 elk jaar, nu zo'n 140 paar."
+   },
+   {
+    "titel": "Buren van andere reigers",
+    "tekst": "Kleine zilverreigers broeden in kolonies, vaak samen met andere soorten zoals blauwe reigers en lepelaars. De nesten staan soms maar een paar meter van elkaar.",
+    "lijst": "Broedt vaak in kolonies samen met andere reigers."
    }
   ],
   "zo_reist": {
@@ -10919,8 +11041,8 @@
     "tekst": "Vroeger verdween de blauwborst op veel plekken, omdat moerassen werden drooggelegd. Sinds de jaren zeventig gaat het juist spectaculair goed, dankzij nieuwe natuur zoals de Oostvaardersplassen, de Biesbosch en het Lauwersmeer: nu zijn er 13.000 tot 17.000 paar."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 13.000 tot 17.000 paar blauwborsten (2018-2020), en dat aantal groeit nog steeds."
+    "titel": "Een verstopt nest op de grond",
+    "tekst": "De blauwborst broedt in dichte, lage begroeiing bij water, met hier en daar wat open plekken. Zijn nest ligt goed verstopt op de grond, tussen gras en struikjes."
    }
   ],
   "kenmerken": {
@@ -11015,6 +11137,11 @@
     "titel": "Een comeback in het riet",
     "tekst": "Vroeger verdween de blauwborst op veel plekken, omdat moerassen werden drooggelegd. Sinds de jaren zeventig gaat het juist spectaculair goed, dankzij nieuwe natuur zoals de Oostvaardersplassen, de Biesbosch en het Lauwersmeer: nu zijn er 13.000 tot 17.000 paar.",
     "lijst": "Sinds de jaren zeventig gaat het spectaculair goed met hem."
+   },
+   {
+    "titel": "Een verstopt nest op de grond",
+    "tekst": "De blauwborst broedt in dichte, lage begroeiing bij water, met hier en daar wat open plekken. Zijn nest ligt goed verstopt op de grond, tussen gras en struikjes.",
+    "lijst": "Nest verstopt op de grond, in lage begroeiing bij water."
    }
   ],
   "zo_reist": {
@@ -11058,6 +11185,10 @@
    {
     "titel": "Bijna verdwenen als broedvogel",
     "tekst": "Rond 1950 broedden er in Nederland nog minstens 6.000 kemphaanvrouwtjes. Nu zijn er nog maar 10 tot 30 paar (2018-2020), door verdroging en de moderne landbouw."
+   },
+   {
+    "titel": "Moeder doet alles alleen",
+    "tekst": "Terwijl de mannetjes op hun baltsplaats imponeren, broedt het vrouwtje in haar eentje. Ze legt haar eieren in een kuiltje, goed verstopt in laag gras, soms vlak bij andere vrouwtjes."
    }
   ],
   "kenmerken": {
@@ -11176,6 +11307,11 @@
     "titel": "Bijna verdwenen als broedvogel",
     "tekst": "Rond 1950 broedden er in Nederland nog minstens 6.000 kemphaanvrouwtjes. Nu zijn er nog maar 10 tot 30 paar (2018-2020), door verdroging en de moderne landbouw.",
     "lijst": "Van 6.000 broedende vrouwtjes naar nog geen 30 paar."
+   },
+   {
+    "titel": "Moeder doet alles alleen",
+    "tekst": "Terwijl de mannetjes op hun baltsplaats imponeren, broedt het vrouwtje in haar eentje. Ze legt haar eieren in een kuiltje, goed verstopt in laag gras, soms vlak bij andere vrouwtjes.",
+    "lijst": "Vrouwtje broedt en zorgt helemaal alleen."
    }
   ],
   "zo_reist": {
@@ -11219,6 +11355,10 @@
    {
     "titel": "Een koekoek in het rietnest",
     "tekst": "Het vrouwtje kleine karekiet vlecht een diep nestkommetje tussen een paar rietstengels. Juist in dat nest legt de koekoek heel vaak stiekem zijn ei."
+   },
+   {
+    "titel": "Overwintert ten zuiden van de Sahara",
+    "tekst": "De kleine karekiet is een langeafstandstrekker: hij overwintert in Afrika, ten zuiden van de Sahara. In april keert hij terug naar het riet, waar je tot in september zijn ritmische zang hoort."
    }
   ],
   "kenmerken": {
@@ -11292,6 +11432,11 @@
     "titel": "Een koekoek in het rietnest",
     "tekst": "Het vrouwtje kleine karekiet vlecht een diep nestkommetje tussen een paar rietstengels. Juist in dat nest legt de koekoek heel vaak stiekem zijn ei.",
     "lijst": "De koekoek legt zijn ei heel vaak in haar nestje in het riet."
+   },
+   {
+    "titel": "Overwintert ten zuiden van de Sahara",
+    "tekst": "De kleine karekiet is een langeafstandstrekker: hij overwintert in Afrika, ten zuiden van de Sahara. In april keert hij terug naar het riet, waar je tot in september zijn ritmische zang hoort.",
+    "lijst": ""
    }
   ],
   "zo_reist": {
@@ -11329,12 +11474,12 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
-    "titel": "Een snavel met tandjes",
-    "tekst": "De grote zaagbek heeft een smalle snavel met kleine zaagtandjes langs de rand. Daarmee houdt hij een glibberige vis stevig vast, en daar dankt hij ook zijn naam aan."
+    "titel": "Een eend in een boom",
+    "tekst": "De grote zaagbek broedt in een boomholte, of soms in een grote nestkast. Kort na het uitkomen gaat de moeder met haar kuikens het water op."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De grote zaagbek is vooral een wintergast: 's winters verblijven er 4400 tot 9100 in Nederland (2016/17-2020/21). Sinds 1980 is dat aantal afgenomen."
+    "titel": "Een snavel met tandjes",
+    "tekst": "De grote zaagbek heeft een smalle snavel met kleine zaagtandjes langs de rand. Daarmee houdt hij een glibberige vis stevig vast, en daar dankt hij ook zijn naam aan."
    }
   ],
   "kenmerken": {
@@ -11426,6 +11571,11 @@
   "lijkt_op_credits": "Middelste zaagbek: ikelman (CC BY); Nonnetje: Михаил Голомысов (CC BY)",
   "feitjes_pool": [
    {
+    "titel": "Een eend in een boom",
+    "tekst": "De grote zaagbek broedt in een boomholte, of soms in een grote nestkast. Kort na het uitkomen gaat de moeder met haar kuikens het water op.",
+    "lijst": "Broedt in een boomholte."
+   },
+   {
     "titel": "Een snavel met tandjes",
     "tekst": "De grote zaagbek heeft een smalle snavel met kleine zaagtandjes langs de rand. Daarmee houdt hij een glibberige vis stevig vast, en daar dankt hij ook zijn naam aan.",
     "lijst": "Zijn snavel heeft zaagtandjes om vis vast te houden."
@@ -11472,6 +11622,10 @@
    {
     "titel": "Wintergast, bijna nooit broedvogel",
     "tekst": "In Nederland broeden hooguit 5 tot 15 paar pijlstaarten (2018-2020). In de winter zitten er juist 22.800 tot 29.000 (2016-2021)."
+   },
+   {
+    "titel": "Een staart als een pijl",
+    "tekst": "De pijlstaart dankt zijn naam aan zijn lange, spitse staart. Het mannetje heeft een donkerbruine kop en een lichte, witte hals."
    }
   ],
   "kenmerken": {
@@ -11566,6 +11720,11 @@
     "titel": "Wintergast, bijna nooit broedvogel",
     "tekst": "In Nederland broeden hooguit 5 tot 15 paar pijlstaarten (2018-2020). In de winter zitten er juist 22.800 tot 29.000 (2016-2021).",
     "lijst": "Broedt hier bijna nooit, maar 's winters zijn er duizenden."
+   },
+   {
+    "titel": "Een staart als een pijl",
+    "tekst": "De pijlstaart dankt zijn naam aan zijn lange, spitse staart. Het mannetje heeft een donkerbruine kop en een lichte, witte hals.",
+    "lijst": "Lange, spitse staart; mannetje met bruine kop en witte hals."
    }
   ],
   "zo_reist": {
@@ -11745,6 +11904,10 @@
    {
     "titel": "Wintergast uit Scandinavië",
     "tekst": "Koperwieken broeden niet in Nederland, maar in de naaldbossen van Scandinavië. In de herfst trekken ze in groepen naar het zuiden en zie je ze hier in weilanden, parken en tuinen."
+   },
+   {
+    "titel": "Pas bij sneeuw in je tuin",
+    "tekst": "Koperwieken eten 's winters vooral bessen en zoeken die meestal in open land, langs heggen en akkers. Pas als het hard vriest of sneeuwt, komen ze naar parken en tuinen."
    }
   ],
   "kenmerken": {
@@ -11824,6 +11987,11 @@
     "titel": "Wintergast uit Scandinavië",
     "tekst": "Koperwieken broeden niet in Nederland, maar in de naaldbossen van Scandinavië. In de herfst trekken ze in groepen naar het zuiden en zie je ze hier in weilanden, parken en tuinen.",
     "lijst": "Broedt in Scandinavië, overwintert in onze weilanden en tuinen."
+   },
+   {
+    "titel": "Pas bij sneeuw in je tuin",
+    "tekst": "Koperwieken eten 's winters vooral bessen en zoeken die meestal in open land, langs heggen en akkers. Pas als het hard vriest of sneeuwt, komen ze naar parken en tuinen.",
+    "lijst": "Eet bessen in open land; komt pas bij vorst of sneeuw naar je tuin."
    }
   ],
   "zo_reist": {
@@ -11867,6 +12035,10 @@
    {
     "titel": "Eten op het ritme van het getij",
     "tekst": "Rotganzen leven op het ritme van eb en vloed. Bij laag water eten ze op het wad, bij hoog water zoeken ze een droge rustplek of grazen ze op kwelders en weilanden."
+   },
+   {
+    "titel": "Laatste maaltijden op het wad",
+    "tekst": "In april en mei zijn er de meeste rotganzen in Nederland: ze eten zich vooral in het Waddengebied vol voor de lange reis. Pas eind mei of begin juni vertrekken ze naar hun broedgebieden."
    }
   ],
   "kenmerken": {
@@ -11960,6 +12132,11 @@
     "titel": "Eten op het ritme van het getij",
     "tekst": "Rotganzen leven op het ritme van eb en vloed. Bij laag water eten ze op het wad, bij hoog water zoeken ze een droge rustplek of grazen ze op kwelders en weilanden.",
     "lijst": "Eet bij eb op het wad en rust of graast bij vloed."
+   },
+   {
+    "titel": "Laatste maaltijden op het wad",
+    "tekst": "In april en mei zijn er de meeste rotganzen in Nederland: ze eten zich vooral in het Waddengebied vol voor de lange reis. Pas eind mei of begin juni vertrekken ze naar hun broedgebieden.",
+    "lijst": "Het drukst in april en mei; pas eind mei vertrekken ze naar hun broedgebied."
    }
   ],
   "zo_reist": {
@@ -12001,8 +12178,8 @@
     "tekst": "De stadsduif stamt af van de rotsduif, die in het wild broedt op richels van steile kliffen en in zeegrotten. In de stad gebruikt hij randen van gebouwen, vensterbanken en de onderkant van bruggen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 9000 tot 18.000 paar stadsduiven (2018-2020), en dat aantal loopt langzaam terug."
+    "titel": "Een vensterbank als rotsrichel",
+    "tekst": "Stadsduiven nestelen op vensterbanken, richels en onder bruggen, zoals hun voorouders op rotsrichels. Een paar kan meerdere legsels per jaar grootbrengen."
    }
   ],
   "kenmerken": {
@@ -12094,6 +12271,11 @@
     "titel": "Een rotsvogel in de stad",
     "tekst": "De stadsduif stamt af van de rotsduif, die in het wild broedt op richels van steile kliffen en in zeegrotten. In de stad gebruikt hij randen van gebouwen, vensterbanken en de onderkant van bruggen.",
     "lijst": "Stamt af van de rotsduif: gebouwen zijn zijn kliffen."
+   },
+   {
+    "titel": "Een vensterbank als rotsrichel",
+    "tekst": "Stadsduiven nestelen op vensterbanken, richels en onder bruggen, zoals hun voorouders op rotsrichels. Een paar kan meerdere legsels per jaar grootbrengen.",
+    "lijst": "Nestelt op vensterbanken en onder bruggen; meerdere legsels per jaar."
    }
   ]
  },
@@ -12117,6 +12299,10 @@
    {
     "titel": "Altijd aan het wippen",
     "tekst": "Een oeverloper staat nooit echt stil: hij wipt steeds met zijn achterlijf en kop op en neer. Vliegt hij op, dan scheert hij met stijve, snelle vleugelslagen laag over het water."
+   },
+   {
+    "titel": "Scheerend over het water weg",
+    "tekst": "Schrik je een oeverloper op, dan vliegt hij laag over het water weg met stijve, trillende vleugelslagen. Aan die vlucht herken je hem al van ver."
    }
   ],
   "kenmerken": {
@@ -12201,6 +12387,11 @@
     "titel": "Altijd aan het wippen",
     "tekst": "Een oeverloper staat nooit echt stil: hij wipt steeds met zijn achterlijf en kop op en neer. Vliegt hij op, dan scheert hij met stijve, snelle vleugelslagen laag over het water.",
     "lijst": "Wipt voortdurend met zijn achterlijf op en neer."
+   },
+   {
+    "titel": "Scheerend over het water weg",
+    "tekst": "Schrik je een oeverloper op, dan vliegt hij laag over het water weg met stijve, trillende vleugelslagen. Aan die vlucht herken je hem al van ver.",
+    "lijst": "Vliegt laag over het water weg met stijve, trillende vleugelslagen."
    }
   ],
   "zo_reist": {
@@ -12244,6 +12435,10 @@
    {
     "titel": "Het kleine bruine vogeltje",
     "tekst": "De tuinfluiter is een van de meest onopvallende vogels die er zijn: grijs- en beigebruin, zonder opvallende tekening. Vogelaars kennen hem vooral van zijn mooie, snelle zang, die lijkt op die van de zwartkop."
+   },
+   {
+    "titel": "Een tuinvogel die bosranden kiest",
+    "tekst": "Ondanks zijn naam zit de tuinfluiter vaker in dichte struiken langs bosranden en houtwallen dan in tuinen. De winter brengt hij door in Afrika, ten zuiden van de Sahara."
    }
   ],
   "kenmerken": {
@@ -12322,6 +12517,11 @@
     "titel": "Het kleine bruine vogeltje",
     "tekst": "De tuinfluiter is een van de meest onopvallende vogels die er zijn: grijs- en beigebruin, zonder opvallende tekening. Vogelaars kennen hem vooral van zijn mooie, snelle zang, die lijkt op die van de zwartkop.",
     "lijst": "Nauwelijks kenmerken, maar een prachtige zang."
+   },
+   {
+    "titel": "Een tuinvogel die bosranden kiest",
+    "tekst": "Ondanks zijn naam zit de tuinfluiter vaker in dichte struiken langs bosranden en houtwallen dan in tuinen. De winter brengt hij door in Afrika, ten zuiden van de Sahara.",
+    "lijst": "Ondanks zijn naam vaker in bosranden dan in tuinen; overwintert ten zuiden van de Sahara."
    }
   ],
   "zo_reist": {
@@ -12791,6 +12991,10 @@
    {
     "titel": "Van de heide naar Afrika",
     "tekst": "De boompieper is een echte langeafstandstrekker. Na de zomer op onze heide en bosranden vliegt hij naar Afrika, ten zuiden van de Sahara, om daar te overwinteren."
+   },
+   {
+    "titel": "Een korte nagel voor de boom",
+    "tekst": "De boompieper lijkt sterk op de graspieper, maar heeft een korte achterteennagel en gaat veel vaker in een boom zitten. Andere piepers zijn meer vogels van open grasland."
    }
   ],
   "kenmerken": {
@@ -12869,6 +13073,11 @@
     "titel": "Van de heide naar Afrika",
     "tekst": "De boompieper is een echte langeafstandstrekker. Na de zomer op onze heide en bosranden vliegt hij naar Afrika, ten zuiden van de Sahara, om daar te overwinteren.",
     "lijst": "Overwintert ver weg, in Afrika ten zuiden van de Sahara."
+   },
+   {
+    "titel": "Een korte nagel voor de boom",
+    "tekst": "De boompieper lijkt sterk op de graspieper, maar heeft een korte achterteennagel en gaat veel vaker in een boom zitten. Andere piepers zijn meer vogels van open grasland.",
+    "lijst": "Lijkt op de graspieper, maar heeft een korte achternagel en zit vaker in bomen."
    }
   ],
   "zo_reist": {
@@ -12912,6 +13121,10 @@
    {
     "titel": "Op de vlucht voor de vorst",
     "tekst": "Een waterral valt 's winters nauwelijks op. Maar als het lang vriest, moet hij op zoek naar open water en duikt hij soms op plekken op waar je hem anders nooit ziet."
+   },
+   {
+    "titel": "Versterking uit het noorden",
+    "tekst": "In de herfst trekken waterrallen uit Noord- en Midden-Europa naar hun winterplekken, ook door ons land. Een deel van die noordelijke vogels overwintert in Groot-Brittannië en Ierland."
    }
   ],
   "kenmerken": {
@@ -12996,6 +13209,11 @@
     "titel": "Op de vlucht voor de vorst",
     "tekst": "Een waterral valt 's winters nauwelijks op. Maar als het lang vriest, moet hij op zoek naar open water en duikt hij soms op plekken op waar je hem anders nooit ziet.",
     "lijst": "Bij lange vorst zoekt hij open water en duikt hij onverwacht op."
+   },
+   {
+    "titel": "Versterking uit het noorden",
+    "tekst": "In de herfst trekken waterrallen uit Noord- en Midden-Europa naar hun winterplekken, ook door ons land. Een deel van die noordelijke vogels overwintert in Groot-Brittannië en Ierland.",
+    "lijst": "In de herfst trekken waterrallen uit Noord- en Midden-Europa door ons land."
    }
   ],
   "zo_reist": {
