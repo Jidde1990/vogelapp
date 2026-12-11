@@ -1879,6 +1879,20 @@
     "https://www.friesland.nl/en/locations/66418087/twijzelermieden-nature-reserve",
     "https://birdingplaces.eu/birdingplaces/netherlands/twijzelermieden"
    ]
+  },
+  "n128": {
+   "tekst": "Een steilrand van enkele tientallen meters hoog langs de Schelde-kant van West-Brabant, met vastgelegde stuifduinen, droge en vochtige heide, dennenbos en vennen. De Kriekelaereduinen lopen door tot in de Kalmthoutse Heide in België. Op de heide broeden nachtzwaluw en boomleeuwerik, en op het Groote Meer dodaars en geoorde fuut.",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/PAS/Gebiedsanalyses_vigerend/128_Brabantse-Wal_gebiedsanalyse_15-12-17_NB.pdf"
+   ],
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurpoort De Volksabdij.",
+     "soort": "bezoek",
+     "bz": "Natuurpoort De Volksabdij"
+    }
+   ]
   }
  }
 }
