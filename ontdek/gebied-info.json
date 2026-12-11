@@ -937,6 +937,171 @@
     "https://fietsroutenetwerk.nl/en/stops/vogelplas-starrevaart",
     "https://www.birdingplaces.eu/birdingplaces/netherlands/vogelplas-starrevaert"
    ]
+  },
+  "u34": {
+   "tekst": "Een gebied van 40 hectare tussen Enschede en Hengelo dat werkt als 'watermachine'. Het vangt bij veel regen water op en zuivert water van de rioolwaterzuivering, met een eigen eb en vloed. Over een vlonderpad loop je langs de uitkijktorens.",
+   "bronnen": [
+    "https://klimaatadaptatienederland.nl/@295868/kristalbad-multifunctionele-watermachine-tussen",
+    "https://www.kidsproof.nl/twente/uitje/Landschap-Overijssel-kristalbad-wandel-speelplaats/"
+   ]
+  },
+  "u46": {
+   "tekst": "Twee vennen bij Nederweert, een restant van de Peel, met moerasbos, gagelstruweel en natte graslanden eromheen. De vennen worden deels gevoed door kwelwater uit de hogere omgeving. De grote zilverreiger is hier bijna altijd te zien.",
+   "beheer": "Het Limburgs Landschap",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/146/146_gebiedendocument_Sarsven%20en%20De%20Banen_november%202006.pdf",
+    "https://www.limburgs-landschap.nl/wp-content/uploads/2021/06/02-LL-210223-Flyer-wandelroute-Sarsven-en-De-Banen-web.pdf"
+   ]
+  },
+  "n95b": {
+   "tekst": "Plassen, moerasjes en smalle stroken land bij Kortenhoef. Ze ontstonden doordat hier turf werd gestoken en op legakkers te drogen werd gelegd. Voor de rust van de vogels mogen er geen motorboten varen; je kunt het gebied wel per kano verkennen.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Gooi en Vechtstreek in 's-Graveland.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Gooi en Vechtstreek"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://fietsnetwerk.nl/en/places/kortenhoefse-lakes-kortenhoef",
+    "https://en.wikipedia.org/wiki/Kortenhoefse_Plassen"
+   ]
+  },
+  "n119": {
+   "tekst": "Een meer tussen Walcheren en Noord-Beveland, sinds de Veerse Dam in 1961 zonder eb en vloed. Sinds 2004 stroomt via een doorlaat weer zouter Oosterscheldewater in. Er liggen zeventien eilanden, waarvan vijf vogelreservaat. In de winter zitten hier veel smienten, middelste zaagbekken en futen.",
+   "beheer": "Staatsbosbeheer, Natuurmonumenten en Rijkswaterstaat",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/119/119_gebiedendocument_Veerse%20Meer_november%202006.pdf",
+    "https://www.zeeuwseankers.nl/en/story/the-veerse-meer"
+   ]
+  },
+  "n79": {
+   "tekst": "Een moerasgebied aan de Oostvaardersdijk bij Almere, ontstaan bij de drooglegging van Zuidelijk Flevoland in 1968 en sinds 1971 natuurgebied. Het dankt zijn naam aan de lepelaarkolonie die hier al sinds de jaren 70 zit. Ook grote zilverreigers en zeearenden zie je hier.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De kijkhutten langs het fietspad rond het gebied."
+    }
+   ],
+   "beheer": "Het Flevo-landschap",
+   "bronnen": [
+    "https://nationaalparknieuwland.nl/en/the-park/lepelaarplassen",
+    "https://visitflevoland.nl/en/rest-of/3661889102/lepelaarplassen-nature-reserve"
+   ]
+  },
+  "x16": {
+   "tekst": "Een natuurgebied ten noorden van Wassenaar, tegen de duinen. Vanaf ongeveer 1920 lagen hier bollenvelden; sinds 2002 is het omgevormd tot natte graslanden, poelen en plassen. Schotse hooglanders houden het open.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "Een platform kijkt uit over het water, aan een wandelrondje van zo'n 3 km."
+    }
+   ],
+   "bronnen": [
+    "https://wikiwand.com/nl/Lentevreugd",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/lentevreugd"
+   ]
+  },
+  "u47": {
+   "tekst": "De enige grindrivier van Nederland, langs de Belgische grens tussen Maastricht en Stevensweert. Grote schepen varen via het Julianakanaal, dus de rivier stroomt vrij en er liggen bijna geen dijken. Runderen en konikpaarden houden de oevers open.",
+   "bronnen": [
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2024/05/grensmaas-bijzondere-rivier-met-kwetsbare-natuur",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/grensmaas-van-stinkende-rivier-tot-bijzondere-natuur-podcast"
+   ]
+  },
+  "n4": {
+   "tekst": "Zo'n 80 procent van Terschelling is natuur. Aan de oostkant ligt de Boschplaat: 10 kilometer onbewoonde kwelders, duinen en wadplaten, een van de grootste kweldergebieden van de Waddenzee. In voor- en najaar zitten er op sommige dagen meer dan 100.000 vogels.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Centrum voor Natuur en Landschap in West-Terschelling.",
+     "soort": "bezoek",
+     "bz": "Centrum voor Natuur en Landschap"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.coe.int/web/bern-convention/-/boschplaat-nature-reserve",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/terschelling-in-beweging"
+   ]
+  },
+  "n1b": {
+   "tekst": "Een baai van de Eems, ontstaan in de 14e en 15e eeuw door zware stormvloeden. Langs de Groningse kust liggen grote kwelders. In de winter en het voorjaar zitten er veel brandganzen, en bij hoogwater rusten steltlopers op de lage kwelders.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "De Punt van Reide is alleen in bepaalde periodes te bezoeken, onder leiding van een gids."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Dollard in Nieuw Statenzijl.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Dollard"
+    }
+   ],
+   "beheer": "Het Groninger Landschap",
+   "bronnen": [
+    "https://www.groningerlandschap.nl/custom/uploads/2023/10/Beheerplan-Dollard-2016-extra-klein.pdf",
+    "https://www.visitgroningen.nl/en/locations/punt-van-reide"
+   ]
+  },
+  "u7": {
+   "tekst": "Een jong stadspark aan de oostkant van Amsterdam, in de groene zone tussen Diemen, Weesp, Muiden en Amsterdam. Het is het Amsterdamse stadspark waar de meeste soorten van de Rode Lijst broeden. Ernaast ligt de Diemer Vijfhoek met bos, moeras en riet, waar onder meer de matkop zit.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/diemerpark-een-stadspark-vol-met-rode-lijstsoorten",
+    "https://birdingplaces.eu/birdingplaces/netherlands/diemer-vijfhoek"
+   ]
+  },
+  "u27": {
+   "tekst": "Een moerasgebied in Flevoland bij Zeewolde, tegenover Harderwijk, met uitgestrekte rietvelden, nat wilgenbos en open water. In het riet leven blauwborst, snor en roerdomp.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De rieten vogelkijkhut van kunstenaar Krijn Giezen, aan de rand van het open water."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/harderbroek/route/giezenpad-harderbroek-bij-harderwijk"
+   ]
+  },
+  "n140": {
+   "tekst": "Een van de weinige stukken die over zijn van de 30.000 hectare hoogveen die hier ooit lag. Sinds de middeleeuwen werd het veen afgegraven en als turf gestookt; petgaten en oude karrenbanen zie je nog. In de natte delen leven roerdomp en wintertaling, op de droge delen nachtzwaluw en klapekster.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum De Pelen in Ospel.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum De Pelen"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/de-pelen/fietsroute-de-groote-peel.pdf",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-groote-peel"
+   ]
+  },
+  "u11": {
+   "tekst": "Een waterrijk natuurgebied midden in de Lopikerwaard, tussen Oudewater en Polsbroekerdam. Het ontstond door afgraving na de ruilverkaveling. Water, eilandjes en moerassen maken het tot een van de grootste vogelkraamkamers van het Groene Hart. Er zitten veel eenden en ganzen.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren, en een steiger van Staatsbosbeheer dicht bij het water."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/lopikerwaard/lopikerwaard-folder-willeskop.pdf"
+   ]
+  },
+  "n111": {
+   "tekst": "Een voormalige zeearm die zoet werd na de afsluiting van het Haringvliet in 1970. Langs de noordoever liggen platen en gorzen met grienden en ooibos, zoals de Sasseplaat en de Zeehondenplaat. Hier eten en slapen kolganzen, grauwe ganzen, smienten en lepelaars.",
+   "beheer": "Staatsbosbeheer, Rijkswaterstaat en anderen",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/111/111_gebiedendocument_Hollands%20Diep_november%202006.pdf"
+   ]
   }
  }
 }
