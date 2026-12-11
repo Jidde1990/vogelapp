@@ -1374,7 +1374,6 @@ function pagina(id) {
   </div>
   <div class="inhoud">
     ${(() => { const km = kenmerkend(g); return km.length >= 3 ? `<div class="sectie" id="s-kenmerk"><div class="balk"></div><h3>Kenmerkend voor dit gebied</h3><p class="secuitleg">Hier heb je deze maand een goede kans op deze vogels, en ze worden hier vaker gezien dan gemiddeld in Nederland.</p><div class="hstrip kmstrip">${km.map(x => `<button class="kmk" data-soort="${esc(x.n)}"><span class="ft" style="${foto(x.n)}"></span><b>${esc(x.n)}</b><small>${Math.round(x.k)}% kans hier</small><small class="nl">${Math.round(x.l)}% in heel Nederland</small></button>`).join('')}</div></div>` : ''; })()}
-    <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><div id="kanslijst"></div></div>
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     ${INFO ? '' : `    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
@@ -1385,6 +1384,7 @@ function pagina(id) {
     ${(g.ns || 0) >= 10 ? '' : '<!--'}<div class="sectie"><div class="balk"></div><h3>Vogelsoorten per maand</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div class="kaartje" style="margin-top:0">
       <div class="maanden" role="img" aria-label="Hoe goed per maand">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.round(14 + 58 * v / mx)}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div>
       </div></div>${(g.ns || 0) >= 10 ? '' : '-->'}
+    <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><div id="kanslijst"></div></div>
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.deze_week}× gezien deze week</span></span></div>`).join('')}</div>` : ''}
     ${credits.length ? `<details class="credits"><summary>Wie maakte de foto's?</summary><p>Via iNaturalist: ${credits.map(esc).join(', ')}.</p></details>` : ''}
