@@ -354,12 +354,6 @@ function schermSoort(slug, vanGebied) {
         ${kansTegel(p, vanGebied)}
         ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div></div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
       </div>
-      ${(p.feitjes || []).length ? `<div>
-        <div class="streep"></div>
-        <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
-      </div>
-      ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
@@ -373,6 +367,12 @@ function schermSoort(slug, vanGebied) {
             <div class="strip-tekst"><strong>${esc(g.label)}</strong><span class="blauw">${esc(g.season)}</span><span>${esc(g.tip)}</span></div>
           </div>`).join('')}</div>
       </section>
+      ${(p.feitjes || []).length ? `<div>
+        <div class="streep"></div>
+        <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
+      </div>
+      ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
+      ${(() => { const fj = f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`, rest = p.feitjes.slice(1, 3); return `<div class="feitjes">${fj(p.feitjes[0])}</div>${rest.length ? `<details class="meerfeit"><summary>Nog ${rest.length} ${rest.length === 1 ? 'feitje' : 'feitjes'}</summary><div class="feitjes">${rest.map(fj).join('')}</div></details>` : ''}`; })()}` : ''}
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
           <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
