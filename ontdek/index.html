@@ -216,7 +216,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .maanden{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:92px}
 .maanden div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
 .maanden i{display:block;width:100%;border-radius:6px;background:#D9DDF6}
-.maanden .nu i{background:#5466E8}
+.maanden .nu i{box-shadow:0 0 0 2px #fff,0 0 0 4px #161A3A}
 .maanden span{display:block;height:17px;line-height:17px;font-size:12px;font-weight:600;color:#565B7A}
 .maanden .nu span{color:#161A3A;font-weight:800}
 .maandtekst{font-size:15px;margin:12px 0 0;line-height:1.45}
@@ -1385,7 +1385,7 @@ function pagina(id) {
     ${(g.ns || 0) >= 10 ? '' : '<!--'}<div class="sectie"><div class="balk"></div><h3>Vogelsoorten per maand</h3><p class="secuitleg">${esc(wanneerTekst(g))}</p><div class="kaartje" style="margin-top:0">
       ${(() => { const stap = [10, 20, 25, 50, 100].find(t => mx / t <= 4) || 100, top = Math.ceil(mx / stap) * stap, H = 96; // hulplijnen met aantallen (Jidde 11 dec 14:25)
         const lijnen = []; for (let v = 0; v <= top; v += stap) lijnen.push(v);
-        return `<div class="mgraf" role="img" aria-label="Aantal vogelsoorten per maand"><div class="mlijnen" style="height:${H}px">${lijnen.map(v => `<div style="bottom:${Math.round(H * v / top)}px"><span>${v}</span></div>`).join('')}</div><div class="maanden" style="height:${H + 22}px">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.max(2, Math.round(H * v / top))}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div></div>`; })()}
+        return `<div class="mgraf" role="img" aria-label="Aantal vogelsoorten per maand"><div class="mlijnen" style="height:${H}px">${lijnen.map(v => `<div style="bottom:${Math.round(H * v / top)}px"><span>${v}</span></div>`).join('')}</div><div class="maanden" style="height:${H + 22}px">${g.best.map((v, i) => { const mn = Math.min(...g.best), t = mx > mn ? (v - mn) / (mx - mn) : 1; return `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.max(2, Math.round(H * v / top))}px;background:rgba(52,69,196,${(0.12 + 0.88 * t * t).toFixed(2)})"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`; }).join('')}</div></div>`; })()}
       </div></div>${(g.ns || 0) >= 10 ? '' : '-->'}
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><div id="kanslijst"></div></div>
     <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Recente bijzondere waarnemingen hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
