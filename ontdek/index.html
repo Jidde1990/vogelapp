@@ -1385,7 +1385,7 @@ function pagina(id) {
       <div class="maanden" role="img" aria-label="Hoe goed per maand">${g.best.map((v, i) => `<div class="${i === mnd ? 'nu' : ''}"><i style="height:${Math.round(14 + 58 * v / mx)}px"></i><span>${MAAND[i][0].toUpperCase()}</span></div>`).join('')}</div>
       </div></div>${(g.ns || 0) >= 10 ? '' : '-->'}
     <div class="sectie" id="s-lijst"><div class="balk"></div><h3>Alle vogels in dit gebied</h3><div id="kanslijst"></div></div>
-    <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Bijzondere vogels hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
+    <div class="sectie" id="s-bijzhier"><div class="balk"></div><h3>Recente bijzondere waarnemingen hier</h3><p class="secuitleg" id="bijzuitleg"></p><div id="bijzhier"></div></div>
     ${bijz ? `<div class="sectie" id="s-bijz"><div class="balk"></div><h3>Bijzonder hier</h3>${s.bijzonder.map((b, i) => `<div class="kaartje" data-soort="${esc(b.naam)}" role="button" tabindex="0" style="margin-top:${i ? 10 : 0}px"><div class="bijzkaart">${D.fotos[b.naam] ? `<div class="ft" style="${foto(b.naam)}"></div>` : ''}<div><span class="label">BIJZONDER</span><b>${esc(b.naam)}</b><p>${esc(WAAROM_BIJZ[b.naam] || '')}</p></div></div><span class="feit"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.deze_week}× gezien deze week</span></span></div>`).join('')}</div>` : ''}
     ${credits.length ? `<details class="credits"><summary>Wie maakte de foto's?</summary><p>Via iNaturalist: ${credits.map(esc).join(', ')}.</p></details>` : ''}
   </div>`;
