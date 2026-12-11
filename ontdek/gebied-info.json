@@ -1528,6 +1528,108 @@
    "bronnen": [
     "https://www.natura2000.nl/sites/default/files/documenten/gebieden/034/034_gebiedendocument_%20Weerribben_november%202006.pdf"
    ]
+  },
+  "n137": {
+   "tekst": "Een glooiend zandlandschap tussen Geldrop en Someren, met droge en natte heide, stuifzand en vennen. In het oosten ligt de Beuven, het grootste ven van Nederland. In het riet broeden roerdomp en woudaap, en er rusten soms kraanvogels.",
+   "beheer": "Staatsbosbeheer en Brabants Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/137/137_gebiedendocument_Strabrechtse%20Heide%20en%20Beuven_november%20.pdf"
+   ]
+  },
+  "u32": {
+   "tekst": "Twee gebieden bij Haaksbergen. In het zuiden ligt het Haaksbergerveen, een oud hoogveen met veel veenputten. In het noorden het Buurserzand: heide en vennen op vroeger stuifzand.",
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/053/053_gebiedendocument_Buurserzand%20en%20Haaksbergerveen_novembe.pdf"
+   ]
+  },
+  "n42": {
+   "tekst": "Een heuvelrug van zand uit de ijstijd tussen Nijverdal en Holten, met grote heidevelden en bos. Het is de laatste plek in Nederland waar het korhoen leeft. Er zijn er nog maar heel weinig, dus de kans dat je er een ziet is klein.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Sallandse Heuvelrug in Nijverdal.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Sallandse Heuvelrug"
+    }
+   ],
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/042/042_gebiedendocument_Sallandse%20Heuvelrug_november%202006.pdf"
+   ]
+  },
+  "n57d": {
+   "tekst": "Bos, heide en oud stuifzand op de zuidwest-Veluwe, tussen Ede en de Hoge Veluwe. Het is een belangrijke plek voor nachtzwaluw, boomleeuwerik, gekraagde roodstaart en grauwe klauwier. In de bossen leven kleine en middelste bonte specht.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum Veluwe in Ede.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum Veluwe"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2022-13_Brv-Planken_Wambuis-2021_ZK.pdf"
+   ]
+  },
+  "u33": {
+   "tekst": "Een rest van het hoogveen dat vroeger een groot deel van Twente bedekte, tussen Wierden en Hellendoorn. Het meeste veen is afgegraven. Nu liggen er natte heide, berkenbosjes en veenputten met water.",
+   "beheer": "Landschap Overijssel",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/043/043_gebiedendocument_Wierdense%20Veld_november%202006.pdf"
+   ]
+  },
+  "n121": {
+   "tekst": "Een van de oudste polders van Zeeland, al in de twaalfde eeuw bedijkt. Kleine sloten, hobbelig land van vroeger turfsteken, kreekruggen en heggen. In de winter grazen er veel kolganzen.",
+   "beheer": "Staatsbosbeheer en Het Zeeuwse Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/121/121_gebiedendocument_%20Yerseke%20en%20Kapelse%20Moer_november%20200%E2%80%A6.pdf"
+   ]
+  },
+  "u53": {
+   "tekst": "Loofbos en grote plassen rond een meer, vlak bij Lelystad, met ruime verblijven voor wisenten, elanden en Przewalskipaarden. Op en bij het water zie je ijsvogel, lepelaar en ooievaar. Ook roerdomp, visarend en zeearend komen er voor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Natuurpark Lelystad.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Natuurpark Lelystad"
+    }
+   ],
+   "beheer": "Het Flevo-landschap",
+   "bronnen": [
+    "https://www.flevo-landschap.nl/gebied/natuurpark-lelystad-english"
+   ]
+  },
+  "n90": {
+   "tekst": "Een open veenweidegebied met veel water bij Wormer, ontstaan door middeleeuwse ontginning. In het riet broeden roerdomp en rietzanger, op de graslanden kemphaan en grutto. In de winter zitten er veel smienten.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Poelboerderij in Wormer.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Poelboerderij"
+    }
+   ],
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/090/090_gebiedendocument_wormer_en_jisperveld_en_kalverpolder.pdf"
+   ]
+  },
+  "n120": {
+   "tekst": "Een zoetwatermeer zonder getij bij Bergen op Zoom, ooit een arm van de Oosterschelde. Op de oevers broeden kluut, strandplevier en visdief. In de winter rusten er veel ganzen en eenden, zoals rotgans, smient, pijlstaart en kuifeend.",
+   "beheer": "Staatsbosbeheer en Rijkswaterstaat",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/120/120_gebiedendocument_zoommeer.pdf"
+   ]
+  },
+  "n138": {
+   "tekst": "Droge zandgronden op de grens van Brabant en Limburg, tussen Weert en Budel, met heide, stuifzand, bos en vennen. Op de heide broeden nachtzwaluw, boomleeuwerik en roodborsttapuit. Een deel is militair terrein.",
+   "beheer": "Defensie, Staatsbosbeheer, Natuurmonumenten, Brabants Landschap en Limburgs Landschap",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/138/138_gebiedendocument_Weerter-%20en%20Budelerbergen%20en%20Ringselven_november%202006.pdf"
+   ]
   }
  }
 }
