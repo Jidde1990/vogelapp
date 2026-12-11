@@ -86,9 +86,11 @@ function ooitGezien(naam) { // in je Waarneming-export, of op een eerdere dag ge
   return Object.entries(lijsten()).some(([dag, lijst]) => dag !== v && lijst[naam]);
 }
 const NIEUW = '<span class="nieuw"><span class="nieuw-stip"></span>Nieuw voor jou</span>';
-const nieuwTag = naam => ooitGezien(naam) ? '' : NIEUW;
+// Label Nieuw alleen als je kijklijst al vogels bevat (Jidde 11 dec 14:14), anders is elke vogel 'nieuw'.
+const heeftKijklijst = () => Object.keys(levenslijst().soorten || {}).length > 0 || Object.entries(lijsten()).some(([dag, l]) => dag !== vandaagStr() && Object.keys(l || {}).length);
+const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
-const nieuwFoto = naam => ooitGezien(naam) ? '' : '<span class="nieuw-foto" aria-label="Nieuw voor jou"><span class="nieuw-stip"></span>Nieuw</span>';
+const nieuwFoto = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : '<span class="nieuw-foto" aria-label="Nieuw voor jou"><span class="nieuw-stip"></span>Nieuw</span>';
 const duim = (s, cls = '') => `<span class="duim ${cls}">${s.foto ? `<img src="${s.foto}" alt="" loading="lazy" style="object-position:${s.pos || '50% 50%'}">` : `<span class="letter">${esc(s.naam[0])}</span>`}${nieuwFoto(s.naam)}</span>`;
 function aantal(naam) { const r = vandaagLijst()[naam]; return r ? r.tikken.length : 0; }
 
@@ -389,7 +391,7 @@ function schermSoort(slug, vanGebied) {
             <div class="strip-tekst"><strong>${esc(l.naam)}${slugVan(l.naam) ? ` <span class="pijl-klein">${ICON.pijl}</span>` : ''}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></${slugVan(l.naam) ? 'a' : 'div'}>`).join('')}</div>
         ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}
-      <div class="kaartje"><strong>Zo vind je hem hier</strong><span>${esc(p.zo_vind_je)}</span></div>
+      <div class="kaartje"><strong>Zo vind je hem</strong><span>${esc(p.zo_vind_je)}</span></div>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
