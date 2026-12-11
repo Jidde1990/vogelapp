@@ -601,6 +601,198 @@
     "https://www.nhnieuws.nl/nieuws/283459/natuurlijk-noord-holland-weidevogels-nergens-dichterbij-dan-op-landje-van-gruijters",
     "https://www.birdingplaces.eu/en/birdingplaces/netherlands/landje-van-gruijters"
    ]
+  },
+  "n6": {
+   "tekst": "Sinds 1989 is een groot deel van Schiermonnikoog nationaal park, met duinen, bossen, kwelders aan de waddenkant en een breed strand. In de winter grazen brandganzen en rotganzen in de Banckspolder, en jagen velduilen en slechtvalken in de duinen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De Westerplas, de grootste zoetwaterplas van het eiland. Vanuit de kijkhut zie je in herfst en winter veel eenden."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Informatiecentrum Het Baken, aan de Reeweg in het dorp.",
+     "soort": "bezoek",
+     "bz": "Informatiecentrum Het Baken"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/nationaal-park-schiermonnikoog/route/trekvogelroute-schiermonnikoog",
+    "https://www.np-schiermonnikoog.nl/en/over-het-park/",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/nationaal-park-schiermonnikoog"
+   ]
+  },
+  "u30": {
+   "tekst": "Een uiterwaard langs de IJssel bij Zwolle, met een nevengeul, rivierduinen, riet en slikranden. In de winter zitten hier vaak duizenden kolganzen. Lepelaars, kluten en bruine kiekendieven zie je hier ook geregeld.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkhut aan het laarzenpad, met vrij zicht op een eilandje. Bij hoog water is het pad niet begaanbaar."
+    },
+    {
+     "label": "Startpunt",
+     "tekst": "Schapenboerderij De Vreugdehoeve aan de Zalkerveerweg."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/vreugderijkerwaard/route/laarzenpad-vreugderijkerwaard",
+    "https://birdingplaces.eu/birdingplaces/netherlands/vreugderijker-waard"
+   ]
+  },
+  "x20": {
+   "tekst": "Een zoetwatergetijdengebied tussen de woonwijken van Ridderkerk en Hendrik-Ido-Ambacht, sinds 2017 open. Zoet water stroomt hier met eb en vloed in en uit, zodat planten en dieren terugkwamen die door de Deltawerken waren verdwenen. Vanaf de vogelschermen zie je onder meer bergeenden en lepelaars.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/projecten-rijke/groen-index/groenprojecten/deltanatuurgebieden/crezeepolder",
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/crezeepolder"
+   ]
+  },
+  "u55": {
+   "tekst": "Tot halverwege de vorige eeuw was de Braakman een zeearm van de Westerschelde. In 1952 werd hij afgesloten met een dijk. Op de drooggevallen grond kwamen bossen, graslanden en akkers, en de kreek werd smaller en zoeter.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/braakman-in-zeeland-van-zeekreek-naar-natuurgebied",
+    "https://www.birdingplaces.eu/es/birdingplaces/netherlands/braakman"
+   ]
+  },
+  "u36": {
+   "tekst": "Natte polders ten westen van het Zuidlaardermeer, vroeger veenweide. Sinds de overstroming van 1998 zijn ze ingericht als noodwaterberging en staan ze 's winters grotendeels onder water.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Het vogelkijkplatform op het gemaal van de Onnerpolder, 'de bunker', met uitzicht over het Drentsche Diep."
+    }
+   ],
+   "beheer": "Het Groninger Landschap",
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/194/2025/04/Wandelroute-Onnerpolder-Drentsche-Diep.pdf",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/oostpolder-en-onnerpolder"
+   ]
+  },
+  "x0": {
+   "tekst": "Een groot moerasgebied tegen de stad Groningen, op de grens met Drenthe. Sinds 2012 vangt het bij veel regen water op, zodat Groningen droog blijft. Zo ontstond nieuwe moerasnatuur met rietland, ruige hooilanden en moerasbos, waar veel moerasvogels leven.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren van 26 meter, met zicht over het hele gebied en de skyline van Groningen."
+    }
+   ],
+   "beheer": "Natuurmonumenten, Staatsbosbeheer, Het Drentse Landschap en Het Groninger Landschap",
+   "bronnen": [
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1623251354/2021-06/Publieksfolder%20De%20Onlanden_definitief.pdf",
+    "https://klimaatadaptatienederland.nl/@295745/natuurlijke-klimaatbuffer-onlanden"
+   ]
+  },
+  "x13": {
+   "tekst": "Een uiterwaard van de Nederrijn onder Wageningen, op oude rivierbeddingen. Vroeger werd hier klei afgegraven voor steenfabrieken; later is er een nevengeul gegraven. In winter en voorjaar loopt het gebied vaak onder water.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://wageningen.knnv.nl/wp-content/uploads/sites/33/2023/08/Inventarisatie-Bovenste-Polder-2010.pdf",
+    "https://birdingplaces.eu/fi/birdingplaces/netherlands/wageningse-bovenpolder"
+   ]
+  },
+  "n5": {
+   "tekst": "De duinen van Ameland, met aan de oostkant Het Oerd: oude hoge duinen, kwelders en vochtige duinvalleien waar zeewater in en uit stroomt. Boven het riet jagen bruine kiekendieven.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum Ameland in Nes.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum Ameland"
+    }
+   ],
+   "beheer": "onder meer Staatsbosbeheer",
+   "bronnen": [
+    "https://birdingplaces.eu/birdingplaces/netherlands/oerdblinkert",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/tussen-wind-en-water-op-ameland",
+    "https://staatsbosbeheer.nl/routes/ameland/wandelroute-t-oerd"
+   ]
+  },
+  "x9": {
+   "tekst": "Een laaggelegen moerasdal van de Dommel, direct ten zuiden van de vestingwallen van 's-Hertogenbosch. In de middeleeuwen beschermde dit ondoordringbare moeras de stad. Nu liggen er graslanden, water en rietkragen, en je loopt er zo vanaf het centrum naartoe.",
+   "bronnen": [
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/bossche-broek",
+    "https://www.fietsnetwerk.nl/en/places/het-bossche-broek-nature-reserve-s-hertogenbosch"
+   ]
+  },
+  "u52": {
+   "tekst": "Een nieuw aangelegd park tussen Arnhem en Nijmegen. Het moerasdeel Waterrijk is voor vogelaars het interessantst: in de winter zitten er eenden, in de zomer moerasvogels.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkwand in Waterrijk, met uitzicht op een schelpeneilandje."
+    }
+   ],
+   "bronnen": [
+    "https://birdingplaces.eu/birdingplaces/netherlands/waterrijk-in-park-lingezegen",
+    "https://www.kidsproof.nl/Arnhem/eropuit/Park-Lingezegen-Arnhem/landschapspark-Arnhem-natuurgebied"
+   ]
+  },
+  "n107": {
+   "tekst": "Open veenweide in de Alblasserwaard met donken: oude rivierduinen die in de ijstijd uit de rivierbeddingen werden opgeblazen. Eeuwenlang waren dit de enige droge plekken in het drassige land. Van oktober tot maart overwinteren hier kolganzen, soms met een roodhalsgans ertussen.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "Vanaf De Donk en vanaf de Geerweg, over polder Langenbroek."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/groene-hart-alblasserwaard/folder-donkse-laagten.pdf"
+   ]
+  },
+  "u8": {
+   "tekst": "Natte graslanden met kreekjes bij De Waal op Texel. In het voorjaar zitten hier volop weidevogels, en in de zomer kleuren de weilanden van de orchideeën en de ratelaar.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum De Marel, aan de Nieuwlanderweg in De Waal.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum De Marel"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/natuurgebieden/waalenburg/nieuws?page=4",
+    "https://texel.net/en/activity/wintervogels-excursie-in-natuurgebied-waalenburg/"
+   ]
+  },
+  "u13": {
+   "tekst": "De Hooge Kampse Plas bij Groenekan ontstond eind jaren 70 door afgravingen voor de aanleg van de A27. Utrechts Landschap maakte er een natuurgebied van, met vogeleilanden en slikplaten. In de winter rusten er eenden, futen en ganzen.",
+   "beheer": "Utrechts Landschap (Hooge Kampse Plas)",
+   "bronnen": [
+    "https://utrechtslandschap.nl/content/uploads/2025/02/UL25_Beheerplan-Sandwijck-en-Beukenburg.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/hooge-kampse-plas"
+   ]
+  },
+  "u44": {
+   "tekst": "Met ruim 3.500 hectare het grootste aaneengesloten natuurgebied van Noord-Brabant: bos, heide en stuifduinen tussen Uden, Nistelrode en Schaijk. Sinds 2016 grazen hier exmoorpony's, taurossen en wisenten. Ook de grauwe klauwier broedt er weer.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum De Maashorst in Nistelrode, in een monumentale boerderij.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum De Maashorst"
+    }
+   ],
+   "bronnen": [
+    "https://www.anwb.nl/wandelen/routes/wandelen-langs-de-wilde-grazers-van-de-maashorst",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/de-maashorst"
+   ]
+  },
+  "n38a": {
+   "tekst": "Een uiterwaard van de Nederrijn tussen Wageningen en Rhenen. Tot 1975 stond hier een steenfabriek die rivierklei bakte. In 1992 werd de zomerdijk verlaagd; sindsdien stroomt het gebied regelmatig onder. Galloways en konikpaarden lopen er vrij rond, en er zijn ruim 200 vogelsoorten gezien.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkhut, via een vlonderpad, met uitzicht over het vogelgebied."
+    }
+   ],
+   "beheer": "Utrechts Landschap",
+   "bronnen": [
+    "https://www.utrechtslandschap.nl/blauwe-kamer-english"
+   ]
   }
  }
 }
