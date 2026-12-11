@@ -294,6 +294,16 @@ function slugVan(naam) {
 }
 
 // Alleen de lengte voor de grootte-tegel, bijv. "38 tot 43 cm".
+// Grootte vergelijken met een bekende vogel (Jidde 11 dec 16:19, na Noor-check): "58 tot 66 cm" zegt een beginner weinig.
+const GROOTTE_REF = [['huismus', 15], ['merel', 25], ['houtduif', 41], ['wilde eend', 58], ['grauwe gans', 82], ['knobbelzwaan', 150]];
+function vergelijkGrootte(t, naam) {
+  const g = (String(t).match(/\d+(?:[,.]\d+)?/g) || []).map(x => parseFloat(x.replace(',', '.'))).slice(0, 2); if (!g.length) return '';
+  const cm = g.length === 2 ? (g[0] + g[1]) / 2 : g[0], eigen = String(naam || '').toLowerCase();
+  const refs = GROOTTE_REF.filter(([n]) => n !== eigen);
+  const [n, r] = refs.reduce((a, b) => Math.abs(Math.log(cm / b[1])) < Math.abs(Math.log(cm / a[1])) ? b : a);
+  const q = cm / r, lid = 'een ';
+  return q > 1.25 ? `groter dan ${lid}${n}` : q > 1.04 ? `iets groter dan ${lid}${n}` : q >= 0.96 ? `zo groot als ${lid}${n}` : q >= 0.8 ? `iets kleiner dan ${lid}${n}` : `kleiner dan ${lid}${n}`;
+}
 function korteGrootte(t) {
   const m = String(t).match(/(?:tot |ongeveer |circa )?\d+(?:[,.]\d+)?(?:\s*(?:tot|-|–)\s*\d+(?:[,.]\d+)?)?\s*cm/i);
   if (!m) return String(t).split(/[.:]/)[0];
@@ -352,7 +362,7 @@ function schermSoort(slug, vanGebied) {
       <div class="duo trio">
         <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
         ${kansTegel(p, vanGebied)}
-        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div></div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
+        ${p.grootte ? `<div class="tegel licht"><div class="tegel-kop">GROOTTE</div><div class="tegel-groot">${esc(korteGrootte(p.grootte))}</div>${vergelijkGrootte(p.grootte, p.naam) ? `<div class="tegel-klein">${esc(vergelijkGrootte(p.grootte, p.naam))}</div>` : ''}</div>` : p.herkomst ? `<div class="tegel licht"><div class="tegel-kop">HERKOMST</div><div class="tegel-groot">${esc(p.herkomst)}</div></div>` : ''}
       </div>
       <section><h3>Zo herken je hem</h3>
         <div class="kenmerk" style="aspect-ratio:${k.ratio}">
