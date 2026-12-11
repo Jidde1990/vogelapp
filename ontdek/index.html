@@ -190,7 +190,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .ksorteer button.aan{background:#161A3A;color:#fff;box-shadow:none}
 .klabel{margin:10px 0 0;font-size:13px;font-weight:700;color:#3445C4}
 .kuitleg{margin:6px 0 0;font-size:13px;line-height:1.4;color:#565B7A}
-.kgroep{margin:18px 0 8px;font-size:17px;font-weight:800}
+.kgr{border-bottom:1px solid #E4E6EF}
+.kgroep{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 2px;border:none;background:none;font:800 17px 'Plus Jakarta Sans',sans-serif;color:#161A3A;cursor:pointer;text-align:left}
+.kgroep span{flex:1}.kgroep small{font-size:12px;font-weight:700;color:#565B7A}.kgroep small i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
+.kgroep svg{flex:none;color:#565B7A;transition:transform .25s ease}.kgr.open .kgroep svg{transform:rotate(180deg)}
+.kgr.open .kgrin{animation:kopen .25s ease}@keyframes kopen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .kleeg{font-size:14px;color:#565B7A}
 .lijst{background:#fff;border-radius:22px;padding:4px 16px}
 .rij{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;border-bottom:1px solid #ECEEF5;font-size:16px;font-weight:600}
@@ -462,6 +466,8 @@ const glad = (ring, tol) => { const v = vereenvoudig(ring, tol); return v.length
 // Kleurschaal 'nieuw voor jou' op de kaart. Jidde koos 10 dec oranje (paarsblauw geprobeerd, staat er nog als ?palet=blauw).
 const PALETTEN = {
   oranje: { stap: ['#E4E7FA', '#FBD3B2', '#F5A468', '#E2702C', '#B23D0A'], rand: '#5466E8', stip: '#5466E8', tekst: '#7A3410', gekozen: '#F28C47' },
+  groen: { stap: ['#EEF1E6', '#D3E4B8', '#A3C97F', '#5F9E58', '#2F6B46'], rand: '#5466E8', stip: '#5466E8', tekst: '#1F4A30', gekozen: '#F28C47' },
+  zand: { stap: ['#F2EFE6', '#F4E3B4', '#E8C673', '#C99A3E', '#8E6420'], rand: '#5466E8', stip: '#5466E8', tekst: '#5A3E12', gekozen: '#F28C47' },
   blauw: { stap: ['#F1F2FC', '#D3D7FA', '#9EA6F3', '#5466E8', '#26309A'], rand: '#3445C4', stip: '#FFFFFF', tekst: '#1E2670', gekozen: '#161A3A' }
 };
 const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'oranje'] || PALETTEN.oranje;
@@ -902,7 +908,7 @@ function soortVel(naam, isNieuw) {
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
 ['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
-const KL = { q: '', sort: 'groep', max: 15 };
+const KL = { q: '', sort: 'nieuw', max: 15, open: new Set() }; // volgorde knoppen (Jidde 11 dec): Nieuw voor jou, Grootste kans, Per groep
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
 function kansWoord(k) { return k >= 50 ? 'grote kans' : k >= 20 ? 'goede kans' : k >= 5 ? 'met wat geluk' : 'bijzonder'; }
 function kanslijst(g, gezien) {
@@ -935,17 +941,22 @@ function kanslijst(g, gezien) {
     const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Nieuw voor jou eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
-    const html = groepen.map(gr => { if (over <= 0) return ''; const deel = gr.s.slice(0, over); over -= deel.length; return (gr.n ? `<h4 class="kgroep">${esc(gr.n)}</h4>` : '') + deel.map(rij).join(''); }).join('');
-    doos.querySelector('#kres').innerHTML = (html || '<p class="kleeg">Geen soort gevonden met die naam.</p>') + (totaal > KL.max ? `<button class="meer" id="kmeer">Laad meer <small>(nog ${totaal - KL.max})</small></button>` : '');
+    const perGroep = KL.sort === 'groep'; // per groep: groepen ingeklapt, tik op een groep klapt hem open (Jidde 11 dec)
+    const html = perGroep
+      ? groepen.map(gr => { const open = !!q || KL.open.has(gr.n); const nw = gr.s.filter(x => x.nieuw).length;
+          return `<div class="kgr${open ? ' open' : ''}"><button class="kgroep" data-kgroep="${esc(gr.n)}" aria-expanded="${open}"><span>${esc(gr.n)}</span><small>${gr.s.length}${nw ? ` · <i></i>${nw} nieuw` : ''}</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="kgrin">${open ? gr.s.map(rij).join('') : ''}</div></div>`; }).join('')
+      : groepen.map(gr => { if (over <= 0) return ''; const deel = gr.s.slice(0, over); over -= deel.length; return deel.map(rij).join(''); }).join('');
+    doos.querySelector('#kres').innerHTML = (html || '<p class="kleeg">Geen soort gevonden met die naam.</p>') + (!perGroep && totaal > KL.max ? `<button class="meer" id="kmeer">Laad meer <small>(nog ${totaal - KL.max})</small></button>` : '');
+    doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
     const km = doos.querySelector('#kmeer'); if (km) km.onclick = () => { KL.max += 15; teken(); };
     doos.querySelectorAll('[data-ksort]').forEach(b => b.classList.toggle('aan', b.dataset.ksort === KL.sort));
     doos.querySelector('#klabel').textContent = lab[KL.sort];
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
-    <div class="ksorteer"><button data-ksort="groep">Per groep</button><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="nieuw">Nieuw voor jou</button></div>
+    <div class="ksorteer"><button data-ksort="nieuw">Nieuw voor jou</button><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button></div>
     <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in december gemeld worden.</p>'}
     <div id="kres"></div>`;
-  KL.max = 15;
+  KL.max = 15; KL.open = new Set();
   doos.querySelector('#kq').oninput = e => { KL.q = e.target.value; KL.max = 15; teken(); };
   doos.querySelectorAll('[data-ksort]').forEach(b => b.onclick = () => { KL.sort = b.dataset.ksort; KL.max = 15; teken(); });
   teken();
