@@ -268,4 +268,3 @@ body.op-soort .scherm{padding-bottom:110px}
 .tel-knoppen .tel-plus,.tel-knoppen .tel-min{width:32px;height:32px;border-radius:16px;font-size:17px}
 .tellijst .telrij.krij{margin-top:0}
 .soort-naam h1.lang{hyphens:manual;overflow-wrap:normal;word-break:normal}
-.meerfeit{margin-top:4px}.meerfeit summary{cursor:pointer;list-style:none;font-weight:700;color:#3445C4;font-size:14px;padding:6px 2px}.meerfeit summary::-webkit-details-marker{display:none}.meerfeit summary::after{content:'\00a0›';display:inline-block;transition:transform .2s}.meerfeit[open] summary::after{transform:rotate(90deg)}.meerfeit[open] summary{margin-bottom:10px}
