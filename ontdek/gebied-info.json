@@ -1410,6 +1410,124 @@
     "https://www.natura2000.nl/sites/default/files/PAS/Gebiedsanalyses_vigerend/040_Engbertsdijksvenen_gebiedsanalyse_31-10-17_OV.pdf",
     "https://www.dagjeweg.nl/activiteit/37931782/Trekvogels-van-de-Engbertsdijksvenen"
    ]
+  },
+  "n149": {
+   "tekst": "Een nationaal park van zo'n 1.800 hectare in Limburg, tegen de Duitse grens. Het land loopt in drie terrassen omhoog, met zo'n 50 meter hoogteverschil. De Roode Beek en de Boschbeek stromen erdoorheen, langs heide, vennen en bos. Op de heide broeden nachtzwaluw, boomleeuwerik en roodborsttapuit.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Meinweg in Herkenbosch.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Meinweg"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-terrassenlandschap-van-de-meinweg",
+    "https://en.wikipedia.org/wiki/De_Meinweg_National_Park",
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/149/149_gebiedendocument_Meinweg_november%202006.pdf"
+   ]
+  },
+  "n10": {
+   "tekst": "Meren, moerassen en graslanden in het zuidwesten van Friesland, rond de Fluessen en de Oudegaasterbrekken. In de winter zitten er veel ganzen, smienten, kuifeenden en nonnetjes. In het voorjaar broeden er weidevogels als kemphaan en wulp.",
+   "beheer": "Staatsbosbeheer en It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/010/010_gebiedendocument_Oudegaasterbrekken%2C%20Fluessen%20en%20omgev.pdf"
+   ]
+  },
+  "u2": {
+   "tekst": "Een laagveenmoeras tussen Abcoude en Vinkeveen, met ondiepe plassen, petgaten, rietland en moerasbos. Door het vroegere turfsteken ontstond dit patroon van water en smalle stroken land. Er broeden zwarte sterns.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/083/083_gebiedendocument_botshol.pdf",
+    "https://www.dagjeweg.nl/tip/14486/Wandelen-of-varen-in-Botshol"
+   ]
+  },
+  "n23": {
+   "tekst": "Een groot hoogveengebied op de grens van Friesland en Drenthe, met een levende hoogveenkern, heide en vennen. Er broeden kraanvogels. In de winter slapen er duizenden ganzen en wilde zwanen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Uitkijktoren De Zeven: in voorjaar en zomer zie je er met wat geluk kraanvogels."
+    }
+   ],
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/023/023_gebiedendocument_Fochtelorveen_november%202006.pdf",
+    "https://www.natuurmonumenten.nl/natuurgebieden/fochteloerveen/uitkijktorens",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/gracieuze-kraanvogels"
+   ]
+  },
+  "n106": {
+   "tekst": "De hoge boezems bij de molens van Kinderdijk, met water, riet en graslanden. Er broeden purperreiger en snor. In de winter rusten er smienten, krakeenden en slobeenden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Wisboomgemaal in Kinderdijk.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Wisboomgemaal"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/106/106_gebiedendocument_boezems_kinderdijk.pdf",
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/natuurrijk-zuid/realisatie-nnn/alblasserwaard/hoge-boezems-kinderdijk"
+   ]
+  },
+  "u42": {
+   "tekst": "Het duingebied op de westpunt van Schouwen-Duiveland, met hoge duinen, natte valleien en open grasduinen. In de valleien broeden roerdomp en lepelaar. In de grasduinen leeft de tapuit, en in de winter jagen er blauwe kiekendief en velduil.",
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/116/116_gebiedendocument_Kop%20van%20Schouwen_november%202006.pdf"
+   ]
+  },
+  "n73a": {
+   "tekst": "Nieuwe eilanden in het Markermeer, opgespoten uit zand, klei en slib uit het meer zelf. Het slib zit vol voedsel voor jonge vogels, en er broeden en rusten veel vogels. Ook het aantal plantensoorten groeit snel.",
+   "tips": [
+    {
+     "label": "Zo kom je er",
+     "tekst": "Met de boot vanuit Lelystad. Alleen het grote eiland is open voor bezoekers."
+    },
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren en de vogelkijkhutten op het bezoekerseiland."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/marken-en-marker-wadden",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/eerste-eiland-marker-wadden-opengesteld"
+   ]
+  },
+  "n131": {
+   "tekst": "Een van de grootste stuifzandgebieden van West-Europa, tussen Tilburg, Waalwijk en 's-Hertogenbosch. Kale zandvlaktes met verspreide dennen en eiken, met heide en bos langs de randen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/de-loonse-en-drunense-duinen",
+    "https://en.wikipedia.org/wiki/De_Loonse_en_Drunense_Duinen_National_Park"
+   ]
+  },
+  "u21": {
+   "tekst": "Een open polderlandschap van zo'n 600 hectare vlak bij Rotterdam, waar boeren natuurvriendelijk werken. Een groot deel is ingericht voor akkervogels zoals kievit, veldleeuwerik, geelgors en grauwe gors. Ook de Rhoonse Grienden horen erbij.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/verborgen-pagina/buijtenland-rhoon/@21311/streefbeeld",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/zeshonderd-hectare-natuurinclusief-boeren"
+   ]
+  },
+  "n34": {
+   "tekst": "Een uitgestrekt laagveenmoeras in de kop van Overijssel, ontstaan door turfwinning. Petgaten, rietland, graslanden en moerasbos wisselen elkaar af. Er broeden roerdomp, purperreiger, zwarte stern, grote karekiet en snor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum De Weerribben in Ossenzijl.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum De Weerribben"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/034/034_gebiedendocument_%20Weerribben_november%202006.pdf"
+   ]
   }
  }
 }
