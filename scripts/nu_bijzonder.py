@@ -125,12 +125,16 @@ def main():
                     'cellen': sorted(cellen.values(), key=lambda x: x['laatst'], reverse=True)[:60]})
     uit.sort(key=lambda s: (s['label'] != 'ZELDZAAM', -s['mensen'], -s['n']))
     vast = lees(DATA / 'soortenlijst.json', {}).get('soorten', {})
+    # Regel Jidde (11 dec): een vogel altijd tonen, ook zonder soortpagina; die pagina wordt dan zo snel mogelijk gemaakt.
+    # Getoonde soorten zonder pagina komen op de wachtlijst voor de soortpagina-makers (voorrang).
+    wacht = [{'naam': x['naam'], 'label': x['label'], 'mensen': x['mensen'], 'n': x['n']} for x in uit[:MAX] if not (vast.get(x['naam']) or {}).get('pagina')]
     for x in uit[:MAX]:
         if not (vast.get(x['naam']) or {}).get('foto') and x['wet']:
             x.update(foto_van(x['naam'], x['wet']) or {})
     schrijf(DATA / 'nu-bijzonder.json', {'bijgewerkt': vandaag.isoformat(), 'van': van.isoformat(),
                                         'bron': 'Observation.org via GBIF, CC BY-NC 4.0', 'regel': __doc__.split('\n\n')[1],
-                                        'soorten': uit[:MAX]})
+                                        'soorten': uit[:MAX], 'wacht_op_pagina': wacht})
+    print(f"wacht op soortpagina: {', '.join(w['naam'] for w in wacht) or 'geen'}")
     print(f"nu bijzonder: {len(uit)} soorten, getoond {min(len(uit), MAX)}: " + ', '.join(s['naam'] for s in uit[:MAX]))
 
 
