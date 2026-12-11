@@ -780,7 +780,7 @@ function start() {
       if (z >= NIV_GEBIED - 0.6) {
         namen.slice().sort((a, b) => b.prio - a.prio).forEach(n => {
           const bb = n.g.bbox, ingezoomd = z >= L && n.g.vorm;
-          if (z < ZN(n.g) + 0.9) return; // namen pas bij verder inzoomen, gebieden met weinig soorten nog later
+          if (z < ZN(n.g) + 0.3) return; // namen pas bij verder inzoomen, gebieden met weinig soorten nog later
           if (bb[2] < B.getWest() || bb[0] > B.getEast() || bb[3] < B.getSouth() || bb[1] > B.getNorth()) return;
           // ligt het middenpunt buiten beeld, zet de naam dan op het stuk van het gebied dat je wel ziet
           let anker = n.g.punt;
