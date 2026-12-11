@@ -561,22 +561,26 @@ const nwStap = n => NW_GRENS.filter(x => n >= x).length;
 const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['get', 'ns'], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; };
 const nwLegenda = () => `<small class="nwgetal">${NW_MIN}</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const EIGEN = () => (D.gezien_voorbeeld || []).length > 0; // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
+// Wanneer komt een gebied in beeld? Veel vogelsoorten = meteen, weinig = pas verder ingezoomd (Jidde 11 dec).
+const ZV = g => { const st = (g.ns || 0) >= 10 ? nwStap(g.ns) : 0; return st >= 3 ? 7.2 : st === 2 ? 8 : st === 1 ? 8.8 : 9.6; };
+const ZSTOP = [6.9, 7.2, 7.7, 8, 8.5, 8.8, 9.3, 9.6];
 const kortNaam = n => n.replace(/ & .*$/, '').replace(/, .*$/, '');
 function start() {
   document.getElementById('laden').remove();
   // gebieden: echte grenzen (Natura 2000) of een punt (extra excursieplekken)
   const vlakken = [], punten = [];
+  nwGrenzen();
   D.gebieden = D.gebieden.filter(g => !g.openwater);
   D.gebieden.forEach(g => {
     g.vorm = g.ringen ? g.ringen.map(r => sluit(ontcijfer(r, 4))) : null;
     if (g.vorm) {
       const xs = g.vorm.flat().map(p => p[0]), ys = g.vorm.flat().map(p => p[1]);
       g.bbox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-      vlakken.push({ type: 'Feature', properties: { id: g.id, status: g.status, nw: g.nw || 0, ns: g.ns || 0 }, geometry: { type: 'MultiPolygon', coordinates: g.vorm.map(r => [glad(r, 0.0003)]) } });
+      vlakken.push({ type: 'Feature', properties: { id: g.id, status: g.status, nw: g.nw || 0, ns: g.ns || 0, zv: ZV(g) }, geometry: { type: 'MultiPolygon', coordinates: g.vorm.map(r => [glad(r, 0.0003)]) } });
     } else {
       g.bbox = [g.punt[0] - 0.03, g.punt[1] - 0.02, g.punt[0] + 0.03, g.punt[1] + 0.02];
     }
-    punten.push({ type: 'Feature', properties: { id: g.id, status: g.status, vorm: g.vorm ? 1 : 0, nw: g.nw || 0, ns: g.ns || 0 }, geometry: { type: 'Point', coordinates: g.punt } });
+    punten.push({ type: 'Feature', properties: { id: g.id, status: g.status, vorm: g.vorm ? 1 : 0, nw: g.nw || 0, ns: g.ns || 0, zv: ZV(g) }, geometry: { type: 'Point', coordinates: g.punt } });
     // kijkhutten en torens in dit gebied (OpenStreetMap)
     g.bezoek = (g.bezoek_i || []).map(i => D.bezoek[i]);
     g.hutten = g.hut_i ? g.hut_i.map(i => D.hutten[i]) : D.hutten.filter(h => h[0] >= g.bbox[0] - 0.005 && h[0] <= g.bbox[2] + 0.005 && h[1] >= g.bbox[1] - 0.005 && h[1] <= g.bbox[3] + 0.005 && (!g.vorm || g.vorm.some(r => binnen(h, r))));
@@ -658,18 +662,21 @@ function start() {
       paint: { 'line-color': '#B79E7E', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.3, 0.5, 14, 1.4], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.3, 0, 12, 0.75] } });
     kaart.addLayer({ id: 'provgrens', type: 'line', source: 'prov', maxzoom: NIV_GEBIED, paint: { 'line-color': '#C9CEE0', 'line-width': 0.8, 'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 1, NIV_GEBIED - 0.4, 0] } });
     // gebieden: vlak + rand. Ingezoomd wordt het vlak lichter zodat het landschap zichtbaar is
+    // vlak en rand per gebied pas vanaf zijn eigen zoom (zv); basis(z) = hoe sterk op zoom z
+    const inBeeld = basis => ['interpolate', ['linear'], ['zoom'], ...[...ZSTOP, L - 0.8, L].sort((a, b) => a - b).filter((z, i, a) => a.indexOf(z) === i).flatMap(z => [z, ['case', ['<=', ['get', 'zv'], z], +basis(z).toFixed(3), 0]])];
     kaart.addLayer({ id: 'vlak', type: 'fill', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, paint: {
-      'fill-color': NW_KLEUR(), 'fill-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.55, L - 0.8, 0.3, L, 0] } });
+      'fill-color': NW_KLEUR(), 'fill-opacity': inBeeld(z => z <= 7.6 ? 0.55 * Math.max(0, (z - 6.9) / 0.7) : z <= L - 0.8 ? 0.55 - 0.25 * (z - 7.6) / (L - 0.8 - 7.6) : 0.3 * Math.max(0, (L - z) / 0.8)) } });
     kaart.addLayer({ id: 'rand', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, layout: { 'line-join': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3],
-      'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
+      'line-opacity': inBeeld(z => 0.75 * Math.min(1, Math.max(0, (z - 6.9) / 0.3))) } });
     kaart.addLayer({ id: 'rand2', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, filter: ['==', ['get', 'id'], '__geen'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3], 'line-dasharray': [2, 1.5],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
     kaart.addLayer({ id: 'gekozen-vlak', type: 'fill', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'fill-color': '#F28C47', 'fill-opacity': 0.16 } });
     kaart.addLayer({ id: 'gekozen-rand', type: 'line', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': PALET.gekozen, 'line-width': 3 } });
     // stippen op heel-Nederland-niveau; plekken zonder vorm houden altijd een stip
-    const uit = ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1, 1, NIV_GEBIED - 0.2, ['case', ['==', ['get', 'vorm'], 1], 0, 1]];
+    // stip verdwijnt zodra het gebied zelf in beeld komt (per gebied, zie ZV)
+    const uit = ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 1]])];
     kaart.addLayer({ id: 'stip', type: 'circle', source: 'punten', paint: {
       'circle-color': NW_KLEUR(),
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 5, 9, 8.5], // vaste grootte: de kleur zegt al hoeveel soorten
@@ -768,6 +775,7 @@ function start() {
       if (z >= NIV_GEBIED - 0.6) {
         namen.slice().sort((a, b) => b.prio - a.prio).forEach(n => {
           const bb = n.g.bbox, ingezoomd = z >= L && n.g.vorm;
+          if (z < ZV(n.g) + 1.6) return; // namen pas bij verder inzoomen, gebieden met weinig soorten nog later
           if (bb[2] < B.getWest() || bb[0] > B.getEast() || bb[3] < B.getSouth() || bb[1] > B.getNorth()) return;
           // ligt het middenpunt buiten beeld, zet de naam dan op het stuk van het gebied dat je wel ziet
           let anker = n.g.punt;
@@ -872,7 +880,7 @@ function start() {
       pagina(id);
     }
     kaart.on('click', 'stip', e => kies(e.features[0].properties.id));
-    kaart.on('click', 'vlak', e => { if (kaart.getZoom() >= NIV_GEBIED - 0.6) kies(e.features[0].properties.id, true); });
+    kaart.on('click', 'vlak', e => { const f = e.features.find(f => kaart.getZoom() >= f.properties.zv); if (f && kaart.getZoom() >= NIV_GEBIED - 0.6) kies(f.properties.id, true); });
     ['stip', 'vlak', 'hut', 'bezoek'].forEach(l => {
       kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; });
       kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; });
