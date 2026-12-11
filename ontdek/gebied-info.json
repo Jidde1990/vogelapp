@@ -183,14 +183,16 @@
    "tips": [
     {
      "label": "Beste vogelplek",
-     "tekst": "De Millingerwaard bij Kekerdom, met ooibos, plassen en grasland."
+     "tekst": "De Millingerwaard bij Kekerdom. Je mag er overal struinen, tussen konikpaarden en galloways, en het gebied zit vol bevers. Bij hoog water lopen sommige paden onder."
     }
    ],
    "bronnen": [
     "https://www.bnnvara.nl/vroegevogels/artikelen/de-gelderse-poort",
     "https://www.dagjeweg.nl/tip/9027/De-Gelderse-Poort",
-    "https://fietsnetwerk.nl/en/places/millingerwaard-kekerdom"
-   ]
+    "https://fietsnetwerk.nl/en/places/millingerwaard-kekerdom",
+    "https://www.staatsbosbeheer.nl/-/media/gelderse-poort/magazine-millingerwaard.pdf"
+   ],
+   "beheer": "Staatsbosbeheer (Millingerwaard)"
   },
   "x2": {
    "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers en steenlopers naar voedsel. Na een stevige storm vliegen hier vaak bijzondere zeevogels langs.",
@@ -205,7 +207,14 @@
    "bronnen": [
     "https://www.staatsbosbeheer.nl/natuurgebieden/grevelingen/english",
     "https://www.dagjeweg.nl/tip/14726/Natuurgebied-Grevelingen",
-    "https://en.wikipedia.org/wiki/Grevelingen"
+    "https://en.wikipedia.org/wiki/Grevelingen",
+    "https://www.staatsbosbeheer.nl/-/media/biesbosch/zuidwestelijke-delta-vogelkaart.pdf"
+   ],
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Uitkijkpunt Markenje, met parkeren aan de Kortedijk bij Goedereede. In de winter zie je er rotganzen, in mei en juni broeden er sterns."
+    }
    ]
   },
   "n57": {
@@ -216,8 +225,16 @@
    ]
   },
   "n109": {
-   "tekst": "Een vroegere zeearm die sinds de Haringvlietdam van 1970 zoet water heeft. In het Haringvliet ligt het eiland Tiengemeten, waar vroegere landbouwgrond is omgevormd tot natuur.",
+   "tekst": "Een vroegere zeearm die sinds de Haringvlietdam van 1970 zoet water heeft. In het Haringvliet ligt het eiland Tiengemeten, waar vroegere landbouwgrond natuur is geworden. In de herfst komen daar duizenden wintertalingen en met wat geluk zie je een zeearend.",
    "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Vogelobservatorium Tij in de Scheelhoek bij Stellendam, een groot observatorium in de vorm van een ei. Er loopt een route van 4 km heen vanaf parkeerplaats Scheelhoekbos."
+    },
+    {
+     "label": "Tiengemeten",
+     "tekst": "Met de pont vanaf Nieuwendijk. Op het eiland loopt een rondje van 6,5 km langs uitzichtpunt de Vliedberg."
+    },
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
@@ -230,7 +247,8 @@
     "https://en.wikipedia.org/wiki/Haringvliet",
     "https://www.bnnvara.nl/vroegevogels/artikelen/het-haringvliet-met-tiengemeten-als-tussenstop-voor-vogels",
     "https://www.natuurmonumenten.nl/projecten/natuurherstel-tiengemeten/english",
-    "https://www.dagjeweg.nl/activiteit/37914049/Ontdek-de-waterrijke-natuur-van-het-eiland-Tiengemeten"
+    "https://www.dagjeweg.nl/activiteit/37914049/Ontdek-de-waterrijke-natuur-van-het-eiland-Tiengemeten",
+    "https://www.natuurmonumenten.nl/pdf/aanvragen/vogelsspotten"
    ]
   }
  }
