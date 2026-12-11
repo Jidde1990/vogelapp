@@ -1097,7 +1097,7 @@ function kanslijst(g, gezien) {
     if (KL.sort === 'groep') { const gn = [...new Set(rijen.map(x => x.groep))]; groepen = gn.map(n => ({ n, s: rijen.filter(x => x.groep === n).sort((a, b) => rang(a) - rang(b)) })).sort((a, b) => rang(a.s[0]) - rang(b.s[0])); }
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
-    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, waar: !!x.gezien })}${PIJL}</div>`;
+    const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, gezien: 0, waar: false }) /* aantal keer gezien weg op gebiedspagina (Jidde 11 dec 14:18) */}${PIJL}</div>`;
     const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Niet in je kijklijst eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
