@@ -11,7 +11,8 @@
     {
      "label": "Bezoekerscentrum",
      "tekst": "De Kennemerduinen, aan de Zeeweg bij Overveen (ingang Koevlak).",
-     "soort": "bezoek"
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Kennemerduinen"
     }
    ],
    "beheer": "PWN, Staatsbosbeheer en Natuurmonumenten",
@@ -38,7 +39,8 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg."
+     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg.",
+     "bz": "Biesboschcentrum Dordrecht"
     }
    ],
    "beheer": "Staatsbosbeheer",
@@ -55,7 +57,8 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg."
+     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg.",
+     "bz": "Biesboschcentrum Dordrecht"
     }
    ],
    "bronnen": [
@@ -111,7 +114,7 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Bezoekerscentrum Saeftinghe in Emmadorp. Hier beginnen de excursies."
+     "tekst": "Bezoekerscentrum Saeftinghe. Hier beginnen de excursies."
     }
    ],
    "bronnen": [
@@ -138,7 +141,8 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "De Hoep, aan de Johannisweg in Castricum."
+     "tekst": "De Hoep, aan de Johannisweg in Castricum.",
+     "bz": "Bezoekerscentrum De Hoep"
     }
    ],
    "bronnen": [
@@ -153,7 +157,8 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Ecomare, het natuurmuseum van Texel en bezoekerscentrum van het nationaal park."
+     "tekst": "Ecomare, het natuurmuseum van Texel en bezoekerscentrum van het nationaal park.",
+     "bz": "Ecomare"
     }
    ],
    "beheer": "Staatsbosbeheer",
@@ -216,7 +221,8 @@
     {
      "label": "Bezoekerscentrum",
      "soort": "bezoek",
-     "tekst": "Op Tiengemeten, vlak bij de aanlegplaats van de pont."
+     "tekst": "Op Tiengemeten, vlak bij de aanlegplaats van de pont.",
+     "bz": "Bezoekerscentrum Tiengemeten"
     }
    ],
    "beheer": "Natuurmonumenten (Tiengemeten)",
