@@ -95,7 +95,7 @@ const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
 const nieuwFoto = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : '<span class="nieuw-foto" aria-label="Nieuw voor jou"><span class="nieuw-stip"></span>Nieuw</span>';
 const duim = (s, cls = '') => `<span class="duim ${cls}">${s.foto ? `<img src="${s.foto}" alt="" loading="lazy" style="object-position:${s.pos || '50% 50%'}">` : `<span class="letter">${esc(s.naam[0])}</span>`}${nieuwFoto(s.naam)}</span>`;
-function aantal(naam) { const r = vandaagLijst()[naam]; return r ? r.tikken.length : 0; }
+function aantal(naam) { const r = vandaagLijst()[naam]; return r ? r.tikken.reduce((a, t) => a + (t.n || 1), 0) : 0; } // t.n = aantal vogels (daglijst-menu), anders 1
 
 // Elke tik bewaart tijd en plek. De plek komt iets later binnen en wordt dan aangevuld.
 function tik(naam) {
@@ -416,76 +416,8 @@ function kijker(slug, kleed, i) {
   el.hidden = false;
 }
 
-function schermDaglijst() {
-  const dag = vandaagLijst();
-  const q = UI.dq.trim().toLowerCase();
-  const gezien = Object.keys(dag).sort((a, b) => dag[b].eerste - dag[a].eerste);
-  const totaal = gezien.reduce((t, n) => t + dag[n].tikken.length, 0);
-  // Verwacht hier: kansen van het app-gebied; sta je in een ander vogelgebied, dan de soorten die daar het vaakst gezien worden.
-  const pg = gebiedBijPlek(huidigePlek());
-  // Verwacht hier: in een vogelgebied de kansen (of 'vaakst gezien') van dat gebied; daarbuiten de vogels
-  // die rond je plek deze maand het vaakst gezien worden (Jidde 10 dec). Nooit een vast gebied.
-  const plek = huidigePlek();
-  MELD_HIER = !!pg && ['n88', 'x2'].includes(pg.id);
-  const gk = pg && pg.kans && Object.keys(pg.kans).length ? pg.kans : null;
-  const om = !pg && plek && GEB ? omgeving(plek) : null;
-  const eigenData = !!gk;
-  const namenHier = pg ? (gk ? Object.keys(gk).filter(n => gk[n] >= 1).sort((a, b) => gk[b] - gk[a]) : pg.soorten) : om ? om.soorten : [];
-  const exo = new Set(D.exoten.soorten || []);
-  const verwacht = namenHier.filter(n => !dag[n] && !exo.has(n))
-    .map(n => ({ ...(D.alle[n] || { naam: n, foto: null }), kans: gk ? gk[n] : null, pagina: (D.alle[n] || {}).pagina || slugVan(n) }));
-  let blokken;
-  if (q) {
-    const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
-    blokken = `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rijTel(s, dag)).join('') || '<div class="infokaart">Geen soort gevonden met die naam.</div>'}`;
-  } else {
-    blokken = (gezien.length ? `<div class="lijstkop">GEZIEN VANDAAG</div>${gezien.map(n => rijTel(D.alle[n] || { naam: n }, dag)).join('')}` : '')
-      + (!verwacht.length ? `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Bepaal je plek, dan zie je hier welke vogels je kunt verwachten.'}</div>` : '')
-      + (!verwacht.length ? '' : `<div class="lijstkop">VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(10, verwacht.length)}, ${eigenData ? 'grootste kans eerst' : 'vaakst gezien eerst'}</span></div>${verwacht.slice(0, UI.alleVerwacht ? 999 : 10).map(s => rijTel(s, dag)).join('')}`
-      + (verwacht.length > 10 ? `<button class="meer-knop" data-actie="alleverwacht">${UI.alleVerwacht ? 'Alleen de top 10' : `Toon alle ${verwacht.length} verwachte soorten`}</button>` : ''));
-  }
-  return `
-  <div class="kop">
-    <div class="streep"></div>
-    <h1>Mijn daglijst<br><span class="accent">vandaag.</span></h1>
-    <p class="sub">${esc(plekNaam() || 'Plek nog niet bepaald')} · plaats en tijd gaan vanzelf</p>
-    ${plekBlok()}
-    ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke tik ook waar je was.</div>' : ''}
-  </div>
-  <div class="duo">
-    <div class="tegel donker"><div class="tegel-getal">${gezien.length}</div><div class="tegel-klein">soorten gezien</div></div>
-    <div class="tegel groen"><div class="tegel-getal">${totaal}</div><div class="tegel-klein">vogels geteld</div></div>
-  </div>
-  <label class="veld">Soort toevoegen<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
-  <div class="tellijst">${blokken}</div>
-  ${gezien.length ? `<a class="knop-oranje" href="#/doorsturen">Doorsturen naar Waarneming.nl</a>` : ''}
-  <div class="kaartje levens">
-    <strong>Jouw soortenlijst</strong>
-    <span>${(() => { const l = levenslijst(); const n = Object.keys(l.soorten || {}).length;
-      return n ? `${n} vogelsoorten uit je Waarneming-export (ingeladen ${datumKort(l.ingeladen)}). Daarmee weet de app wat nieuw voor jou is.`
-        : 'Laad je export van Waarneming.nl in, dan weet de app welke soorten nieuw voor jou zijn. Het bestand blijft alleen op deze telefoon.'; })()}</span>
-    <label class="knop-wit-rand">${Object.keys(levenslijst().soorten || {}).length ? 'Nieuwe export inladen' : 'Export inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label>
-    ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-  </div>`;
-}
-
-// De meldingen van de laatste 30 dagen hebben we nu alleen voor Zuid-Kennemerland en de Zuidpier: '× gezien' dus alleen daar.
-let MELD_HIER = false;
-function rijTel(s, dag) {
-  // Zelfde soortregel als de vogellijst op de gebiedspagina (lib/soortregel.js), met telknoppen ernaast.
-  const rij = dag[s.naam]; const n = rij ? rij.tikken.length : 0;
-  const slug = s.pagina || slugVan(s.naam);
-  const sub = rij ? `${n}× geteld · laatst om ${tijd(rij.tikken[rij.tikken.length - 1].t)}` : null;
-  const regel = SoortRegel.binnen({ naam: s.naam, foto: s.foto, pos: s.pos, nieuw: !ooitGezien(s.naam), kans: s.kans, sub, status: s.status, gezien: MELD_HIER ? s.gezien : 0, waar: true, feit: feitjeVanDeDag(s) });
-  return `<div class="telrij krij ${n ? 'geteld' : ''}" data-naam="${esc(s.naam)}">
-    ${slug ? `<a class="krij-link tel-hoofd" href="#/soort/${slug}">${regel}</a>` : `<span class="krij-link tel-hoofd">${regel}</span>`}
-    <span class="tel-knoppen">
-      <button class="tel-plus" data-tik="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} erbij">+</button>
-      <span class="tel-n">${n}</span>
-      <button class="tel-min" data-min="${esc(s.naam)}" aria-label="Eén ${esc(s.naam)} minder">−</button>
-    </span>
-  </div>`;
-}
+// De daglijst zelf staat in daglijst.js (ontwerp Jidde 12 dec).
+function schermDaglijst() { return Daglijst.scherm(); }
 
 // Nagebootst doorsturen: laat zien wat er naar Waarneming zou gaan, en kan het als bestand opslaan.
 function schermDoorsturen() {
@@ -503,7 +435,7 @@ function schermDoorsturen() {
   <div class="infokaart">Dit is nog een voorbeeld. Echt doorsturen kan pas als Waarneming.nl ons toestemming geeft. Tot die tijd kun je je lijst als bestand bewaren.</div>
   <div class="tabel">
     <div class="tabel-kop"><span>Soort</span><span>Tijd</span><span>Plek</span></div>
-    ${regels.map(r => `<div class="tabel-rij"><span>${esc(r.naam)}</span><span>${tijd(r.t)}</span><span>${r.lat != null ? `${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}` : 'onbekend'}</span></div>`).join('')}
+    ${regels.map(r => `<div class="tabel-rij"><span>${esc(r.naam)}${(r.n || 1) > 1 ? ` (${r.n})` : ''}</span><span>${tijd(r.t)}</span><span>${r.lat != null ? `${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}` : 'onbekend'}</span></div>`).join('')}
   </div>
   ${zonderPlek ? `<p class="sub">${zonderPlek} ${zonderPlek === 1 ? 'tik heeft' : 'tikken hebben'} nog geen plek.</p>` : ''}
   <button class="knop-oranje" data-actie="bestand">Bewaar als bestand</button>
@@ -514,7 +446,7 @@ function bewaarBestand() {
   const dag = vandaagLijst();
   const rijen = [['soort', 'aantal', 'datum', 'tijd', 'breedtegraad', 'lengtegraad', 'nauwkeurigheid_m']];
   for (const [naam, r] of Object.entries(dag)) for (const t of r.tikken)
-    rijen.push([naam, 1, vandaagStr(), tijd(t.t), t.lat ?? '', t.lon ?? '', t.nauwkeurig ?? '']);
+    rijen.push([naam, t.n || 1, vandaagStr(), tijd(t.t), t.lat ?? '', t.lon ?? '', t.nauwkeurig ?? '']);
   const csv = rijen.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
