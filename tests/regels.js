@@ -41,17 +41,22 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const geb = await meet('#kanslijst .krij');
   await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(1500);
   await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
-  const dag = await meet('.tellijst .telrij');
+  const dag = await meet('.dl-lijst .dlrij');
   if (!geb) f2.push('geen soortregel gevonden op de gebiedspagina');
   if (!dag) f2.push('geen soortregel gevonden in de daglijst');
-  if (geb && dag) for (const k of Object.keys(geb)) if (geb[k] !== dag[k]) f2.push(`${k} verschilt: gebied ${geb[k]}, daglijst ${dag[k]}`);
-  const knoppen = await p.evaluate(() => [...document.querySelectorAll('.tellijst .telrij')].every(r => r.querySelector('.tel-plus') && r.querySelector('.tel-min') && r.querySelector('.kft') && r.querySelector('.ktx')));
-  if (!knoppen) f2.push('niet elke daglijstregel heeft foto, tekst, + en −');
-  // tik werkt nog
-  const voor = await p.evaluate(() => document.querySelector('.tellijst .tel-n').textContent);
-  await p.locator('.tellijst .tel-plus').first().click(); await p.waitForTimeout(900);
-  const geteld = await p.evaluate(() => document.querySelectorAll('.tellijst .telrij.geteld').length);
-  if (!geteld) f2.push('tik op + telt niet (start ' + voor + ')');
+  // Daglijst (Jidde 12 dec): zelfde soortregel, maar alleen foto (kleiner) en naam, plus aantal en +-knop.
+  if (geb && dag) for (const k of ['naam', 'achter']) if (geb[k] !== dag[k]) f2.push(`${k} verschilt: gebied ${geb[k]}, daglijst ${dag[k]}`);
+  if (geb && dag && geb.foto.split('/')[2] !== dag.foto.split('/')[2]) f2.push(`fotohoek verschilt: gebied ${geb.foto}, daglijst ${dag.foto}`);
+  const knoppen = await p.evaluate(() => [...document.querySelectorAll('.dl-lijst .dlrij')].every(r => r.querySelector('.dl-plus') && r.querySelector('.kft') && r.querySelector('.ktx')));
+  if (!knoppen) f2.push('niet elke daglijstregel heeft foto, naam en +');
+  // + opent het invoermenu; opslaan zet de vogel op de daglijst (met tijd en plek)
+  await p.locator('.dl-lijst .dl-plus').first().click(); await p.waitForTimeout(600);
+  if (!(await p.locator('#dl-blad:not([hidden])').count())) f2.push('+ opent geen invoermenu');
+  else { await p.locator('.dl-opslaan').click(); await p.waitForTimeout(900); }
+  const geteld = await p.evaluate(() => document.querySelectorAll('.dl-lijst .dlrij.geteld').length);
+  const opgeslagen = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem('vogelapp.daglijsten') || '{}')[new Date().toLocaleDateString('sv-SE')] || {}; return Object.values(l).flatMap(r => r.tikken).every(t => t.t && t.n >= 1); });
+  if (!geteld) f2.push('opslaan zet de vogel niet op de daglijst');
+  if (!opgeslagen) f2.push('waarneming zonder tijd of aantal opgeslagen');
   // I11: elke '× gezien' is klikbaar en opent het kaartje (startpagina, gebiedspagina n88, daglijst)
   const f3 = [];
   const nietKlik = () => p.evaluate(() => { const uit = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
