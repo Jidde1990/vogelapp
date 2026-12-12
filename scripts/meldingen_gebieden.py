@@ -52,6 +52,15 @@ def main():
     soortnamen = lees(DATA / 'soortnamen.json', {}).get('namen', {})
     aandeel = lees(DATA / 'landelijk.json', {}).get('aandeel', {})
     kans_nl = lees(DATA / 'kans-landelijk.json', {}).get('kans', {})
+    # maanddata (data/maand/<m>.json) gaat voor de oude decemberbestanden
+    md = lees(DATA / 'maand' / f'{vandaag.month}.json', {})
+    if md:
+        kans_nl = (md.get('kansNL') or {}).get('kans') or kans_nl
+        aandeel = md.get('aandeel') or aandeel
+        for g in od.get('gebieden', []):
+            x = (md.get('gebieden') or {}).get(g['id'])
+            if x:
+                g['soorten'] = x.get('soorten') or []
     gevoelig = set(lees(DATA / 'gevoelig.json', {}).get('soorten', []))
     exoot = EXOOT | set(lees(DATA / 'exoten.json', {}).get('soorten', []))
     uit = {}

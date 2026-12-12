@@ -33,6 +33,9 @@ async function laad() {
   const bestanden = { wetenschappelijk: 'wetenschappelijk', vasteNamen: 'nederlandse_namen', gevoelig: 'gevoelig', landelijk: 'landelijk', kansNL: 'kans-landelijk', soortenlijst: 'soortenlijst', exoten: 'exoten', soorten: 'soorten', namen: 'namen', kansen: `${gid}/kansen`, meldingen: `${gid}/meldingen` };
   const res = await Promise.all(Object.values(bestanden).map(b => fetch(`data/${b}.json`).then(r => r.json())));
   Object.keys(bestanden).forEach((b, i) => D[b] = res[i]);
+  // Maanddata (Jidde 11 dec): landelijke kans en aandeel gebieden van deze maand; anders blijft december staan.
+  const md = await Maand.laad('');
+  if (md) { if (md.kansNL) D.kansNL = md.kansNL; if (md.aandeel) D.landelijk = { ...D.landelijk, aandeel: md.aandeel }; }
   // 'Nu bijzonder in Nederland' (elke nacht vers); mag ontbreken
   D.nuBijz = await fetch('data/nu-bijzonder.json').then(r => r.ok ? r.json() : null).catch(() => null);
   bouwSoorten();
@@ -40,7 +43,7 @@ async function laad() {
 
 // Eén lijst met alles per soort: vaste info + kans deze maand + meldingen 30 dagen.
 function bouwSoorten() {
-  const maand = new Date().getMonth() + 1;
+  const maand = Maand.nr;
   D.maand = D.kansen.maanden[String(maand)] ? maand : 12;
   const km = D.kansen.maanden[String(D.maand)] || { kans: {} };
   const vast = D.soortenlijst.soorten;
@@ -144,7 +147,8 @@ function bepaalPlek() {
 let GEB = null;
 function laadGebieden() {
   if (GEB) return Promise.resolve(GEB);
-  return fetch('ontdek/data.json').then(r => r.json()).then(d => {
+  return Promise.all([fetch('ontdek/data.json').then(r => r.json()), Maand.laad('')]).then(([d]) => {
+    Maand.zet(d.gebieden);
     const ontcijfer = s => { const pts = []; let i = 0, la = 0, lo = 0; while (i < s.length) { for (let w = 0; w < 2; w++) { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const dd = (r & 1) ? ~(r >> 1) : (r >> 1); if (w === 0) la += dd; else lo += dd; } pts.push([lo / 1e4, la / 1e4]); } return pts; };
     GEB = d.gebieden.map(g => ({ id: g.id, naam: g.naam, punt: g.punt, soorten: g.soorten || [], kans: g.kans || null, lijsten: g.lijsten || 0, vorm: (g.ringen || []).map(ontcijfer) }));
     return GEB;
@@ -164,7 +168,7 @@ function gebiedBijPlek(p) {
 // Naam van je plek (OpenStreetMap Nominatim, plek afgerond op ~100 m) en de vogels die rond je plek
 // in deze maand het vaakst op eBird-lijsten staan (GBIF, 2016-2025, ~10 bij 16 km). Bewaard op de telefoon.
 const OMG = 'vogelapp.omgeving';
-function omgevingSleutel(p) { return `${p.lat.toFixed(2)},${p.lon.toFixed(2)},${new Date().getMonth() + 1}`; }
+function omgevingSleutel(p) { return `${p.lat.toFixed(2)},${p.lon.toFixed(2)},${Maand.nr}`; }
 function omgeving(p) {
   if (!p) return null;
   let o = null; try { o = JSON.parse(localStorage.getItem(OMG) || 'null'); } catch (e) {}
@@ -174,7 +178,7 @@ function omgeving(p) {
 let OMG_BEZIG = '';
 function laadOmgeving(p) {
   const sleutel = omgevingSleutel(p); if (OMG_BEZIG === sleutel) return; OMG_BEZIG = sleutel;
-  const la = +p.lat.toFixed(3), lo = +p.lon.toFixed(3), m = new Date().getMonth() + 1;
+  const la = +p.lat.toFixed(3), lo = +p.lon.toFixed(3), m = Maand.nr;
   const naam = fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=nl&lat=${la}&lon=${lo}`).then(r => r.json())
     .then(j => { const a = j.address || {}; return [a.suburb || a.village || a.town || a.city_district || a.hamlet, a.city || a.town || a.municipality].filter((x, i, l) => x && l.indexOf(x) === i).slice(0, 2).join(', ') || null; }).catch(() => null);
   const gbif = ds => fetch(`https://api.gbif.org/v1/occurrence/search?datasetKey=${ds}&decimalLatitude=${(la - 0.045).toFixed(3)},${(la + 0.045).toFixed(3)}&decimalLongitude=${(lo - 0.073).toFixed(3)},${(lo + 0.073).toFixed(3)}&month=${m}&year=2016,2025&occurrenceStatus=PRESENT&limit=0&facet=speciesKey&facetLimit=80`)
@@ -211,7 +215,7 @@ function plekBlok() {
   return `<div class="plekblok">
     <div class="plekrij"><span class="plektekst">${ICON.plek || ''}<span>${tekst}${p && !UI.plekBezig ? ` <span class="plekacc">± ${p.nauwkeurig} m</span>` : ''}</span></span>
       <button class="knop-wit-rand klein" data-actie="plek">${p ? 'Opnieuw bepalen' : 'Bepaal plek'}</button></div>
-    ${lijstHier && lijstHier.length ? `<div class="duo plekduo"><div class="tegel licht"><div class="tegel-getal">${lijstHier.length}</div><div class="tegel-klein">soorten ${g ? 'hier' : 'in de buurt'} in ${MAANDEN[new Date().getMonth()]}</div></div>
+    ${lijstHier && lijstHier.length ? `<div class="duo plekduo"><div class="tegel licht"><div class="tegel-getal">${lijstHier.length}</div><div class="tegel-klein">soorten ${g ? 'hier' : 'in de buurt'} in ${MAANDEN[Maand.index]}</div></div>
       <div class="tegel oranjelicht"><div class="tegel-getal">${nieuw}</div><div class="tegel-klein"><span class="nieuw-stip"></span> nieuw voor jou</div></div></div>` : ''}
     ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}
   </div>`;
@@ -304,7 +308,7 @@ function korteGrootte(t) {
 
 // Kans-tegel op de soortpagina (regel Jidde 10 dec): nooit '0%'.
 // 1) geopend vanuit een gebied met kansen: kans hier; 2) nu bijzonder: waar hij zit en hoe vaak gezien;
-// 3) anders: kans om hem in Nederland te zien (eBird-decemberlijsten). Onder 1% heet het 'bijzonder'.
+// 3) anders: kans om hem in Nederland te zien (eBird-lijsten van deze maand). Onder 1% heet het 'bijzonder'.
 function kansTegel(p, vanGebied) {
   const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
   if (vanGebied) {
@@ -321,7 +325,7 @@ function kansTegel(p, vanGebied) {
     const [, m, d] = (nb.laatst || '').split('-').map(Number);
     return tegel('NU GEZIEN', `<span class="wnklik" data-waar="${esc(p.naam)}" role="button" tabindex="0">${nb.n}×</span>`, `${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)} · ` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}`);
   }
-  // % van alle volledige eBird-lijsten in Nederland in december (2016-2025)
+  // % van alle volledige eBird-lijsten in Nederland in deze maand (2016-2025; zonder maanddata: december)
   const knl = (D.kansNL && D.kansNL.kans || {})[p.naam];
   if (knl >= 1) return tegel('KANS OM HEM TE ZIEN', Math.round(knl) + '%', `${woord(knl)}, in heel Nederland`);
   if (knl != null || p.status !== 'Zomergast') return tegel('KANS OM HEM TE ZIEN', 'Bijzonder', 'zelden gezien in Nederland in deze tijd', false);

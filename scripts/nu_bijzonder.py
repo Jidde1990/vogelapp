@@ -7,8 +7,8 @@ Regel van Jidde (10 dec 2026), naar model van Waarneming:
 - Nooit gevoelige soorten, exoten of ontsnapte kooivogels.
 - Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.
 
-Zeldzaamheid = kans om hem in december in Nederland te zien (data/kans-landelijk.json, eBird-lijsten 2016-2025)
-en het aandeel vogelgebieden waar hij in december gemeld wordt (data/landelijk.json).
+Zeldzaamheid = kans om hem in deze maand in Nederland te zien (data/maand/<m>.json, anders data/kans-landelijk.json; eBird-lijsten 2016-2025)
+en het aandeel vogelgebieden waar hij in deze maand gemeld wordt (data/maand/<m>.json, anders data/landelijk.json).
 Gebruik: python scripts/nu_bijzonder.py
 """
 import json, datetime, sys
@@ -79,6 +79,11 @@ def main():
     van = vandaag - datetime.timedelta(days=DAGEN)
     kans = lees(DATA / 'kans-landelijk.json', {}).get('kans', {})
     aandeel = lees(DATA / 'landelijk.json', {}).get('aandeel', {})
+    # maanddata (data/maand/<m>.json) gaat voor de oude decemberbestanden
+    md = lees(DATA / 'maand' / f'{vandaag.month}.json', {})
+    if md:
+        kans = (md.get('kansNL') or {}).get('kans') or kans
+        aandeel = md.get('aandeel') or aandeel
     gevoelig = set(lees(DATA / 'gevoelig.json', {}).get('soorten', []))
     filters = dict(datasetKey=OBS_ORG, taxonKey=VOGELS, country='NL', eventDate=f'{van},{vandaag}', occurrenceStatus='PRESENT')
     facet = haal('occurrence/search', limit=0, facet='speciesKey', facetLimit=2000, **filters)
