@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-11",
+ "bijgewerkt": "2026-12-12",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "soorten": {
   "2474377": {
@@ -52,17 +52,9 @@
      "lo": 4.599,
      "n": 18,
      "plek": "Kennemermeer"
-    },
-    {
-     "eerste": "2026-11-11",
-     "la": 52.38,
-     "laatst": "2026-11-11",
-     "lo": 4.599,
-     "n": 1,
-     "plek": "Middenduin"
     }
    ],
-   "gezien": 31,
+   "gezien": 30,
    "laatst": "2026-12-05",
    "naam": "Waterral",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
@@ -933,12 +925,12 @@
   "2490737": {
    "cellen": [
     {
-     "eerste": "2026-11-11",
+     "eerste": "2026-11-30",
      "la": 52.425,
      "laatst": "2026-11-30",
      "lo": 4.526,
-     "n": 2,
-     "plek": "Telpost Parnassia"
+     "n": 1,
+     "plek": "Hazenberg, e.o."
     },
     {
      "eerste": "2026-11-22",
@@ -965,7 +957,7 @@
      "plek": "Poppy's Kop"
     }
    ],
-   "gezien": 5,
+   "gezien": 4,
    "laatst": "2026-11-30",
    "naam": "Kramsvogel",
    "plek": "Nationaal Park Zuid-Kennemerland - Hazenberg, e.o.",
@@ -1643,14 +1635,6 @@
    "naam": "Eider",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
    "wetenschappelijk": "Somateria mollissima"
-  },
-  "2498415": {
-   "cellen": [],
-   "gezien": 2,
-   "laatst": "2026-11-11",
-   "naam": "Hop",
-   "plek": "Nationaal Park Zuid-Kennemerland - Kraansvlak",
-   "wetenschappelijk": "Upupa epops"
   },
   "4408759": {
    "cellen": [
@@ -2333,15 +2317,15 @@
      "plek": "Vogelmeer"
     },
     {
-     "eerste": "2026-11-11",
+     "eerste": "2026-11-14",
      "la": 52.38,
      "laatst": "2026-11-14",
      "lo": 4.599,
-     "n": 2,
-     "plek": "Landgoed Vaart en Duin"
+     "n": 1,
+     "plek": "Meertje van Burdet"
     }
    ],
-   "gezien": 28,
+   "gezien": 27,
    "laatst": "2026-12-06",
    "naam": "Slobeend",
    "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
@@ -2753,5 +2737,5 @@
    "wetenschappelijk": "Sturnus vulgaris"
   }
  },
- "van": "2026-11-11"
+ "van": "2026-11-12"
 }
