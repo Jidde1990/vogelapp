@@ -1835,9 +1835,17 @@
     "naam": "Kauw",
     "kop": "Kleiner, ook zwart",
     "tekst": "Grijze nek en een licht oog."
+   },
+   {
+    "foto": "fotos/a684a8c149c57d8cc71505eae4109585.jpg",
+    "pos": "50% 40%",
+    "naam": "Raaf",
+    "kop": "Ook helemaal zwart",
+    "tekst": "Veel groter, met een zware snavel en een wigvormige staart; roept diep \"kroek\".",
+    "ref": "raaf"
    }
   ],
-  "lijkt_op_credits": "Roek: Alexis Williams (CC BY) · Kauw: Stanislav Murashkin (CC BY)",
+  "lijkt_op_credits": "Roek: Alexis Williams (CC BY) · Kauw: Stanislav Murashkin (CC BY); Raaf: Сергей Неклюдов (CC BY)",
   "zo_vind_je": "Overal in de duinen, vaak op paden en open plekken."
  },
  "houtduif": {
@@ -2064,11 +2072,18 @@
     "naam": "Toendrarietgans",
     "kop": "Ook een grijsbruine gans",
     "tekst": "Een donkere kop en hals, en een zwarte snavel met oranje band."
+   },
+   {
+    "foto": "fotos/38b4eef56d23638e6b8fa5e3575c3c43.jpg",
+    "pos": "50% 40%",
+    "naam": "Kleine rietgans",
+    "kop": "Ook een grijze gans",
+    "tekst": "Kleiner, met een donkere kop en een korte snavel met roze band."
    }
   ],
   "zo_vind_je": "Bij water en in open land: in weilanden, langs plassen en in moerassen, ook in stadsparken. In de winter grazen grote groepen in de polders.",
   "_groep": "Watervogels",
-  "lijkt_op_credits": "Kolgans: Вячеслав Юсупов (CC BY); Toendrarietgans: Валерия Ковалева (CC BY)",
+  "lijkt_op_credits": "Kolgans: Вячеслав Юсупов (CC BY); Toendrarietgans: Валерия Ковалева (CC BY); Kleine rietgans: Jerry Lanfear (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Martina, de gans van Lorenz",
@@ -2205,11 +2220,18 @@
     "naam": "Ooievaar",
     "kop": "Ook groot op lange poten",
     "tekst": "Wit met zwarte vleugels en een rode snavel; vliegt met gestrekte hals."
+   },
+   {
+    "foto": "fotos/b177417af37046f2bc2088d93876cba7.jpg",
+    "pos": "50% 40%",
+    "naam": "Kraanvogel",
+    "kop": "Ook groot en grijs",
+    "tekst": "Een zwart-witte hals en een rode kruin; vliegt met gestrekte hals."
    }
   ],
   "zo_vind_je": "Overal waar ondiep water is: langs sloten, vijvers en grachten, ook midden in de stad. Zoekt ook muizen in weilanden. In de winter vaak in polders met veel sloten.",
   "_groep": "Watervogels",
-  "lijkt_op_credits": "Grote zilverreiger: Paul Lewis (CC BY); Ooievaar: Вячеслав Юсупов (CC BY)",
+  "lijkt_op_credits": "Grote zilverreiger: Paul Lewis (CC BY); Ooievaar: Вячеслав Юсупов (CC BY); Kraanvogel: Donald Davesne (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Geen kieskeurige eter",
@@ -4114,11 +4136,18 @@
     "naam": "Ringmus",
     "kop": "Lijkt er sterk op",
     "tekst": "Een bruine kop met een zwarte vlek op de witte wang."
+   },
+   {
+    "foto": "fotos/43139172ab5c801a8406b705bd4cb3cb.jpg",
+    "pos": "50% 40%",
+    "naam": "Heggenmus",
+    "kop": "Ook klein en bruin gestreept",
+    "tekst": "Een grijze kop en keel en een dun snaveltje; scharrelt onder struiken."
    }
   ],
   "zo_vind_je": "In dorpen en steden, in tuinen en bij boerderijen. Vaak in groepjes, kwetterend in een heg. Broedt onder dakpannen.",
   "_groep": "Zangvogels",
-  "lijkt_op_credits": "Vink: Павел Кунгуров (CC BY); Ringmus: Михаил Голомысов (CC BY)",
+  "lijkt_op_credits": "Vink: Павел Кунгуров (CC BY); Ringmus: Михаил Голомысов (CC BY); Heggenmus: Paul Lewis (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Bijna gehalveerd",
@@ -10736,6 +10765,13 @@
   ],
   "lijkt_op": [
    {
+    "foto": "fotos/3d68578b72b592f60fffcd749d1bd4db.jpg",
+    "pos": "50% 40%",
+    "naam": "Havik",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Veel groter en zwaarder, met een witte wenkbrauwstreep en een ronde staartpunt."
+   },
+   {
     "foto": "fotos/f8313dda5dda1d9ce88c3692d489bbb6.jpg",
     "pos": "50% 40%",
     "naam": "Torenvalk",
@@ -10752,7 +10788,7 @@
   ],
   "zo_vind_je": "Overal waar veel kleine vogels zijn, ook in tuinen en dorpen. Meestal zie je hem maar kort, als hij laag langs schiet.",
   "_groep": "Roofvogels",
-  "lijkt_op_credits": "Torenvalk: Alexis Lours (CC BY); Koekoek: Вячеслав Юсупов (CC BY)",
+  "lijkt_op_credits": "Havik: Олег Юмашев (CC BY); Torenvalk: Alexis Lours (CC BY); Koekoek: Вячеслав Юсупов (CC BY)",
   "feitjes_pool": [
    {
     "titel": "De voertafel als jachtterrein",
@@ -11240,11 +11276,18 @@
     "naam": "Zwarte roodstaart",
     "kop": "Ook een roestrode staart",
     "tekst": "Donkergrijs, zonder blauwe borst."
+   },
+   {
+    "foto": "fotos/b54c80c93a239d8d19ac384c00a1926c.jpg",
+    "pos": "50% 40%",
+    "naam": "Nachtegaal",
+    "kop": "Ook een roodbruine staart",
+    "tekst": "Egaal bruin, zonder lichte wenkbrauwstreep en zonder blauw."
    }
   ],
   "zo_vind_je": "In natte gebieden met riet en struikjes, zoals de Oostvaardersplassen. In het voorjaar zingt het mannetje vanaf een rietstengel of vliegt zingend op.",
   "_groep": "Zangvogels",
-  "lijkt_op_credits": "Roodborst: Paul Lewis (CC BY); Zwarte roodstaart: Dario Taraborelli (CC0)",
+  "lijkt_op_credits": "Roodborst: Paul Lewis (CC BY); Zwarte roodstaart: Dario Taraborelli (CC0); Nachtegaal: amantedarmanin (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Een comeback in het riet",
@@ -13501,11 +13544,18 @@
     "naam": "Witte kwikstaart",
     "kop": "Ook een kwikstaart",
     "tekst": "Zwart, wit en grijs, zonder geel."
+   },
+   {
+    "foto": "fotos/7e2cf3872abc4d624b920604f960e53f.jpg",
+    "pos": "50% 40%",
+    "naam": "Grote gele kwikstaart",
+    "kop": "Ook geel van onder",
+    "tekst": "Een grijze rug en een veel langere staart; altijd bij stromend water."
    }
   ],
   "zo_vind_je": "In open boerenland, vaak bij grazende koeien, schapen en paarden. Op trek, vooral in april, mei en eind augustus, soms in groepjes langs de kust.",
   "_groep": "Zangvogels",
-  "lijkt_op_credits": "Geelgors: Diego González Dopico (CC BY); Witte kwikstaart: Вячеслав Юсупов (CC BY)",
+  "lijkt_op_credits": "Geelgors: Diego González Dopico (CC BY); Witte kwikstaart: Вячеслав Юсупов (CC BY); Grote gele kwikstaart: carnifex (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Vliegen vangen bij de koe",
@@ -16027,6 +16077,13 @@
   ],
   "lijkt_op": [
    {
+    "foto": "fotos/60424b4dd7a1a0d986a6129cd0b5add5.jpg",
+    "pos": "50% 45%",
+    "naam": "Grauwe kiekendief",
+    "kop": "Lijkt er sterk op",
+    "tekst": "Slanker, met smallere en spitsere vleugels; de man heeft een zwarte streep over de vleugel."
+   },
+   {
     "foto": "fotos/49f6279ff184a722670b186ee59c3b03.jpg",
     "pos": "50% 40%",
     "naam": "Bruine kiekendief",
@@ -16043,7 +16100,7 @@
   ],
   "zo_vind_je": "In de winter vooral in Laag-Nederland, boven ruigte en riet, ook in de duinen en op de heide. Jaagt laag zwevend boven het land.",
   "_groep": "Roofvogels",
-  "lijkt_op_credits": "Bruine kiekendief: Сергей Неклюдов (CC BY); Buizerd: Jeff Jones (CC BY)",
+  "lijkt_op_credits": "Grauwe kiekendief: luckilucki (CC0); Bruine kiekendief: Сергей Неклюдов (CC BY); Buizerd: Jeff Jones (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Nog maar drie paar over",
@@ -17920,11 +17977,18 @@
     "naam": "Slechtvalk",
     "kop": "Ook een valk met snor",
     "tekst": "Groter en steviger, zonder rode broek."
+   },
+   {
+    "foto": "fotos/6ce4bf05fa08d17f05d94371063acb8f.jpg",
+    "pos": "50% 40%",
+    "naam": "Smelleken",
+    "kop": "Ook een kleine snelle valk",
+    "tekst": "Gedrongener, zonder donkere snor en roestrode broek; jaagt laag over open land."
    }
   ],
   "zo_vind_je": "In de zomer in grote delen van het land, maar nergens veel. Jaagt boven vennen op de heide en in hoogveen op libellen, en in de nazomer bij slaapplaatsen van zwaluwen.",
   "_groep": "Roofvogels",
-  "lijkt_op_credits": "Torenvalk: Alexis Lours (CC BY); Slechtvalk: Phil James (CC BY)",
+  "lijkt_op_credits": "Torenvalk: Alexis Lours (CC BY); Slechtvalk: Phil James (CC BY); Smelleken: Markus Lampinen (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Lunch in de lucht",
@@ -19624,11 +19688,18 @@
     "naam": "Fazant",
     "kop": "Ook een hoen",
     "tekst": "Veel groter, met een lange staart."
+   },
+   {
+    "foto": "fotos/7c1cc19a4c7cdc7ae28d0560e446d476.jpg",
+    "pos": "50% 45%",
+    "naam": "Kwartel",
+    "kop": "Ook een hoender in het veld",
+    "tekst": "Veel kleiner, met een gestreepte kop; je hoort hem veel vaker dan je hem ziet."
    }
   ],
   "zo_vind_je": "Zeldzaam geworden. Nog verspreid in Zuidoost-Nederland, op akkers en in kleinschalig boerenland met ruige randen.",
   "_groep": "Overige vogels",
-  "lijkt_op_credits": "Fazant: Darren Obbard (CC BY)",
+  "lijkt_op_credits": "Fazant: Darren Obbard (CC BY); Kwartel: Christoph Moning (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Een nest met zestien eieren",
@@ -26526,11 +26597,18 @@
     "naam": "Kolgans",
     "kop": "Ook een grijze gans",
     "tekst": "Witte bles en zwarte strepen op de buik."
+   },
+   {
+    "foto": "fotos/52e9fb721add5f4ff15a6816436e3e6e.jpg",
+    "pos": "50% 40%",
+    "naam": "Grauwe gans",
+    "kop": "Ook een grijze gans",
+    "tekst": "Groter en lichter, met een dikke oranje snavel."
    }
   ],
   "zo_vind_je": "In oktober en november in grote groepen in Zuidwest-Friesland. Daarna trekken de meeste door naar België.",
   "_groep": "Watervogels",
-  "lijkt_op_credits": "Toendrarietgans: Валерия Ковалева (CC BY); Kolgans: Вячеслав Юсупов (CC BY)",
+  "lijkt_op_credits": "Toendrarietgans: Валерия Ковалева (CC BY); Kolgans: Вячеслав Юсупов (CC BY); Grauwe gans: Diego González Dopico (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Wintergasten van Spitsbergen",
