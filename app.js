@@ -673,7 +673,12 @@ const SWPAD = 'sw.js';
 if ('serviceWorker' in navigator) {
   // Nieuwe versie? Dan laadt de app die vanzelf, zonder afsluiten.
   let herladen = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!herladen) { herladen = true; location.reload(); } });
+  // Alleen herladen bij een echte update (niet bij de allereerste keer), en liefst onzichtbaar: als de app op de achtergrond staat.
+  const hadVersie = !!navigator.serviceWorker.controller;
+  let updateKlaar = false;
+  const herlaad = () => { if (!herladen) { herladen = true; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadVersie) return; if (document.visibilityState === 'hidden') herlaad(); else updateKlaar = true; });
+  document.addEventListener('visibilitychange', () => { if (updateKlaar && document.visibilityState === 'hidden') herlaad(); });
   window.addEventListener('load', () => navigator.serviceWorker.register(SWPAD, { updateViaCache: 'none' }).then(reg => {
     if (!reg) return; reg.update();
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });

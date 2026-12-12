@@ -2,6 +2,10 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script>
+// Startpagina is ontdek/: meteen doorsturen, voordat er iets getekend wordt (anders lijkt de app twee keer te laden).
+(function(){var h=location.hash;if(!h||h==='#'||h==='#/'||h.indexOf('#/vandaag')===0)location.replace('ontdek/'+location.search);})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F3F4F8">
