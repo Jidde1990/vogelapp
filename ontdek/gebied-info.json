@@ -26,8 +26,10 @@
     "https://wisenten.nl/en/nieuws/2016/bison-cattle-and-horse-grazing-together-kraansvlak",
     "https://www.nhnieuws.nl/nieuws/322777/schotse-hooglanders-kwamen-om-de-natuur-een-handje-te-helpen-nu-blijkt-het-tegendeel",
     "https://www.ivn.nl/app/uploads/sites/23/2023/04/Wandelkaart-1-Het-Vogelmeer-IVNZK.pdf",
-    "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland"
-   ]
+    "https://birdingplaces.eu/en/birdingplaces/netherlands/vogelmeer-nationaal-park-zuid-kennemerland",
+    "https://www.dagjeindenatuur.nl/zomeravonden-in-de-kennemerduinen/"
+   ],
+   "meer": "Op het Vogelmeer broeden geoorde futen en dodaars. In de late lente en vroege zomer zingen 's avonds nachtegalen en blauwborsten in de duinen."
   },
   "n112b": {
    "tekst": "Het noordelijkste deel van Nationaal Park De Biesbosch. De Biesbosch ontstond na de Sint-Elisabethsvloed van 1421, is sinds 1994 nationaal park en is het grootste zoetwatergetijdengebied van Europa. In de hele Biesbosch leven zo'n 300 bevers.",
@@ -195,10 +197,11 @@
    "beheer": "Staatsbosbeheer (Millingerwaard)"
   },
   "x2": {
-   "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers en steenlopers naar voedsel. Na een stevige storm vliegen hier vaak bijzondere zeevogels langs.",
+   "tekst": "Een pier van ongeveer een kilometer de zee in. Op de basaltblokken zoeken paarse strandlopers, steenlopers en oeverpiepers naar voedsel. Langs de pier vliegen zeekoeten en alken. Na een stevige storm komen hier vaak bijzondere zeevogels langs.",
    "bronnen": [
     "https://birdingplaces.eu/fr/birdingplaces/netherlands/zuidpier-ijmuiden",
-    "https://www.nhnieuws.nl/nieuws/344738/de-zeldzaamste-vogels-pierewaaien-in-ijmuiden"
+    "https://www.nhnieuws.nl/nieuws/344738/de-zeldzaamste-vogels-pierewaaien-in-ijmuiden",
+    "https://www.dagjeindenatuur.nl/de-zuidpier-van-ijmuiden-het-heilige-brok-beton/"
    ]
   },
   "n115": {
@@ -379,8 +382,11 @@
    "beheer": "Waternet",
    "bronnen": [
     "https://awd.waternet.nl/bezoek/bezoekerscentrum/",
-    "https://www.anwb.nl/wandelen/routes/water-en-herten-in-de-amsterdamse-waterleidingduinen"
-   ]
+    "https://www.anwb.nl/wandelen/routes/water-en-herten-in-de-amsterdamse-waterleidingduinen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/amsterdamse-waterleiding-duinen",
+    "https://www.dagjeindenatuur.nl/vijf-redenen-om-deze-winter-vogels-te-kijken-in-de-amsterdamse-waterleidingduinen/"
+   ],
+   "meer": "Op de infiltratieplassen zie je eenden als krooneend, brilduiker en grote zaagbek. Langs het heldere water vliegt vaak een ijsvogel."
   },
   "n87a": {
    "tekst": "Het noordelijke deel van het Noordhollands Duinreservaat, dat van Wijk aan Zee tot de Schoorlse duinen loopt. Duinen, strand en bos aan de binnenduinrand. Je hebt een duinkaart van PWN nodig.",
@@ -470,6 +476,1428 @@
    "beheer": "onder meer Staatsbosbeheer, Rijkswaterstaat en Natuurmonumenten",
    "bronnen": [
     "https://natura2000.nl/sites/default/files/documenten/gebieden/076/076_gebiedendocument_Veluwerandmeren_november%202006.pdf"
+   ]
+  },
+  "n38c": {
+   "tekst": "De uiterwaarden langs de Waal, met oude zijarmen, geulen, zandige oeverwallen en rivierduinen. In de zijarmen waar het water lang blijft staan, zijn rietmoerassen ontstaan.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Grote Rivieren in Heerewaarden, met een uitkijktoren over de Maas en de Waal.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Grote Rivieren"
+    }
+   ],
+   "beheer": "onder meer Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/10-wat-we-doen/water/water-streefbeeld-waal-2020.pdf",
+    "https://www.dagjeweg.nl/tip/4194/Bezoekerscentrum-De-Grote-Rivieren"
+   ]
+  },
+  "n95": {
+   "tekst": "Een veenmoeras vlak ten noorden van Westbroek, de Westbroekse Zodden, met petgaten, elzenbos en stukjes trilveen. Staatsbosbeheer graaft hier sinds 1991 nieuwe petgaten. Vanaf een plank kun je het trilveen van dichtbij bekijken.",
+   "beheer": "Staatsbosbeheer (Westbroekse Zodden)",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/trillend-op-de-venen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/westbroekse-zodden"
+   ]
+  },
+  "u9": {
+   "tekst": "Een van de grootste en meest gevarieerde natuurgebieden van Nederland: bossen, landgoederen, heidevelden en zandverstuivingen over zo'n 30 kilometer, van Zeist tot Rhenen. Aan de zuidkant grenst de heuvelrug aan de uiterwaarden van de Rijn.",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-utrechtse-heuvelrug",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/nationaal-park-utrechtse-heuvelrug-wordt-twee-keer-zo-groot"
+   ]
+  },
+  "u16": {
+   "tekst": "Een oude landbouwpolder tussen Zoetermeer, Leidschenveen en Leidschendam, in 2020 omgebouwd tot waterberging met natuur. Van de 300 hectare is ongeveer de helft water. Op de ondiepe plas-drasdelen zie je onder meer kluten, geoorde futen en kleine zilverreigers.",
+   "bronnen": [
+    "https://klimaatadaptatienederland.nl/@295886/herontwikkeling-nieuwe-driemanspolder-zorgt",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/nieuwe-driemanspolder-vogelparadijs-in-stedelijk-gebied",
+    "https://www.birdingplaces.eu/ru/birdingplaces/netherlands/nieuwe-driemanspolder"
+   ]
+  },
+  "x17": {
+   "tekst": "Een smalle strook kalkrijke duinen tussen Katwijk en Noordwijk, zo'n 188 hectare groot. Het duin is heel open: struiken groeien alleen in de beschutte valleien en bomen zijn er bijna niet.",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/096/096_gebiedendocument_Coepelduynen_november%202006.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/coepelduynen"
+   ]
+  },
+  "u51": {
+   "tekst": "Tussen Petten en Camperduin lag een zeedijk van 5,5 kilometer. Vanaf 2013 is daar zoveel zand voor gespoten dat er een nieuw duingebied ontstond, waar weer echte duinplanten groeien.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/unieke-transformatie-van-dijk-naar-duin",
+    "https://www.nhnieuws.nl/nieuws/263599/vijf-jaar-hondsbossche-duinen-nieuwe-duinen-nieuwe-natuur"
+   ]
+  },
+  "n114": {
+   "tekst": "Een afgesloten zeearm tussen Zeeland, Brabant en Zuid-Holland. Sinds de afsluiting in 1987 is het water zoet en zonder getij. De oude platen vallen nu droog en er liggen zo'n veertig aangelegde eilandjes, waar onder meer de zeearend broedt. In de winter rusten hier veel watervogels.",
+   "beheer": "Rijkswaterstaat, Het Zeeuwse Landschap en anderen",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/114/114_gebiedendocument_krammer_volkerak.pdf",
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2024/03/ballenlijn-in-het-volkerak-zoommeer-moet-meer-rust-brengen-voor-vogels"
+   ]
+  },
+  "n95a": {
+   "tekst": "Een laagveengebied ten westen van Ankeveen, onderdeel van de Vechtplassen. Hier werd vroeger veen afgegraven als brandstof; zo ontstonden langgerekte plassen met smalle stroken land ertussen. Sinds Natuurmonumenten het gebied opener maakte, broedt hier ook de zeldzame witwangstern.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/ankeveense-petgaten",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/zeldzame-witwangstern-broedt-nu-ook-in-de-ankeveense-plassen",
+    "https://www.nhnieuws.nl/nieuws/363755/zeldzame-witwangstern-broedt-in-ankeveense-plassen",
+    "https://www.fietsnetwerk.nl/en/places/ankeveen-lakes-ankeveen/"
+   ]
+  },
+  "u15": {
+   "tekst": "Uiterwaarden van de Lek bij Culemborg, tussen Fort Werk aan 't Spoel en Fort Everdingen. Na het hoge water van 1995 en 1997 is hier grond afgegraven, zo ontstonden plassen, eilandjes en kruidenrijke graslanden. In de zomer broeden er visdieven op de eilandjes.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/vlinderrijke-uiterwaard",
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/goilberdingerwaard-en-baarsemwaard"
+   ]
+  },
+  "u26": {
+   "tekst": "Grote plassen aan de Maas bij Cuijk, ontstaan door zand- en grindwinning. In de winter zie je hier met wat geluk een roodhalsfuut, en geelpootmeeuwen worden er vaak gemeld.",
+   "bronnen": [
+    "https://www.omroepbrabant.nl/nieuws/4282264/Megavakantiepark-in-de-buurt-van-twee-kleine-dorpen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/kraaijenbergse-plassen"
+   ]
+  },
+  "x7": {
+   "tekst": "Natte graslanden langs het riviertje de Grift, tussen Veenendaal, Ede en Rhenen. Ze worden gevoed door kalkrijk kwelwater van de Veluwe. De Bennekomse Meent en De Hel zijn restanten van de uitgestrekte blauwgraslanden die vroeger in de Gelderse Vallei lagen.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/065/065_gebiedendocument_binnenveld.pdf",
+    "https://staatsbosbeheer.nl/-/media/binnenveld/binnenveld-nieuwsbrief-4-voorjaar-2024.pdf"
+   ]
+  },
+  "n1a": {
+   "tekst": "Een groot wad ten oosten van Den Helder, tot aan Wieringen. Twee keer per dag vallen hier platen droog vol schelpdieren en wormen. Bij opkomend tij trekken duizenden steltlopers naar de dijk om te rusten.",
+   "tips": [
+    {
+     "label": "Beste moment",
+     "tekst": "Rond hoogwater, als de vogels dicht bij de dijk zitten. Kijk vooraf in een getijdentabel."
+    }
+   ],
+   "bronnen": [
+    "https://birdingplaces.eu/birdingplaces/netherlands/wadplaat-balgzand",
+    "https://www.rodi.nl/denhelder/uit/499059/spot-gruttos-en-lepelaars-op-het-mooiste-stukje-waddenzee-een-vogelparadijs-bij-den-helder",
+    "https://birdingplaces.eu/nl/birdingplaces/netherlands/balgzandpolder"
+   ]
+  },
+  "n110": {
+   "tekst": "Een open polder in de Hoeksche Waard, al sinds 1432 bedijkt, met oude graslanden en akkers en bijna geen huizen of bomen. In de winter grazen hier kolganzen, brandganzen en smienten. Na het Lauwersmeer en het Haringvliet is dit de belangrijkste plek van Nederland voor de zeldzame dwerggans.",
+   "beheer": "deels Staatsbosbeheer, de rest is landbouwgrond",
+   "bronnen": [
+    "https://lokaleregelgeving.overheid.nl/CVDR764233/1",
+    "https://www.natura2000.nl/sites/default/files/2025-12/Gebiedsnotitie%20Oudeland%20van%20Strijen.pdf"
+   ]
+  },
+  "n145": {
+   "tekst": "Een langgerekt nationaal park van zo'n 4.500 hectare tussen de Maas en de Duitse grens, met de langste rivierduinengordel van Nederland. In de laatste ijstijd blies de wind hier rivierzand op tot duinen van soms 25 meter hoog. In voor- en najaar trekken kraanvogels massaal over het park.",
+   "beheer": "Limburgs Landschap, Staatsbosbeheer, gemeente Bergen en particulieren",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/maasduinen-uniek-rivierduinlandschap-in-noord-limburg",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-maasduinen"
+   ]
+  },
+  "u3": {
+   "tekst": "Het Landje van Gruijters is een klein, ondiep wetland met slikkige randen en natte graslanden, tussen Spaarndam en Velserbroek. Vanaf het weggetje eromheen zie je de vogels van heel dichtbij, zonder ze te storen. In voorjaar en najaar rusten hier steltlopers.",
+   "bronnen": [
+    "https://www.nhnieuws.nl/nieuws/283459/natuurlijk-noord-holland-weidevogels-nergens-dichterbij-dan-op-landje-van-gruijters",
+    "https://www.birdingplaces.eu/en/birdingplaces/netherlands/landje-van-gruijters"
+   ]
+  },
+  "n6": {
+   "tekst": "Sinds 1989 is een groot deel van Schiermonnikoog nationaal park, met duinen, bossen, kwelders aan de waddenkant en een breed strand. In de winter grazen brandganzen en rotganzen in de Banckspolder, en jagen velduilen en slechtvalken in de duinen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De Westerplas, de grootste zoetwaterplas van het eiland. Vanuit de kijkhut zie je in herfst en winter veel eenden."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Informatiecentrum Het Baken, aan de Reeweg in het dorp.",
+     "soort": "bezoek",
+     "bz": "Informatiecentrum Het Baken"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/nationaal-park-schiermonnikoog/route/trekvogelroute-schiermonnikoog",
+    "https://www.np-schiermonnikoog.nl/en/over-het-park/",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/nationaal-park-schiermonnikoog"
+   ]
+  },
+  "u30": {
+   "tekst": "Een uiterwaard langs de IJssel bij Zwolle, met een nevengeul, rivierduinen, riet en slikranden. In de winter zitten hier vaak duizenden kolganzen. Lepelaars, kluten en bruine kiekendieven zie je hier ook geregeld.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkhut aan het laarzenpad, met vrij zicht op een eilandje. Bij hoog water is het pad niet begaanbaar."
+    },
+    {
+     "label": "Startpunt",
+     "tekst": "Schapenboerderij De Vreugdehoeve aan de Zalkerveerweg."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/vreugderijkerwaard/route/laarzenpad-vreugderijkerwaard",
+    "https://birdingplaces.eu/birdingplaces/netherlands/vreugderijker-waard"
+   ]
+  },
+  "x20": {
+   "tekst": "Een zoetwatergetijdengebied tussen de woonwijken van Ridderkerk en Hendrik-Ido-Ambacht, sinds 2017 open. Zoet water stroomt hier met eb en vloed in en uit, zodat planten en dieren terugkwamen die door de Deltawerken waren verdwenen. Vanaf de vogelschermen zie je onder meer bergeenden en lepelaars.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/projecten-rijke/groen-index/groenprojecten/deltanatuurgebieden/crezeepolder",
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/crezeepolder"
+   ]
+  },
+  "u55": {
+   "tekst": "Tot halverwege de vorige eeuw was de Braakman een zeearm van de Westerschelde. In 1952 werd hij afgesloten met een dijk. Op de drooggevallen grond kwamen bossen, graslanden en akkers, en de kreek werd smaller en zoeter.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/braakman-in-zeeland-van-zeekreek-naar-natuurgebied",
+    "https://www.birdingplaces.eu/es/birdingplaces/netherlands/braakman"
+   ]
+  },
+  "u36": {
+   "tekst": "Natte polders ten westen van het Zuidlaardermeer, vroeger veenweide. Sinds de overstroming van 1998 zijn ze ingericht als noodwaterberging en staan ze 's winters grotendeels onder water.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Het vogelkijkplatform op het gemaal van de Onnerpolder, 'de bunker', met uitzicht over het Drentsche Diep."
+    }
+   ],
+   "beheer": "Het Groninger Landschap",
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/194/2025/04/Wandelroute-Onnerpolder-Drentsche-Diep.pdf",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/oostpolder-en-onnerpolder"
+   ]
+  },
+  "x0": {
+   "tekst": "Een groot moerasgebied tegen de stad Groningen, op de grens met Drenthe. Sinds 2012 vangt het bij veel regen water op, zodat Groningen droog blijft. Zo ontstond nieuwe moerasnatuur met rietland, ruige hooilanden en moerasbos, waar veel moerasvogels leven.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren van 26 meter, met zicht over het hele gebied en de skyline van Groningen."
+    }
+   ],
+   "beheer": "Natuurmonumenten, Staatsbosbeheer, Het Drentse Landschap en Het Groninger Landschap",
+   "bronnen": [
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1623251354/2021-06/Publieksfolder%20De%20Onlanden_definitief.pdf",
+    "https://klimaatadaptatienederland.nl/@295745/natuurlijke-klimaatbuffer-onlanden"
+   ]
+  },
+  "x13": {
+   "tekst": "Een uiterwaard van de Nederrijn onder Wageningen, op oude rivierbeddingen. Vroeger werd hier klei afgegraven voor steenfabrieken; later is er een nevengeul gegraven. In winter en voorjaar loopt het gebied vaak onder water.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://wageningen.knnv.nl/wp-content/uploads/sites/33/2023/08/Inventarisatie-Bovenste-Polder-2010.pdf",
+    "https://birdingplaces.eu/fi/birdingplaces/netherlands/wageningse-bovenpolder"
+   ]
+  },
+  "n5": {
+   "tekst": "De duinen van Ameland, met aan de oostkant Het Oerd: oude hoge duinen, kwelders en vochtige duinvalleien waar zeewater in en uit stroomt. Boven het riet jagen bruine kiekendieven.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum Ameland in Nes.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum Ameland"
+    }
+   ],
+   "beheer": "onder meer Staatsbosbeheer",
+   "bronnen": [
+    "https://birdingplaces.eu/birdingplaces/netherlands/oerdblinkert",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/tussen-wind-en-water-op-ameland",
+    "https://staatsbosbeheer.nl/routes/ameland/wandelroute-t-oerd"
+   ]
+  },
+  "x9": {
+   "tekst": "Een laaggelegen moerasdal van de Dommel, direct ten zuiden van de vestingwallen van 's-Hertogenbosch. In de middeleeuwen beschermde dit ondoordringbare moeras de stad. Nu liggen er graslanden, water en rietkragen, en je loopt er zo vanaf het centrum naartoe.",
+   "bronnen": [
+    "https://birdingplaces.eu/fr/birdingplaces/netherlands/bossche-broek",
+    "https://www.fietsnetwerk.nl/en/places/het-bossche-broek-nature-reserve-s-hertogenbosch"
+   ]
+  },
+  "u52": {
+   "tekst": "Een nieuw aangelegd park tussen Arnhem en Nijmegen. Het moerasdeel Waterrijk is voor vogelaars het interessantst: in de winter zitten er eenden, in de zomer moerasvogels.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkwand in Waterrijk, met uitzicht op een schelpeneilandje."
+    }
+   ],
+   "bronnen": [
+    "https://birdingplaces.eu/birdingplaces/netherlands/waterrijk-in-park-lingezegen",
+    "https://www.kidsproof.nl/Arnhem/eropuit/Park-Lingezegen-Arnhem/landschapspark-Arnhem-natuurgebied"
+   ]
+  },
+  "n107": {
+   "tekst": "Open veenweide in de Alblasserwaard met donken: oude rivierduinen die in de ijstijd uit de rivierbeddingen werden opgeblazen. Eeuwenlang waren dit de enige droge plekken in het drassige land. Van oktober tot maart overwinteren hier kolganzen, soms met een roodhalsgans ertussen.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "Vanaf De Donk en vanaf de Geerweg, over polder Langenbroek."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/groene-hart-alblasserwaard/folder-donkse-laagten.pdf"
+   ]
+  },
+  "u8": {
+   "tekst": "Natte graslanden met kreekjes bij De Waal op Texel. In het voorjaar zitten hier volop weidevogels, en in de zomer kleuren de weilanden van de orchideeën en de ratelaar.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum De Marel, aan de Nieuwlanderweg in De Waal.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum De Marel"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/natuurgebieden/waalenburg/nieuws?page=4",
+    "https://texel.net/en/activity/wintervogels-excursie-in-natuurgebied-waalenburg/"
+   ]
+  },
+  "u13": {
+   "tekst": "De Hooge Kampse Plas bij Groenekan ontstond eind jaren 70 door afgravingen voor de aanleg van de A27. Utrechts Landschap maakte er een natuurgebied van, met vogeleilanden en slikplaten. In de winter rusten er eenden, futen en ganzen.",
+   "beheer": "Utrechts Landschap (Hooge Kampse Plas)",
+   "bronnen": [
+    "https://utrechtslandschap.nl/content/uploads/2025/02/UL25_Beheerplan-Sandwijck-en-Beukenburg.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/hooge-kampse-plas"
+   ]
+  },
+  "u44": {
+   "tekst": "Met ruim 3.500 hectare het grootste aaneengesloten natuurgebied van Noord-Brabant: bos, heide en stuifduinen tussen Uden, Nistelrode en Schaijk. Sinds 2016 grazen hier exmoorpony's, taurossen en wisenten. Ook de grauwe klauwier broedt er weer.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum De Maashorst in Nistelrode, in een monumentale boerderij.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum De Maashorst"
+    }
+   ],
+   "bronnen": [
+    "https://www.anwb.nl/wandelen/routes/wandelen-langs-de-wilde-grazers-van-de-maashorst",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/de-maashorst"
+   ]
+  },
+  "n38a": {
+   "tekst": "Een uiterwaard van de Nederrijn tussen Wageningen en Rhenen. Tot 1975 stond hier een steenfabriek die rivierklei bakte. In 1992 werd de zomerdijk verlaagd; sindsdien stroomt het gebied regelmatig onder. Galloways en konikpaarden lopen er vrij rond, en er zijn ruim 200 vogelsoorten gezien.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De vogelkijkhut, via een vlonderpad, met uitzicht over het vogelgebied."
+    }
+   ],
+   "beheer": "Utrechts Landschap",
+   "bronnen": [
+    "https://www.utrechtslandschap.nl/blauwe-kamer-english"
+   ]
+  },
+  "n92a": {
+   "tekst": "Een veenplassengebied van zo'n 650 hectare tussen Waterland en de Zaanstreek. In de jaren 60 werd hier zand gewonnen voor de Coentunnel; de plas die toen ontstond, de Stootersplas, werd het hart van het recreatiegebied. In de winter rusten daar tienduizenden smienten.",
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/123/2025/01/IVN_Stem-van-de-natuur_Twiske_Digitaal.pdf",
+    "https://www.birdingplaces.eu/en/birdingplaces/netherlands/het-twiske"
+   ]
+  },
+  "n118a": {
+   "tekst": "Ooit een zandplaat in de monding van de Oosterschelde, opgehoogd tot werkeiland voor de bouw van de stormvloedkering. Na de voltooiing in 1986 maakten wind en weer er een duinlandschap van. In de herfst lokken de bessen van de duindoorn veel trekvogels.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Het Vogelstrand is van 15 maart tot 15 augustus gesloten."
+    }
+   ],
+   "bronnen": [
+    "https://www.np-oosterschelde.nl/app/uploads/2022/12/20220295-Informatiebord-Topshuis-Neeltje-Jans-1-1.pdf",
+    "https://www.birdingplaces.eu/nl/birdingplaces/netherlands/neeltje-jans"
+   ]
+  },
+  "n19": {
+   "tekst": "Open veenweide rond het Leekstermeer, op de overgang van het Drents plateau naar laagveen. Langs het meer staan brede rietkragen en in het noorden liggen verlande petgaten, zoals de Lettelberter Petten. In de winter eten en slapen hier kolganzen, brandganzen en smienten.",
+   "beheer": "Staatsbosbeheer, Het Groninger Landschap, Het Drentse Landschap en particulieren",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/019/019_gebiedendocument_Leekstermeergebied_november%202006.pdf"
+   ]
+  },
+  "n30": {
+   "tekst": "Sinds 1991 nationaal park, met het grootste aaneengesloten natte heidegebied van Nederland. Er liggen meer dan zestig vennen en veenmoerasjes, omdat een laag keileem het water vasthoudt. Er zijn bijna driehonderd vogelsoorten gezien.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Dwingelderveld, aan de Benderse bij Ruinen.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Dwingelderveld"
+    }
+   ],
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://www.nationaalpark-dwingelderveld.nl/verhaal",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-dwingelderveld"
+   ]
+  },
+  "n35": {
+   "tekst": "Een groot laagveenmoeras, ontstaan doordat hier eeuwenlang turf werd afgegraven. Tussen de petgaten bleven smalle stroken land over, de legakkers. Waar stormen die wegsloegen, ontstonden grote plassen zoals de Belterwijde en de Beulakerwijde. In de zomer broedt hier de zwarte stern.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Wieden in Sint Jansklooster, tussen oude veenwerkershuisjes.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Wieden"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-weerribben-wieden",
+    "https://www.dagjeweg.nl/tip/57/Natuurgebied-De-Wieden"
+   ]
+  },
+  "n94": {
+   "tekst": "Een van de oudste natuurlijke meren van Nederland en het oudste natuurreservaat van het land. Natuurmonumenten kocht het in 1906, zodat Amsterdam het niet kon dempen met stadsafval. Het meer krijgt schoon kwelwater uit het Gooi. Er broeden purperreigers en een grote kolonie aalscholvers.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://natuurmonumenten.nl/canon-van-natuurmonumenten",
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/094/094_gebiedendocument_Naardermeer_november%202006.pdf"
+   ]
+  },
+  "n104": {
+   "tekst": "Een plas met graslandpolders bij Reeuwijk, in het Groene Hart. Na zandwinning ging de polder Broekvelden/Vettenbroek in 1970 weer onder water. In de winter rusten hier duizenden smienten, en ook kleine zwanen, krakeenden en slobeenden.",
+   "beheer": "Staatsbosbeheer en particulieren",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/104/104_gebiedendocument_broekvelden_vettenbroek_en_polder_stein.pdf"
+   ]
+  },
+  "x21": {
+   "tekst": "Het Dordtse deel van de Biesbosch: een doolhof van kreken en rivieren met zoet getij. Bij vloed loopt de Mariapolder onder water, bij eb blijft er moeras over. Langs de kreken liggen wilgengrienden, en er wonen bevers.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Biesboschcentrum Dordrecht, aan de Baanhoekweg.",
+     "soort": "bezoek",
+     "bz": "Biesboschcentrum Dordrecht"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/biesbosch/kanoroute-hollandse-biesbosch.pdf",
+    "https://www.biesboschcentrumdordrecht.nl/en/biesboschcentrum"
+   ]
+  },
+  "u19": {
+   "tekst": "Bos, moeras en plassen aan de rand van Vlaardingen. Ernaast ligt de Aalkeetbuitenpolder: natte, schrale graslanden waar het waterpeil is verhoogd, zodat er meer weidevogels zoals tureluurs en kieviten broeden.",
+   "bronnen": [
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/broekpolder",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/groot-succes-weidevogels-aalkeetbuitenpolder"
+   ]
+  },
+  "n3": {
+   "tekst": "Staatsbosbeheer beheert de duinen van Vlieland, met het Vuurboetsduin van 43 meter, het hoogste duin van het Waddengebied. Schapen, Schotse hooglanders en geiten houden de duinen open. In de dennenbossen broeden nachtzwaluwen en houtsnippen.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Informatiecentrum De Noordwester op Vlieland.",
+     "soort": "bezoek",
+     "bz": "Informatiecentrum De Noordwester"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/vlieland/jaarbeeld-staatsbosbeheer-vlieland-2025_def.pdf"
+   ]
+  },
+  "n77": {
+   "tekst": "Een smalle strook ondiep water tussen het Gooi en Flevoland, ontstaan toen Zuidelijk Flevoland in 1968 werd drooggelegd. In de ondiepe delen groeien grote velden waterplanten en liggen mosselbanken. Hier zoeken futen, aalscholvers en nonnetjes hun voedsel.",
+   "bronnen": [
+    "https://noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Eemmeer%20Gooimeer%20Zuidoever.pdf"
+   ]
+  },
+  "n136": {
+   "tekst": "Ruim 4.300 hectare heide, vennen en bos in de Kempen, van Leende tot de Belgische grens bij Valkenswaard. Het ligt op zandruggen uit de ijstijd, en door het westen stroomt de Dommel. Op de heide broeden nachtzwaluwen en boomleeuweriken.",
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/136/136_gebiedendocument_Leenderbos%2C%20Groote%20Heide%20en%20De%20Plateau.pdf"
+   ]
+  },
+  "n162": {
+   "tekst": "Twee plassen tussen Petten en Groet, achter de oude Hondsbossche Zeewering. Ze ontstonden door kleiwinning in de jaren 50 en 70. In de winter grazen er kolganzen, grauwe ganzen en smienten, soms met een zeldzame dwerggans ertussen. Op de eilandjes slapen in de zomer grote sterns.",
+   "bronnen": [
+    "https://noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Abtskolk%20en%20De%20Putten.pdf"
+   ]
+  },
+  "x15": {
+   "tekst": "Een vogelplas van 46 hectare bij Leidschendam, langs de A4: een rustige plek midden in de bebouwing. Staatsbosbeheer maakt het moeras sinds 2022 natter. Grote zilverreigers, lepelaars en ijsvogels zie je hier geregeld.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De kijkhut, over de dijk bereikbaar, met een schelpeneilandje vlak ervoor."
+    }
+   ],
+   "bronnen": [
+    "https://fietsroutenetwerk.nl/en/stops/vogelplas-starrevaart",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/vogelplas-starrevaert"
+   ]
+  },
+  "u34": {
+   "tekst": "Een gebied van 40 hectare tussen Enschede en Hengelo dat werkt als 'watermachine'. Het vangt bij veel regen water op en zuivert water van de rioolwaterzuivering, met een eigen eb en vloed. Over een vlonderpad loop je langs de uitkijktorens.",
+   "bronnen": [
+    "https://klimaatadaptatienederland.nl/@295868/kristalbad-multifunctionele-watermachine-tussen",
+    "https://www.kidsproof.nl/twente/uitje/Landschap-Overijssel-kristalbad-wandel-speelplaats/"
+   ]
+  },
+  "u46": {
+   "tekst": "Twee vennen bij Nederweert, een restant van de Peel, met moerasbos, gagelstruweel en natte graslanden eromheen. De vennen worden deels gevoed door kwelwater uit de hogere omgeving. De grote zilverreiger is hier bijna altijd te zien.",
+   "beheer": "Het Limburgs Landschap",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/146/146_gebiedendocument_Sarsven%20en%20De%20Banen_november%202006.pdf",
+    "https://www.limburgs-landschap.nl/wp-content/uploads/2021/06/02-LL-210223-Flyer-wandelroute-Sarsven-en-De-Banen-web.pdf"
+   ]
+  },
+  "n95b": {
+   "tekst": "Plassen, moerasjes en smalle stroken land bij Kortenhoef. Ze ontstonden doordat hier turf werd gestoken en op legakkers te drogen werd gelegd. Voor de rust van de vogels mogen er geen motorboten varen; je kunt het gebied wel per kano verkennen.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Gooi en Vechtstreek in 's-Graveland.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Gooi en Vechtstreek"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://fietsnetwerk.nl/en/places/kortenhoefse-lakes-kortenhoef",
+    "https://en.wikipedia.org/wiki/Kortenhoefse_Plassen"
+   ]
+  },
+  "n119": {
+   "tekst": "Een meer tussen Walcheren en Noord-Beveland, sinds de Veerse Dam in 1961 zonder eb en vloed. Sinds 2004 stroomt via een doorlaat weer zouter Oosterscheldewater in. Er liggen zeventien eilanden, waarvan vijf vogelreservaat. In de winter zitten hier veel smienten, middelste zaagbekken en futen.",
+   "beheer": "Staatsbosbeheer, Natuurmonumenten en Rijkswaterstaat",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/119/119_gebiedendocument_Veerse%20Meer_november%202006.pdf",
+    "https://www.zeeuwseankers.nl/en/story/the-veerse-meer"
+   ]
+  },
+  "n79": {
+   "tekst": "Een moerasgebied aan de Oostvaardersdijk bij Almere, ontstaan bij de drooglegging van Zuidelijk Flevoland in 1968 en sinds 1971 natuurgebied. Het dankt zijn naam aan de lepelaarkolonie die hier al sinds de jaren 70 zit. Ook grote zilverreigers en zeearenden zie je hier.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De kijkhutten langs het fietspad rond het gebied."
+    }
+   ],
+   "beheer": "Het Flevo-landschap",
+   "bronnen": [
+    "https://nationaalparknieuwland.nl/en/the-park/lepelaarplassen",
+    "https://visitflevoland.nl/en/rest-of/3661889102/lepelaarplassen-nature-reserve"
+   ]
+  },
+  "x16": {
+   "tekst": "Een natuurgebied ten noorden van Wassenaar, tegen de duinen. Vanaf ongeveer 1920 lagen hier bollenvelden; sinds 2002 is het omgevormd tot natte graslanden, poelen en plassen. Schotse hooglanders houden het open.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "Een platform kijkt uit over het water, aan een wandelrondje van zo'n 3 km."
+    }
+   ],
+   "bronnen": [
+    "https://wikiwand.com/nl/Lentevreugd",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/lentevreugd"
+   ]
+  },
+  "u47": {
+   "tekst": "De enige grindrivier van Nederland, langs de Belgische grens tussen Maastricht en Stevensweert. Grote schepen varen via het Julianakanaal, dus de rivier stroomt vrij en er liggen bijna geen dijken. Runderen en konikpaarden houden de oevers open.",
+   "bronnen": [
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2024/05/grensmaas-bijzondere-rivier-met-kwetsbare-natuur",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/grensmaas-van-stinkende-rivier-tot-bijzondere-natuur-podcast"
+   ]
+  },
+  "n4": {
+   "tekst": "Zo'n 80 procent van Terschelling is natuur. Aan de oostkant ligt de Boschplaat: 10 kilometer onbewoonde kwelders, duinen en wadplaten, een van de grootste kweldergebieden van de Waddenzee. In voor- en najaar zitten er op sommige dagen meer dan 100.000 vogels.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Centrum voor Natuur en Landschap in West-Terschelling.",
+     "soort": "bezoek",
+     "bz": "Centrum voor Natuur en Landschap"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.coe.int/web/bern-convention/-/boschplaat-nature-reserve",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/terschelling-in-beweging"
+   ]
+  },
+  "n1b": {
+   "tekst": "Een baai van de Eems, ontstaan in de 14e en 15e eeuw door zware stormvloeden. Langs de Groningse kust liggen grote kwelders. In de winter en het voorjaar zitten er veel brandganzen, en bij hoogwater rusten steltlopers op de lage kwelders.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "De Punt van Reide is alleen in bepaalde periodes te bezoeken, onder leiding van een gids."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Dollard in Nieuw Statenzijl.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Dollard"
+    }
+   ],
+   "beheer": "Het Groninger Landschap",
+   "bronnen": [
+    "https://www.groningerlandschap.nl/custom/uploads/2023/10/Beheerplan-Dollard-2016-extra-klein.pdf",
+    "https://www.visitgroningen.nl/en/locations/punt-van-reide"
+   ]
+  },
+  "u7": {
+   "tekst": "Een jong stadspark aan de oostkant van Amsterdam, in de groene zone tussen Diemen, Weesp, Muiden en Amsterdam. Het is het Amsterdamse stadspark waar de meeste soorten van de Rode Lijst broeden. Ernaast ligt de Diemer Vijfhoek met bos, moeras en riet, waar onder meer de matkop zit.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/diemerpark-een-stadspark-vol-met-rode-lijstsoorten",
+    "https://birdingplaces.eu/birdingplaces/netherlands/diemer-vijfhoek"
+   ]
+  },
+  "u27": {
+   "tekst": "Een moerasgebied in Flevoland bij Zeewolde, tegenover Harderwijk, met uitgestrekte rietvelden, nat wilgenbos en open water. In het riet leven blauwborst, snor en roerdomp.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De rieten vogelkijkhut van kunstenaar Krijn Giezen, aan de rand van het open water."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/harderbroek/route/giezenpad-harderbroek-bij-harderwijk"
+   ]
+  },
+  "n140": {
+   "tekst": "Een van de weinige stukken die over zijn van de 30.000 hectare hoogveen die hier ooit lag. Sinds de middeleeuwen werd het veen afgegraven en als turf gestookt; petgaten en oude karrenbanen zie je nog. In de natte delen leven roerdomp en wintertaling, op de droge delen nachtzwaluw en klapekster.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum De Pelen in Ospel.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum De Pelen"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/de-pelen/fietsroute-de-groote-peel.pdf",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-groote-peel"
+   ]
+  },
+  "u11": {
+   "tekst": "Een waterrijk natuurgebied midden in de Lopikerwaard, tussen Oudewater en Polsbroekerdam. Het ontstond door afgraving na de ruilverkaveling. Water, eilandjes en moerassen maken het tot een van de grootste vogelkraamkamers van het Groene Hart. Er zitten veel eenden en ganzen.",
+   "tips": [
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren, en een steiger van Staatsbosbeheer dicht bij het water."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/lopikerwaard/lopikerwaard-folder-willeskop.pdf"
+   ]
+  },
+  "n111": {
+   "tekst": "Een voormalige zeearm die zoet werd na de afsluiting van het Haringvliet in 1970. Langs de noordoever liggen platen en gorzen met grienden en ooibos, zoals de Sasseplaat en de Zeehondenplaat. Hier eten en slapen kolganzen, grauwe ganzen, smienten en lepelaars.",
+   "beheer": "Staatsbosbeheer, Rijkswaterstaat en anderen",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/111/111_gebiedendocument_Hollands%20Diep_november%202006.pdf"
+   ]
+  },
+  "n133": {
+   "tekst": "Een licht glooiend Brabants zandlandschap met heide, vennen, bossen en het beekdal van de Beerze. De Kampina is een overblijfsel van de vroegere Kempische heide. Op de vennen broedt de dodaars, op de heide de roodborsttapuit.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Oisterwijk van Natuurmonumenten.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Oisterwijk"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/133/133_gebiedendocument_%20Kampina%20en%20Oisterwijkse%20Vennen_novemb.pdf",
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1544088312/2018-12/Natuurmonumenten-Natuurvisie-Oisterwijk-Kampina-publieksversie_0.pdf"
+   ]
+  },
+  "n118d": {
+   "tekst": "Twee plekken aan de oostkant van de Oosterschelde. De Oesterdam verbindt Zuid-Beveland met Tholen; bij hoogwater rusten honderden steltlopers op de dijk, vooral scholeksters. De Rattekaai, ten noorden van Rilland, is een oud haventje met een zeldzaam schor en slikken.",
+   "tips": [
+    {
+     "label": "Beste moment",
+     "tekst": "Rond hoogwater, als de vogels van de slikken naar de dijk en het schor komen."
+    }
+   ],
+   "bronnen": [
+    "https://sr-ls4-29.hz.nl/deltaexpertise/images/c/c4/SB_Oesterdam_Noord.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/atlas-van-de-oosterschelde-rattenkaai",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/rattekaai"
+   ]
+  },
+  "n93": {
+   "tekst": "Een open, natte veenweidepolder tussen Warder, Middelie en Kwadijk, met lange smalle percelen en diepe kolken van oude dijkdoorbraken. In het winterhalfjaar zitten er veel ganzen en smienten, en ook kleine zwanen en goudplevieren. In het voorjaar broeden er weidevogels.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Paden door de weilanden zijn dicht in het broedseizoen."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Breek in Oosthuizen.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Breek"
+    }
+   ],
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Polder%20Zeevang.pdf",
+    "https://birdingplaces.eu/nn/birdingplaces/netherlands/polder-zeevang"
+   ]
+  },
+  "n74": {
+   "tekst": "Een groot, ondiep randmeer in de oude IJsseldelta, tussen de Noordoostpolder en het Kampereiland, met rietmoerassen, graslanden en het Vogeleiland. In het riet broeden roerdomp en grote karekiet. In de winter rusten er veel eenden, ganzen en kleine zwanen.",
+   "beheer": "Natuurmonumenten en Rijkswaterstaat",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/074/074_gebiedendocument_Zwarte%20Meer_november%202006.pdf"
+   ]
+  },
+  "u12": {
+   "tekst": "Een landgoed aan de westkant van Utrecht met graslanden, heggen en een jong bos, het Parkbos, op voormalige landbouwgrond. Er is een kolonie van aalscholvers en blauwe reigers. Ook ooievaar en ijsvogel broeden er.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rapportage_Haarzuilens_def-WEB.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/landgoed-haarzuilens"
+   ]
+  },
+  "x22": {
+   "tekst": "Een natuureiland dat je alleen met een pontje bereikt. Sinds 1997 is het van Natuurmonumenten; de boeren vertrokken en de natuur kreeg de ruimte. In het westen ligt ruige wildernis, in het midden moeras en in het oosten nog oud boerenland. De meeste vogels zie je in het moeras.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Tiengemeten, vlak bij de aanlegplaats van de pont.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Tiengemeten"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.naturescanner.nl/europa/nederland/tiengemeten",
+    "https://www.dagjeweg.nl/tip/11784/Vind-ongerepte-wildernis-op-het-mooie-eiland-Tiengemeten",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/tiengemeten-ontvolkt-terug-naar-de-natuur"
+   ]
+  },
+  "n27": {
+   "tekst": "Bos, stuifzand, heide en vennen op de grens van Drenthe en Friesland, met het Aekingerzand en het beekdal van de Vledder Aa. Er broeden boomleeuwerik, roodborsttapuit en zwarte specht. Het is ook een van de weinige plekken buiten de duinen waar de tapuit nog broedt.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Drents-Friese Wold in Appelscha.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Drents-Friese Wold"
+    }
+   ],
+   "beheer": "Staatsbosbeheer, Natuurmonumenten, Drents Landschap en It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/027/027_gebiedendocument_Drents-Friese%20Wold%20en%20Leggelderveld_no.pdf",
+    "https://www.provincie.drenthe.nl/publish/pages/138656/voortgangsverslag_2022_toekomst_voor_de_tapuit.pdf"
+   ]
+  },
+  "n15": {
+   "tekst": "Natte hooilanden en zeggemoerassen in het dal van het Koningsdiep, tussen Beetsterzwaag en Gorredijk. In de winter zoeken veel kolganzen hier hun voedsel. In het voorjaar broeden er weidevogels en zeldzamere soorten van natte graslanden.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-zeldzame-broedvogels-van-van-oordts-mersken",
+    "https://birdingplaces.eu/birdingplaces/netherlands/van-oordts-mersken",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/een-oude-friese-beek"
+   ]
+  },
+  "n127": {
+   "tekst": "Een meer met rietlanden en eilandjes bij Bergen op Zoom, ontstaan toen het in de jaren tachtig werd afgesloten van de Oosterschelde. Op een kunstmatig eiland broedt een grote kolonie lepelaars. Het is ook een belangrijke rust- en voedselplek voor eenden, ganzen en steltlopers.",
+   "beheer": "Brabants Landschap",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-lepelaar-van-het-markiezaat",
+    "https://commissiemer.nl/docs/mer/p29/p2938/2938-010visie-markiezaat-mattemburgh.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/markiezaatsmeer-kraaijenberg"
+   ]
+  },
+  "u14": {
+   "tekst": "Een oud landgoed in een bocht van de Kromme Rijn, vlak bij Utrecht. Bos op rivierklei is zeldzaam in Nederland. Het is een goede plek voor spechten, waaronder de middelste bonte specht, en voor appelvink en bosuil.",
+   "beheer": "Gemeente Utrecht",
+   "bronnen": [
+    "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/landgoed-amelisweerd-en-rhijnauwen/natuur-van-amelisweerd-en-rhijnauwen",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/amelisweerd"
+   ]
+  },
+  "n12": {
+   "tekst": "Open meren en plassen in het midden van Friesland, met rietkragen, moeras en grote graslandpolders. Het Sneekermeer, de Goëngarijpsterpoelen en de Terkaplesterpoelen horen erbij. In het winterhalfjaar zitten er veel ganzen, smienten en goudplevieren, in het voorjaar broeden er weidevogels.",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/012/012_gebiedendocument_Sneekermeergebied_november%202006.pdf"
+   ]
+  },
+  "n75": {
+   "tekst": "Twee grote zoetwatermeren bij de monding van de IJssel, tussen Kampen en de Noordoostpolder, met zand- en slikplaten en rietmoeras. In het riet broeden roerdomp en grote karekiet. In de winter rusten er veel duikeenden, zoals tafeleend, kuifeend en nonnetje.",
+   "beheer": "Staatsbosbeheer en Rijkswaterstaat",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/075/075_gebiedendocument_Ketelmeer%20en%20Vossemeer_november%202006.pdf"
+   ]
+  },
+  "x4": {
+   "tekst": "Een recreatiegebied direct ten noorden van Alkmaar, rond een plas uit zandwinning. Het Kleimeer in het midden is rietland en nat grasland van Staatsbosbeheer, met riet- en moerasvogels en weidevogels zoals grutto en kievit.",
+   "bronnen": [
+    "https://commissiemer.nl/docs/mer/p17/p1711/1711-02sn.pdf",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/geestmerambacht"
+   ]
+  },
+  "x5": {
+   "tekst": "Plassen, rietland en natte graslanden tussen Delft en Rotterdam. Er broeden weidevogels als grutto en tureluur en rietvogels als blauwborst. In de winter zitten er veel smienten en pijlstaarten.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Het gebied zelf is dicht om de vogels rust te geven. Een pad loopt eromheen."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://en.wikipedia.org/wiki/Ackerdijkse_Plassen",
+    "https://birdingplaces.eu/birdingplaces/netherlands/ackerdijkse-plassen",
+    "https://www.dagjeweg.nl/tip/14550/Ackerdijkse-Plassen"
+   ]
+  },
+  "u4": {
+   "tekst": "Een veenweidegebied bij Zaandam met brak water, iets wat in Nederland en Europa zeldzaam is. Vroeger liep de Zuiderzee hier regelmatig over het veen. Lange smalle percelen, sloten en rietland trekken weidevogels en moerasvogels.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Samenvatting%20beheerplan%20Polder%20Westzaan.pdf",
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/091/091_gebiedendocument_polder_westzaan.pdf"
+   ]
+  },
+  "n36": {
+   "tekst": "Uiterwaarden ten noorden van Zwolle, waar de Overijsselse Vecht en het Zwarte Water samenkomen. In de natte graslanden en het riet broeden roerdomp, porseleinhoen, kwartelkoning en zwarte stern. In de winter rusten er kleine zwanen, kolganzen, smienten en pijlstaarten.",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/036/036_gebiedendocument_Uiterwaarden%20Zwarte%20water%20en%20Vecht_november%202006.pdf"
+   ]
+  },
+  "n139": {
+   "tekst": "Restanten van het grote hoogveen op de grens van Brabant en Limburg. In het veen broeden blauwborst, roodborsttapuit, dodaars en nachtzwaluw. In de winter slapen er ganzen. Sinds een paar jaar broeden er ook kraanvogels.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "Delen van de Mariapeel zijn afgesloten, zodat de kraanvogels rust hebben."
+    }
+   ],
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/139/139_gebiedendocument_Deurnsche%20Peel%20%26%20Mariapeel_november%202006.pdf",
+    "https://nos.nl/l/2440800"
+   ]
+  },
+  "u31": {
+   "tekst": "Een nieuwe geul tussen de IJssel en het Drontermeer, ten zuiden van Kampen. Bij hoogwater voert hij IJsselwater af, zodat Kampen droog blijft. Langs de geul ligt nieuw nat gebied met plassen en rietland.",
+   "bronnen": [
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2026/10/tussen-sluisdeuren-en-zwaluwnesten-het-werk-van-ecoloog-gerben-haasnoot",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/reevediep"
+   ]
+  },
+  "u6": {
+   "tekst": "Een groot polderbos op klei, aan de rand van Amsterdam, met natte en droge stukken, graslanden, rietland en open water. Er leven roofvogels als buizerd, havik, sperwer en bruine kiekendief. Bij het water zie je ijsvogels, in het riet zingen kleine karekiet en snor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Boswinkel.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Boswinkel"
+    }
+   ],
+   "bronnen": [
+    "https://amsterdamsebos.nl/english/nature/",
+    "https://www.iamsterdam.com/zien-en-doen/natuur-en-actief/vogelspotten"
+   ]
+  },
+  "u37": {
+   "tekst": "Ruim 1.700 hectare nieuwe natuur ten oosten van de stad Groningen, van Kolham tot het Schildmeer. Plassen, rietmoeras en graslanden trekken roerdomp, blauwborst en baardman.",
+   "tips": [
+    {
+     "label": "Beste moment",
+     "tekst": "In de winter zie je bij de uitkijktoren van Tetjehorn duizenden spreeuwen."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/roegwold/roegwold-folder-resultaten-10-jaar-natuurontwikkeling-juni2015.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/10-jaar-t-roegwold-van-veldleeuwerik-tot-koereiger"
+   ]
+  },
+  "x11": {
+   "tekst": "Rivierduinen, heide en tientallen ondiepe vennen bij Nijmegen. Na de ijstijd blies de wind hier zand uit de Maas tot hoge duinen. Een kleilaag houdt het regenwater in de vennen vast. Sinds 2013 is een deel van het dennenbos weer heide geworden.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/rijk-van-nijmegen/folder-overasseltse-hatertse-vennen.pdf"
+   ]
+  },
+  "u28": {
+   "tekst": "Een groot loofbos bij Zeewolde. In het hart, de Stille Kern, grazen konikpaarden tussen bos, grasland en moeras. Op het water zie je lepelaars, zwanen en veel eenden, en soms een zeearend. In september is de vogeltrek op zijn hoogtepunt.",
+   "tips": [
+    {
+     "label": "Goed om te weten",
+     "tekst": "In de Stille Kern mag je van de paden af. Blijf wel op afstand van de paarden."
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/horsterwold/boswachterspad-stille-kern.pdf",
+    "https://www.visitflevoland.nl/en/flevoland/story-of-flevoland/new-nature/horsterwold"
+   ]
+  },
+  "u29": {
+   "tekst": "Jong stadsbos en moeras aan de zuidkant van Almere, langs het Gooimeer. In het Kromslootpark kronkelen dijkjes langs de Kromme Sloot, door moeras, riet en bos. Staatsbosbeheer maakte het waterpeil er natuurlijker.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.staatsbosbeheer.nl/-/media/14-over-staatsbosbeheer/factsheet-staatsbosbeheer-flevoland-almere.pdf",
+    "https://birdingplaces.eu/es/birdingplaces/netherlands/kromslootpark"
+   ]
+  },
+  "n57a": {
+   "tekst": "Heide, stuifzand en bos midden op de Veluwe, beheerd door een eigen stichting. Op de heide en het zand broeden tapuit, roodborsttapuit en veldleeuwerik, in het bos zwarte specht en wespendief. Ook de grauwe klauwier komt er voor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Hoge Veluwe, midden in het park.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Hoge Veluwe"
+    }
+   ],
+   "beheer": "Stichting Het Nationale Park De Hoge Veluwe",
+   "bronnen": [
+    "https://www.hogeveluwe.nl/en/plan-your-trip/wildlife-spotting",
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-hoge-veluwe"
+   ]
+  },
+  "n57b": {
+   "tekst": "Het oudste nationale park van Nederland, ten oosten van Arnhem. Bos, heide, stuifzand en landgoederen liggen op een stuwwal uit de voorlaatste ijstijd. Daardoor zijn er flinke hoogteverschillen; de Posbank ligt zo'n 90 meter boven zeeniveau.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Veluwezoom in Rheden, op loopafstand van de Posbank.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Veluwezoom"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/nationaal-park-de-veluwezoom",
+    "https://www.natuurmonumenten.nl/bezoekerscentrum-veluwezoom/bezienswaardigheden"
+   ]
+  },
+  "n13": {
+   "tekst": "Een laagveenmoeras bij Earnewâld met plassen, rietland, ruigte en moerasbos, ontstaan door vroegere turfwinning. Er broeden meer dan honderd vogelsoorten. Sinds 2017 broedt er met succes een paar zeearenden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Alde Feanen in Earnewâld.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Alde Feanen"
+    }
+   ],
+   "beheer": "It Fryske Gea",
+   "bronnen": [
+    "https://www.np-aldefeanen.nl/en/about-the-park/general-information/",
+    "https://en.wikipedia.org/wiki/De_Alde_Feanen_National_Park",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/de-zeearenden-van-beleef-de-lente-het-succesverhaal-van-de-alde-feanen"
+   ]
+  },
+  "n40": {
+   "tekst": "Een van de weinige plekken in Nederland waar nog levend hoogveen groeit, in Twente bij de Duitse grens. Het veen ligt hoger dan de omgeving, omdat het land eromheen is afgegraven. De geoorde fuut broedt er. In de herfst trekken er kraanvogels en ganzen langs.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.overijssel.nl/onderwerpen/natuur-en-landschap/natura-2000-n2000/alle-natura-2000-gebieden-in-overijssel/engbertsdijksvenen/addmire-life-restoration-of-the-engbertsdijksvenen-raised-bog",
+    "https://www.natura2000.nl/sites/default/files/PAS/Gebiedsanalyses_vigerend/040_Engbertsdijksvenen_gebiedsanalyse_31-10-17_OV.pdf",
+    "https://www.dagjeweg.nl/activiteit/37931782/Trekvogels-van-de-Engbertsdijksvenen"
+   ]
+  },
+  "n149": {
+   "tekst": "Een nationaal park van zo'n 1.800 hectare in Limburg, tegen de Duitse grens. Het land loopt in drie terrassen omhoog, met zo'n 50 meter hoogteverschil. De Roode Beek en de Boschbeek stromen erdoorheen, langs heide, vennen en bos. Op de heide broeden nachtzwaluw, boomleeuwerik en roodborsttapuit.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Meinweg in Herkenbosch.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Meinweg"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-terrassenlandschap-van-de-meinweg",
+    "https://en.wikipedia.org/wiki/De_Meinweg_National_Park",
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/149/149_gebiedendocument_Meinweg_november%202006.pdf"
+   ]
+  },
+  "n10": {
+   "tekst": "Meren, moerassen en graslanden in het zuidwesten van Friesland, rond de Fluessen en de Oudegaasterbrekken. In de winter zitten er veel ganzen, smienten, kuifeenden en nonnetjes. In het voorjaar broeden er weidevogels als kemphaan en wulp.",
+   "beheer": "Staatsbosbeheer en It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/010/010_gebiedendocument_Oudegaasterbrekken%2C%20Fluessen%20en%20omgev.pdf"
+   ]
+  },
+  "u2": {
+   "tekst": "Een laagveenmoeras tussen Abcoude en Vinkeveen, met ondiepe plassen, petgaten, rietland en moerasbos. Door het vroegere turfsteken ontstond dit patroon van water en smalle stroken land. Er broeden zwarte sterns.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/083/083_gebiedendocument_botshol.pdf",
+    "https://www.dagjeweg.nl/tip/14486/Wandelen-of-varen-in-Botshol"
+   ]
+  },
+  "n23": {
+   "tekst": "Een groot hoogveengebied op de grens van Friesland en Drenthe, met een levende hoogveenkern, heide en vennen. Er broeden kraanvogels. In de winter slapen er duizenden ganzen en wilde zwanen.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "Uitkijktoren De Zeven: in voorjaar en zomer zie je er met wat geluk kraanvogels."
+    }
+   ],
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/023/023_gebiedendocument_Fochtelorveen_november%202006.pdf",
+    "https://www.natuurmonumenten.nl/natuurgebieden/fochteloerveen/uitkijktorens",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/gracieuze-kraanvogels"
+   ]
+  },
+  "n106": {
+   "tekst": "De hoge boezems bij de molens van Kinderdijk, met water, riet en graslanden. Er broeden purperreiger en snor. In de winter rusten er smienten, krakeenden en slobeenden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Wisboomgemaal in Kinderdijk.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Wisboomgemaal"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/106/106_gebiedendocument_boezems_kinderdijk.pdf",
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/natuurrijk-zuid/realisatie-nnn/alblasserwaard/hoge-boezems-kinderdijk"
+   ]
+  },
+  "u42": {
+   "tekst": "Het duingebied op de westpunt van Schouwen-Duiveland, met hoge duinen, natte valleien en open grasduinen. In de valleien broeden roerdomp en lepelaar. In de grasduinen leeft de tapuit, en in de winter jagen er blauwe kiekendief en velduil.",
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/116/116_gebiedendocument_Kop%20van%20Schouwen_november%202006.pdf"
+   ]
+  },
+  "n73a": {
+   "tekst": "Nieuwe eilanden in het Markermeer, opgespoten uit zand, klei en slib uit het meer zelf. Het slib zit vol voedsel voor jonge vogels, en er broeden en rusten veel vogels. Ook het aantal plantensoorten groeit snel.",
+   "tips": [
+    {
+     "label": "Zo kom je er",
+     "tekst": "Met de boot vanuit Lelystad. Alleen het grote eiland is open voor bezoekers."
+    },
+    {
+     "label": "Mooi uitzicht",
+     "tekst": "De uitkijktoren en de vogelkijkhutten op het bezoekerseiland."
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/marken-en-marker-wadden",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/eerste-eiland-marker-wadden-opengesteld"
+   ]
+  },
+  "n131": {
+   "tekst": "Een van de grootste stuifzandgebieden van West-Europa, tussen Tilburg, Waalwijk en 's-Hertogenbosch. Kale zandvlaktes met verspreide dennen en eiken, met heide en bos langs de randen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.anwb.nl/eropuit/dagje-uit/nederland/natuurgebieden/de-loonse-en-drunense-duinen",
+    "https://en.wikipedia.org/wiki/De_Loonse_en_Drunense_Duinen_National_Park"
+   ]
+  },
+  "u21": {
+   "tekst": "Een open polderlandschap van zo'n 600 hectare vlak bij Rotterdam, waar boeren natuurvriendelijk werken. Een groot deel is ingericht voor akkervogels zoals kievit, veldleeuwerik, geelgors en grauwe gors. Ook de Rhoonse Grienden horen erbij.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/verborgen-pagina/buijtenland-rhoon/@21311/streefbeeld",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/zeshonderd-hectare-natuurinclusief-boeren"
+   ]
+  },
+  "n34": {
+   "tekst": "Een uitgestrekt laagveenmoeras in de kop van Overijssel, ontstaan door turfwinning. Petgaten, rietland, graslanden en moerasbos wisselen elkaar af. Er broeden roerdomp, purperreiger, zwarte stern, grote karekiet en snor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum De Weerribben in Ossenzijl.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum De Weerribben"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/034/034_gebiedendocument_%20Weerribben_november%202006.pdf"
+   ]
+  },
+  "n137": {
+   "tekst": "Een glooiend zandlandschap tussen Geldrop en Someren, met droge en natte heide, stuifzand en vennen. In het oosten ligt de Beuven, het grootste ven van Nederland. In het riet broeden roerdomp en woudaap, en er rusten soms kraanvogels.",
+   "beheer": "Staatsbosbeheer en Brabants Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/137/137_gebiedendocument_Strabrechtse%20Heide%20en%20Beuven_november%20.pdf"
+   ]
+  },
+  "u32": {
+   "tekst": "Twee gebieden bij Haaksbergen. In het zuiden ligt het Haaksbergerveen, een oud hoogveen met veel veenputten. In het noorden het Buurserzand: heide en vennen op vroeger stuifzand.",
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/053/053_gebiedendocument_Buurserzand%20en%20Haaksbergerveen_novembe.pdf"
+   ]
+  },
+  "n42": {
+   "tekst": "Een heuvelrug van zand uit de ijstijd tussen Nijverdal en Holten, met grote heidevelden en bos. Het is de laatste plek in Nederland waar het korhoen leeft. Er zijn er nog maar heel weinig, dus de kans dat je er een ziet is klein.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Sallandse Heuvelrug in Nijverdal.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Sallandse Heuvelrug"
+    }
+   ],
+   "beheer": "Staatsbosbeheer en Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/042/042_gebiedendocument_Sallandse%20Heuvelrug_november%202006.pdf"
+   ]
+  },
+  "n57d": {
+   "tekst": "Bos, heide en oud stuifzand op de zuidwest-Veluwe, tussen Ede en de Hoge Veluwe. Het is een belangrijke plek voor nachtzwaluw, boomleeuwerik, gekraagde roodstaart en grauwe klauwier. In de bossen leven kleine en middelste bonte specht.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurcentrum Veluwe in Ede.",
+     "soort": "bezoek",
+     "bz": "Natuurcentrum Veluwe"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2022-13_Brv-Planken_Wambuis-2021_ZK.pdf"
+   ]
+  },
+  "u33": {
+   "tekst": "Een rest van het hoogveen dat vroeger een groot deel van Twente bedekte, tussen Wierden en Hellendoorn. Het meeste veen is afgegraven. Nu liggen er natte heide, berkenbosjes en veenputten met water.",
+   "beheer": "Landschap Overijssel",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/043/043_gebiedendocument_Wierdense%20Veld_november%202006.pdf"
+   ]
+  },
+  "n121": {
+   "tekst": "Een van de oudste polders van Zeeland, al in de twaalfde eeuw bedijkt. Kleine sloten, hobbelig land van vroeger turfsteken, kreekruggen en heggen. In de winter grazen er veel kolganzen.",
+   "beheer": "Staatsbosbeheer en Het Zeeuwse Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/121/121_gebiedendocument_%20Yerseke%20en%20Kapelse%20Moer_november%20200%E2%80%A6.pdf"
+   ]
+  },
+  "u53": {
+   "tekst": "Loofbos en grote plassen rond een meer, vlak bij Lelystad, met ruime verblijven voor wisenten, elanden en Przewalskipaarden. Op en bij het water zie je ijsvogel, lepelaar en ooievaar. Ook roerdomp, visarend en zeearend komen er voor.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Natuurpark Lelystad.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Natuurpark Lelystad"
+    }
+   ],
+   "beheer": "Het Flevo-landschap",
+   "bronnen": [
+    "https://www.flevo-landschap.nl/gebied/natuurpark-lelystad-english"
+   ]
+  },
+  "n90": {
+   "tekst": "Een open veenweidegebied met veel water bij Wormer, ontstaan door middeleeuwse ontginning. In het riet broeden roerdomp en rietzanger, op de graslanden kemphaan en grutto. In de winter zitten er veel smienten.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum De Poelboerderij in Wormer.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum De Poelboerderij"
+    }
+   ],
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/090/090_gebiedendocument_wormer_en_jisperveld_en_kalverpolder.pdf"
+   ]
+  },
+  "n120": {
+   "tekst": "Een zoetwatermeer zonder getij bij Bergen op Zoom, ooit een arm van de Oosterschelde. Op de oevers broeden kluut, strandplevier en visdief. In de winter rusten er veel ganzen en eenden, zoals rotgans, smient, pijlstaart en kuifeend.",
+   "beheer": "Staatsbosbeheer en Rijkswaterstaat",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/120/120_gebiedendocument_zoommeer.pdf"
+   ]
+  },
+  "n138": {
+   "tekst": "Droge zandgronden op de grens van Brabant en Limburg, tussen Weert en Budel, met heide, stuifzand, bos en vennen. Op de heide broeden nachtzwaluw, boomleeuwerik en roodborsttapuit. Een deel is militair terrein.",
+   "beheer": "Defensie, Staatsbosbeheer, Natuurmonumenten, Brabants Landschap en Limburgs Landschap",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/138/138_gebiedendocument_Weerter-%20en%20Budelerbergen%20en%20Ringselven_november%202006.pdf"
+   ]
+  },
+  "n86": {
+   "tekst": "Een brede strook duinen tussen Bergen en de Hondsbossche Zeewering, met de hoogste duinen van Nederland: tot 58 meter boven zeeniveau. Er liggen kalkarme en kalkrijke duinen naast elkaar. Aan de zeekant groeien jonge duintjes op het strand.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Buitencentrum Schoorlse Duinen in Schoorl.",
+     "soort": "bezoek",
+     "bz": "Buitencentrum Schoorlse Duinen"
+    }
+   ],
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/086/086_gebiedendocument_Schoorlse%20Duinen_november%202006.pdf"
+   ]
+  },
+  "n33": {
+   "tekst": "Het grootste overgebleven hoogveen van Nederland, in Zuidoost-Drenthe tegen de Duitse grens. Er zijn verlande meren, plassen uit de turftijd en veen dat met dammen wordt hersteld. Er broeden onder meer geoorde fuut, blauwborst, paapje, roodborsttapuit en grauwe klauwier. In de winter slapen er grote groepen toendrarietganzen.",
+   "bronnen": [
+    "https://www.rvo.nl/natura-2000-gebieden/bargerveen"
+   ]
+  },
+  "n103": {
+   "tekst": "Een groot laagveenmoeras tussen Nieuwkoop, Alphen en Woerden, met plassen, rietland en graslanden. In het riet broeden roerdomp, purperreiger en snor, en op het water zwarte sterns. In de winter zie je er grote zilverreigers, kolganzen en smienten.",
+   "beheer": "Natuurmonumenten en Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/103/103_gebiedendocument_nieuwkoopse_plassen_en_de_haeck.pdf"
+   ]
+  },
+  "n105": {
+   "tekst": "Een lange, smalle boezem tussen de Alblasserwaard en de Vijfheerenlanden, met water en riet. Er broeden purperreiger, zwarte stern en porseleinhoen, en ook roerdomp en snor komen er voor.",
+   "beheer": "Zuid-Hollands Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/105/105_gebiedendocument_zouweboezem.pdf"
+   ]
+  },
+  "n100": {
+   "tekst": "Een jong duingebied op Voorne met twee grote duinmeren, het Breede Water en het Quackjeswater, en natte duinvalleien, bos en grasland. Er broeden veel aalscholvers en lepelaars. Ook de geoorde fuut broedt er.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Tenellaplas in Rockanje.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Tenellaplas"
+    }
+   ],
+   "beheer": "Natuurmonumenten en Zuid-Hollands Landschap",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/100/100_gebiedendocument_Voornes%20Duin_november%202006.pdf"
+   ]
+  },
+  "n11": {
+   "tekst": "Een heel open gebied naast het Sneekermeer, met plassen uit de turftijd, vaarten, zomerpolders, graslanden en moeras. In het winterhalfjaar zitten er veel ganzen, smienten en krakeenden, en tijdens de trek rusten er kemphanen en grutto's.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/011/011_gebiedendocument_Witte%20en%20Zwarte%20Brekken_november%202006.pdf"
+   ]
+  },
+  "n9": {
+   "tekst": "Plassen, moeras en graslanden bij Leeuwarden, waar zand, veen en klei elkaar raken. Er broeden porseleinhoen en kemphaan. In de winter komen er kolganzen, brandganzen en smienten.",
+   "beheer": "It Fryske Gea",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/009/009_gebiedendocument_Groote%20Wielen_november%202006.pdf"
+   ]
+  },
+  "u23": {
+   "tekst": "Een hoogveen dat in een laagte bij Winterswijk is gegroeid, gevoed door kwelwater uit de omgeving. Kenners noemen dat een komhoogveen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/061/061_gebiedendocument_korenburgerveen.pdf"
+   ]
+  },
+  "n14": {
+   "tekst": "Plassen uit de turftijd en rietland langs de vroegere benedenloop van de Boorne, bij Heerenveen. Er broeden bruine kiekendief en zwarte stern. In de winter zitten er grauwe ganzen, smienten en nonnetjes.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/014/014_gebiedendocument_Deelen_november%202006.pdf"
+   ]
+  },
+  "n89": {
+   "tekst": "Een open veenweidegebied met veel water tussen De Rijp en de Schermer. In de winter en tijdens de trek zitten er smienten, wintertalingen, goudplevieren, kieviten en grutto's. Ook lepelaars zoeken er voedsel.",
+   "beheer": "Staatsbosbeheer en Landschap Noord-Holland",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/089/089_gebiedendocument_eilandspolder.pdf"
+   ]
+  },
+  "n102": {
+   "tekst": "Een kleine, open veenweidepolder in het Groene Hart. In de winter grazen er smienten en komen er kleine zwanen.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/documenten/gebieden/102/102_gebiedendocument_de_wilck.pdf"
+   ]
+  },
+  "n98": {
+   "tekst": "Kalkrijke duinen aan de rand van Den Haag, met grijze duinen, duinheide, struweel en duinbos. Wapendal is een kleiner duingebied midden tussen de huizen.",
+   "beheer": "Gemeente Den Haag",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/098/098_gebiedendocument_Westduinpark%20en%20Wapendal_november%202006.pdf"
+   ]
+  },
+  "x18": {
+   "tekst": "Een duingebied op de noordwestpunt van Walcheren, bij Vrouwenpolder, met bos, struweel, duingrasland en oude waterwinkanalen. Damherten en grazers houden het open. In de herfst komen er veel trekvogels af op de bessen.",
+   "beheer": "Het Zeeuwse Landschap",
+   "bronnen": [
+    "https://www.zeeland.com/en/visit/2689_en/nature-reserve-oranjezon",
+    "https://www.birdingplaces.eu/birdingplaces/netherlands/oranjezon"
+   ]
+  },
+  "u48": {
+   "tekst": "Een oude kalksteengroeve in de Sint-Pietersberg bij Maastricht, met steile wanden. Sinds 1997 broedt hier de oehoe, als eerste plek in Nederland nadat de soort eind negentiende eeuw was verdwenen. Nu de winning is gestopt, wordt de groeve natuur.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-geluid-van-de-oehoe",
+    "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1580397101/2020-01/plan_van_transformatie_enci-gebied.pdf"
+   ]
+  },
+  "n57e": {
+   "tekst": "Bos langs de Leuvenumse Beek op de Noordwest-Veluwe, met oude beuken en eiken langs de beek en verder vooral open dennenbos. In het oude loofbos broeden boomklever, glanskop en bonte vliegenvanger. Het Hulshorsterzand ernaast is een groot stuifzand met heide, waar boomleeuwerik, roodborsttapuit en nachtzwaluw broeden.",
+   "tips": [
+    {
+     "label": "Beste vogelplek",
+     "tekst": "De randen van het Hulshorsterzand, waar het zand overgaat in dennenbos: daar zitten de nachtzwaluwen."
+    },
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Bezoekerscentrum Staverden.",
+     "soort": "bezoek",
+     "bz": "Bezoekerscentrum Staverden"
+    }
+   ],
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2024-08_Broedvogels-van-het-centrale-deel-van-de-Leuvenumse-bossen-in-2023-S2021-005_WEB.pdf",
+    "https://pub.sovon.nl/static/publicaties/Rap_2022-111_Hulshorsterzand-2022_S2021-005-WEB.pdf"
+   ]
+  },
+  "n123": {
+   "tekst": "Een getijdengebied op de grens met België, het restant van een oude zeearm naar Brugge, met schorren, kreken en een geul die het getij binnenlaat. Aan de Belgische kant broeden al sinds de jaren zestig ooievaars. In de nazomer zijn er veel lepelaars, en vanaf oktober komen er ganzen uit het hoge noorden.",
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Zwin Natuur Park, aan de Belgische kant.",
+     "soort": "bezoek",
+     "bz": "Zwin Natuur Park"
+    }
+   ],
+   "beheer": "Het Zeeuwse Landschap (Nederlandse deel)",
+   "bronnen": [
+    "https://natura2000.nl/sites/default/files/documenten/gebieden/123/123_gebiedendocument_zwin_en_kievittepolder.pdf",
+    "https://zwin.be/en/park/what-can-you-see-zwin/species",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/paradevogels-van-het-zwin-ooievaars"
+   ]
+  },
+  "n57c": {
+   "tekst": "Een bos- en heidegebied bij Deelen, aan de westkant van de A50. Het bos bestaat vooral uit grove den, met hier en daar eiken en berken. Er leven veel edelherten en damherten. Boompieper, kuifmees, boomkruiper en grote lijster zijn er gewone broedvogels.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://pub.sovon.nl/static/publicaties/Rap_2025-119_NM-Broedvogels_van_het_Deelerwoud_in_2025_WEB.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/deelerwoud-15-jaar-jachtvrij"
+   ]
+  },
+  "n57f": {
+   "tekst": "Een grote heide tussen Elspeet, Nunspeet en Vierhouten, vroeger een militair oefenterrein. Het noorden is heuvelig met oude, begroeide tanksporen, in het zuiden liggen stuifzandkoppen met eikenstruweel. Een schaapskudde houdt de heide open. Er broeden veel boompiepers, roodborsttapuiten, veldleeuweriken en boomleeuweriken, en ook nachtzwaluwen.",
+   "beheer": "Gemeente Nunspeet",
+   "bronnen": [
+    "https://stats.sovon.nl/static/publicaties/rap_2021-21_brv-heideveld-nunspeet-2020-zk.pdf"
+   ]
+  },
+  "u5": {
+   "tekst": "Bijna 3.000 hectare bos en heide in het Gooi, al sinds 1932 beschermd door een eigen stichting. Natuurbruggen verbinden de heides en bossen over wegen en spoor heen. Op de droge heide, zoals de Westerheide en de Bussummerheide, broeden boomleeuwerik, roodborsttapuit en veldleeuwerik.",
+   "beheer": "Goois Natuurreservaat",
+   "bronnen": [
+    "https://gnr.nl/wp-content/uploads/2024/04/Jaarverslag-GNR-2023.pdf",
+    "https://www.bnnvara.nl/vroegevogels/artikelen/ontstaan-goois-natuurreservaat"
+   ]
+  },
+  "u54": {
+   "tekst": "Een nieuw natuurgebied in het dal van de Hunze. De kades zijn verlegd, zodat de rivier weer ruimte heeft. Zo ontstond een waterbergingsgebied met plassen, slikvelden, ruigte, moerasbos en nat grasland. Sindsdien komen er veel meer steltlopers en watervogels.",
+   "bronnen": [
+    "https://www.ivn.nl/app/uploads/sites/194/2022/09/wandeling_hunzedal_tusschenwater.pdf",
+    "https://www.birdingplaces.eu/fr/birdingplaces/netherlands/tusschenwater"
+   ]
+  },
+  "u24": {
+   "tekst": "Een heuvelachtig landgoed bij Mook, met oud parkbos van eik en beuk en open heidevelden met twee oude schansen. Schotse hooglanders grazen op de heide. In het bos zitten onder meer groene en zwarte specht, en op de heide broeden roodborsttapuiten.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://bestanden.natuurmonumenten.nl/2021-04/20210421-brochure%20mookerheide%20versie%20april%202021-lowres.pdf",
+    "https://pub.sovon.nl/static/publicaties/inv2010-32 mookerhei combi ZK.pdf",
+    "https://birdingplaces.eu/birdingplaces/netherlands/landgoed-mookerheide"
+   ]
+  },
+  "u1": {
+   "tekst": "Een open veenweidepolder bij Ouderkerk aan de Amstel, een van de weinige polders waar het de grutto nog goed gaat. Op het Landje van Geijsel wordt elke winter land onder water gezet. Daar strijken in het vroege voorjaar grutto's neer die terugkomen uit het zuiden.",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/het-landje-van-geijsel-1",
+    "https://www.nhnieuws.nl/nieuws/280881/natuurlijk-noord-holland-bezoekt-de-vogelhotspot-landje-van-geijsel"
+   ]
+  },
+  "u25": {
+   "tekst": "Een open gebied bij Zutphen met bloemrijke hooilanden, natte heide en struweel, gevoed door kalkrijk kwelwater. In de struwelen broeden grauwe klauwieren, die de winter in Afrika doorbrengen. Een vlonderpad loopt door de natte Tondense Heide.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.natuurmonumenten.nl/pdf/natuurgebieden/empese-en-tondense-heide/route/wandelroute-empese-en-tondense-heide-bij-zutphen",
+    "https://birdingplaces.eu/ru/birdingplaces/netherlands/empese-and-tondense-heide"
+   ]
+  },
+  "u43": {
+   "tekst": "Een open heide ten zuiden van Middelbeers, tussen de beekdalen van de Kleine en de Groote Beerze, met droge en natte heide, negen vennen en bosranden. Op de vennen broeden dodaars en geoorde fuut. Op de heide zitten in de zomer nachtzwaluwen.",
+   "beheer": "Brabants Landschap",
+   "bronnen": [
+    "https://natuurtijdschriften.nl/pub/1029741/VWGK2024LandschotseHeide-broedvogels-2024.pdf",
+    "https://birdingplaces.eu/pl/birdingplaces/netherlands/landschotse-heide"
+   ]
+  },
+  "x8": {
+   "tekst": "Een open, vlakke polder bij Eemnes, langs het Eemmeer. In het natuurreservaat zet Natuurmonumenten in het voorjaar het water hoger en wordt later gemaaid, zodat grutto's en andere weidevogels hun jongen groot kunnen brengen.",
+   "beheer": "Natuurmonumenten",
+   "bronnen": [
+    "https://www.bnnvara.nl/vroegevogels/artikelen/succesvol-weidevogelbeheer-in-de-eempolder",
+    "https://birdingplaces.eu/birdingplaces/netherlands/eemland"
+   ]
+  },
+  "x24": {
+   "tekst": "Open veenweide met sloten en rietlanden, tot aan de dijk langs het Markermeer. In het voorjaar broeden er grutto, tureluur, kievit en scholekster, al is hun aantal sinds 2006 ongeveer gehalveerd. Gele kwikstaart, veldleeuwerik en graspieper broeden er ook.",
+   "bronnen": [
+    "https://www.noord-holland.nl/bestanden/pdf/Publiekssamenvatting%20ecologische%20visie%20Waterland-Oost.pdf"
+   ]
+  },
+  "u49": {
+   "tekst": "Een groot bos van zo'n 650 hectare op het plateau tussen Epen en Vaals, tot ruim 280 meter boven zeeniveau. Het is vooral loofbos met beuk en eik; ongeveer een kwart is naaldbos.",
+   "beheer": "Staatsbosbeheer",
+   "bronnen": [
+    "https://backend.wur.nl/sites/default/files/2026-04/05-Vijlnerbos-tekst-NL.pdf",
+    "https://birdingplaces.eu/nl/birdingplaces/netherlands/vijlenerbos"
+   ]
+  },
+  "u17": {
+   "tekst": "Een open veenweidegebied in Zuid-Holland, met lange smalle percelen tussen de sloten. Hier wordt 2.250 hectare extra veenweidenatuur ingericht, onder meer zodat weidevogels er weer een thuis vinden.",
+   "bronnen": [
+    "https://www.zuid-holland.nl/onderwerpen/natuur-landschap/projecten-rijke/groen-index/groenprojecten/krimpenerwaard"
+   ]
+  },
+  "u39": {
+   "tekst": "Natte graslanden en rietland bij Twijzel, midden in de Noardlike Fryske Wâlden, het grootste coulisselandschap van West-Europa.",
+   "bronnen": [
+    "https://www.friesland.nl/en/locations/66418087/twijzelermieden-nature-reserve",
+    "https://birdingplaces.eu/birdingplaces/netherlands/twijzelermieden"
+   ]
+  },
+  "n128": {
+   "tekst": "Een steilrand van enkele tientallen meters hoog langs de Schelde-kant van West-Brabant, met vastgelegde stuifduinen, droge en vochtige heide, dennenbos en vennen. De Kriekelaereduinen lopen door tot in de Kalmthoutse Heide in België. Op de heide broeden nachtzwaluw en boomleeuwerik, en op het Groote Meer dodaars en geoorde fuut.",
+   "bronnen": [
+    "https://www.natura2000.nl/sites/default/files/PAS/Gebiedsanalyses_vigerend/128_Brabantse-Wal_gebiedsanalyse_15-12-17_NB.pdf"
+   ],
+   "tips": [
+    {
+     "label": "Bezoekerscentrum",
+     "tekst": "Natuurpoort De Volksabdij.",
+     "soort": "bezoek",
+     "bz": "Natuurpoort De Volksabdij"
+    }
    ]
   }
  }
