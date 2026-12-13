@@ -707,7 +707,7 @@ function start() {
   window.__kaart = kaart;
   // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; beginbeeld recht, kantelt vanaf de eerste stap inzoomen, op maximale zoom 14 maximaal gekanteld (60 graden)
   if (new URLSearchParams(location.search).get('kantel') === 'aan') {
-    const MAXK = +(new URLSearchParams(location.search).get("maxkantel") || 85); kaart.setMaxPitch(MAXK); // zo schuin mogelijk eindigen (Jidde 13 dec)
+    const MAXK = +(new URLSearchParams(location.search).get("maxkantel") || 60); kaart.setMaxPitch(MAXK); // maximaal ingezoomd = 60 graden (Jidde 13 dec)
     const Z0 = kaart.getZoom(); // beginbeeld heel Nederland: recht; vanaf de eerste stap inzoomen kantelt hij (Jidde 13 dec)
     const kantel = z => Math.max(0, Math.min(MAXK, (z - Z0) / (14 - Z0) * MAXK));
     // via transformCameraUpdate: elke camerawijziging (knijpen, scrollen, knoppen, vliegen) krijgt meteen de juiste kanteling, zonder het gebaar te onderbreken
