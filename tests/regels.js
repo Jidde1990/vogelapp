@@ -131,6 +131,19 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const p7 = await c7.newPage();
   for (const r of [0, 1]) { await p7.goto(BASE + '/'); await p7.waitForTimeout(5000); const n = await p7.evaluate(() => window.__renders); if (n !== 1) f7.push('opening ' + (r + 1) + ': beginscherm ' + n + '× opgebouwd'); }
   UIT('Beginscherm bij openen maar één keer opgebouwd (I15)', f7);
+  // I16: geen enkele pagina schuift zijwaarts op 390px, alleen sliders binnen de pagina (Jidde 13 dec).
+  const f8 = [];
+  const p8 = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })).newPage();
+  const breed = async label => { const r = await p8.evaluate(() => { const W = document.documentElement.clientWidth, uit = [];
+    if (Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > W + 1) uit.push('document breder dan scherm');
+    document.querySelectorAll('*').forEach(e => { const st = getComputedStyle(e); if (/(auto|scroll)/.test(st.overflowY) && /(auto|scroll)/.test(st.overflowX) && (e.scrollHeight > e.clientHeight + 1 || e.matches('#home,.blad,.svin,.artblad,.dl-blad')) && e.scrollWidth > e.clientWidth + 1) uit.push((e.id || e.className) + ' schuift ' + (e.scrollWidth - e.clientWidth) + 'px zijwaarts'); });
+    return uit; }); r.forEach(x => f8.push(label + ': ' + x)); };
+  await p8.goto(BASE + '/ontdek/'); await p8.waitForFunction(() => window.__pagina); await p8.waitForTimeout(2500); await breed('start');
+  for (const g of ['n88', 'x2', 'n1a', 'n57a']) { await p8.evaluate(x => window.__pagina(x), g); await p8.waitForTimeout(900); await breed('gebied ' + g); }
+  await p8.evaluate(() => typeof soortVel === 'function' && soortVel('Brilduiker', false)); await p8.waitForTimeout(900); await breed('soortkaart');
+  await p8.goto(BASE + '/ontdek/'); await p8.waitForTimeout(2500); const mk = await p8.$('.mk2'); if (mk) { await mk.click(); await p8.waitForTimeout(700); await breed('artikel'); }
+  for (const h of ['#/soort/brilduiker', '#/soort/grote-zilverreiger', '#/daglijst']) { await p8.goto(BASE + '/' + h); await p8.waitForTimeout(1800); await breed(h); }
+  UIT('Geen pagina schuift zijwaarts (I16)', f8);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
