@@ -706,7 +706,10 @@ function start() {
   kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   window.__kaart = kaart;
   // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; beginbeeld recht, kantelt vanaf de eerste stap inzoomen, op maximale zoom 14 maximaal gekanteld (60 graden)
-  if (new URLSearchParams(location.search).get('kantel') === 'aan') {
+  // Kantelen helemaal uit (Jidde 13 dec 20:09): ook geen kantelen met twee vingers; proef blijft bewaard, aanzetten met KANTEL_PROEF = true
+  const KANTEL_PROEF = false;
+  if (!KANTEL_PROEF) { kaart.touchPitch.disable(); kaart.setMaxPitch(0); }
+  if (KANTEL_PROEF && new URLSearchParams(location.search).get('kantel') === 'aan') {
     const MAXK = +(new URLSearchParams(location.search).get("maxkantel") || 50), ZK = +(new URLSearchParams(location.search).get("kantelzoom") || 12.3); kaart.setMaxPitch(MAXK); // 50 graden bereikt rond zoom 12,3 (zoals Jiddes schermafbeelding), daarna niet verder (Jidde 13 dec)
     const Z0 = kaart.getZoom(); // beginbeeld heel Nederland: recht; vanaf de eerste stap inzoomen kantelt hij (Jidde 13 dec)
     const kantel = z => Math.max(0, Math.min(MAXK, (z - Z0) / (ZK - Z0) * MAXK));
