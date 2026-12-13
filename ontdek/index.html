@@ -752,13 +752,12 @@ function start() {
       'circle-radius': STIP_RADIUS(), // standaard vaste grootte (kleur zegt hoeveel); proef ?stip=grootte
       'circle-stroke-color': VOORSTEL ? '#FFFFFF' : PALET.stip === '#FFFFFF' ? PALET.rand : PALET.stip, 'circle-stroke-width': VOORSTEL ? 1.5 : 1.6,
       'circle-opacity': uit, 'circle-stroke-opacity': uit } });
-    if (NIEUWE_LABELS) kaart.addLayer({ id: 'naam', type: 'symbol', source: 'punten', minzoom: 7.6, layout: {
-      'text-field': ['get', 'naam'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 11, 12, 13],
+    if (NIEUWE_LABELS) kaart.addLayer({ id: 'naam', type: 'symbol', source: 'punten', minzoom: 8.2, layout: {
+      'text-field': ['get', 'naam'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8.2, 11, 12, 12.5],
       'text-variable-anchor': ['left', 'right'], 'text-radial-offset': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 0], NW_MIN, 0.5, NW_MAX, 1.15], 10, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 0], NW_MIN, 0.55, NW_MAX, 1.2]],
-      'text-justify': 'auto', 'text-max-width': 11, 'text-line-height': 1.1, 'text-padding': 4,
-      'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'ns'], 0]] }, // drukke gebieden krijgen eerst een naam
-      paint: { 'text-color': '#161A3A', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.6, 'text-halo-blur': 0.4,
-        'text-opacity': ['interpolate', ['linear'], ['zoom'], 7.6, 0, 8.1, 1] } });
+      'text-justify': 'auto', 'text-max-width': 11, 'text-line-height': 1.1, 'text-padding': 14 }, // ruime marge: minder namen tegelijk (Jidde 13 dec: te druk); geen voorrang voor drukke gebieden, de stipgrootte zegt dat al
+      paint: { 'text-color': '#2E3252', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.5, 'text-halo-blur': 0.4,
+        'text-opacity': ['interpolate', ['linear'], ['zoom'], 8.2, 0, 8.45, 1] } });
     // kijkhutten en uitkijktorens
     kaart.addLayer({ id: 'hut', type: 'symbol', source: 'hutten', minzoom: NIV_HUT, layout: {
       'icon-image': ['match', ['get', 't'], 'h', 'hut', 'b', 'bezoek', 'toren'], 'symbol-sort-key': ['match', ['get', 't'], 'b', 0, 1],
