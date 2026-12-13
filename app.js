@@ -385,6 +385,7 @@ function schermSoort(slug, vanGebied) {
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
       <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
+      <section class="sk" data-soortkaart="${esc(p.naam)}"><h3>Waar is hij nu gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
@@ -532,6 +533,7 @@ function teken(animatie = true) {
   const main = $('#scherm');
   main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
   document.body.classList.toggle('op-soort', naam === 'soort');
+  if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));
