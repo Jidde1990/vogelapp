@@ -553,7 +553,7 @@ const PALETTEN = {
   blauw: { stap: ['#F1F2FC', '#D3D7FA', '#9EA6F3', '#5466E8', '#26309A'], rand: '#3445C4', stip: '#FFFFFF', tekst: '#1E2670', gekozen: '#161A3A' }
 };
 const PALET = PALETTEN[new URLSearchParams(location.search).get('palet') || 'groen'] || PALETTEN.groen; // groen gekozen door Jidde 11 dec (oranje voelde als een coronakaart)
-const NW_KLEUREN = PALET.stap;
+let NW_KLEUREN = PALET.stap; // stand 'Nieuw voor jou' gebruikt de oranje stappen (Jidde 13 dec), zie nwGrenzen()
 const GOED_KLEUR = '#1D6B3A'; // zelfde groen als het label 'Nu een goede tijd'
 document.documentElement.style.setProperty('--nwtekst', PALET.tekst); document.documentElement.style.setProperty('--nwrand', PALET.stap[3]); document.documentElement.style.setProperty('--nwmid', PALET.stap[2]); document.documentElement.style.setProperty('--nwstip', PALET.rand);
 // Schakelaar op de grote kaart: kleur naar alle vogelsoorten of naar soorten die nieuw voor jou zijn (Jidde 13 dec, keuze B).
@@ -562,6 +562,7 @@ try { if (localStorage.getItem('vogelapp.kaartstand') === 'nieuw') STAND = 'nieu
 const KV = () => (STAND === 'nieuw' && EIGEN() ? 'nw' : 'ns'); // welk getal de kleur bepaalt
 let NW_GRENS = [30, 50, 70, 90], NW_MIN = 0;
 function nwGrenzen() {
+  NW_KLEUREN = KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap;
   // Kleur = aantal soorten dat je er deze maand kunt zien (Jidde 11 dec: kaart is voor Noor, niet 'nieuw voor jou')
   const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g[KV()] || 0).sort((a, b) => a - b);
   NW_MIN = w[0] || 0;
