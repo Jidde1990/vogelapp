@@ -284,11 +284,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #gebkaart small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3F7A47}
 #gebkaart b{display:block;font-size:17px;font-weight:800;color:#161A3A;line-height:1.25;margin-top:1px}
 #gebkaart .gk2-p{font-size:13px;font-weight:500;color:#565B7A;margin-top:3px}#gebkaart .gk2-p strong{color:#161A3A;font-weight:700}
-#gebkaart .gk2-nu{font-size:13px;line-height:1.45;color:#2E3252;margin-top:10px;padding-top:10px;border-top:1px solid #EEF0F5}
+#gebkaart .gk2-nu{margin-top:10px;padding-top:10px;border-top:1px solid #EEF0F5}
 #gebkaart .bzk-x{flex:none;width:32px;height:32px;border:none;border-radius:16px;background:#F1F2F7;color:#161A3A;font-size:18px;line-height:32px;cursor:pointer;margin:-4px -4px 0 0}
 #gebkaart .bzk-knop{display:flex;gap:8px;margin-top:12px}
 #gebkaart .bzk-knop a,#gebkaart .bzk-knop button{display:flex;align-items:center;justify-content:center;gap:4px;height:42px;border-radius:12px;font:700 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;border:none}
 #gebkaart .gk2-open{flex:2;background:#161A3A;color:#fff}#gebkaart .gk2-route{flex:1;background:#EEF0FD;color:#3A4BC9}
+#gebkaart .gk2-goed{color:#2F6B3A;font-weight:700}
+#gebkaart .gk2-feit{font-size:12.5px;font-weight:500;color:#565B7A;margin-top:6px}
+#gebkaart .gk2-nukop{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A8FA8;margin-bottom:7px}
+#gebkaart .gk2-vogels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#gebkaart .gk2-v{cursor:pointer;min-width:0;transition:transform .18s ease}#gebkaart .gk2-v:active{transform:scale(.97)}
+#gebkaart .gk2-vf{display:block;aspect-ratio:4/3;border-radius:10px;background:#E4E7EF center/cover}
+#gebkaart .gk2-vn{display:block;font-size:12px;font-weight:600;color:#161A3A;line-height:1.25;margin-top:4px}
 #gebkaart.open~.uitleg{opacity:0}
 #bzkaart .bzk-kop{display:flex;align-items:flex-start;gap:12px}
 #bzkaart .bzk-kop img{width:34px;height:34px;flex:none}
@@ -1018,14 +1025,22 @@ function start() {
     function toonGebiedKaart(id) {
       const g = gebied(id); if (!g) return; sluitBz();
       kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['all', ['==', ['get', 'id'], id], ['!=', ['get', 'rond'], 1]]);
-      const v = (g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || [])).filter(n => !OVERAL.has(n));
-      const fn = v.find(n => D.fotos[n]), top = v.slice(0, 3), b = besteMaanden(g);
-      const tijd = !b ? '' : b.nu ? 'Nu de beste tijd' : `Beste tijd: ${MAANDEN[b.top[0]]} en ${MAANDEN[b.top[1]]}`;
-      gk.innerHTML = `<div class="gk2-kop">${fn ? `<span class="gk2-ft" style="${foto(fn)}"></span>` : ''}<div class="gk2-t"><small>${esc(HABITAT_TEKST[g.habitat] || 'Vogelgebied')}</small><b>${esc(g.naam)}</b>`
-        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${tijd ? ` · ${esc(tijd)}` : ''}</div></div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
-        + (top.length >= 2 ? `<div class="gk2-nu">Nu kans op ${top.slice(0, -1).map(n => esc(n.toLowerCase())).join(', ')} en ${esc(top[top.length - 1].toLowerCase())}</div>` : '')
+      // Noor-kaartje (Jidde 13 dec): wat kan ik hier nu zien (foto's, opvallende soorten eerst), is het de moeite, hoe ver en wat is er
+      const opv = kenmerkend(g).map(x => x.n);
+      const rest = (g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || [])).filter(n => !OVERAL.has(n) && D.fotos[n] && !opv.includes(n));
+      const top = [...opv, ...rest].slice(0, 3), b = besteMaanden(g);
+      const tijd = !b ? '' : b.nu ? 'Nu de beste tijd' : b.goed ? 'Nu een goede tijd' : '';
+      const pl = ontdekPlek(), km = pl ? Math.hypot((g.punt[0] - pl.lon) * 68.5, (g.punt[1] - pl.lat) * 111.2) : null;
+      const nh = (g.hutten || []).filter(h => h[2] === 'h').length, nt = (g.hutten || []).filter(h => h[2] === 't').length, nb = (g.bezoek || []).length;
+      const feit = [km == null ? '' : km < 1 ? 'Vlak bij je plek' : `${km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)} km van je plek`,
+        nh ? `${nh} kijkhut${nh > 1 ? 'ten' : ''}` : '', nt ? `${nt} uitkijktoren${nt > 1 ? 's' : ''}` : '', nb ? 'bezoekerscentrum' : ''].filter(Boolean);
+      gk.innerHTML = `<div class="gk2-kop"><div class="gk2-t"><small>${esc(HABITAT_TEKST[g.habitat] || 'Vogelgebied')}</small><b>${esc(g.naam)}</b>`
+        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${tijd ? ` · <span class="gk2-goed">${esc(tijd)}</span>` : ''}</div></div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
+        + (feit.length ? `<div class="gk2-feit">${feit.map(esc).join(' · ')}</div>` : '')
+        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}"></span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
       gk.querySelector('.bzk-x').onclick = sluitGk;
+      gk.querySelectorAll('.gk2-v').forEach(el => el.onclick = () => soortVel(el.dataset.soort, false));
       gk.querySelector('.gk2-open').onclick = () => pagina(id);
       gk.classList.add('open'); gk.setAttribute('aria-hidden', 'false');
       // vorm in beeld, boven het kaartje
