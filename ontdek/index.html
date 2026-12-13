@@ -705,6 +705,13 @@ function start() {
   kaart.touchZoomRotate.disableRotation();
   kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   window.__kaart = kaart;
+  // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; vanaf zoom 9 plat, op maximale zoom 14 maximaal gekanteld (60 graden)
+  if (new URLSearchParams(location.search).get('kantel') === 'aan') {
+    kaart.setMaxPitch(60);
+    const kantel = z => Math.max(0, Math.min(60, (z - 9) / (14 - 9) * 60));
+    kaart.on('zoom', () => { if (!kaart.isEasing()) kaart.setPitch(kantel(kaart.getZoom())); });
+    kaart.on('moveend', () => { const p = kantel(kaart.getZoom()); if (Math.abs(kaart.getPitch() - p) > 0.5) kaart.easeTo({ pitch: p, duration: 350 }); });
+  }
 
   // pictogrammen tekenen we zelf (deze proef laadt niets van buiten)
   const IC = {}, IMG = {};
