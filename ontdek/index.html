@@ -565,7 +565,10 @@ const KV = () => (STAND === 'nieuw' && EIGEN() ? 'nw' : 'ns'); // welk getal de 
 let NW_GRENS = [30, 50, 70, 90], NW_MIN = 0, NW_MAX = 100;
 // PROEF (Jidde 13 dec): ?stip=grootte = de grootte van de stip toont het aantal, één kleur. Standaard: vaste grootte, kleur toont het aantal.
 const STIPV = new URLSearchParams(location.search).get('stip'); // proef: 'grootte' of 'beide' (grootte én kleur)
-const GROOTTE = STIPV === 'grootte' || STIPV === 'beide', BEIDE = STIPV === 'beide';
+// Keuze Jidde 13 dec 11:44: grootte én kleur samen is de standaard; ?stip=kleur of ?stip=grootte blijven als vergelijking.
+const GROOTTE = STIPV !== 'kleur', BEIDE = !STIPV || STIPV === 'beide';
+// Milder kleurverschil bij grootte+kleur (Jidde 13 dec 11:44): van middengroen naar iets donkerder groen
+const MILD = { groen: ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] };
 // Tijdelijk uit (Jidde 13 dec 11:42): eerst de weergave van de gebieden kiezen; ring 'Nu een goede tijd' en schakelaar 'Nieuw voor jou' komen later terug.
 const RING_AAN = false, SCHAKELAAR_AAN = false;
 const STIP_EEN = () => (KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap)[3];
@@ -573,7 +576,7 @@ const STIP_R = (z, extra) => GROOTTE ? ['interpolate', ['linear'], ['coalesce', 
 const STIP_RADIUS = (extra = 0) => ['interpolate', ['linear'], ['zoom'], 6, STIP_R(6, extra), 9, STIP_R(9, extra)];
 const STIP_KLEUR = () => GROOTTE && !BEIDE ? (nwGrenzen(), STIP_EEN()) : NW_KLEUR();
 function nwGrenzen() {
-  NW_KLEUREN = KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap;
+  NW_KLEUREN = BEIDE ? MILD[KV() === 'nw' ? 'oranje' : 'groen'] : KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap;
   // Kleur = aantal soorten dat je er deze maand kunt zien (Jidde 11 dec: kaart is voor Noor, niet 'nieuw voor jou')
   const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g[KV()] || 0).sort((a, b) => a - b);
   NW_MIN = w[0] || 0;
