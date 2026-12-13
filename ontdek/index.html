@@ -619,7 +619,7 @@ const GEEN_VLAK = new URLSearchParams(location.search).get('vlak') !== 'aan'; //
 // tik = kort kaartje onderin met de vorm van het gebied en een knop naar de gebiedspagina. ?label=oud = de oude knopjes.
 const NIEUWE_LABELS = new URLSearchParams(location.search).get('label') !== 'oud';
 // Milder kleurverschil bij grootte+kleur (Jidde 13 dec 11:44): van middengroen naar iets donkerder groen
-const MILD = { groen: VOORSTEL ? ['#C3DDA9', '#A6CD88', '#88BB6D', '#6CA65A', '#4F8C48'] : ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] };
+const MILD = { groen: VOORSTEL ? ['#D4E9BE', '#A9D08A', '#7DB262', '#548F49', '#2E6A38'] /* meer kleurverschil (Jidde 13 dec 20:19) */ : ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] };
 // Tijdelijk uit (Jidde 13 dec 11:42): eerst de weergave van de gebieden kiezen; ring 'Nu een goede tijd' en schakelaar 'Nieuw voor jou' komen later terug.
 const RING_AAN = false, SCHAKELAAR_AAN = false;
 const STIP_EEN = () => (KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap)[3];
