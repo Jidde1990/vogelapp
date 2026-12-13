@@ -709,8 +709,9 @@ function start() {
   if (new URLSearchParams(location.search).get('kantel') === 'aan') {
     kaart.setMaxPitch(60);
     const kantel = z => Math.max(0, Math.min(60, (z - 9) / (14 - 9) * 60));
-    kaart.on('zoom', () => { if (!kaart.isEasing()) kaart.setPitch(kantel(kaart.getZoom())); });
-    kaart.on('moveend', () => { const p = kantel(kaart.getZoom()); if (Math.abs(kaart.getPitch() - p) > 0.5) kaart.easeTo({ pitch: p, duration: 350 }); });
+    // via transformCameraUpdate: elke camerawijziging (knijpen, scrollen, knoppen, vliegen) krijgt meteen de juiste kanteling, zonder het gebaar te onderbreken
+    kaart.transformCameraUpdate = ({ zoom }) => ({ pitch: kantel(zoom) });
+    kaart.setPitch(kantel(kaart.getZoom()));
   }
 
   // pictogrammen tekenen we zelf (deze proef laadt niets van buiten)
