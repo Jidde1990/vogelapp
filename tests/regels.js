@@ -123,6 +123,14 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
     r6.filter(([n, link]) => !link && gmd[i].some(x => x.naam === n)).forEach(([n]) => f6.push(i + ': ' + n + ' heeft meldingen maar geen waarnemingslink'));
   }
   UIT('Bijzondere vogels hebben een waarnemingslink (I14)', f6);
+  // I15: de app bouwt bij openen het beginscherm maar één keer op, ook als je locatie bekend is (Jidde 12 en 13 dec: "lijkt twee keer te laden").
+  const f7 = [];
+  const c7 = await b.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 52.381, longitude: 4.641 }, permissions: ['geolocation'] });
+  await c7.addInitScript(() => { localStorage.setItem('vogelapp.ontdekplek', JSON.stringify({ lon: 4.64, lat: 52.38, t: Date.now() })); window.__renders = 0;
+    document.addEventListener('DOMContentLoaded', () => { const h = document.getElementById('home'); if (h) new MutationObserver(m => { if (m.some(x => x.type === 'childList' && x.target === h)) window.__renders++; }).observe(h, { childList: true }); }); });
+  const p7 = await c7.newPage();
+  for (const r of [0, 1]) { await p7.goto(BASE + '/'); await p7.waitForTimeout(5000); const n = await p7.evaluate(() => window.__renders); if (n !== 1) f7.push('opening ' + (r + 1) + ': beginscherm ' + n + '× opgebouwd'); }
+  UIT('Beginscherm bij openen maar één keer opgebouwd (I15)', f7);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
