@@ -443,7 +443,7 @@ const APPGEBIED = { n88: 'kennemerduinen' };
 const SW = (k, t) => `<span><b class="sw" style="background:${k}"></b>${t}</span>`;
 // legenda in- en uitklapbaar (Jidde 13 dec); stand onthouden op de telefoon
 document.addEventListener('click', e => { const k = e.target.closest('#uitleg .legknop'); if (!k) return; const u = document.getElementById('uitleg'); const d = u.classList.toggle('dicht'); try { localStorage.setItem('vogelapp.legenda', d ? 'dicht' : 'open'); } catch (_) {} });
-try { if (localStorage.getItem('vogelapp.legenda') === 'dicht') document.getElementById('uitleg').classList.add('dicht'); } catch (_) {}
+try { if (localStorage.getItem('vogelapp.legenda') !== 'open') document.getElementById('uitleg').classList.add('dicht'); } catch (_) { document.getElementById('uitleg').classList.add('dicht'); } // standaard ingeklapt (Jidde 13 dec)
 const UITLEG = [
   '<div class="legsec"><div class="legkop">Meer vogelsoorten deze maand</div><div class="leg">%NWLEG%</div>%RING%</div>',
   '<div class="legsec"><div class="legkop">Meer vogelsoorten deze maand</div><div class="leg">%NWLEG%</div>%RING%</div><div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster een"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div></div>',
