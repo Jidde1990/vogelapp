@@ -308,6 +308,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #nwuitleg .bzk-knop{display:flex;margin-top:12px}#nwuitleg .gk2-open{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border-radius:12px;background:#161A3A;color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none}
 #nwuitleg.open~.uitleg{opacity:0}
 .stand button[data-stand=nieuw][aria-pressed=true]{background:#DB7536}
+.nwster{position:absolute;right:4px;top:4px;display:flex;width:16px;height:16px;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(22,26,58,.35))}.nwster svg{width:100%;height:100%;fill:#EE7F2D;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.nwster.groot{width:28px;height:28px;top:18px;right:18px}
+.vk .ft,.vogel .ft,.svheld{position:relative}
 #gebkaart.open~.uitleg{opacity:0}
 #bzkaart .bzk-kop{display:flex;align-items:flex-start;gap:12px}
 #bzkaart .bzk-kop img{width:34px;height:34px;flex:none}
@@ -523,6 +526,9 @@ function toonNwUitleg() {
   const el = document.getElementById('nwuitleg'); el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
   el.querySelector('.bzk-x').onclick = () => { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); };
 }
+// Nieuw voor jou (sterretje, schakelaar) alleen na een Waarneming-import (Jidde 13 dec 20:46); daglijsten tellen later mee met accounts
+function heeftImport() { try { const ll = JSON.parse(localStorage.getItem('vogelapp.levenslijst') || 'null'); return !!(ll && ll.soorten && Object.keys(ll.soorten).length); } catch (e) { return false; } }
+const STER = '<span class="nwster" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.9l-5.6 2.9 1.1-6.2L3 9.2l6.2-.9z"/></svg></span>';
 function eigenGezien() {
   const g = new Set();
   try {
@@ -662,7 +668,7 @@ const nwStap = n => NW_GRENS.filter(x => n >= x).length;
 let NS_GRENS = null; const nsStap = n => (NS_GRENS || NW_GRENS).filter(x => n >= x).length; // vaste stappen op aantal soorten, los van de schakelaar
 const NW_KLEUR = () => { const g = nwGrenzen(); const st = ['step', ['coalesce', ['get', KV()], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; return KV() === 'nw' ? ['case', ['<=', ['coalesce', ['get', 'nw'], 0], 0], NW_GEEN, st] : st; };
 const nwLegenda = () => GROOTTE ? `<small class="nwgetal">${NW_MIN}</small><span class="nwmaat">${[4, 6.5, 9].map((d, i) => `<i style="width:${d * 2}px;height:${d * 2}px;background:${BEIDE ? NW_KLEUREN[i * 2] : STIP_EEN()}"></i>`).join('')}</span><small class="nwgetal">${NW_MAX}+</small>` : `<small class="nwgetal">${NW_MIN}</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
-const EIGEN = () => (D.gezien_voorbeeld || []).length > 0; // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
+const EIGEN = () => heeftImport(); // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
 // Wanneer komt een gebied in beeld? Veel vogelsoorten = meteen, weinig = pas verder ingezoomd (Jidde 11 dec).
 const NAAMZOOM = 0.9; // namen komen 0,9 zoomstap na hun eigen niveau (keuze Jidde 11 dec)
 const ZV = g => 7.4; // alle gebieden tegelijk van bolletje naar vorm (Jidde)
@@ -1078,7 +1084,7 @@ function start() {
         + (nwStand ? `<div class="gk2-p gk2-nw"><strong>${g.nw || 0}</strong> nieuwe vogelsoorten voor jou</div>` : '')
         + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
         // afstand, hutten en bezoekerscentrum zie je al op de kaart (Jidde 13 dec): niet herhalen
-        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${nieuw.includes(n) ? '<em class="gk2-nieuw">Nieuw</em>' : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
+        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${nieuw.includes(n) ? STER : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
       gk.querySelector('.bzk-x').onclick = sluitGk;
       gk.querySelectorAll('.gk2-v').forEach(el => el.onclick = () => soortVel(el.dataset.soort, false));
@@ -1267,10 +1273,10 @@ function soortVel(naam, isNieuw) {
   const hero = v ? `background-image:url('${esc(v.foto)}');background-position:${esc(v.pos)}` : foto(naam);
   const k = v && v.kenmerken;
   inh.innerHTML = `
-    <div class="svheld" style="${hero}"><button class="rond" id="svdicht" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="svheld" style="${hero}">${isNieuw && heeftImport() ? STER.replace('nwster', 'nwster groot') : ''}<button class="rond" id="svdicht" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="onder"><h2>${esc(naam)}</h2>${v ? `<span class="svstatus">${esc(v.status)}${v.extra ? ' · ' + esc(v.extra) : ''}</span>` : ''}</div></div>
     <div class="svtekst">
-      ${isNieuw ? '<div class="svnieuw"><span class="nw"></span>Nieuw voor jou</div>' : ''}
+      
       ${v && v.grootte ? `<p class="svgroot">${esc(v.grootte)}</p>` : ''}
       ${k ? `<h3>Zo herken je hem</h3><div class="svken" style="aspect-ratio:${esc(k.ratio)}"><img src="${esc(k.foto)}" alt="${esc(k.alt)}">${k.svg}${k.labels.map(l => `<span style="left:${+l.x}%;top:${+l.y}%">${esc(l.tekst)}</span>`).join('')}</div>` : ''}
       ${v && v.feitjes.length ? `<h3>Leuke vogelfeitjes</h3>${v.feitjes.map(f => `<div class="svfeit"><b>${esc(f.t)}</b><p>${esc(f.x)}</p></div>`).join('')}` : ''}
@@ -1311,7 +1317,7 @@ function kanslijst(g, gezien) {
   }
   const lijst = [...new Set([...(metKans ? Object.keys(kans) : []), ...(g.soorten || [])])].map((n, i) => {
     const v = vast[n] || {}; const f = v.feitjes || [];
-    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: gezien.size > 0 && !gezien.has(n) }; // label Nieuw alleen met gevulde kijklijst (Jidde 11 dec 14:14)
+    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: heeftImport() && !gezien.has(n) }; // label Nieuw alleen met gevulde kijklijst (Jidde 11 dec 14:14)
   });
   if (!lijst.length) { const sec = document.getElementById('s-lijst'); if (sec) sec.remove(); return; }
   const rang = x => metKans ? -(x.kans ?? -1) : (x.rang < 0 ? 999 : x.rang);
@@ -1377,7 +1383,7 @@ function bijzondereHier(g, gezien) {
   const ui = document.getElementById('bijzuitleg');
   if (ui) ui.textContent = kies.every(k => k.waar) ? 'Zeldzame soorten die de afgelopen 30 dagen hier gemeld zijn.' : kies.some(k => k.waar) ? `Zeldzame soorten die hier de afgelopen 30 dagen of in ${Maand.welke()} in eerdere jaren gemeld zijn.` : `Zeldzame soorten die hier in ${Maand.welke()} in eerdere jaren gemeld zijn.`;
   doos.innerHTML = `<div class="strip">${kies.map(k => { const v = vast[k.naam] || {}; const ft = v.foto ? `background-image:url('${esc(AF(v.foto))}');background-position:${esc(v.pos || '50% 50%')}` : foto(k.naam);
-    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${!gezien.size || gezien.has(k.naam) ? '' : '<span class="knw"><i></i>Nieuw</span>'}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
+    return `<div class="vogel bijz" data-soort="${esc(k.naam)}" role="button" tabindex="0"><div class="ft" style="${ft}">${!heeftImport() || gezien.has(k.naam) ? '' : STER}</div><div class="nm">${esc(k.naam)}</div><div class="bijzregel">${k.waar ? `<span class="wnklik" data-waar="${esc(k.waar)}" role="button" tabindex="0">${esc(k.regel)}</span>` : esc(k.regel)}</div></div>`; }).join('')}</div>`;
 }
 // ---------- startscherm ----------
 // Startkaartje: ondergrond zonder stippen (kaart/start-basis.png, grenzen hieronder), stippen live uit je eigen lijst.
@@ -1557,7 +1563,7 @@ function toonHome() {
       <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste vogelsoorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
     ${nieuwBij.length ? `<section class="hsec"><h2 class="mu">Vogelsoorten die nog niet in jouw kijklijst staan</h2><p class="hsub">Gesorteerd op afstand vanaf jouw locatie.</p>
-      <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}"></span><span class="tx"><span class="nwk"><i></i>Nieuw voor jou</span><b>${esc(v.naam)}</b>${v.status ? `<span class="w">${esc(v.status)}</span>` : ''}<span class="w">Dichtstbij: <span class="naamlink" data-gebied="${v.gid}" role="link" tabindex="0">${esc(kortNaam(v.gebied))}</span>, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
+      <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}">${heeftImport() ? STER : ''}</span><span class="tx"><b>${esc(v.naam)}</b>${v.status ? `<span class="w">${esc(v.status)}</span>` : ''}<span class="w">Dichtstbij: <span class="naamlink" data-gebied="${v.gid}" role="link" tabindex="0">${esc(kortNaam(v.gebied))}</span>, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
   </div>`;
   const weg = () => { VANAF = 'home'; h.classList.add('weg'); };
   document.getElementById('hkaart').onclick = weg;
@@ -1585,7 +1591,7 @@ function pagina(id) {
   const nieuw = s.soorten.filter(n => !gezien.has(n)), al = s.soorten.filter(n => gezien.has(n));
   const metFoto = a => a.filter(n => D.fotos[n]);
   const bijz = s.bijzonder[0];
-  const eigenLijst = gezien.size > 0;
+  const eigenLijst = heeftImport();
   const weinig = (g.ns || 0) < 10;
   HUIDIG = { id, soorten: g.soorten || [] };
   const MOOI = ['Zeearend', 'Nonnetje', 'Brilduiker', 'Goudvink', 'Zanglijster', 'Dodaars', 'Fuut', 'Roodborst'];
