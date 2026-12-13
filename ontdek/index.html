@@ -308,6 +308,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .uitleg .legsec+.legsec{margin-top:7px;padding-top:7px;border-top:1px solid #ECEBF2}
 .uitleg .legkop{font-size:10.5px;font-weight:600;color:#8A8FA8;margin-bottom:2px}
 .uitleg .legrooster{display:grid;grid-template-columns:repeat(2,max-content);gap:3px 16px}
+.uitleg .legrooster.een{grid-template-columns:max-content}
 .uitleg .legrooster.drie{grid-template-columns:repeat(3,max-content)}
 .uitleg .legrooster span{display:flex;align-items:center}
 .uitleg .leg{line-height:1.4}
@@ -445,7 +446,7 @@ document.addEventListener('click', e => { const k = e.target.closest('#uitleg .l
 try { if (localStorage.getItem('vogelapp.legenda') === 'dicht') document.getElementById('uitleg').classList.add('dicht'); } catch (_) {}
 const UITLEG = [
   '<div class="legsec"><div class="legkop">Meer vogelsoorten deze maand</div><div class="leg">%NWLEG%</div>%RING%</div>',
-  '<div class="legsec"><div class="legkop">Meer vogelsoorten deze maand</div><div class="leg">%NWLEG%</div>%RING%</div><div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div></div>',
+  '<div class="legsec"><div class="legkop">Meer vogelsoorten deze maand</div><div class="leg">%NWLEG%</div>%RING%</div><div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster een"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div></div>',
   '<div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div></div><div class="legsec"><div class="legkop">Landschap</div><div class="legrooster drie">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div></div>'];
 // 'Nu bijzonder in Nederland' komt elke nacht vers uit data/nu-bijzonder.json (regel Jidde 10 dec); de vaste lijst is alleen terugval.
 // Fotopad vanuit ontdek/: relatief ('fotos/..') krijgt ../ ervoor; een vast pad ('/vogelapp/fotos/..', op proefadressen) blijft zoals het is.
