@@ -18,3 +18,9 @@
 .sk-n{flex:none;color:var(--blauw);font-weight:600;font-size:13px}
 .sk-rij svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--blauw);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sk-bron{font-size:12px;color:#8A8E9E;margin:8px 2px 0;line-height:1.4}
+
+/* Kans-tegel verwijst naar het kaartje */
+.sk{scroll-margin-top:72px}
+.tegel.sk-naar{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.tegel.sk-naar:active{transform:scale(.97)}
+.tegel.sk-naar::after{content:'';position:absolute;bottom:15px;right:15px;width:7px;height:7px;border-right:2px solid var(--groentekst);border-bottom:2px solid var(--groentekst);transform:rotate(45deg);opacity:.75}

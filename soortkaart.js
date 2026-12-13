@@ -16,6 +16,16 @@ const Soortkaart = (() => {
   const pijl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const href = id => 'ontdek/?g=' + encodeURIComponent(id);
 
+  // Kans-tegel bovenaan verwijst naar dit kaartje (wens Jidde 13 dec), alleen als het kaartje er echt staat.
+  function naarKaart(sec) {
+    const t = document.querySelector('[data-kanstegel]'); if (!t || t.classList.contains('sk-naar')) return;
+    t.classList.add('sk-naar'); t.setAttribute('role', 'button'); t.tabIndex = 0;
+    t.setAttribute('aria-label', t.textContent.trim() + '. Bekijk waar hij nu gezien is');
+    const ga = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    t.addEventListener('click', ga);
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ga(); } });
+  }
+
   async function vul() {
     const sec = document.querySelector('[data-soortkaart]'); if (!sec) return;
     const naam = sec.dataset.soortkaart, tekst = sec.querySelector('.sk-tekst');
@@ -36,6 +46,7 @@ const Soortkaart = (() => {
     vak.hidden = false;
     sec.querySelector('.sk-lijst').innerHTML = lijst.slice(0, 5).map((x, i) =>
       `<a class="sk-rij" href="${href(x.g.id)}"><span class="sk-nr">${i + 1}</span><span class="sk-naam">${esc(x.g.naam)}</span><span class="sk-n">${x.n}× gezien</span>${pijl}</a>`).join('');
+    naarKaart(sec);
     sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF), alleen per gebied. Tik op een stip of naam voor de gebiedspagina.';
   }
   return { vul };

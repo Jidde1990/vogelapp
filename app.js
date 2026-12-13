@@ -310,7 +310,7 @@ function korteGrootte(t) {
 // 1) geopend vanuit een gebied met kansen: kans hier; 2) nu bijzonder: waar hij zit en hoe vaak gezien;
 // 3) anders: kans om hem in Nederland te zien (eBird-lijsten van deze maand). Onder 1% heet het 'bijzonder'.
 function kansTegel(p, vanGebied) {
-  const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
+  const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"${kop.startsWith('KANS') ? ' data-kanstegel' : ''}><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
   if (vanGebied) {
     const g = GEB && GEB.find(x => x.id === vanGebied);
     if (!g) { laadGebieden().then(() => { if (location.hash.includes('?g=')) teken(false); }); }
