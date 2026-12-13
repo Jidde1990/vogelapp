@@ -25,9 +25,8 @@ const Soortkaart = (() => {
     if (!d) { sec.hidden = true; return; }
     const perId = Object.fromEntries(geb.map(g => [g.id, g]));
     const lijst = (d.soorten[naam] || []).filter(([id]) => perId[id] && perId[id].punt).map(([id, n]) => ({ g: perId[id], n }));
-    const periode = `${datum(d.van)} tot ${datum(d.tot)}`;
-    if (!lijst.length) { tekst.textContent = `Van ${periode} is hij niet gezien in de vogelgebieden van de app.`; return; }
-    tekst.textContent = `De vogelgebieden waar hij van ${periode} het vaakst is gezien.`;
+        if (!lijst.length) { tekst.textContent = 'De laatste 30 dagen is hij niet gezien in de vogelgebieden van de app.'; return; }
+    tekst.textContent = 'De vogelgebieden waar hij de laatste 30 dagen het vaakst is gezien.';
     const max = lijst[0].n, fr = n => n / max; // vanaf nul, zodat een gebied met de helft ook half zo groot oogt
     const stip = x => { const f = fr(x.n), r = 4 + 13 * Math.pow(f, 0.75), k = KLEUREN[Math.min(4, Math.floor(f * 5))];
       return `<a href="${href(x.g.id)}" aria-label="${esc(x.g.naam)}: ${x.n} keer gezien"><title>${esc(x.g.naam)}: ${x.n}× gezien</title><circle cx="${X(x.g.punt[0]).toFixed(1)}" cy="${Y(x.g.punt[1]).toFixed(1)}" r="${r.toFixed(1)}" fill="${k}" stroke="#fff" stroke-width="2.5"/></a>`; };
