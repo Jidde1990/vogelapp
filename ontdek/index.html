@@ -705,10 +705,10 @@ function start() {
   kaart.touchZoomRotate.disableRotation();
   kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   window.__kaart = kaart;
-  // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; tot zoom 7,5 plat, op maximale zoom 14 maximaal gekanteld (60 graden)
+  // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; vanaf de kleinste zoom (6) licht gekanteld, op maximale zoom 14 maximaal gekanteld (60 graden)
   if (new URLSearchParams(location.search).get('kantel') === 'aan') {
     kaart.setMaxPitch(60);
-    const kantel = z => Math.max(0, Math.min(60, (z - 7.5) / (14 - 7.5) * 60)); // begint eerder (Jidde 13 dec): vanaf zoom 7,5
+    const kantel = z => Math.max(0, Math.min(60, (z - 6) / (14 - 6) * 60)); // begint meteen bij de kleinste zoom (Jidde 13 dec)
     // via transformCameraUpdate: elke camerawijziging (knijpen, scrollen, knoppen, vliegen) krijgt meteen de juiste kanteling, zonder het gebaar te onderbreken
     kaart.transformCameraUpdate = ({ zoom }) => ({ pitch: kantel(zoom) });
     kaart.setPitch(kantel(kaart.getZoom()));
