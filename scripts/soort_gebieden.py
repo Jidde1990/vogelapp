@@ -16,7 +16,7 @@ from meldingen_gebieden import ontcijfer
 from nu_bijzonder import EXOOT
 
 DAGEN = 30
-PER_SOORT = 10
+PER_SOORT = 20
 PAUZE = 1.5  # GBIF rekent vormen zwaar: rustig aan, anders 429
 
 
