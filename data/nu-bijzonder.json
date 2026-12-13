@@ -1,33 +1,33 @@
 {
- "bijgewerkt": "2026-12-11",
+ "bijgewerkt": "2026-12-12",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
  "soorten": [
   {
    "cellen": [
     {
-     "eerste": "2026-11-27",
+     "eerste": "2026-11-28",
      "la": 52.29,
      "laatst": "2026-12-06",
      "lo": 5.329,
-     "n": 109,
+     "n": 85,
      "plek": "Zeewolde"
     },
     {
-     "eerste": "2026-11-27",
-     "la": 52.245,
-     "laatst": "2026-12-06",
-     "lo": 5.329,
-     "n": 10,
-     "plek": "Eempolders"
-    },
-    {
-     "eerste": "2026-11-27",
+     "eerste": "2026-11-28",
      "la": 51.885,
      "laatst": "2026-12-06",
      "lo": 4.818,
-     "n": 26,
+     "n": 25,
      "plek": "Brandwijk"
+    },
+    {
+     "eerste": "2026-11-28",
+     "la": 52.245,
+     "laatst": "2026-12-06",
+     "lo": 5.329,
+     "n": 7,
+     "plek": "Eempolders"
     },
     {
      "eerste": "2026-12-06",
@@ -70,12 +70,10 @@
      "plek": "Brabantse Biesbosch"
     }
    ],
-   "door": "Вячеслав Юсупов (CC BY)",
-   "foto": "fotos/nb-steppekiekendief.jpg",
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
-   "mensen": 133,
-   "n": 151,
+   "mensen": 110,
+   "n": 123,
    "naam": "Steppekiekendief",
    "plek": "Zeewolde (Flevoland)",
    "plekken": 9,
@@ -92,8 +90,6 @@
      "plek": "Roermond"
     }
    ],
-   "door": "Piotr Lukasik (CC BY)",
-   "foto": "fotos/nb-witwangstern.jpg",
    "laatst": "2026-12-05",
    "label": "ZELDZAAM",
    "mensen": 19,
@@ -126,26 +122,6 @@
   {
    "cellen": [
     {
-     "eerste": "2026-11-27",
-     "la": 53.19,
-     "laatst": "2026-12-01",
-     "lo": 6.497,
-     "n": 6,
-     "plek": "De Onlanden"
-    }
-   ],
-   "laatst": "2026-12-01",
-   "label": "ZELDZAAM",
-   "mensen": 5,
-   "n": 6,
-   "naam": "Grijze wouw",
-   "plek": "De Onlanden (Drenthe)",
-   "plekken": 1,
-   "wet": "Elanus caeruleus"
-  },
-  {
-   "cellen": [
-    {
      "eerste": "2026-12-06",
      "la": 52.155,
      "laatst": "2026-12-06",
@@ -168,23 +144,15 @@
      "lo": 3.723,
      "n": 1,
      "plek": "Biervliet"
-    },
-    {
-     "eerste": "2026-11-27",
-     "la": 51.39,
-     "laatst": "2026-11-27",
-     "lo": 3.431,
-     "n": 1,
-     "plek": "Nieuwvliet-Bad"
     }
    ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
-   "mensen": 5,
-   "n": 5,
+   "mensen": 4,
+   "n": 4,
    "naam": "Graszanger",
    "plek": "Markiezaat (Noord-Brabant)",
-   "plekken": 4,
+   "plekken": 3,
    "wet": "Cisticola juncidis"
   },
   {
@@ -196,60 +164,36 @@
      "lo": 4.38,
      "n": 4,
      "plek": "Leidschendam"
-    },
-    {
-     "eerste": "2026-11-27",
-     "la": 52.29,
-     "laatst": "2026-11-27",
-     "lo": 5.329,
-     "n": 1,
-     "plek": "Eemmeer"
     }
    ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
-   "mensen": 4,
-   "n": 5,
+   "mensen": 3,
+   "n": 4,
    "naam": "Dwerggors",
    "plek": "Leidschendam (Zuid-Holland)",
-   "plekken": 2,
+   "plekken": 1,
    "wet": "Emberiza pusilla"
   },
   {
    "cellen": [
     {
-     "eerste": "2026-12-02",
-     "la": 52.065,
-     "laatst": "2026-12-02",
-     "lo": 5.11,
-     "n": 1,
-     "plek": "Amsterdam-Rijnkanaal"
-    },
-    {
-     "eerste": "2026-11-27",
-     "la": 52.02,
-     "laatst": "2026-11-27",
-     "lo": 5.037,
+     "eerste": "2026-11-28",
+     "la": 53.19,
+     "laatst": "2026-12-01",
+     "lo": 6.497,
      "n": 2,
-     "plek": "IJsselstein"
-    },
-    {
-     "eerste": "2026-11-27",
-     "la": 51.705,
-     "laatst": "2026-11-27",
-     "lo": 3.942,
-     "n": 1,
-     "plek": "Zonnemaire"
+     "plek": "De Onlanden"
     }
    ],
-   "laatst": "2026-12-02",
+   "laatst": "2026-12-01",
    "label": "ZELDZAAM",
-   "mensen": 4,
-   "n": 4,
-   "naam": "Zwartkopmeeuw",
-   "plek": "IJsselstein (Utrecht)",
-   "plekken": 3,
-   "wet": "Ichthyaetus melanocephalus"
+   "mensen": 2,
+   "n": 2,
+   "naam": "Grijze wouw",
+   "plek": "De Onlanden (Drenthe)",
+   "plekken": 1,
+   "wet": "Elanus caeruleus"
   },
   {
    "cellen": [
@@ -270,8 +214,6 @@
      "plek": "Twijzel"
     }
    ],
-   "door": "Griha Hasanov (CC BY)",
-   "foto": "fotos/nb-siberische-boompieper.jpg",
    "laatst": "2026-12-02",
    "label": "ZELDZAAM",
    "mensen": 2,
@@ -280,7 +222,28 @@
    "plek": "Scharendijke (Zeeland)",
    "plekken": 2,
    "wet": "Anthus hodgsoni"
+  },
+  {
+   "cellen": [
+    {
+     "eerste": "2026-12-04",
+     "la": 51.795,
+     "laatst": "2026-12-04",
+     "lo": 3.869,
+     "n": 1,
+     "plek": "Ouddorp"
+    }
+   ],
+   "laatst": "2026-12-04",
+   "label": "ZELDZAAM",
+   "mensen": 1,
+   "n": 1,
+   "naam": "Aziatische goudplevier",
+   "plek": "Ouddorp (Zuid-Holland)",
+   "plekken": 1,
+   "wet": "Pluvialis fulva"
   }
  ],
- "van": "2026-11-27"
+ "van": "2026-11-28",
+ "wacht_op_pagina": []
 }

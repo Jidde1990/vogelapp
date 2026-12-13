@@ -1,8 +1,8 @@
 # Controle van Kim
 
-11-12-2026, 22:41:09 · https://jidde1990.github.io/vogelapp
+12-12-2026, 21:20:20 · https://jidde1990.github.io/vogelapp
 
-**1 van 10 controles rood.**
+**Alles groen (12 controles).**
 
 ## 🟢 Start, menu en gebiedslijst (N4, N5, I3, I4)
 
@@ -13,12 +13,8 @@
 ## 🟢 Elke vogelnaam en foto klikbaar (N1)
 
 
-## 🔴 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
-- kievit: Zo herken je hem zonder foto
-- grote-gele-kwikstaart: Zo herken je hem zonder foto
-- boomvalk: Zo herken je hem zonder foto
-- kraanvogel: Zo herken je hem zonder foto
-- grote-zee-eend: Zo herken je hem zonder foto
+## 🟢 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
+
 
 ## 🟢 Elke klikbare tegel doet iets (N2)
 
@@ -27,6 +23,12 @@
 
 
 ## 🟢 Geen vaste gebiedsnaam (I12)
+
+
+## 🟢 Elke vogel getoond, ook zonder soortpagina (I13)
+
+
+## 🟢 Bijzondere vogels hebben een waarnemingslink (I14)
 
 
 ## 🟢 Bijzondere vogels hier is echt bijzonder (I8)
