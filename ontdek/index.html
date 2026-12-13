@@ -768,7 +768,7 @@ function start() {
     if (NIEUWE_LABELS) kaart.addSource('namen', { type: 'geojson', data: { type: 'FeatureCollection', features: punten.map(f => ({ ...f, properties: { ...f.properties, alfa: ALFA.get(f.properties.naam) } })) } });
     const NAAM_LAYOUT = (alles) => ({
       'text-field': ['get', 'naam'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8.2, 11, 12, 12.5],
-      'text-anchor': 'left', 'text-justify': 'left', 'text-radial-offset': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.3, Math.pow(NW_MAX - NW_MIN, 0.75), 0.95], 10, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.32, Math.pow(NW_MAX - NW_MIN, 0.75), 1.0]],
+      'text-anchor': 'left', 'text-justify': 'left', 'text-radial-offset': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.73, Math.pow(NW_MAX - NW_MIN, 0.75), 1.55], 10, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.7, Math.pow(NW_MAX - NW_MIN, 0.75), 1.57]], // stipstraal + witte rand + ~4 px lucht (Jidde 13 dec: niet tegen de stip geplakt)
       'text-max-width': 11, 'text-line-height': 1.1, 'text-padding': 3, 'symbol-sort-key': ['get', 'alfa'],
       'text-allow-overlap': alles });
     const NAAM_PAINT = { 'text-color': '#2E3252', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.5, 'text-halo-blur': 0.4,
