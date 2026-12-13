@@ -362,6 +362,7 @@ button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer
 .svheld{position:relative;height:280px;background:#161A3A center/cover no-repeat;color:#fff;border-radius:26px 26px 0 0}
 .svheld:after{content:"";position:absolute;inset:0;border-radius:26px 26px 0 0;background:linear-gradient(180deg,rgba(22,26,58,0) 45%,rgba(22,26,58,.8) 100%)}
 .svheld .rond{position:absolute;z-index:1;top:14px;right:14px}
+.nwtekst{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#fff;margin:4px 0 2px}.nwtekst i{width:11px;height:11px;border-radius:50%;background:#EE7F2D;box-shadow:0 0 0 2px #fff}
 .svheld .onder{position:absolute;z-index:1;left:20px;right:20px;bottom:16px}
 .svheld h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
 .svstatus{display:inline-block;margin-top:6px;background:rgba(255,255,255,.95);color:#161A3A;font-size:13px;font-weight:700;padding:4px 10px;border-radius:9px}
@@ -1291,8 +1292,8 @@ function soortVel(naam, isNieuw) {
   const hero = v ? `background-image:url('${esc(v.foto)}');background-position:${esc(v.pos)}` : foto(naam);
   const k = v && v.kenmerken;
   inh.innerHTML = `
-    <div class="svheld" style="${hero}">${isNieuw && heeftImport() ? STER.replace('nwster', 'nwster groot') : ''}<button class="rond" id="svdicht" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="onder"><h2>${esc(naam)}</h2>${v ? `<span class="svstatus">${esc(v.status)}${v.extra ? ' · ' + esc(v.extra) : ''}</span>` : ''}</div></div>
+    <div class="svheld" style="${hero}"><button class="rond" id="svdicht" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="onder"><h2>${esc(naam)}</h2>${isNieuw && heeftImport() ? '<span class="nwtekst"><i aria-hidden="true"></i>Nieuwe vogelsoort voor jouw lijst</span><br>' : ''}${v ? `<span class="svstatus">${esc(v.status)}${v.extra ? ' · ' + esc(v.extra) : ''}</span>` : ''}</div></div>
     <div class="svtekst">
       
       ${v && v.grootte ? `<p class="svgroot">${esc(v.grootte)}</p>` : ''}

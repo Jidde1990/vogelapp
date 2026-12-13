@@ -92,6 +92,7 @@ const NIEUW = '<span class="nwster groot" role="img" aria-label="Nieuw voor jou"
 // Label Nieuw alleen als je kijklijst al vogels bevat (Jidde 11 dec 14:14), anders is elke vogel 'nieuw'.
 // Nieuw-sterretje alleen na een Waarneming-import (Jidde 13 dec 20:46); opgeslagen daglijsten tellen later mee als er accounts zijn
 const heeftKijklijst = () => Object.keys(levenslijst().soorten || {}).length > 0;
+const NWTEKST = '<span class="nwtekst"><i aria-hidden="true"></i>Nieuwe vogelsoort voor jouw lijst</span>'; // soortpagina: tekst onder de naam (Jidde 13 dec)
 const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
 const nieuwFoto = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : '<span class="nwster" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>';
@@ -353,7 +354,7 @@ function schermSoort(slug, vanGebied) {
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
-      ${nieuwTag(p.naam)}<div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1></div>
+      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${!heeftKijklijst() || ooitGezien(p.naam) ? '' : NWTEKST}</div>
     </div>
     <div class="soort-body">
       <div class="duo">
