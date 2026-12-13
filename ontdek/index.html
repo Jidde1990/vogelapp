@@ -1187,8 +1187,13 @@ function hStippen() {
 }
 // Jouw plek voor het beginscherm: nooit een vaste plaats (regel I12). Bewaard op de telefoon.
 function bewaarOntdekPlek(c) {
+  const oud = ontdekPlek();
   try { localStorage.setItem('vogelapp.ontdekplek', JSON.stringify({ lon: +c.longitude.toFixed(4), lat: +c.latitude.toFixed(4), t: Date.now() })); } catch (e) {}
-  const h = document.getElementById('home'); if (h && h.innerHTML) toonHome();
+  // Beginscherm alleen opnieuw opbouwen als je echt ergens anders bent (meer dan 2 km), en dan zonder opkomst-animatie:
+  // anders lijkt de app bij elke opening nog een keer te laden (Jidde 13 dec).
+  const h = document.getElementById('home'); if (!h || !h.innerHTML) return;
+  if (oud && kmTot(oud, c.longitude, c.latitude) < 2) return;
+  if (oud) h.classList.add('stil'); toonHome();
 }
 function ontdekPlek() {
   for (const k of ['vogelapp.ontdekplek', 'vogelapp.plek']) { try { const p = JSON.parse(localStorage.getItem(k) || 'null'); if (p && p.lat && p.lon) return p; } catch (e) {} }
