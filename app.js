@@ -338,6 +338,9 @@ function naamMaat(naam) {
   return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
 }
 
+// "Zwarte specht" -> "zwarte specht" in een zin
+const kleineLetter = n => n.charAt(0).toLowerCase() + n.slice(1);
+
 function schermSoort(slug, vanGebied) {
   const p = D.soorten[slug];
   if (!p) return schermVandaag();
@@ -384,12 +387,12 @@ function schermSoort(slug, vanGebied) {
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
       <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
-      <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
-      <section class="sk" data-soortkaart="${esc(p.naam)}"><h3>Waar is hij nu gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
+      <section class="sk" data-soortkaart="${esc(p.naam)}" data-slug="${esc(slug)}"><h3>Waar is de ${esc(kleineLetter(p.naam))} veel gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
           <p>${esc(p.zo_reist.tekst)}</p></div></section>` : ''}
+      <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
     </div>
     <div class="actiebalk">
       <div class="actie-rij">
