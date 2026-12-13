@@ -418,7 +418,8 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <script src="../lib/maplibre/maplibre-gl.js"></script>
 <script>
 {
-const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12, NIV_BZ = 8.4, NIV_BZNAAM = 10.2;
+const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12, NIV_BZ = NIV_HUT, // bezoekerscentra tegelijk met hutten en torens (Jidde 13 dec)
+      NIV_BZNAAM = 10.2;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D;
 let VANAF = 'home'; // 'home' of een gebied-id
