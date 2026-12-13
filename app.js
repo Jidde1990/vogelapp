@@ -360,10 +360,10 @@ function schermSoort(slug, vanGebied) {
         ${kansTegel(p, vanGebied)}
       </div>
       <section><h3>Zo herken je hem</h3>
-        <div class="kenmerk" style="aspect-ratio:${k.ratio}">
+        <div class="kenmerk${k.stijl === 'd' ? ' kenmerk-d' : ''}" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
           ${k.svg}
-          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${esc(l.tekst)}</span>`).join('')}
+          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${(l.regels || [l.tekst]).map(esc).join('<br>')}</span>`).join('')}
           <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(k.credit)}</span></span>
         </div>
         <div class="strip">${p.kleden.map((g, i) => `
