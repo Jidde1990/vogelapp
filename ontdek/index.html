@@ -568,9 +568,12 @@ let NW_GRENS = [30, 50, 70, 90], NW_MIN = 0, NW_MAX = 100;
 const STIPV = new URLSearchParams(location.search).get('stip'); // proef: 'grootte' of 'beide' (grootte én kleur)
 // Keuze Jidde 13 dec 11:44: grootte én kleur samen is de standaard; ?stip=kleur of ?stip=grootte blijven als vergelijking.
 const GROOTTE = STIPV !== 'kleur', BEIDE = !STIPV || STIPV === 'beide' || STIPV === 'voorstel';
-if (STIPV === 'voorstel') document.documentElement.classList.add('stipvoorstel');
+
 // Voorstel Claude (13 dec): witte rand i.p.v. blauw, oppervlakte (niet straal) loopt op met het aantal, zachte schaduw, iets meer diepte in het groen.
-const VOORSTEL = STIPV === 'voorstel';
+const VOORSTEL = !STIPV || STIPV === 'voorstel'; // standaard sinds Jidde 13 dec 12:01 ("perfect zo")
+if (VOORSTEL) document.documentElement.classList.add('stipvoorstel');
+// PROEF (Jidde 13 dec): ?vlak=uit = geen gebiedsvlakken en -randen bij inzoomen, alleen de stippen blijven staan.
+const GEEN_VLAK = new URLSearchParams(location.search).get('vlak') === 'uit';
 // Milder kleurverschil bij grootte+kleur (Jidde 13 dec 11:44): van middengroen naar iets donkerder groen
 const MILD = { groen: VOORSTEL ? ['#C3DDA9', '#A6CD88', '#88BB6D', '#6CA65A', '#4F8C48'] : ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] };
 // Tijdelijk uit (Jidde 13 dec 11:42): eerst de weergave van de gebieden kiezen; ring 'Nu een goede tijd' en schakelaar 'Nieuw voor jou' komen later terug.
@@ -707,10 +710,10 @@ function start() {
     // vlak en rand per gebied pas vanaf zijn eigen zoom (zv); basis(z) = hoe sterk op zoom z
     const inBeeld = basis => ['interpolate', ['linear'], ['zoom'], ...[...ZSTOP, L - 0.8, L].sort((a, b) => a - b).filter((z, i, a) => a.indexOf(z) === i).flatMap(z => [z, ['case', ['<=', ['get', 'zv'], z], +basis(z).toFixed(3), 0]])];
     kaart.addLayer({ id: 'vlak', type: 'fill', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, paint: {
-      'fill-color': NW_KLEUR(), 'fill-opacity': inBeeld(z => z <= 7.6 ? 0.55 * Math.max(0, (z - 7.1) / 0.5) : z <= L - 0.8 ? 0.55 - 0.25 * (z - 7.6) / (L - 0.8 - 7.6) : 0.3 * Math.max(0, (L - z) / 0.8)) } });
+      'fill-color': NW_KLEUR(), 'fill-opacity': GEEN_VLAK ? 0 : inBeeld(z => z <= 7.6 ? 0.55 * Math.max(0, (z - 7.1) / 0.5) : z <= L - 0.8 ? 0.55 - 0.25 * (z - 7.6) / (L - 0.8 - 7.6) : 0.3 * Math.max(0, (L - z) / 0.8)) } });
     kaart.addLayer({ id: 'rand', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, filter: ['!=', ['get', 'rond'], 1], layout: { 'line-join': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3],
-      'line-opacity': inBeeld(z => 0.75 * Math.min(1, Math.max(0, (z - 7.1) / 0.3))) } });
+      'line-opacity': GEEN_VLAK ? 0 : inBeeld(z => 0.75 * Math.min(1, Math.max(0, (z - 7.1) / 0.3))) } });
     kaart.addLayer({ id: 'rand2', type: 'line', source: 'vlakken', minzoom: NIV_GEBIED - 1.2, filter: ['==', ['get', 'id'], '__geen'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: {
       'line-color': '#5466E8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1, 11, 2, 14, 3], 'line-dasharray': [2, 1.5],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], NIV_GEBIED - 1.2, 0, NIV_GEBIED - 0.4, 0.75] } });
@@ -718,14 +721,14 @@ function start() {
     kaart.addLayer({ id: 'gekozen-rand', type: 'line', source: 'vlakken', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': PALET.gekozen, 'line-width': 3 } });
     // stippen op heel-Nederland-niveau; plekken zonder vorm houden altijd een stip
     // stip verdwijnt zodra het gebied zelf in beeld komt (per gebied, zie ZV)
-    const uit = ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 1]])];
+    const uit = GEEN_VLAK ? 1 : ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 1]])];
     // ring om de stip: gebied is deze maand naar verhouding goed ('Nu een goede tijd', Jidde 12 dec)
     kaart.addLayer({ id: 'stipgoed', type: 'circle', source: 'punten', filter: RING_AAN ? ['==', ['get', 'goed'], 1] : ['==', ['get', 'id'], '__geen'], paint: {
       'circle-color': '#FFFFFF', 'circle-radius': STIP_RADIUS(3.5),
       'circle-stroke-color': GOED_KLEUR, 'circle-stroke-width': 2.2, 'circle-opacity': uit, 'circle-stroke-opacity': uit } });
     if (VOORSTEL) kaart.addLayer({ id: 'stipschaduw', type: 'circle', source: 'punten', paint: {
       'circle-color': '#1F4A30', 'circle-radius': STIP_RADIUS(2), 'circle-blur': 0.7, 'circle-translate': [0, 1.5],
-      'circle-opacity': ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 0.22]])] } });
+      'circle-opacity': GEEN_VLAK ? 0.22 : ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 0.22]])] } });
     kaart.addLayer({ id: 'stip', type: 'circle', source: 'punten', layout: GROOTTE ? { 'circle-sort-key': ['-', 0, ['coalesce', ['get', 'ns'], 0]] } : {}, paint: {
       'circle-color': STIP_KLEUR(),
       'circle-radius': STIP_RADIUS(), // standaard vaste grootte (kleur zegt hoeveel); proef ?stip=grootte
