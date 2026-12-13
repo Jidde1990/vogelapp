@@ -1665,7 +1665,8 @@ function pagina(id) {
   const pag = document.getElementById('pag');
   pag.classList.add('open');
   const dicht = () => { pag.classList.remove('open'); document.getElementById('uitleg').classList.remove('weg'); };
-  document.getElementById('terug').onclick = dicht;
+  // Vanaf de soortpagina (?terug=1): terugknop gaat terug naar die pagina i.p.v. naar de kaart (Jidde 13 dec)
+  document.getElementById('terug').onclick = () => { if (new URLSearchParams(location.search).get('terug') === '1' && history.length > 1) history.back(); else dicht(); };
   pag.onclick = e => { if (e.target === pag) dicht(); };
   document.onkeydown = e => { if (e.key === 'Escape') dicht(); };
   document.getElementById('bewaar').onclick = e => { const b = e.currentTarget, aan = !bewaard.has(id); aan ? bewaard.add(id) : bewaard.delete(id); b.classList.toggle('aan', aan); b.setAttribute('aria-pressed', aan); b.querySelector('svg').setAttribute('fill', aan ? 'currentColor' : 'none'); b.querySelector('span').textContent = aan ? 'Bewaard' : 'Bewaar'; };
