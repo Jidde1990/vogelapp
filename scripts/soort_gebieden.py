@@ -112,15 +112,18 @@ def binnen(x, y, ringen):
 
 
 def zelf_tellen(ringen, van, tot):
+    """Meldingen in het kader ophalen, per dag (diep bladeren is bij GBIF erg traag), en zelf tellen binnen de vorm."""
     pts = [p for r in ringen for p in r]
     w, o = min(p[0] for p in pts), max(p[0] for p in pts)
     z, n = min(p[1] for p in pts), max(p[1] for p in pts)
-    telling = {}
-    for rec in alle_records(datasetKey=OBS_ORG, taxonKey=VOGELS, occurrenceStatus='PRESENT', eventDate=f'{van},{tot}',
-                            decimalLatitude=f'{z:.4f},{n:.4f}', decimalLongitude=f'{w:.4f},{o:.4f}'):
-        k, x, y = rec.get('speciesKey'), rec.get('decimalLongitude'), rec.get('decimalLatitude')
-        if k is not None and x is not None and binnen(x, y, ringen):
-            telling[str(k)] = telling.get(str(k), 0) + 1
+    telling, dag = {}, van
+    while dag <= tot:
+        for rec in alle_records(datasetKey=OBS_ORG, taxonKey=VOGELS, occurrenceStatus='PRESENT', eventDate=dag.isoformat(),
+                                decimalLatitude=f'{z:.4f},{n:.4f}', decimalLongitude=f'{w:.4f},{o:.4f}'):
+            k, x, y = rec.get('speciesKey'), rec.get('decimalLongitude'), rec.get('decimalLatitude')
+            if k is not None and x is not None and binnen(x, y, ringen):
+                telling[str(k)] = telling.get(str(k), 0) + 1
+        dag += datetime.timedelta(days=1)
     return telling
 
 
