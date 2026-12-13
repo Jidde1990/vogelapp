@@ -24,7 +24,7 @@
    LAYOUT: kaart vol scherm, kop met zoekveld boven, vel met gebiedsinfo onder */
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#161A3A;background:#E4E8FB;overflow:hidden}
+html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#161A3A;background:#E4E8FB;overflow:hidden}
 #kaart{position:fixed;inset:0}
 .kop{position:fixed;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2;max-width:560px}
 .logo{font-weight:800;font-size:17px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(22,26,58,.12)}
@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-se
 .hkaart .hleg{gap:6px;max-width:190px;padding:9px 11px}.hkaart .hleg b{font-size:10px;font-weight:500;line-height:1.3;color:#6B7090}.hkaart .hleg .hlegrij{gap:6px}.hkaart .hleg small{font-size:10px;font-weight:500;color:#6B7090}.hkaart .leg .hlegbalk{display:flex;flex:none;width:120px;gap:0;height:8px;border-radius:4px;overflow:hidden;align-items:stretch}.hlegbalk i{flex:1;height:8px}
 .hstrip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-padding-inline:18px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hstrip::-webkit-scrollbar{display:none}
-.kmstrip{margin-top:10px}.kmk{flex:none;width:136px;scroll-snap-align:start;background:#fff;border:0;border-radius:16px;padding:0 0 10px;text-align:left;cursor:pointer;overflow:hidden;font:inherit;color:inherit}.kmk .ft{display:block;height:100px;background-size:cover;background-color:#DDE3CF}.kmk b{display:block;margin:8px 10px 2px;font-size:14px;font-weight:800;color:#1B1E3A}.kmk small{display:block;margin:0 10px;font-size:12px;font-weight:700;color:#3445C4}.kmk small.nl{font-weight:500;color:#565B7A}
+.kmstrip{margin-top:10px}.sectie .kmstrip{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-inline:16px}.kmk{flex:none;width:136px;scroll-snap-align:start;background:#fff;border:0;border-radius:16px;padding:0 0 10px;text-align:left;cursor:pointer;overflow:hidden;font:inherit;color:inherit}.kmk .ft{display:block;height:100px;background-size:cover;background-color:#DDE3CF}.kmk b{display:block;margin:8px 10px 2px;font-size:14px;font-weight:800;color:#1B1E3A}.kmk small{display:block;margin:0 10px;font-size:12px;font-weight:700;color:#3445C4}.kmk small.nl{font-weight:500;color:#565B7A}
 .bk{flex:none;width:220px;cursor:pointer;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
 .bk .ft{height:130px;background-size:cover;background-position:center;position:relative;background-color:#DDE3CF}
 .bk .lab{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:8px;color:#161A3A}
@@ -426,6 +426,8 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 
 .plnaam{display:inline-block;pointer-events:none;font:400 10px 'Plus Jakarta Sans',sans-serif;color:#8A8E9E;text-shadow:0 0 2px #fff,0 0 2px #fff;white-space:nowrap;letter-spacing:.02em}
 .plnaam.stad{font-weight:500;font-size:11px;color:#767A8C}
+/* I16: een pagina schuift nooit zijwaarts, alleen sliders binnen de pagina (Jidde 13 dec) */
+#home,.blad,.svin,.artblad{overflow-x:hidden;overscroll-behavior-x:none}
 </style>
 </head>
 <body>
