@@ -32,7 +32,7 @@ const Soortkaart = (() => {
     const t = document.querySelector('[data-kanstegel]'); if (!t || t.classList.contains('sk-naar')) return;
     t.classList.add('sk-naar'); t.setAttribute('role', 'button'); t.tabIndex = 0;
     t.setAttribute('aria-label', t.textContent.trim() + '. Bekijk waar hij veel gezien is');
-    t.insertAdjacentHTML('beforeend', `<span class="sk-naarknop">${speld}Waar zit hij?<svg class="sk-omlaag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>`);
+    t.insertAdjacentHTML('beforeend', `<span class="sk-naarknop">${speld}Waar te zien<svg class="sk-omlaag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>`);
     const ga = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     t.addEventListener('click', ga);
     t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ga(); } });
