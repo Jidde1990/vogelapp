@@ -302,9 +302,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #bzkaart .bzk-route{background:#161A3A;color:#fff}
 #bzkaart .bzk-geb{background:#EEF0FD;color:#3A4BC9}
 #bzkaart.open~.uitleg{opacity:0}
+.uitleg{padding-right:30px;max-width:calc(100% - 92px);box-sizing:border-box}
+.uitleg .legknop{position:absolute;top:5px;right:5px;border:0;background:none;padding:4px;border-radius:8px;color:#565B7A;cursor:pointer;display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700}
+.uitleg .legknop span{display:none}
+.uitleg .legknop svg{transform:rotate(180deg);transition:transform .25s ease}
+.uitleg.dicht{padding:0}
+.uitleg.dicht .leginh{display:none}
+.uitleg.dicht .legknop{position:static;padding:8px 12px;color:#2E3252}
+.uitleg.dicht .legknop span{display:inline}
+.uitleg.dicht .legknop svg{transform:none}
 .uitleg i.w{background:#fff;box-shadow:inset 0 0 0 2px #5466E8}
 .uitleg i.v{border-radius:3px;background:rgba(84,102,232,.18);box-shadow:inset 0 0 0 1.5px #5466E8}
-.uitleg .rij2{display:flex;gap:10px;flex-wrap:wrap}
+.uitleg .rij2{display:flex;gap:0 10px;flex-wrap:wrap}
 .uitleg img{width:16px;height:16px;vertical-align:-4px;margin-right:5px}
 .uitleg b.sw{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .feiten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -427,6 +436,9 @@ window.__vanaf = v => { VANAF = v; };
 // gebieden waarvoor de app al een eigen 'Vandaag te zien' heeft
 const APPGEBIED = { n88: 'kennemerduinen' };
 const SW = (k, t) => `<span><b class="sw" style="background:${k}"></b>${t}</span>`;
+// legenda in- en uitklapbaar (Jidde 13 dec); stand onthouden op de telefoon
+document.addEventListener('click', e => { const k = e.target.closest('#uitleg .legknop'); if (!k) return; const u = document.getElementById('uitleg'); const d = u.classList.toggle('dicht'); try { localStorage.setItem('vogelapp.legenda', d ? 'dicht' : 'open'); } catch (_) {} });
+try { if (localStorage.getItem('vogelapp.legenda') === 'dicht') document.getElementById('uitleg').classList.add('dicht'); } catch (_) {}
 const UITLEG = [
   '<div class="leg">%NWLEG%Meer vogelsoorten deze maand</div>%RING%',
   '<div class="leg">%NWLEG%Meer vogelsoorten deze maand</div>%RING%<div class="rij2"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div>',
@@ -975,7 +987,7 @@ function start() {
     const ververs = () => {
       const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < L ? 1 : 2;
       document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Landschap en kijkhutten'][n];
-      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = UITLEG[n].replace('%NWLEG%', nwLegenda()).replace('%RING%', RING_AAN ? '<div class="leg"><i class="goedring"></i>Nu een goede tijd</div>' : '').replace(/Meer vogelsoorten deze maand/g, KV() === 'nw' ? 'Meer vogelsoorten die nieuw voor jou zijn' : 'Meer vogelsoorten deze maand'); const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
+      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = '<button class="legknop" type="button" aria-label="Legenda in- of uitklappen"><span>Legenda</span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="leginh">' + UITLEG[n].replace('%NWLEG%', nwLegenda()).replace('%RING%', RING_AAN ? '<div class="leg"><i class="goedring"></i>Nu een goede tijd</div>' : '').replace(/Meer vogelsoorten deze maand/g, KV() === 'nw' ? 'Meer vogelsoorten die nieuw voor jou zijn' : 'Meer vogelsoorten deze maand') + '</div>'; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
       if (n >= 1 && !hintGetoond) { hintGetoond = true; toast('Tik op een gebied voor alles wat je er kunt zien'); }
       laadLandschap();
     };
