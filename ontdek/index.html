@@ -297,6 +297,17 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #gebkaart .gk2-v{cursor:pointer;min-width:0;transition:transform .18s ease}#gebkaart .gk2-v:active{transform:scale(.97)}
 #gebkaart .gk2-vf{display:block;aspect-ratio:4/3;border-radius:10px;background:#E4E7EF center/cover}
 #gebkaart .gk2-vn{display:block;font-size:12px;font-weight:600;color:#161A3A;line-height:1.25;margin-top:4px}
+#gebkaart .gk2-nw strong{color:#B4561F}#gebkaart .gk2-nw{color:#B4561F;font-weight:600}
+#gebkaart .gk2-vf{position:relative}#gebkaart .gk2-nieuw{position:absolute;left:5px;top:5px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#DB7536;border-radius:6px;padding:2px 6px}
+#nwuitleg{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
+#nwuitleg.open{opacity:1;transform:none;pointer-events:auto}
+#nwuitleg small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}#nwuitleg b{display:block;font-size:17px;font-weight:800;color:#161A3A;line-height:1.25;margin-top:1px}
+#nwuitleg .gk2-kop{display:flex;align-items:flex-start;gap:12px}#nwuitleg .gk2-t{flex:1}
+#nwuitleg p{font-size:13.5px;line-height:1.5;color:#3E4363;margin:8px 0 0}
+#nwuitleg .bzk-x{flex:none;width:32px;height:32px;border:none;border-radius:16px;background:#F1F2F7;color:#161A3A;font-size:18px;line-height:32px;cursor:pointer;margin:-4px -4px 0 0}
+#nwuitleg .bzk-knop{display:flex;margin-top:12px}#nwuitleg .gk2-open{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border-radius:12px;background:#161A3A;color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;text-decoration:none}
+#nwuitleg.open~.uitleg{opacity:0}
+.stand button[data-stand=nieuw][aria-pressed=true]{background:#DB7536}
 #gebkaart.open~.uitleg{opacity:0}
 #bzkaart .bzk-kop{display:flex;align-items:flex-start;gap:12px}
 #bzkaart .bzk-kop img{width:34px;height:34px;flex:none}
@@ -435,6 +446,7 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <div id="toast" role="status"></div>
 <div id="bzkaart" role="dialog" aria-label="Bezoekerscentrum" aria-hidden="true"></div>
 <div id="gebkaart" class="bzk2" role="dialog" aria-label="Vogelgebied" aria-hidden="true"></div>
+<div id="nwuitleg" role="dialog" aria-label="Nieuw voor jou" aria-hidden="true"><div class="gk2-kop"><div class="gk2-t"><small style="color:#C2611F">Nieuw voor jou</small><b>Zie waar je nieuwe vogels kunt zien</b></div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div><p>De kaart vergelijkt de vogels in elk gebied met jouw eigen lijst. Laad je soortenlijst van Waarneming.nl in, of tel vogels in je daglijst. Daarna kleurt de kaart naar de vogelsoorten die je nog nooit zag.</p><div class="bzk-knop"><a class="gk2-open" href="../#/daglijst">Naar mijn daglijst</a></div></div>
 <div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Soort"><div class="svin" id="svin"></div></div>
 <div class="pag" id="pag" role="dialog" aria-modal="true" aria-label="Gebiedspagina"><div class="blad" id="blad"></div><div class="cta"><button class="knop" id="startdag">Start je daglijst hier</button></div></div>
 <script src="../lib/maplibre/maplibre-gl.js"></script>
@@ -505,6 +517,10 @@ function naarApp(x) {
   return x;
 }
 // Nieuw voor jou: alles wat je nog niet op een daglijst of in je ingeladen soortenlijst hebt
+function toonNwUitleg() {
+  const el = document.getElementById('nwuitleg'); el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
+  el.querySelector('.bzk-x').onclick = () => { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); };
+}
 function eigenGezien() {
   const g = new Set();
   try {
@@ -619,9 +635,10 @@ const GEEN_VLAK = new URLSearchParams(location.search).get('vlak') !== 'aan'; //
 // tik = kort kaartje onderin met de vorm van het gebied en een knop naar de gebiedspagina. ?label=oud = de oude knopjes.
 const NIEUWE_LABELS = new URLSearchParams(location.search).get('label') !== 'oud';
 // Milder kleurverschil bij grootte+kleur (Jidde 13 dec 11:44): van middengroen naar iets donkerder groen
-const MILD = { groen: VOORSTEL ? ['#D4E9BE', '#A9D08A', '#7DB262', '#548F49', '#2E6A38'] /* meer kleurverschil (Jidde 13 dec 20:19) */ : ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] };
+const MILD = { groen: VOORSTEL ? ['#D4E9BE', '#A9D08A', '#7DB262', '#548F49', '#2E6A38'] /* meer kleurverschil (Jidde 13 dec 20:19) */ : ['#B4D49A', '#9CC683', '#84B86F', '#6DA65E', '#58934F'], oranje: VOORSTEL ? ['#FBDDC3', '#F6BA8B', '#EE975A', '#DB7536', '#B4561F'] : ['#F8C7A0', '#F3B07E', '#EC9A60', '#E2864A', '#D4733A'] }; // oranje met hetzelfde kleurverschil als het groen (Jidde 13 dec 20:22)
+const NW_GEEN = '#C9CCD6'; // stand Nieuw voor jou: gebied zonder nieuwe soorten = klein grijs stipje
 // Tijdelijk uit (Jidde 13 dec 11:42): eerst de weergave van de gebieden kiezen; ring 'Nu een goede tijd' en schakelaar 'Nieuw voor jou' komen later terug.
-const RING_AAN = false, SCHAKELAAR_AAN = false;
+const RING_AAN = false, SCHAKELAAR_AAN = true; // schakelaar terug (Jidde 13 dec 20:22), ring nog uit
 const STIP_EEN = () => (KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap)[3];
 const STIP_R = (z, extra) => VOORSTEL ? ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', KV()], 0], NW_MIN]], 0.75], 0, (z < 8 ? 1.8 : 2.8) + extra, Math.pow(NW_MAX - NW_MIN, 0.75), (z < 8 ? 8.5 : 13) + extra] // sterker verschil (Jidde 13 dec 11:59), max gelijk
   : GROOTTE ? ['interpolate', ['linear'], ['coalesce', ['get', KV()], 0], NW_MIN, (z < 8 ? 2.5 : 4) + extra, NW_MAX, (z < 8 ? 9 : 14) + extra] : (z < 8 ? 5 : 8.5) + extra;
@@ -630,7 +647,7 @@ const STIP_KLEUR = () => GROOTTE && !BEIDE ? (nwGrenzen(), STIP_EEN()) : NW_KLEU
 function nwGrenzen() {
   NW_KLEUREN = BEIDE ? MILD[KV() === 'nw' ? 'oranje' : 'groen'] : KV() === 'nw' ? PALETTEN.oranje.stap : PALET.stap;
   // Kleur = aantal soorten dat je er deze maand kunt zien (Jidde 11 dec: kaart is voor Noor, niet 'nieuw voor jou')
-  const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g[KV()] || 0).sort((a, b) => a - b);
+  const w = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length).map(g => g[KV()] || 0).filter(x => KV() !== 'nw' || x > 0).sort((a, b) => a - b);
   NW_MIN = w[0] || 0;
   if (w.length < 5) return NW_GRENS;
   const q = f => w[Math.min(w.length - 1, Math.floor(f * w.length))];
@@ -641,7 +658,7 @@ function nwGrenzen() {
 }
 const nwStap = n => NW_GRENS.filter(x => n >= x).length;
 let NS_GRENS = null; const nsStap = n => (NS_GRENS || NW_GRENS).filter(x => n >= x).length; // vaste stappen op aantal soorten, los van de schakelaar
-const NW_KLEUR = () => { const g = nwGrenzen(); return ['step', ['coalesce', ['get', KV()], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; };
+const NW_KLEUR = () => { const g = nwGrenzen(); const st = ['step', ['coalesce', ['get', KV()], 0], NW_KLEUREN[0], g[0], NW_KLEUREN[1], g[1], NW_KLEUREN[2], g[2], NW_KLEUREN[3], g[3], NW_KLEUREN[4]]; return KV() === 'nw' ? ['case', ['<=', ['coalesce', ['get', 'nw'], 0], 0], NW_GEEN, st] : st; };
 const nwLegenda = () => GROOTTE ? `<small class="nwgetal">${NW_MIN}</small><span class="nwmaat">${[4, 6.5, 9].map((d, i) => `<i style="width:${d * 2}px;height:${d * 2}px;background:${BEIDE ? NW_KLEUREN[i * 2] : STIP_EEN()}"></i>`).join('')}</span><small class="nwgetal">${NW_MAX}+</small>` : `<small class="nwgetal">${NW_MIN}</small><span class="nwleg">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small class="nwgetal">${NW_GRENS[3]}+</small>`;
 const EIGEN = () => (D.gezien_voorbeeld || []).length > 0; // eigen lijst bekend? anders is alles 'nieuw' en zeggen we niets
 // Wanneer komt een gebied in beeld? Veel vogelsoorten = meteen, weinig = pas verder ingezoomd (Jidde 11 dec).
@@ -917,9 +934,11 @@ function start() {
       standKnop.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.stand === STAND));
       const u = document.getElementById('uitleg'); delete u.dataset.n; ververs(); // '' != 0 is onwaar in JS, dus echt weghalen
     };
-    if (SCHAKELAAR_AAN && EIGEN()) {
+    if (SCHAKELAAR_AAN) {
+      if (!EIGEN()) STAND = 'alle';
       standKnop.hidden = false;
-      standKnop.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.stand === STAND); b.addEventListener('click', e => { e.stopPropagation(); if (b.dataset.stand !== STAND) zetStand(b.dataset.stand); }); });
+      // zonder eigen lijst: 'Nieuw voor jou' legt eerst uit hoe je je lijst toevoegt (Jidde 13 dec 20:22)
+      standKnop.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.stand === STAND); b.addEventListener('click', e => { e.stopPropagation(); if (b.dataset.stand === 'nieuw' && !EIGEN()) { toonNwUitleg(); return; } if (b.dataset.stand !== STAND) { zetStand(b.dataset.stand); if (gk.classList.contains('open') && gk.dataset.id) toonGebiedKaart(gk.dataset.id); } }); });
     } else STAND = 'alle';
     const hutnamen = [], plaatsnamen = [], bznamen = [];
     const botst = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
@@ -1014,7 +1033,7 @@ function start() {
     const ververs = () => {
       const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < L ? 1 : 2;
       document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Landschap en kijkhutten'][n];
-      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = '<button class="legknop" type="button" aria-label="Legenda in- of uitklappen"><span>Legenda</span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="leginh">' + UITLEG[n].replace('%NWLEG%', nwLegenda()).replace('%RING%', RING_AAN ? '<div class="leg"><i class="goedring"></i>Nu een goede tijd</div>' : '').replace(/Aantal vogelsoorten per gebied in deze maand/g, KV() === 'nw' ? 'Aantal vogelsoorten per gebied die nieuw voor jou zijn' : 'Aantal vogelsoorten per gebied in deze maand') + '</div>'; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
+      const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = '<button class="legknop" type="button" aria-label="Legenda in- of uitklappen"><span>Legenda</span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="leginh">' + UITLEG[n].replace('%NWLEG%', nwLegenda()).replace('%RING%', RING_AAN ? '<div class="leg"><i class="goedring"></i>Nu een goede tijd</div>' : '').replace(/Aantal vogelsoorten per gebied in deze maand/g, KV() === 'nw' ? 'Aantal nieuwe vogelsoorten voor jou per gebied in deze maand' : 'Aantal vogelsoorten per gebied in deze maand') + '</div>'; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
       if (n >= 1 && !hintGetoond) { hintGetoond = true; toast('Tik op een gebied voor alles wat je er kunt zien'); }
       laadLandschap();
     };
@@ -1043,7 +1062,10 @@ function start() {
       // Noor-kaartje (Jidde 13 dec): wat kan ik hier nu zien (foto's, opvallende soorten eerst), is het de moeite, hoe ver en wat is er
       const opv = kenmerkend(g).map(x => x.n);
       const rest = (g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || [])).filter(n => !OVERAL.has(n) && D.fotos[n] && !opv.includes(n));
-      const top = [...opv, ...rest].slice(0, 12), b = besteMaanden(g);
+      const nwStand = KV() === 'nw', gz = nwStand ? eigenGezien() : null;
+      const nieuw = nwStand ? (g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 5 && !gz.has(n) && D.fotos[n]).sort((a, b) => b[1] - a[1]).map(x => x[0]) : []) : [];
+      const top = (nwStand ? [...nieuw, ...[...opv, ...rest].filter(n => !nieuw.includes(n))] : [...opv, ...rest]).slice(0, 12), b = besteMaanden(g);
+      gk.dataset.id = id;
       const nuTijd = !b ? '' : b.nu ? 'Nu de beste tijd' : b.goed ? 'Nu een goede tijd' : '';
       const besteT = !b || b.nu ? '' : `Beste tijd: ${MAANDEN[b.top[0]]} en ${MAANDEN[b.top[1]]}`;
       const pl = ontdekPlek(), km = pl ? Math.hypot((g.punt[0] - pl.lon) * 68.5, (g.punt[1] - pl.lat) * 111.2) : null;
@@ -1051,9 +1073,10 @@ function start() {
       const feit = [km == null ? '' : km < 1 ? 'Vlak bij je plek' : `${km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)} km van je plek`,
         nh ? `${nh} kijkhut${nh > 1 ? 'ten' : ''}` : '', nt ? `${nt} uitkijktoren${nt > 1 ? 's' : ''}` : '', nb ? 'bezoekerscentrum' : ''].filter(Boolean);
       gk.innerHTML = `<div class="gk2-kop"><div class="gk2-t"><small>${esc(HABITAT_TEKST[g.habitat] || 'Vogelgebied')}</small><b>${esc(g.naam)}</b>`
+        + (nwStand ? `<div class="gk2-p gk2-nw"><strong>${g.nw || 0}</strong> nieuwe vogelsoorten voor jou</div>` : '')
         + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
         // afstand, hutten en bezoekerscentrum zie je al op de kaart (Jidde 13 dec): niet herhalen
-        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}"></span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
+        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${nieuw.includes(n) ? '<em class="gk2-nieuw">Nieuw</em>' : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
       gk.querySelector('.bzk-x').onclick = sluitGk;
       gk.querySelectorAll('.gk2-v').forEach(el => el.onclick = () => soortVel(el.dataset.soort, false));
