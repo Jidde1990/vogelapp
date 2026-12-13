@@ -804,7 +804,7 @@ function start() {
       ['vlak', 'stip'].forEach(id => { if (kaart.getLayer(id)) kaart.setPaintProperty(id, id === 'vlak' ? 'fill-color' : 'circle-color', NW_KLEUR()); });
       namen.forEach(n => vulPil(n.el, n.g));
       standKnop.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.stand === STAND));
-      const u = document.getElementById('uitleg'); u.dataset.n = ''; ververs();
+      const u = document.getElementById('uitleg'); delete u.dataset.n; ververs(); // '' != 0 is onwaar in JS, dus echt weghalen
     };
     if (EIGEN()) {
       standKnop.hidden = false;
@@ -1216,10 +1216,11 @@ function hStippen() {
   const X = lo => (lo - HB[0]) / (HB[2] - HB[0]) * 714, Y = la => (my(HB[3]) - my(la)) / (my(HB[3]) - my(HB[1])) * 809;
   const k = NW_KLEUR(); // berekent ook de grenzen voor de legenda
   const kleur = n => NW_KLEUREN[NW_GRENS.filter(g => n >= g).length];
-  const gb = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length && g.punt).sort((a, b) => (a.ns || 0) - (b.ns || 0));
+  const v = KV(); // volgt de schakelaar van de grote kaart (Alle vogelsoorten / Nieuw voor jou)
+  const gb = D.gebieden.filter(g => !g.openwater && (g.soorten || []).length && g.punt).sort((a, b) => (a[v] || 0) - (b[v] || 0));
   return `<svg class="hdots" viewBox="0 0 714 809" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gb.map(g => { const r = 11; // vaste grootte: de kleur zegt al hoeveel soorten
     const cx = X(g.punt[0]).toFixed(1), cy = Y(g.punt[1]).toFixed(1), ring = besteMaanden(g)?.goed ? `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#fff" stroke="${GOED_KLEUR}" stroke-width="3.5"/>` : '';
-    return `${ring}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${kleur(g.ns || 0)}" stroke="${PALET.rand}" stroke-width="2.5"/>`; }).join('')}</svg>`;
+    return `${ring}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${kleur(g[v] || 0)}" stroke="${PALET.rand}" stroke-width="2.5"/>`; }).join('')}</svg>`;
 }
 // Jouw plek voor het beginscherm: nooit een vaste plaats (regel I12). Bewaard op de telefoon.
 function bewaarOntdekPlek(c) {
@@ -1377,7 +1378,7 @@ function toonHome() {
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden op de kaart</h2><p class="huitleg">Vind nuttige informatie per gebied en zie waar deze maand de meeste verschillende vogelsoorten te zien zijn.</p>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
-        <span class="leg hleg"><b>Hoeveelheid verschillende vogelsoorten per gebied</b><span class="hlegrij"><small>${NW_MIN}</small><span class="hlegbalk">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small>${NW_GRENS[3]}+</small></span><span class="hlegrij"><i class="goedring"></i><small>Nu een goede tijd</small></span></span></button></section>
+        <span class="leg hleg"><b>${KV() === 'nw' ? 'Vogelsoorten die nieuw voor jou zijn, per gebied' : 'Hoeveelheid verschillende vogelsoorten per gebied'}</b><span class="hlegrij"><small>${NW_MIN}</small><span class="hlegbalk">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small>${NW_GRENS[3]}+</small></span><span class="hlegrij"><i class="goedring"></i><small>Nu een goede tijd</small></span></span></button></section>
     ${maandBlok(plek, kandidaten, kmGebied, foto)}
     <section class="hsec"><h2 class="mu">Zeldzame vogels nu in Nederland</h2><p class="hsub">Zie hier hun recente waarnemingen.</p>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span>${b.plek ? `<span class="bkf bkp">${esc(b.plek)}</span>` : ''}</div></div>`).join('')}</div></section>
