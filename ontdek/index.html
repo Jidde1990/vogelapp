@@ -744,6 +744,16 @@ function start() {
     kaart.addLayer({ id: 'stipgoed', type: 'circle', source: 'punten', filter: RING_AAN ? ['==', ['get', 'goed'], 1] : ['==', ['get', 'id'], '__geen'], paint: {
       'circle-color': '#FFFFFF', 'circle-radius': STIP_RADIUS(3.5),
       'circle-stroke-color': GOED_KLEUR, 'circle-stroke-width': 2.2, 'circle-opacity': uit, 'circle-stroke-opacity': uit } });
+    // plaatsnamen als kaartlaag ónder de stippen en gebiedsnamen (Jidde 13 dec): steden eerst, dorpen pas verder ingezoomd; wijken voor gebiedsnamen
+    const plaatsData = () => ({ type: 'FeatureCollection', features: (window.__PL || []).map(p => ({ type: 'Feature', properties: { n: p[0], i: p[3] }, geometry: { type: 'Point', coordinates: [p[1], p[2]] } })) });
+    if (NIEUWE_LABELS) {
+      kaart.addSource('plaatsen', { type: 'geojson', data: plaatsData() });
+      kaart.addLayer({ id: 'plaats', type: 'symbol', source: 'plaatsen', filter: ['>=', ['get', 'i'], ['step', ['zoom'], 100000, 8, 40000, 9, 15000, 10, 5000, 11, 1500, 12, 0]], layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['>=', ['get', 'i'], 50000], 11.5, 10.5], 'text-letter-spacing': 0.02,
+        'text-padding': 3, 'symbol-sort-key': ['-', 0, ['get', 'i']] },
+        paint: { 'text-color': ['case', ['>=', ['get', 'i'], 50000], '#767A8C', '#8A8E9E'], 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.2 } });
+      window.__plaatsData = () => { const b = kaart.getSource('plaatsen'); if (b) b.setData(plaatsData()); };
+    }
     if (VOORSTEL) kaart.addLayer({ id: 'stipschaduw', type: 'circle', source: 'punten', paint: {
       'circle-color': '#1F4A30', 'circle-radius': STIP_RADIUS(2), 'circle-blur': 0.7, 'circle-translate': [0, 1.5],
       'circle-opacity': GEEN_VLAK ? 0.22 : ['interpolate', ['linear'], ['zoom'], ...ZSTOP.flatMap(z => [z, ['case', ['all', ['==', ['get', 'vorm'], 1], ['<=', ['get', 'zv'], z]], 0, 0.22]])] } });
@@ -752,10 +762,13 @@ function start() {
       'circle-radius': STIP_RADIUS(), // standaard vaste grootte (kleur zegt hoeveel); proef ?stip=grootte
       'circle-stroke-color': VOORSTEL ? '#FFFFFF' : PALET.stip === '#FFFFFF' ? PALET.rand : PALET.stip, 'circle-stroke-width': VOORSTEL ? 1.5 : 1.6,
       'circle-opacity': uit, 'circle-stroke-opacity': uit } });
-    if (NIEUWE_LABELS) kaart.addLayer({ id: 'naam', type: 'symbol', source: 'punten', minzoom: 8.2, layout: {
+        // namen op eigen bron: aan de rechterkant van het scherm staat de naam links van de stip, zodat hij niet buiten beeld valt (Jidde 13 dec)
+    const namenData = () => { const W = kaart.getContainer().clientWidth; return { type: 'FeatureCollection', features: punten.map(f => { const x = kaart.project(f.geometry.coordinates).x; return { ...f, properties: { ...f.properties, kant: x < 0 || x > W ? 'weg' : x > W * 0.58 ? 'r' : 'l' } }; }) }; };
+    if (NIEUWE_LABELS) { kaart.addSource('namen', { type: 'geojson', data: namenData() }); kaart.on('moveend', () => kaart.getSource('namen').setData(namenData())); }
+    if (NIEUWE_LABELS) kaart.addLayer({ id: 'naam', type: 'symbol', source: 'namen', minzoom: 8.2, filter: ['!=', ['get', 'kant'], 'weg'], layout: {
       'text-field': ['get', 'naam'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8.2, 11, 12, 12.5],
-      'text-variable-anchor': ['left', 'right'], 'text-radial-offset': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 0], NW_MIN, 0.5, NW_MAX, 1.15], 10, ['interpolate', ['linear'], ['coalesce', ['get', 'ns'], 0], NW_MIN, 0.55, NW_MAX, 1.2]],
-      'text-justify': 'auto', 'text-max-width': 11, 'text-line-height': 1.1, 'text-padding': 14 }, // ruime marge: minder namen tegelijk (Jidde 13 dec: te druk); geen voorrang voor drukke gebieden, de stipgrootte zegt dat al
+      'text-anchor': ['match', ['get', 'kant'], 'r', 'right', 'left'], 'text-radial-offset': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.3, Math.pow(NW_MAX - NW_MIN, 0.75), 0.95], 10, ['interpolate', ['linear'], ['^', ['max', 0, ['-', ['coalesce', ['get', 'ns'], 0], NW_MIN]], 0.75], 0, 0.32, Math.pow(NW_MAX - NW_MIN, 0.75), 1.0]], // dicht bij de stip (Jidde 13 dec), volgt de stipgrootte
+      'text-justify': ['match', ['get', 'kant'], 'r', 'right', 'left'], 'text-max-width': 11, 'text-line-height': 1.1, 'text-padding': 14 }, // ruime marge: minder namen tegelijk (Jidde 13 dec: te druk); geen voorrang voor drukke gebieden, de stipgrootte zegt dat al
       paint: { 'text-color': '#2E3252', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.5, 'text-halo-blur': 0.4,
         'text-opacity': ['interpolate', ['linear'], ['zoom'], 8.2, 0, 8.45, 1] } });
     // kijkhutten en uitkijktorens
@@ -814,7 +827,7 @@ function start() {
       const st = kaart.getStyle();
       st.sources.landschap.data = LCFS || { type: 'FeatureCollection', features: [] };
       st.sources.mpark = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } };
-      const weg = new Set(['stip', 'stipgoed', 'stipschaduw', 'naam', 'vlak', 'rand', 'rand2', 'provgrens']);
+      const weg = new Set(['stip', 'stipgoed', 'stipschaduw', 'naam', 'plaats', 'vlak', 'rand', 'rand2', 'provgrens']);
       st.layers = st.layers.filter(l => !weg.has(l.id)).map(l => {
         if (/^lc-|^paden$|^hut$|^parkeer$|^bezoek$/.test(l.id)) { delete l.minzoom; const o = l.type === 'symbol' ? 'icon-opacity' : l.type === 'line' ? 'line-opacity' : 'fill-opacity'; l.paint = { ...l.paint, [o]: l.id === 'paden' ? 0.6 : 1 }; }
         if (l.id === 'parkeer') { l.source = 'mpark'; delete l.filter; l.layout = { ...l.layout, 'icon-size': 0.62 }; }
@@ -919,7 +932,7 @@ function start() {
       });
       // plaatsnamen: steden eerst, dorpen pas als je verder inzoomt; nooit over een gebiedsnaam
       plaatsnamen.forEach(m => m.remove()); plaatsnamen.length = 0;
-      if (window.__PL) {
+      if (window.__PL && !NIEUWE_LABELS) {
         const drempel = z < 8 ? 100000 : z < 9 ? 40000 : z < 10 ? 15000 : z < 11 ? 5000 : z < 12 ? 1500 : 0;
         let n = 0;
         for (const p of window.__PL) {
@@ -1020,11 +1033,13 @@ function start() {
     window.__bezoek = toonBezoek;
     window.__toonBezoekOpKaart = i => { const b = D.bezoek[i]; if (!b) return; kaart.flyTo({ center: [b[0], b[1]], zoom: Math.max(kaart.getZoom(), 12.5), duration: 1200 }); kaart.once('moveend', () => toonBezoek(i)); };
     kaart.on('click', 'bezoek', e => { e.preventDefault(); toonBezoek(e.features[0].properties.i); });
+    // gebiedsnamen bovenop en als eerste geplaatst: hutten en bezoekerscentra mogen ze niet wegdrukken (Jidde 13 dec: altijd zichtbaar)
+    if (kaart.getLayer('naam')) kaart.moveLayer('naam');
     kaart.on('click', e => { if (!e.defaultPrevented && !kaart.queryRenderedFeatures(e.point, { layers: ['bezoek'] }).length) sluitBz(); });
     kaart.on('click', 'hut', e => { const f = e.features[0]; toast(({ h: 'Vogelkijkhut', b: 'Bezoekerscentrum', t: 'Uitkijktoren' }[f.properties.t] || 'Uitkijktoren') + (f.properties.naam ? ': ' + f.properties.naam : '')); });
 
     // Zoeken: plaats of gebied. Een plaats brengt je naar de gebieden eromheen (Jidde 10 dec).
-    let PL = window.__PL || null; const laadPlaatsen = () => PL ? Promise.resolve(PL) : fetch('plaatsen.json').then(r => r.json()).then(d => (PL = window.__PL = d, plaats(), d)); laadPlaatsen();
+    let PL = window.__PL || null; const laadPlaatsen = () => PL ? Promise.resolve(PL) : fetch('plaatsen.json').then(r => r.json()).then(d => (PL = window.__PL = d, window.__plaatsData && window.__plaatsData(), plaats(), d)); laadPlaatsen();
     const zoek = document.getElementById('zoek'), res = document.getElementById('res');
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim();
     let treffers = [];
