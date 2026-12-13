@@ -433,7 +433,7 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <script>
 {
 const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 12, NIV_BZ = NIV_HUT, // bezoekerscentra tegelijk met hutten en torens (Jidde 13 dec)
-      NIV_BZNAAM = 10.2;
+      NIV_BZNAAM = 99; // geen naamlabels bij bezoekerscentra op de kaart (Jidde 13 dec); tik op het icoon toont de naam
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D;
 let VANAF = 'home'; // 'home' of een gebied-id
