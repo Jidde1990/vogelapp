@@ -271,7 +271,7 @@ function heldBijzonder(s) {
     ${s.foto ? `<img src="${s.foto}" alt="${esc(s.naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}
     <div class="held-verloop"></div>
     <span class="label-oranje">BIJZONDER HIER</span>
-    ${s.door ? `<span class="credit" tabindex="0">©<span>Foto: ${esc(s.door)} · ${esc(s.lic)}</span></span>` : ''}
+    ${s.door ? `<span class="credit" tabindex="0">©<span>Foto: ${esc(s.door)}${s.lic ? ' · ' + esc(s.lic) : ''}</span></span>` : ''}
     <div class="held-tekst">
       <div class="held-naam">${esc(s.naam)}</div>${nieuwTag(s.naam)}
       <div class="blokjes"><span>${s.gezien}× gezien in 30 dagen</span><span>laatst ${datumKort(s.laatst)}${s.plek ? ', ' + esc(s.plek) : ''}</span></div>
@@ -351,7 +351,7 @@ function schermSoort(slug, vanGebied) {
       <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
-      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
+      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)}${p.hero.lic ? ' · ' + esc(p.hero.lic) : ''}</span></span>
       <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
     </div>
     <div class="soort-body">
@@ -360,10 +360,10 @@ function schermSoort(slug, vanGebied) {
         ${kansTegel(p, vanGebied)}
       </div>
       <section><h3>Zo herken je hem</h3>
-        <div class="kenmerk" style="aspect-ratio:${k.ratio}">
+        <div class="kenmerk${k.stijl === 'd' ? ' kenmerk-d' : ''}" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
           ${k.svg}
-          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${esc(l.tekst)}</span>`).join('')}
+          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${(l.regels || [l.tekst]).map(esc).join('<br>')}</span>`).join('')}
           <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(k.credit)}</span></span>
         </div>
         <div class="strip">${p.kleden.map((g, i) => `
@@ -409,7 +409,7 @@ function kijker(slug, kleed, i) {
     <div class="kijker-kop"><div><strong>${esc(g.label)}</strong><span>${i + 1} van ${n}</span></div><button data-kijker="dicht" aria-label="Sluiten">×</button></div>
     <div class="kijker-foto"><img src="${s.img}" alt="${esc(s.cap)}">
       <button class="vorige" data-kijker="${i - 1}" aria-label="Vorige foto">‹</button><button class="volgende" data-kijker="${i + 1}" aria-label="Volgende foto">›</button>
-      <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(s.by)} · ${esc(s.lic)}</span></span></div>
+      <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(s.by)}${s.lic ? ' · ' + esc(s.lic) : ''}</span></span></div>
     <p class="kijker-tekst">${esc(s.cap)}</p>
     <div class="kijker-duimen">${g.shots.map((x, k) => `<button data-kijker="${k}" class="${k === i ? 'actief' : ''}" aria-label="Foto ${k + 1}"><img src="${x.img}" alt=""></button>`).join('')}</div>`;
   el.dataset.slug = slug; el.dataset.kleed = kleed;

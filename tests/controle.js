@@ -28,6 +28,7 @@ const fs = require('fs');
       if (/(^|[^0-9,.])0 ?%/.test(document.body.innerText)) f.push('toont 0% (regel I10)');
       { const h = document.querySelector('.soort-naam h1'); if (h) { const cs = getComputedStyle(h), cx = document.createElement('canvas').getContext('2d'); cx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const ls = parseFloat(cs.letterSpacing) || 0; h.textContent.split(/\s+/).forEach(w => { if (cx.measureText(w).width + ls * w.length > h.clientWidth + 1) f.push('naam breekt midden in een woord: ' + w); }); } }
       document.querySelectorAll('.kenmerk-label').forEach(l => { const r = l.getBoundingClientRect(), k = l.parentElement.getBoundingClientRect(); if (r.left < k.left - 1 || r.right > k.right + 1) f.push('label buiten foto: ' + l.textContent); });
+      { const L = [...document.querySelectorAll('.kenmerk-label')].map(l => [l.textContent, l.getBoundingClientRect()]); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i][1], c = L[j][1]; if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) f.push('labels overlappen: ' + L[i][0] + ' / ' + L[j][0]); } }
       return f;
     });
     if (f.length) fouten[slug] = [...new Set(f)];

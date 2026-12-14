@@ -124,6 +124,9 @@ a.rij:active{transform:scale(.985)}
 .kenmerk img{object-fit:cover}
 .kenmerk svg{stroke:none}
 .kenmerk-label{position:absolute;background:#fff;color:var(--inkt);font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap}
+/* Herkenfoto variant D (Jidde 13 dec): donkere labels naast de vogel; maten schalen mee met de fotobreedte (ontworpen op 354 px) */
+.kenmerk-d{container-type:inline-size}
+.kenmerk-d .kenmerk-label{background:rgba(22,26,58,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-weight:600;font-size:3.249cqw;line-height:4.237cqw;padding:.847cqw 2.26cqw;border-radius:1.98cqw;box-shadow:0 2px 8px rgba(0,0,0,.18);text-align:left}
 .grootte{margin:0;font-size:14px;color:var(--tekst)}
 .strip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
