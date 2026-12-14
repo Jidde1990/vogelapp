@@ -88,12 +88,14 @@ function ooitGezien(naam) { // in je Waarneming-export, of op een eerdere dag ge
   const v = vandaagStr();
   return Object.entries(lijsten()).some(([dag, lijst]) => dag !== v && lijst[naam]);
 }
-const NIEUW = '<span class="nieuw"><span class="nieuw-stip"></span>Nieuw voor jou</span>';
+const NIEUW = '<span class="nwster groot" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>'; // in de hoek van de grote foto
 // Label Nieuw alleen als je kijklijst al vogels bevat (Jidde 11 dec 14:14), anders is elke vogel 'nieuw'.
-const heeftKijklijst = () => Object.keys(levenslijst().soorten || {}).length > 0 || Object.entries(lijsten()).some(([dag, l]) => dag !== vandaagStr() && Object.keys(l || {}).length);
+// Nieuw-sterretje alleen na een Waarneming-import (Jidde 13 dec 20:46); opgeslagen daglijsten tellen later mee als er accounts zijn
+const heeftKijklijst = () => Object.keys(levenslijst().soorten || {}).length > 0;
+const NWTEKST = '<span class="nwtekst"><i aria-hidden="true"></i>Nieuwe vogelsoort voor jouw lijst</span>'; // soortpagina: tekst onder de naam (Jidde 13 dec)
 const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
-const nieuwFoto = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : '<span class="nieuw-foto" aria-label="Nieuw voor jou"><span class="nieuw-stip"></span>Nieuw</span>';
+const nieuwFoto = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : '<span class="nwster" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>';
 const duim = (s, cls = '') => `<span class="duim ${cls}">${s.foto ? `<img src="${s.foto}" alt="" loading="lazy" style="object-position:${s.pos || '50% 50%'}">` : `<span class="letter">${esc(s.naam[0])}</span>`}${nieuwFoto(s.naam)}</span>`;
 function aantal(naam) { const r = vandaagLijst()[naam]; return r ? r.tikken.reduce((a, t) => a + (t.n || 1), 0) : 0; } // t.n = aantal vogels (daglijst-menu), anders 1
 
@@ -352,7 +354,7 @@ function schermSoort(slug, vanGebied) {
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
       <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)}${p.hero.lic ? ' · ' + esc(p.hero.lic) : ''}</span></span>
-      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${nieuwTag(p.naam)}</div>
+      <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${!heeftKijklijst() || ooitGezien(p.naam) ? '' : NWTEKST}</div>
     </div>
     <div class="soort-body">
       <div class="duo">
@@ -374,7 +376,7 @@ function schermSoort(slug, vanGebied) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">
+          <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}
             <div class="strip-tekst"><strong>${esc(l.naam)}${slugVan(l.naam) ? ` <span class="pijl-klein">${ICON.pijl}</span>` : ''}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></${slugVan(l.naam) ? 'a' : 'div'}>`).join('')}</div>
         ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}

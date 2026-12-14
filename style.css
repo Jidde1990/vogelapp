@@ -131,7 +131,7 @@ a.rij:active{transform:scale(.985)}
 .strip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip::after{content:'';flex:0 0 8px}
-.strip-kaart{flex:none;width:168px;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
+.strip-kaart{position:relative;flex:none;width:168px;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
 .strip-kaart.breed{width:200px}
 .strip-kaart>img{width:100%;height:120px;object-fit:cover}
 .strip-foto{position:relative;display:block;width:100%;height:120px;background:var(--groen);border:none;padding:0}
@@ -271,3 +271,9 @@ body.op-soort .scherm{padding-bottom:110px}
 .tel-knoppen .tel-plus,.tel-knoppen .tel-min{width:32px;height:32px;border-radius:16px;font-size:17px}
 .tellijst .telrij.krij{margin-top:0}
 .soort-naam h1.lang{hyphens:manual;overflow-wrap:normal;word-break:normal}
+
+/* Nieuw voor jou: oranje sterretje in de hoek van de foto (Jidde 13 dec) */
+.nwster{position:absolute;right:5px;top:5px;display:flex;width:13px;height:13px;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(22,26,58,.35))}.nwster svg{width:100%;height:100%;fill:#EE7F2D;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+.nwster.groot{width:22px;height:22px;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px}
+.duim{position:relative}
+.nwtekst{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#fff}.nwtekst i{width:11px;height:11px;border-radius:50%;background:#EE7F2D;box-shadow:0 0 0 2px #fff}
