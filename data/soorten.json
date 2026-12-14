@@ -159,7 +159,29 @@
    }
   ],
   "lijkt_op_credits": "Kuifaalscholver: Tristo (CC BY); Roodkeelduiker: Anne Thomson (CC BY)",
-  "zo_vind_je": "Bij het Vogelmeer: daar broeden ze in een kolonie in de bomen. Ook zie je ze op palen en oevers rond de plassen."
+  "zo_vind_je": "Bij het Vogelmeer: daar broeden ze in een kolonie in de bomen. Ook zie je ze op palen en oevers rond de plassen.",
+  "feitjes_pool": [
+   {
+    "titel": "Natte veren, beter duiken",
+    "tekst": "Zijn veren zijn niet helemaal waterdicht. Zo drijft hij minder en duikt hij makkelijker. Daarna hangt hij zijn vleugels te drogen.",
+    "lijst": "Natte veren helpen hem duiken. Daarna hangt hij ze uit te drogen."
+   },
+   {
+    "titel": "Vissen op commando",
+    "tekst": "In Japan vissen mensen al meer dan duizend jaar met getrainde aalscholvers. Een ringetje om de nek zorgt dat ze grote vissen niet doorslikken. Het is wel een neef van onze vogel: de Japanse aalscholver.",
+    "lijst": ""
+   },
+   {
+    "titel": "Samen op jacht",
+    "tekst": "Meestal vist hij alleen. Maar soms jagen honderden aalscholvers samen en drijven ze een school vis naar ondiep water.",
+    "lijst": ""
+   },
+   {
+    "titel": "Witte dijen in het voorjaar",
+    "tekst": "In het voorjaar krijgt de aalscholver een bruiloftskleed met witte vlekken bij de snavel en op de dijen.",
+    "lijst": "In het voorjaar witte wangen en een witte vlek op de dij."
+   }
+  ]
  },
  "brilduiker": {
   "slug": "brilduiker",
@@ -176,15 +198,15 @@
   "bronnen": "Nagezocht bij Vroege Vogels en Sovon, in onze eigen woorden. “Zo herken je hem”: nagezocht bij RSPB en Cornell (All About Birds). “Lijkt op”, “Zo vind je hem hier” en grootte: Sovon, Wildlife Trusts, Cornell, Audubon en University of Michigan.",
   "feitjes": [
    {
-    "titel": "Een baltsdans met kopstoot",
-    "tekst": "Al in de winter begint het mannetje te baltsen. Hij gooit zijn kop zo ver naar achteren dat die even op zijn rug ligt, en schiet hem dan weer naar voren."
+    "titel": "Baltsdans met kopstoot",
+    "tekst": "Al in de winter baltst het mannetje: hij gooit zijn kop naar achteren tot op zijn rug en weer naar voren."
    },
    {
-    "titel": "Waar die naam vandaan komt",
-    "tekst": "Het mannetje heeft een ronde witte vlek tussen oog en snavel, als een soort bril. De Engelsen letten op het felgele oog: zij noemen hem goldeneye."
+    "titel": "Zijn naam",
+    "tekst": "De ronde witte vlek tussen oog en snavel is zijn \"bril\". De Engelsen noemen hem goldeneye, naar zijn gele oog."
    },
    {
-    "titel": "Een gast die minder vaak komt",
+    "titel": "Gast die minder vaak komt",
     "tekst": "In de winter zijn er in Nederland zo’n 6.000 tot 8.500. Dat aantal daalt al jaren. Broeden doen er hier maar een paar paartjes."
    }
   ],
@@ -433,7 +455,24 @@
     }
    ],
    "tekst": "Broedt in boomholtes bij meren in Scandinavië, Finland en Rusland. De meeste zijn hier van november tot en met maart. Mannetjes blijven vaak dichter bij huis, vrouwtjes en jongen vliegen verder door."
-  }
+  },
+  "feitjes_pool": [
+   {
+    "titel": "Baltsdans met kopstoot",
+    "tekst": "Al in de winter baltst het mannetje: hij gooit zijn kop naar achteren tot op zijn rug en weer naar voren.",
+    "lijst": "Al in de winter baltst het mannetje: hij gooit zijn kop op zijn rug."
+   },
+   {
+    "titel": "Zijn naam",
+    "tekst": "De ronde witte vlek tussen oog en snavel is zijn \"bril\". De Engelsen noemen hem goldeneye, naar zijn gele oog.",
+    "lijst": ""
+   },
+   {
+    "titel": "Gast die minder vaak komt",
+    "tekst": "In de winter zijn er in Nederland zo’n 6.000 tot 8.500. Dat aantal daalt al jaren. Broeden doen er hier maar een paar paartjes.",
+    "lijst": ""
+   }
+  ]
  },
  "ekster": {
   "slug": "ekster",
@@ -450,16 +489,16 @@
   "bronnen": "Nagezocht bij PLoS Biology (2008), NPR, University of Exeter, Science News, Cornell (All About Birds) en Discover Wildlife, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Een dak van pinnen",
+    "tekst": "In Antwerpen bouwde een ekster een nest met zo'n 1.500 metalen anti-duivenpinnen. Die gebruikte hij zoals anders doornen: als stekelig dak boven zijn eieren."
+   },
+   {
     "titel": "Herkent zichzelf",
     "tekst": "In 2008 bleek dat eksters zichzelf herkennen in een spiegel. Dat was nog nooit aangetoond bij een vogel."
    },
    {
     "titel": "Geen dief van glimmers",
     "tekst": "Eksters zouden glimmende dingen stelen. Onderzoekers in Exeter testten het in 2014: de vogels bleven er juist bij weg."
-   },
-   {
-    "titel": "Een nest met een dak",
-    "tekst": "Een eksternest heeft vaak een dak van takken, met een ingang aan de zijkant. Binnenin zit een kom van modder."
    }
   ],
   "kenmerken": {
@@ -617,7 +656,29 @@
    }
   ],
   "zo_vind_je": "Overal waar bomen en gras zijn, ook langs de randen van de duinen. Vaak hoor je hem eerst: een ratelend “tsjak-tsjak-tsjak”.",
-  "lijkt_op_credits": "Grote bonte specht: Donald Davesne (CC BY); Kauw: Лариса Артемьева (CC0)"
+  "lijkt_op_credits": "Grote bonte specht: Donald Davesne (CC BY); Kauw: Лариса Артемьева (CC0)",
+  "feitjes_pool": [
+   {
+    "titel": "Een dak van pinnen",
+    "tekst": "In Antwerpen bouwde een ekster een nest met zo'n 1.500 metalen anti-duivenpinnen. Die gebruikte hij zoals anders doornen: als stekelig dak boven zijn eieren.",
+    "lijst": "Bouwde een nest met 1.500 pinnen tegen duiven: een stekelig dak tegen rovers."
+   },
+   {
+    "titel": "Herkent zichzelf",
+    "tekst": "In 2008 bleek dat eksters zichzelf herkennen in een spiegel. Dat was nog nooit aangetoond bij een vogel.",
+    "lijst": "Herkent zichzelf in de spiegel. In 2008 als eerste vogel aangetoond."
+   },
+   {
+    "titel": "Geen dief van glimmers",
+    "tekst": "Eksters zouden glimmende dingen stelen. Onderzoekers in Exeter testten het in 2014: de vogels bleven er juist bij weg.",
+    "lijst": ""
+   },
+   {
+    "titel": "Een nest met een dak",
+    "tekst": "Een eksternest heeft vaak een dak van takken, met een ingang aan de zijkant. Binnenin zit een kom van modder.",
+    "lijst": ""
+   }
+  ]
  },
  "fuut": {
   "slug": "fuut",
@@ -634,16 +695,16 @@
   "bronnen": "Nagezocht bij Vroege Vogels, Stanford Birds, RSPB, BTO en The Wildlife Trusts, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Meeliften op de rug",
+    "tekst": "Jonge futen verlaten het nest al snel. Daarna liften ze vaak mee op de rug van hun ouders."
+   },
+   {
     "titel": "Eet zijn eigen veren",
     "tekst": "Hij eet zijn eigen veren. Die vormen een kussentje in zijn maag tegen scherpe visgraten. Jongen krijgen als eerste hapje veren."
    },
    {
     "titel": "Een dans met waterplanten",
     "tekst": "In het voorjaar duiken beide partners naar waterplanten. Dan komen ze borst aan borst overeind en schudden ze met hun kop."
-   },
-   {
-    "titel": "Bijna verdwenen door hoeden",
-    "tekst": "Rond 1860 waren er in Engeland nog maar 32 tot 72 paartjes, omdat hun veren op hoeden kwamen. Dat was een van de redenen voor de eerste vogelbescherming."
    }
   ],
   "kenmerken": {
@@ -797,7 +858,29 @@
    }
   ],
   "lijkt_op_credits": "Dodaars: Gergely Nigg (CC BY); Roodhalsfuut: Олеся (CC BY)",
-  "zo_vind_je": "Op de grotere plassen. Hij duikt vaak en lang onder: wacht even, dan komt hij weer boven."
+  "zo_vind_je": "Op de grotere plassen. Hij duikt vaak en lang onder: wacht even, dan komt hij weer boven.",
+  "feitjes_pool": [
+   {
+    "titel": "Meeliften op de rug",
+    "tekst": "Jonge futen verlaten het nest al snel. Daarna liften ze vaak mee op de rug van hun ouders.",
+    "lijst": "Jonge futen liften mee op de rug van hun ouders."
+   },
+   {
+    "titel": "Eet zijn eigen veren",
+    "tekst": "Hij eet zijn eigen veren. Die vormen een kussentje in zijn maag tegen scherpe visgraten. Jongen krijgen als eerste hapje veren.",
+    "lijst": "Eet zijn eigen veren. Die beschermen zijn maag tegen scherpe visgraten."
+   },
+   {
+    "titel": "Een dans met waterplanten",
+    "tekst": "In het voorjaar duiken beide partners naar waterplanten. Dan komen ze borst aan borst overeind en schudden ze met hun kop.",
+    "lijst": ""
+   },
+   {
+    "titel": "Bijna verdwenen door hoeden",
+    "tekst": "Rond 1860 waren er in Engeland nog maar 32 tot 72 paartjes, omdat hun veren op hoeden kwamen. Dat was een van de redenen voor de eerste vogelbescherming.",
+    "lijst": ""
+   }
+  ]
  },
  "grote-mantelmeeuw": {
   "slug": "grote-mantelmeeuw",
@@ -959,7 +1042,24 @@
    }
   ],
   "lijkt_op_credits": "Kleine mantelmeeuw: Donald Davesne (CC BY); Zilvermeeuw: Donald Davesne (CC BY)",
-  "zo_vind_je": "Langs de vloedlijn op het strand. Kijk tussen de zilvermeeuwen: hij steekt er duidelijk bovenuit."
+  "zo_vind_je": "Langs de vloedlijn op het strand. Kijk tussen de zilvermeeuwen: hij steekt er duidelijk bovenuit.",
+  "feitjes_pool": [
+   {
+    "titel": "De grootste meeuw ter wereld",
+    "tekst": "Van snavel tot staart wordt hij tot bijna 80 centimeter.",
+    "lijst": "De grootste meeuw ter wereld: ruim 70 centimeter van snavel tot staart."
+   },
+   {
+    "titel": "Slikt een konijn in één keer",
+    "tekst": "Hij eet vooral vis en schelpdieren, maar ook andere vogels en zelfs konijnen. Er is gefilmd hoe hij een konijn heel doorslikte.",
+    "lijst": ""
+   },
+   {
+    "titel": "Nieuw als broedvogel",
+    "tekst": "Pas sinds 1993 broedt hij in Nederland, eerst bij het Veerse Meer. In 2025 waren er zo’n 130 paartjes.",
+    "lijst": ""
+   }
+  ]
  },
  "kokmeeuw": {
   "slug": "kokmeeuw",
@@ -1169,7 +1269,24 @@
     }
    ],
    "tekst": "Onze eigen kokmeeuwen blijven vaak in de buurt. In de herfst komen er veel bij uit Rusland, de Baltische staten, Polen en Scandinavië. In het voorjaar vliegen die weer terug."
-  }
+  },
+  "feitjes_pool": [
+   {
+    "titel": "Geen zwarte kop",
+    "tekst": "In de zomer heeft hij een chocoladebruine kop, geen zwarte. Nu in de winter is daar alleen een donker vlekje achter het oog van over.",
+    "lijst": "Nu alleen een vlekje achter het oog. In de zomer een chocoladebruine kop."
+   },
+   {
+    "titel": "Een Rus aan de waterkant",
+    "tekst": "Veel kokmeeuwen die hier overwinteren komen uit Rusland, de Baltische staten en Scandinavië. Je ziet het verschil niet: ze lijken precies op onze eigen meeuwen.",
+    "lijst": ""
+   },
+   {
+    "titel": "Ruim 32 jaar oud",
+    "tekst": "De oudste bekende kokmeeuw ter wereld werd in 1978 als kuiken geringd in de Waterleidingduinen bij Zandvoort. In 2011 zag iemand hem nog in Zoetermeer: hij was toen ruim 32 jaar.",
+    "lijst": ""
+   }
+  ]
  },
  "koolmees": {
   "slug": "koolmees",
@@ -1348,7 +1465,29 @@
    }
   ],
   "lijkt_op_credits": "Pimpelmees: Paolo Zucca (CC BY); Zwarte mees: Андрей Агафонов (CC0)",
-  "zo_vind_je": "In het bos en langs de bosranden. Hoor je “tie-tuu, tie-tuu”? Dan is hij dichtbij."
+  "zo_vind_je": "In het bos en langs de bosranden. Hoor je “tie-tuu, tie-tuu”? Dan is hij dichtbij.",
+  "feitjes_pool": [
+   {
+    "titel": "Een vroege zanger",
+    "tekst": "Hij is een van de eerste zangers van het jaar. Vaak hoor je hem in januari al: twee heldere tonen, steeds herhaald.",
+    "lijst": "Zingt als een van de eersten, al in januari: twee heldere tonen."
+   },
+   {
+    "titel": "Zingt hoger in de stad",
+    "tekst": "Leidse onderzoekers ontdekten in 2003 dat koolmezen hoger zingen in lawaaiige straten. Zo komen ze boven het verkeer uit.",
+    "lijst": ""
+   },
+   {
+    "titel": "Melkflessen openen",
+    "tekst": "In 1921 leerden mezen in Engeland de doppen van melkflessen open te pikken. Het trucje verspreidde zich snel. Onderzoekers denken dat ze het van elkaar afkeken.",
+    "lijst": ""
+   },
+   {
+    "titel": "Een stadsbrein",
+    "tekst": "Onderzoekers vergeleken koolmezen in negen Europese steden met mezen net buiten die steden. In de steden waren steeds dezelfde soort genen veranderd, vooral genen voor hersenen en gedrag.",
+    "lijst": "Stadsmezen in heel Europa verschillen in dezelfde genen, vooral voor hersenen en gedrag."
+   }
+  ]
  },
  "meerkoet": {
   "slug": "meerkoet",
@@ -1365,16 +1504,16 @@
   "bronnen": "Nagezocht bij Ecomare, Audubon, Countryfile, RSPB en UC Santa Cruz, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Een nest als archief",
+    "tekst": "In Amsterdam gebruikten meerkoeten dertig jaar lang hetzelfde nest, gebouwd van afval uit de gracht. Onderin lag een Mars-papiertje van het WK van 1994, bovenin mondkapjes uit de coronatijd."
+   },
+   {
     "titel": "Lobben in plaats van zwemvliezen",
     "tekst": "Hij heeft geen zwemvliezen, maar brede lobben aan losse tenen. Handig bij het zwemmen, en bij lopen over modder en ijs."
    },
    {
     "titel": "Vechten als boksers",
     "tekst": "In het voorjaar vechten meerkoeten fel om hun stukje water. Ze leunen achterover en schoppen met hun grote poten."
-   },
-   {
-    "titel": "Kuikens met een punkkapsel",
-    "tekst": "De kuikens zijn zwarte pluizenbollen met een kaal, roodoranje kopje."
    }
   ],
   "kenmerken": {
@@ -1542,7 +1681,29 @@
    }
   ],
   "lijkt_op_credits": "Waterhoen: Radu Teodoreanu (CC BY); Kuifeend: Jan Ebr & Ivana Ebrová (CC BY)",
-  "zo_vind_je": "Op elke plas en vaart. Vaak liggen ze in groepen op het open water."
+  "zo_vind_je": "Op elke plas en vaart. Vaak liggen ze in groepen op het open water.",
+  "feitjes_pool": [
+   {
+    "titel": "Een nest als archief",
+    "tekst": "In Amsterdam gebruikten meerkoeten dertig jaar lang hetzelfde nest, gebouwd van afval uit de gracht. Onderin lag een Mars-papiertje van het WK van 1994, bovenin mondkapjes uit de coronatijd.",
+    "lijst": "Een Amsterdams meerkoetnest bleek een afvalarchief van 30 jaar, met onderin een WK-papiertje uit 1994."
+   },
+   {
+    "titel": "Lobben in plaats van zwemvliezen",
+    "tekst": "Hij heeft geen zwemvliezen, maar brede lobben aan losse tenen. Handig bij het zwemmen, en bij lopen over modder en ijs.",
+    "lijst": "Geen zwemvliezen, maar lobben aan zijn tenen. Handig op modder en ijs."
+   },
+   {
+    "titel": "Vechten als boksers",
+    "tekst": "In het voorjaar vechten meerkoeten fel om hun stukje water. Ze leunen achterover en schoppen met hun grote poten.",
+    "lijst": ""
+   },
+   {
+    "titel": "Kuikens met een punkkapsel",
+    "tekst": "De kuikens zijn zwarte pluizenbollen met een kaal, roodoranje kopje.",
+    "lijst": ""
+   }
+  ]
  },
  "merel": {
   "slug": "merel",
@@ -1714,7 +1875,29 @@
     }
    ],
    "tekst": "Onze eigen merels blijven meestal hier. In de herfst komen er merels uit Noorwegen, Zweden en Finland bij. In het voorjaar vliegen die weer terug."
-  }
+  },
+  "feitjes_pool": [
+   {
+    "titel": "Een Noor in je tuin",
+    "tekst": "In de winter komen er merels uit Scandinavië bij. De merel in je tuin kan dus zomaar een Noor of Zweed zijn.",
+    "lijst": "In de winter kan de merel in je tuin zomaar een Noor of Zweed zijn."
+   },
+   {
+    "titel": "Van bos naar stad",
+    "tekst": "Tot rond 1800 was de merel een schuwe bosvogel. In de loop van de 19e eeuw ging hij ook in steden wonen.",
+    "lijst": ""
+   },
+   {
+    "titel": "Witte merels",
+    "tekst": "Bij geen andere tuinvogel zie je zo vaak witte veren. Ruim 40% van alle meldingen van vogels met wit in Britse tuinen gaat over merels.",
+    "lijst": ""
+   },
+   {
+    "titel": "Een mug die merels velt",
+    "tekst": "In 2016 dook het usutuvirus op in Nederland. Muggen brengen het over, en vooral merels gaan eraan dood. Tussen 2017 en 2019 nam het aantal broedende merels met ongeveer een kwart af.",
+    "lijst": "Sinds 2016 doodt een virus uit muggen veel merels. Er broedden er daardoor een kwart minder."
+   }
+  ]
  },
  "roodborst": {
   "slug": "roodborst",
@@ -1731,16 +1914,16 @@
   "bronnen": "Nagezocht bij Natural History Museum, Discover Wildlife, Biology Letters (2007), BirdNote, Irish Examiner, Countryfile en Vroege Vogels, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Een kompas in zijn oog",
+    "tekst": "In het oog van de roodborst zit een eiwit dat reageert op het magnetisch veld van de aarde. Onderzoekers denken dat hij daarmee het noorden kan \"zien\" als hij 's nachts trekt."
+   },
+   {
     "titel": "Ook het vrouwtje zingt",
     "tekst": "In de winter zingen mannetjes én vrouwtjes. Allebei verdedigen ze een eigen stukje tuin of bos."
    },
    {
     "titel": "Zingt ’s nachts in de stad",
     "tekst": "In drukke steden hoor je roodborsten soms midden in de nacht. Onderzoek in Sheffield liet zien dat het door lawaai overdag komt: ’s nachts is het stil genoeg."
-   },
-   {
-    "titel": "Jij bent zijn wild zwijn",
-    "tekst": "In het bos volgt hij wilde zwijnen die de grond omwoelen. In de tuin doe jij dat met je schep. Daarom komt hij zo dichtbij als je spit."
    }
   ],
   "kenmerken": {
@@ -1887,7 +2070,29 @@
     }
    ],
    "tekst": "Een deel van onze roodborsten, vooral vrouwtjes en jongen, trekt in de herfst naar Frankrijk en Spanje. Tegelijk komen er roodborsten uit Scandinavië hier overwinteren."
-  }
+  },
+  "feitjes_pool": [
+   {
+    "titel": "Een kompas in zijn oog",
+    "tekst": "In het oog van de roodborst zit een eiwit dat reageert op het magnetisch veld van de aarde. Onderzoekers denken dat hij daarmee het noorden kan \"zien\" als hij 's nachts trekt.",
+    "lijst": "Heeft misschien een kompas in zijn oog: een eiwit dat het magnetisch veld voelt."
+   },
+   {
+    "titel": "Ook het vrouwtje zingt",
+    "tekst": "In de winter zingen mannetjes én vrouwtjes. Allebei verdedigen ze een eigen stukje tuin of bos.",
+    "lijst": "Ook het vrouwtje zingt in de winter, om haar eigen stukje te verdedigen."
+   },
+   {
+    "titel": "Zingt ’s nachts in de stad",
+    "tekst": "In drukke steden hoor je roodborsten soms midden in de nacht. Onderzoek in Sheffield liet zien dat het door lawaai overdag komt: ’s nachts is het stil genoeg.",
+    "lijst": ""
+   },
+   {
+    "titel": "Jij bent zijn wild zwijn",
+    "tekst": "In het bos volgt hij wilde zwijnen die de grond omwoelen. In de tuin doe jij dat met je schep. Daarom komt hij zo dichtbij als je spit.",
+    "lijst": ""
+   }
+  ]
  },
  "wilde-eend": {
   "slug": "wilde-eend",
@@ -1904,16 +2109,16 @@
   "bronnen": "Nagezocht bij Illinois Extension, Ducks Unlimited, Scientific American, Nature (1999), BirdLife en Britannica, in onze eigen woorden. Kenmerken en grootte: RSPB en Cornell.",
   "feitjes": [
    {
+    "titel": "De beroemdste eend van Rotterdam",
+    "tekst": "In 1995 vloog een woerd dood tegen het Natuurhistorisch Museum Rotterdam, en een andere woerd probeerde daarna 75 minuten met hem te paren. Bioloog Kees Moeliker kreeg er in 2003 een Ig Nobelprijs voor."
+   },
+   {
     "titel": "Alleen het vrouwtje kwaakt",
     "tekst": "Het bekende “kwak” komt alleen van het vrouwtje. Het mannetje klinkt zachter en raspend."
    },
    {
     "titel": "Slapen met één oog open",
     "tekst": "Een eend kan met de helft van zijn hersenen slapen. Eenden aan de rand van de groep houden zo één oog open, naar buiten gericht."
-   },
-   {
-    "titel": "Zomervermomming",
-    "tekst": "Na de broedtijd verliest het mannetje zijn mooie veren. Een paar weken lijkt hij dan op het vrouwtje en kan hij even niet vliegen."
    }
   ],
   "kenmerken": {
@@ -2057,7 +2262,34 @@
    }
   ],
   "lijkt_op_credits": "Krakeend: Alexis Lours (CC BY); Slobeend: Jan Ebr & Ivana Ebrová (CC BY)",
-  "zo_vind_je": "Bij bijna elk water, ook in de kleinste sloten."
+  "zo_vind_je": "Bij bijna elk water, ook in de kleinste sloten.",
+  "feitjes_pool": [
+   {
+    "titel": "De beroemdste eend van Rotterdam",
+    "tekst": "In 1995 vloog een woerd dood tegen het Natuurhistorisch Museum Rotterdam, en een andere woerd probeerde daarna 75 minuten met hem te paren. Bioloog Kees Moeliker kreeg er in 2003 een Ig Nobelprijs voor.",
+    "lijst": "Een woerd probeerde 75 minuten te paren met een dode woerd. Dat leverde een Ig Nobelprijs op."
+   },
+   {
+    "titel": "Alleen het vrouwtje kwaakt",
+    "tekst": "Het bekende “kwak” komt alleen van het vrouwtje. Het mannetje klinkt zachter en raspend.",
+    "lijst": "Alleen het vrouwtje zegt “kwak”. Het mannetje klinkt zacht en raspend."
+   },
+   {
+    "titel": "Slapen met één oog open",
+    "tekst": "Een eend kan met de helft van zijn hersenen slapen. Eenden aan de rand van de groep houden zo één oog open, naar buiten gericht.",
+    "lijst": ""
+   },
+   {
+    "titel": "Zomervermomming",
+    "tekst": "Na de broedtijd verliest het mannetje zijn mooie veren. Een paar weken lijkt hij dan op het vrouwtje en kan hij even niet vliegen.",
+    "lijst": ""
+   },
+   {
+    "titel": "Stamvader van de boerderijeend",
+    "tekst": "Bijna alle tamme eenden stammen af van de wilde eend, van de witte boerderij-eend tot de pekingeend. Hij werd voor het eerst getemd in China.",
+    "lijst": "Bijna elke tamme eend stamt af van de wilde eend."
+   }
+  ]
  },
  "zilvermeeuw": {
   "slug": "zilvermeeuw",
@@ -2218,7 +2450,24 @@
    }
   ],
   "lijkt_op_credits": "Kleine mantelmeeuw: Donald Davesne (CC BY) · Stormmeeuw: Олеся (CC BY)",
-  "zo_vind_je": "Op het strand en langs de vloedlijn. Boven de duinen zie je hem vaak overvliegen."
+  "zo_vind_je": "Op het strand en langs de vloedlijn. Boven de duinen zie je hem vaak overvliegen.",
+  "feitjes_pool": [
+   {
+    "titel": "De rode stip",
+    "tekst": "Een jong tikt op de rode stip op de snavel van de ouder, en krijgt dan voer. De Nederlander Niko Tinbergen ontdekte dit en won later de Nobelprijs.",
+    "lijst": "Jongen tikken op de rode stip op de snavel. Dan geeft de ouder voer."
+   },
+   {
+    "titel": "Dansen voor wormen",
+    "tekst": "Op gras trappelt hij snel met zijn poten. Zo lokt hij wormen naar boven. Waarschijnlijk voelt het voor ze als regen.",
+    "lijst": ""
+   },
+   {
+    "titel": "Schelpen kraken",
+    "tekst": "Is een mossel te hard? Dan vliegt hij ermee omhoog en laat hem op stenen of een weg vallen.",
+    "lijst": ""
+   }
+  ]
  },
  "zwarte-kraai": {
   "slug": "zwarte-kraai",
@@ -2358,7 +2607,34 @@
    }
   ],
   "lijkt_op_credits": "Roek: Alexis Williams (CC BY) · Kauw: Stanislav Murashkin (CC BY); Raaf: Сергей Неклюдов (CC BY)",
-  "zo_vind_je": "Overal in de duinen, vaak op paden en open plekken."
+  "zo_vind_je": "Overal in de duinen, vaak op paden en open plekken.",
+  "feitjes_pool": [
+   {
+    "titel": "Auto’s als notenkraker",
+    "tekst": "In Japan leggen zwarte kraaien walnoten op de weg. Een auto rijdt eroverheen, en dan eten ze de noot op.",
+    "lijst": ""
+   },
+   {
+    "titel": "Een grijze broer",
+    "tekst": "In Oost-Europa en Scandinavië leeft de bonte kraai, grijs met zwart. Waar ze elkaar tegenkomen, krijgen ze samen jongen.",
+    "lijst": ""
+   },
+   {
+    "titel": "Kraai of roek?",
+    "tekst": "De roek heeft een kale, grijswitte snavelbasis. Bij de kraai is die zwart en zitten er veertjes.",
+    "lijst": ""
+   },
+   {
+    "titel": "Pinnen in het nest",
+    "tekst": "Ook kraaien gebruiken de metalen pinnen tegen vogels. In Rotterdam vonden ze een kraaiennest dat er vol mee zat. Het staat nu in het Natuurhistorisch Museum Rotterdam.",
+    "lijst": "In Rotterdam bouwde een kraai zijn nest van pinnen die vogels moesten weren."
+   },
+   {
+    "titel": "Waar is de grijze kraai?",
+    "tekst": "Vroeger overwinterden hier tienduizenden bonte kraaien, de grijs-zwarte broer van de zwarte kraai. Nu zie je er hooguit een paar per jaar.",
+    "lijst": "Vroeger kwamen hier tienduizenden bonte kraaien. Nu zie je er hooguit een paar."
+   }
+  ]
  },
  "houtduif": {
   "slug": "houtduif",
@@ -2675,6 +2951,11 @@
     "titel": "Oma van de boerderijgans",
     "tekst": "Bijna alle tamme ganzen op boerderijen in Europa stammen af van de grauwe gans. De Chinese knobbelgans komt van een andere wilde soort, de zwaangans.",
     "lijst": "Bijna elke boerderijgans in Europa stamt van hem af."
+   },
+   {
+    "titel": "Blijvers en wintergasten",
+    "tekst": "De meeste Nederlandse grauwe ganzen blijven tegenwoordig het hele jaar hier. In de herfst en winter krijgen ze gezelschap van ganzen uit Noord- en Oost-Europa.",
+    "lijst": "De meeste blijven hier; 's winters komen er noorderlingen bij."
    }
   ]
  },
@@ -3521,6 +3802,16 @@
     "titel": "Zestien eieren in één nest",
     "tekst": "Een pimpelmees legt meestal 8 tot 10 eieren, maar soms wel 16. De jongen komen uit als er in de bomen de meeste rupsen zijn.",
     "lijst": "Legt soms wel 16 eieren in één nestje."
+   },
+   {
+    "titel": "Ook pimpelmezen trekken",
+    "tekst": "Onze pimpelmezen blijven het hele jaar, maar in de herfst komen er pimpelmezen uit Noord- en Oost-Europa bij. Die trek zie je vooral van half september tot half november.",
+    "lijst": "In de herfst trekken er pimpelmezen uit het noorden en oosten langs."
+   },
+   {
+    "titel": "Een mees in het riet",
+    "tekst": "Je denkt bij een pimpelmees aan bomen en tuinen. Maar in de winter zoekt hij ook vaak in rietvelden naar eten.",
+    "lijst": "In de winter zoekt hij ook eten in het riet."
    }
   ]
  },
@@ -3663,6 +3954,16 @@
     "titel": "Wonen in de schoorsteen",
     "tekst": "Voor een kauw is een schoorsteen een perfecte boomholte. Hij laat er takjes in vallen tot er een stapel ligt waar een nest op past.",
     "lijst": "Een schoorsteen is voor een kauw een prima boomholte."
+   },
+   {
+    "titel": "Lichte ogen en een grijze kap",
+    "tekst": "Je herkent een kauw aan zijn opvallend lichte ogen. Om zijn achterhoofd en nek draagt hij een grijze kap, met een zwart petje erboven.",
+    "lijst": "Opvallend lichte ogen en een grijze nek."
+   },
+   {
+    "titel": "Lawaaiige wintergroepen",
+    "tekst": "In de winter trekken kauwen in grote groepen rond. Die groepen maken flink kabaal.",
+    "lijst": "'s Winters in grote, luidruchtige groepen."
    }
   ]
  },
@@ -3820,6 +4121,11 @@
     "titel": "Een reiger op muizenjacht",
     "tekst": "De grote zilverreiger eet vooral vis, maar je ziet hem ook vaak midden in een weiland staan. Daar loert hij op muizen, net als een kat.",
     "lijst": "Staat vaak in het weiland op muizen te loeren."
+   },
+   {
+    "titel": "Gele snavel, zwarte poten",
+    "tekst": "Buiten de broedtijd herken je de grote zilverreiger aan zijn lange gele snavel en zwarte poten.",
+    "lijst": "Lange gele snavel en zwarte poten."
    }
   ]
  },
@@ -3999,6 +4305,16 @@
     "titel": "Zeven buren",
     "tekst": "In een zwerm van duizenden spreeuwen let elke vogel maar op zijn zeven dichtste buren. Toch beweegt de hele wolk als één geheel.",
     "lijst": "Elke spreeuw in een zwerm let op zijn zeven dichtste buren."
+   },
+   {
+    "titel": "Witte stippen in de winter",
+    "tekst": "In de winter zit de spreeuw vol witte stippen en heeft hij een donkere snavel. In de broedtijd is hij glanzend zwart met paars en groen, en wordt zijn snavel geel.",
+    "lijst": "'s Winters vol witte stippen, in de zomer glanzend met een gele snavel."
+   },
+   {
+    "titel": "Meer spreeuwen in de winter",
+    "tekst": "In de winter zijn er in Nederland meer spreeuwen dan in de zomer. Dan komen er grote aantallen bij uit Noord- en Oost-Europa, en een groot deel blijft hier overwinteren.",
+    "lijst": "'s Winters zijn er meer, door gasten uit het noorden en oosten."
    }
   ]
  },
@@ -4177,12 +4493,12 @@
     "tekst": "Lang dachten we dat zijn schedel schokken opvangt, maar onderzoek uit Antwerpen liet in 2022 zien dat zijn kop werkt als een stijve hamer. Zijn hersenen zijn zo klein dat ze de klappen aankunnen."
    },
    {
-    "titel": "Na 300 jaar terug in Ierland",
-    "tekst": "In Ierland verdween de grote bonte specht eeuwen geleden, toen de bossen werden gekapt. In 2006 broedde hij er opeens weer, overgevlogen uit Groot-Brittannië."
+    "titel": "Roffelen is zingen",
+    "tekst": "In het vroege voorjaar roffelt de grote bonte specht luid en kort op takken. Dat doet hij niet om te eten: het is zijn manier van baltsen en zijn plek claimen."
    },
    {
-    "titel": "Een gat in het mezenhuisje",
-    "tekst": "In het voorjaar hakt een grote bonte specht soms het vlieggat van een nestkast groter. Dan haalt hij er een ei of een jonge mees uit."
+    "titel": "Na 300 jaar terug in Ierland",
+    "tekst": "In Ierland verdween de grote bonte specht eeuwen geleden, toen de bossen werden gekapt. In 2006 broedde hij er opeens weer, overgevlogen uit Groot-Brittannië."
    }
   ],
   "kenmerken": {
@@ -4321,6 +4637,11 @@
     "lijst": "Zijn kop is geen schokdemper maar een hamer. Kleine hersenen kunnen de klappen aan."
    },
    {
+    "titel": "Roffelen is zingen",
+    "tekst": "In het vroege voorjaar roffelt de grote bonte specht luid en kort op takken. Dat doet hij niet om te eten: het is zijn manier van baltsen en zijn plek claimen.",
+    "lijst": "Zijn voorjaarsroffel is balts, geen eten zoeken."
+   },
+   {
     "titel": "Na 300 jaar terug in Ierland",
     "tekst": "In Ierland verdween de grote bonte specht eeuwen geleden, toen de bossen werden gekapt. In 2006 broedde hij er opeens weer, overgevlogen uit Groot-Brittannië.",
     "lijst": "Na zo'n 300 jaar afwezigheid vloog hij in 2006 Ierland weer binnen."
@@ -4329,6 +4650,11 @@
     "titel": "Een gat in het mezenhuisje",
     "tekst": "In het voorjaar hakt een grote bonte specht soms het vlieggat van een nestkast groter. Dan haalt hij er een ei of een jonge mees uit.",
     "lijst": "Hakt soms een mezenkastje open voor een ei of jong."
+   },
+   {
+    "titel": "Een rode broek",
+    "tekst": "De grote bonte specht is zwart-wit met een knalrode onderstaart, zijn 'rode broek'. Het mannetje heeft ook een rode vlek op zijn achterhoofd en jongen hebben een rood petje.",
+    "lijst": "Rood onder de staart; mannetje rood achterhoofd, jong rood petje."
    }
   ]
  },
@@ -9158,6 +9484,11 @@
     "titel": "Geen echte winterkoning",
     "tekst": "Ondanks zijn naam kan de winterkoning slecht tegen de kou. Na een strenge winter zijn er veel minder, maar hij krabbelt steeds weer op.",
     "lijst": "Ondanks zijn naam kan hij slecht tegen strenge winters."
+   },
+   {
+    "titel": "Klein vogeltje, grote stem",
+    "tekst": "De winterkoning is een van onze kleinste vogels, maar hij zingt verrassend hard. Je herkent hem aan zijn korte staartje dat vaak recht omhoog staat.",
+    "lijst": "Piepklein maar oorverdovend luid, staartje omhoog."
    }
   ]
  },
