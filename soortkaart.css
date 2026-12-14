@@ -61,3 +61,6 @@ html.sk-vast,html.sk-vast body{overflow:hidden}
 .sk-gk-knop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sk-groot .maplibregl-ctrl-bottom-right{margin-bottom:calc(env(safe-area-inset-bottom))}
 .sk-gleg[hidden],.sk-gkaartje[hidden]{display:none}
+.sk-oranje circle{fill:#F08A3C;stroke:#fff;stroke-width:1;opacity:.9}
+.sk-legmeld{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:500;color:#6B7090}
+.sk-legmeld i{width:7px;height:7px;border-radius:50%;background:#F08A3C;box-shadow:0 0 0 1px #fff}

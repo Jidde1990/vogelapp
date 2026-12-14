@@ -22,6 +22,7 @@ const Soortkaart = (() => {
   const speld = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
   const vergroot = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>';
   const kruis = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const meldPunten = p => p ? (p.punten || Object.values(p.gebieden || {}).flat()) : [];
   const href = id => 'ontdek/?g=' + encodeURIComponent(id) + '&terug=1';
   const kleur = f => KLEUREN[Math.min(4, Math.floor(f * 5))];
   const straal = f => 4 + 13 * Math.pow(f, 0.75);
@@ -42,7 +43,7 @@ const Soortkaart = (() => {
     const sec = document.querySelector('[data-soortkaart]'); if (!sec) return;
     const naam = sec.dataset.soortkaart, slug = sec.dataset.slug, tekst = sec.querySelector('.sk-tekst');
     if (((D.gevoelig || {}).soorten || []).includes(naam)) { tekst.textContent = 'Deze soort is gevoelig voor verstoring. Daarom laten we niet zien waar hij nu zit.'; return; }
-    const [d, geb] = await Promise.all([laadData(), laadGebieden()]);
+    const [d, geb, pt] = await Promise.all([laadData(), laadGebieden(), slug ? laadPunten(slug) : null]);
     if (!sec.isConnected) return;
     if (!d) { sec.hidden = true; return; }
     const perId = Object.fromEntries(geb.map(g => [g.id, g]));
@@ -54,9 +55,9 @@ const Soortkaart = (() => {
     const stip = x => { const f = fr(x.n);
       return `<circle cx="${X(x.g.punt[0]).toFixed(1)}" cy="${Y(x.g.punt[1]).toFixed(1)}" r="${straal(f).toFixed(1)}" fill="${kleur(f)}" stroke="#fff" stroke-width="2.5"/>`; };
     const vak = sec.querySelector('.sk-kaart');
-    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g filter="url(#sksch)">${lijst.slice().reverse().map(stip).join('')}</g></svg>
+    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g class="sk-oranje">${meldPunten(pt).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.2"/>`).join('')}</g><g filter="url(#sksch)">${lijst.slice().reverse().map(stip).join('')}</g></svg>
       <span class="sk-groter">${vergroot}Inzoomen</span>
-      <span class="sk-leg"><b>Hoe vaak hij gezien is, per gebied</b><span class="sk-legrij"><small>1×</small><span class="sk-maat">${[3, 5, 7.5].map((r, i) => `<i style="width:${r * 2}px;height:${r * 2}px;background:${KLEUREN[i * 2]}"></i>`).join('')}</span><small>${max}×</small></span></span>`;
+      <span class="sk-leg">${meldPunten(pt).length ? '<span class="sk-legmeld"><i></i>Waarnemingen, laatste 30 dagen</span>' : ''}<b>Hoe vaak hij gezien is, per gebied</b><span class="sk-legrij"><small>1×</small><span class="sk-maat">${[3, 5, 7.5].map((r, i) => `<i style="width:${r * 2}px;height:${r * 2}px;background:${KLEUREN[i * 2]}"></i>`).join('')}</span><small>${max}×</small></span></span>`;
     vak.hidden = false;
     vak.setAttribute('role', 'button'); vak.tabIndex = 0; vak.setAttribute('aria-label', 'Open de kaart om in te zoomen');
     vak.onclick = () => open();
@@ -67,7 +68,6 @@ const Soortkaart = (() => {
     lijstEl.onclick = e => { const b = e.target.closest('.sk-n'); if (b) open(b.dataset.gid); };
     naarKaart(sec);
     sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen en alle meldingen in Nederland te zien, op een gebied voor de gebiedspagina of op het aantal voor de meldingen in dat gebied.';
-    if (slug) laadPunten(slug); // alvast ophalen, dan opent de grote kaart meteen met de meldingen
   }
 
   // ---------- Grote kaart ----------
