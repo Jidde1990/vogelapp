@@ -279,7 +279,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .pil:active{transform:scale(.97)}
 .hutnaam{font-size:12px;font-weight:700;color:#1F4436;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 6px;max-width:132px;line-height:1.25;pointer-events:none;box-shadow:0 1px 3px rgba(22,26,58,.12)}
 #toast{position:fixed;left:50%;bottom:62px;z-index:4;transform:translate(-50%,20px);background:#161A3A;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:14px;width:max-content;max-width:min(222px, calc(100% - 32px));box-sizing:border-box;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:center}
-#toast.aan{opacity:1;transform:translate(-50%,0)}
+#toast.aan{opacity:1;transform:translate(-50%,0)}#toast.boven{top:118px;bottom:auto!important;transform:translate(-50%,-20px)}#toast.boven.aan{transform:translate(-50%,0)}
 /* bezoekerscentra (kaart-thread 11 dec): naamkaartje naast het oranje i-icoon + tikkaart */
 .bznaam{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:none;cursor:pointer;background:rgba(255,255,255,.96);border-radius:8px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(22,26,58,.16),inset 3px 0 0 #D9622B;font-family:'Plus Jakarta Sans',sans-serif;text-align:left;max-width:170px;opacity:0;animation:bzin .3s ease forwards}
 .bznaam b{font-size:12px;font-weight:700;color:#161A3A;line-height:1.25;white-space:normal}
@@ -1243,7 +1243,7 @@ function start() {
 }
 let toastTimer = 0;
 function toast(t) {
-  const el = document.getElementById('toast'); el.textContent = t; el.classList.add('aan');
+  const el = document.getElementById('toast'); el.textContent = t; el.classList.remove('boven'); el.classList.add('aan');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('aan'), 3200);
 }
 
@@ -1616,7 +1616,8 @@ function toonHome() {
       <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}">${heeftImport() ? STER : ''}</span><span class="tx"><b>${esc(v.naam)}</b>${v.status ? `<span class="w">${esc(v.status)}</span>` : ''}<span class="w">Dichtstbij: <span class="naamlink" data-gebied="${v.gid}" role="link" tabindex="0">${esc(kortNaam(v.gebied))}</span>, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
   </div>`;
   const weg = () => { VANAF = 'home'; h.classList.add('weg'); };
-  document.getElementById('hkaart').onclick = weg;
+  // korte tip bij openen van de kaart (Jidde 14 dec), bovenin zodat de duim hem niet bedekt
+  document.getElementById('hkaart').onclick = () => { weg(); setTimeout(() => { toast('Tik op een gebied om te zien welke vogels er zitten'); document.getElementById('toast').classList.add('boven'); }, 600); };
   document.getElementById('hzoek').onclick = () => { weg(); setTimeout(() => document.getElementById('zoek').focus(), 350); };
   h.onclick = e => {
     const am = e.target.closest('[data-artikel]'); if (am) { openArtikel(am.dataset.artikel); return; }
