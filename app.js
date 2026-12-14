@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -534,7 +534,8 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : schermVandaag();
+  if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
