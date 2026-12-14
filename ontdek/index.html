@@ -1105,11 +1105,7 @@ function start() {
       kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['all', ['==', ['get', 'id'], id], ['!=', ['get', 'rond'], 1]]);
       // Noor-kaartje (Jidde 13 dec): wat kan ik hier nu zien (foto's, opvallende soorten eerst), is het de moeite, hoe ver en wat is er
       // Jidde 14 dec: realistisch maar zo bijzonder mogelijk: soorten met hier minstens 15% kans, de landelijk zeldzaamste eerst; daarna de rest op kans
-      const NLK = (Maand.data && Maand.data.kansNL && Maand.data.kansNL.kans) || (APPDATA['kans-landelijk'] || {}).kans || {};
-      // Jidde 14 dec 20:54: daarvoor de zeldzame soorten die hier recent (30 dagen) vaker dan 1 keer gezien zijn, door meerdere mensen
-      const GMn = Object.fromEntries((((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id] || []).map(x => [x.naam, x]));
-      const recent = recentBijzonder(g).filter(n => D.fotos[n] && (GMn[n].mensen || 0) >= 2).slice(0, 4);
-      const opv = [...recent, ...(g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 15 && !OVERAL.has(n) && D.fotos[n]).sort((a, b) => (NLK[a[0]] ?? 0.3) - (NLK[b[0]] ?? 0.3)).map(x => x[0]) : kenmerkend(g).map(x => x.n)).filter(n => !recent.includes(n))];
+      const opv = bijzondereSoorten(g).map(x => x.n);
       const rest = (g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || [])).filter(n => !OVERAL.has(n) && D.fotos[n] && !opv.includes(n));
       const nwStand = KV() === 'nw', gz = eigenGezien();
       const nieuw = nwStand ? (g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 5 && !gz.has(n) && D.fotos[n]).sort((a, b) => b[1] - a[1]).map(x => x[0]) : []) : [];
@@ -1344,6 +1340,16 @@ function kenmerkend(g) {
   const NL = (APPDATA['kans-landelijk'] || {}).kans; if (!g.kans || !NL) return [];
   return Object.entries(g.kans).filter(([n, k]) => k >= 20 && D.fotos[n]).map(([n, k]) => ({ n, k, l: NL[n] || 0.5, r: k / (NL[n] || 0.5) }))
     .filter(x => x.r >= 1.5).sort((a, b) => b.r - a.r).slice(0, 5);
+}
+// Bijzondere soorten van een gebied (Jidde 14 dec): zelfde keuze voor het kaartje op de kaart en het blok op de gebiedspagina.
+// Eerst max 4 zeldzame soorten die hier de laatste 30 dagen vaker dan 1 keer door minstens 2 mensen gezien zijn,
+// daarna realistische soorten (hier minstens 15% kans, geen alledaagse soorten), de landelijk zeldzaamste eerst.
+function bijzondereSoorten(g) {
+  const NLK = (Maand.data && Maand.data.kansNL && Maand.data.kansNL.kans) || (APPDATA['kans-landelijk'] || {}).kans || {};
+  const GMn = Object.fromEntries((((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id] || []).map(x => [x.naam, x]));
+  const recent = recentBijzonder(g).filter(n => D.fotos[n] && GMn[n] && (GMn[n].mensen || 0) >= 2).slice(0, 4).map(n => ({ n, gezien: GMn[n].n }));
+  const kansig = g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 15 && !OVERAL.has(n) && D.fotos[n]).sort((a, b) => (NLK[a[0]] ?? 0.3) - (NLK[b[0]] ?? 0.3)).map(([n, k]) => ({ n, k })) : kenmerkend(g);
+  return [...recent, ...kansig.filter(x => !recent.some(r => r.n === x.n))];
 }
 function kanslijst(g, gezien) {
   const doos = document.getElementById('kanslijst'); if (!doos) return;
@@ -1686,7 +1692,7 @@ function pagina(id) {
     <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
-    ${(() => { const km = kenmerkend(g); return km.length >= 3 ? `<div class="sectie" id="s-kenmerk"><div class="balk"></div><h3>Kenmerkende vogelsoorten</h3><p class="secuitleg">Hier heb je deze maand een goede kans op deze vogels, en ze worden hier vaker gezien dan gemiddeld in Nederland.</p><div class="hstrip kmstrip">${km.map(x => `<div class="kmk" data-soort="${esc(x.n)}" role="button" tabindex="0"><span class="ft" style="${foto(x.n)}"></span><b>${esc(x.n)}</b><small>${Math.round(x.k)}% kans hier</small></div>`).join('')}</div></div>` : ''; })()}
+    ${(() => { const km = bijzondereSoorten(g).slice(0, 6); return km.length >= 3 ? `<div class="sectie" id="s-kenmerk"><div class="balk"></div><h3>Bijzondere vogelsoorten in dit gebied</h3><p class="secuitleg">De bijzonderste vogels die je hier nu kunt zien.</p><div class="hstrip kmstrip">${km.map(x => `<div class="kmk" data-soort="${esc(x.n)}" role="button" tabindex="0"><span class="ft" style="${foto(x.n)}"></span><b>${esc(x.n)}</b><small>${x.gezien ? `${x.gezien}× gezien in 30 dagen` : `${Math.round(x.k)}% kans hier`}</small></div>`).join('')}</div></div>` : ''; })()}
     ${INFO ? `<div class="sectie" id="s-info"><div class="balk"></div><h3>Over dit gebied</h3><p class="ginfo">${esc(INFO.tekst)}</p>${INFO.meer ? `<details class="gmeer"><summary>Lees meer</summary><p class="ginfo">${esc(INFO.meer)}</p></details>` : ''}${infoRijen.length ? `<div class="gtips">${infoRijen.join('')}</div>` : ''}${INFO.beheer ? `<p class="gbeheer"><b>Beheer</b> ${esc(INFO.beheer)}</p>` : ''}</div>` : ''}
     ${INFO ? '' : `    <div class="sectie" id="s-aanpak"><div class="balk"></div><h3>Zo pak je het aan</h3>
       <div class="tips">
