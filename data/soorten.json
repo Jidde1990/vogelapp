@@ -17759,8 +17759,8 @@
     "tekst": "In 2006 broedde de zeearend voor het eerst weer in Nederland, in de Oostvaardersplassen. In 2025 waren het al 45 paar, en de meeste nieuwe broedvogels zijn nu in Nederland geboren."
    },
    {
-    "titel": "Een nest dat elk jaar groeit",
-    "tekst": "Een zeearendpaar gebruikt zijn nest vaak jarenlang en bouwt er elk broedseizoen op verder. Zo groeit het uit tot een reuzennest."
+    "titel": "Een visser die ook steelt",
+    "tekst": "De zeearend vangt vooral vis vlak onder het wateroppervlak. Hij pakt ook watervogels en aas, en jat geregeld een prooi van andere vogels."
    }
   ],
   "kenmerken": {
@@ -17908,9 +17908,24 @@
     "lijst": "Broedt sinds 2006 weer hier, in 2025 al 45 paar."
    },
    {
+    "titel": "Een visser die ook steelt",
+    "tekst": "De zeearend vangt vooral vis vlak onder het wateroppervlak. Hij pakt ook watervogels en aas, en jat geregeld een prooi van andere vogels.",
+    "lijst": "Vangt vis, maar steelt ook prooi van andere vogels."
+   },
+   {
     "titel": "Een nest dat elk jaar groeit",
     "tekst": "Een zeearendpaar gebruikt zijn nest vaak jarenlang en bouwt er elk broedseizoen op verder. Zo groeit het uit tot een reuzennest.",
     "lijst": "Gebruikt zijn nest jarenlang en bouwt het elk jaar verder uit tot een reuzennest."
+   },
+   {
+    "titel": "Pas na jaren een witte staart",
+    "tekst": "Een jonge zeearend is helemaal donker, met een donkere snavel en staart. Pas als volwassen vogel krijgt hij zijn witte staart, lichte kop en dikke gele snavel.",
+    "lijst": "Jong is hij donker; de witte staart komt pas als hij volwassen is."
+   },
+   {
+    "titel": "Vleugels plat als een plank",
+    "tekst": "Een zwevende zeearend houdt zijn brede vleugels vlak, niet in een V zoals een buizerd. Zijn kop steekt ver naar voren en zijn staart is kort en wigvormig.",
+    "lijst": "Zweeft met vlakke vleugels, kop ver naar voren, korte wigstaart."
    }
   ]
  },
@@ -23946,6 +23961,11 @@
     "titel": "De winter is je kans",
     "tekst": "Een deel van de roerdompen trekt weg, een deel blijft hier. In de winter, en zeker bij vorst, duiken ze ook op in kleinere en meer open moerassen, waar je ze beter kunt zien.",
     "lijst": "In de winter, zeker bij vorst, zie je hem vaker in kleinere, open moerassen."
+   },
+   {
+    "titel": "Blijven of weggaan",
+    "tekst": "Sommige Nederlandse roerdompen blijven 's winters hier, andere trekken weg, soms tot in Afrika. Wie er blijft, krijgt in de winter gezelschap van roerdompen uit Oost-Europa.",
+    "lijst": "Sommige blijven, andere trekken weg; 's winters komen er Oost-Europeanen bij."
    }
   ]
  },
