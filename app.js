@@ -63,6 +63,16 @@ function bouwSoorten() {
   D.alle = alle;
 }
 
+// Jidde 14 dec: feitjes op de soortpagina wisselen elke 2 maanden als er meer dan 3 (leuke) zijn.
+// feitjes_pool = alle gecontroleerde leuke feitjes; anders de vaste 3 (leuk vóór info).
+function feitjesNu(p) {
+  const pool = p.feitjes_pool || [];
+  if (pool.length <= 3) return (p.feitjes || []).slice(0, 3);
+  const d = new Date(), periode = Math.floor((d.getFullYear() * 12 + d.getMonth()) / 2);
+  const start = (periode * 3) % pool.length;
+  return [0, 1, 2].map(i => pool[(start + i) % pool.length]);
+}
+
 function feitjeVanDeDag(s) {
   const f = s.feitjes || [];
   return f.length ? f[(dagNummer() + s.naam.length) % f.length] : '';
@@ -419,7 +429,7 @@ function schermSoort(slug, vanGebied, naamHint) {
         <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
+      <div class="feitjes">${feitjesNu(p).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <section class="sk" data-soortkaart="${esc(p.naam)}" data-slug="${esc(slug)}"><h3>Waar is de ${esc(kleineLetter(p.naam))} veel gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
       <section class="mg" data-maandgrafiek="${esc(p.naam)}" hidden><h3>Wanneer zie je de ${esc(kleineLetter(p.naam))}?</h3><p class="mg-tekst">Zo vaak is hij per maand gezien in Nederland. Tik op een maand voor het aantal.</p><div class="mg-kaart"></div><p class="mg-bron"></p></section>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
