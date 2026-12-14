@@ -4617,6 +4617,36 @@
     "Zijn wintergebied in West-Afrika werd pas in 2007 ontdekt.",
     "Lijkt op een rietzanger, met een lichte streep over de kruin."
    ]
+  },
+  "Draaihals": {
+   "groep": "Bosvogels",
+   "status": "Zomergast",
+   "status_extra": "zeer schaars, half april tot oktober",
+   "foto": "fotos/d05d983314cdcda1b685dff47c60e98b.jpg",
+   "pos": "50% 45%",
+   "door": "Phil James",
+   "lic": "CC BY",
+   "pagina": "draaihals",
+   "feitjes": [
+    "Draait zijn nek in vreemde kronkels, als een slang.",
+    "Eet bijna alleen mieren, die hij met zijn lange tong vangt.",
+    "Een specht in schorskleur die je makkelijk over het hoofd ziet."
+   ]
+  },
+  "Woudaap": {
+   "groep": "Overige vogels",
+   "status": "Zomergast",
+   "status_extra": "zeer zeldzaam, eind april tot september",
+   "foto": "fotos/1151604861db050114e8e8b66183f753.jpg",
+   "pos": "50% 45%",
+   "door": "Andrew Bazdyrev",
+   "lic": "CC BY",
+   "pagina": "woudaap",
+   "feitjes": [
+    "Een reigertje zo groot als een duif, met lichte vleugelvlakken.",
+    "Klautert door het riet; je ziet hem vooral vliegend in de schemering.",
+    "Overwintert in Afrika, terug vanaf eind april."
+   ]
   }
  }
 }
