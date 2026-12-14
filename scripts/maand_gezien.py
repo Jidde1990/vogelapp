@@ -27,6 +27,9 @@ EXTRA = {
     "Waterrietzanger": "Acrocephalus paludicola",
 }
 
+# GBIF telt waarnemingen van sommige soorten onder een nieuwere naam dan de sleutel in soortnamen.json (gecontroleerd 14 dec 2026)
+SLEUTEL = {"Havik": 3242735, "Kleine plevier": 2480339}  # Astur gentilis, Thinornis dubius
+
 
 def haal(pad, params):
     url = f"{API}/{pad}?" + urllib.parse.urlencode(params, doseq=True, safe=",")
@@ -52,7 +55,7 @@ def main():
     wet.update(EXTRA)
     uit, mis = {}, []
     for naam in sorted(soorten):
-        key = sleutel.get(naam)
+        key = SLEUTEL.get(naam) or sleutel.get(naam)
         if not key and naam in wet:
             m = haal("species/match", {"name": wet[naam], "class": "Aves", "strict": "true"})
             if m.get("rank") == "SPECIES" and m.get("matchType") == "EXACT":
