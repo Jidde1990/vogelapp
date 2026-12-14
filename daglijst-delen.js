@@ -71,14 +71,17 @@ window.DaglijstDelen = (() => {
   }
   function open() {
     const g = gegevens();
-    S.gekozen = S.gekozen.filter(n => g.dag[n]).slice(0, 3);
-    if (!S.gekozen.length) S.gekozen = standaardKeuze(g);
+    S.gekozen = S.gekozen.filter(n => g.dag[n]).slice(0, 3); // alleen wat je zelf aantikte
     const e = els(); e.achter.hidden = false; e.blad.hidden = false;
     if (typeof laadGebieden === 'function') laadGebieden();
     kies();
   }
-  function standaardKeuze(g) { // eerst nieuwe soorten, dan de zeldzaamste (laagste kans landelijk)
-    return opZeldzaamheid(g.zien).sort((a, b) => g.nieuw.has(b) - g.nieuw.has(a)).slice(0, Math.min(3, g.zien.length));
+  // Keuze = wat je zelf aantikte, aangevuld tot 3 met de zeldzaamste (voorstel, grijs). Tik je iets aan, dan wordt
+  // dat de volgende eigen keuze en schuift het voorstel op (Jidde 14 dec 18:27).
+  function keuze(zien) {
+    const eigen = S.gekozen.filter(n => zien.includes(n));
+    const voorstel = opZeldzaamheid(zien).filter(n => !eigen.includes(n)).slice(0, Math.max(0, 3 - eigen.length));
+    return { eigen, voorstel, alle: [...eigen, ...voorstel] };
   }
   // zeldzaamste eerst: laagste landelijke kans deze maand (% eBird-lijsten in NL); onbekend = zeldzaam (Jidde 14 dec)
   const zeldzaam = n => { const k = D.kansNL && D.kansNL.kans && D.kansNL.kans[n]; return k != null ? k : 0; };
@@ -90,8 +93,8 @@ window.DaglijstDelen = (() => {
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
       <label class="dl-dnaam">Je naam<input id="dl-deelnaam" type="text" maxlength="24" value="${esc(naam)}" placeholder="Bijv. Noor" autocomplete="given-name"></label>
       <div class="dl-dkop">Wat waren je meest bijzondere waarnemingen? <small>Kies er maximaal 3</small></div>
-      <div class="dl-dkeuze">${opZeldzaamheid(g.zien).map(n => { const s = D.alle[n] || {}; const i = S.gekozen.indexOf(n);
-        return `<button class="dl-dsoort ${i >= 0 ? 'aan' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${i >= 0}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join('')}</div>
+      <div class="dl-dkeuze">${(() => { const kz = keuze(g.zien); return opZeldzaamheid(g.zien).map(n => { const s = D.alle[n] || {}; const i = kz.alle.indexOf(n), eigen = kz.eigen.includes(n);
+        return `<button class="dl-dsoort ${eigen ? 'aan' : i >= 0 ? 'voor' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${eigen}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join(''); })()}</div>
       <button class="dl-opslaan" data-dd="maak">Maak afbeelding</button>`;
   }
   function voorbeeld() {
@@ -109,7 +112,7 @@ window.DaglijstDelen = (() => {
     if (a === 'sluit') sluit();
     else if (a === 'kies') {
       const n = k.dataset.naam, i = S.gekozen.indexOf(n);
-      if (i >= 0) S.gekozen.splice(i, 1); else if (S.gekozen.length < 3) S.gekozen.push(n);
+      if (i >= 0) S.gekozen.splice(i, 1); else { S.gekozen.push(n); if (S.gekozen.length > 3) S.gekozen.shift(); }
       kies();
     }
     else if (a === 'terug') kies();
@@ -200,7 +203,7 @@ window.DaglijstDelen = (() => {
     const lw = tekst(c, 'vogelapp', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
 
     // route en hoogtepunten op de kaart
-    const kaartjes = S.gekozen.slice(0, 3);
+    const kaartjes = keuze(g.zien).alle;
     const slots = [[40, venster.top + 10], [790, venster.top + 10], [40, venster.top + 264]];
     if (kaart && g.punten.length > 1) {
       const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
