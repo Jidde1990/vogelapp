@@ -144,6 +144,24 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p8.goto(BASE + '/ontdek/'); await p8.waitForTimeout(2500); const mk = await p8.$('.mk2'); if (mk) { await mk.click(); await p8.waitForTimeout(700); await breed('artikel'); }
   for (const h of ['#/soort/brilduiker', '#/soort/grote-zilverreiger', '#/daglijst']) { await p8.goto(BASE + '/' + h); await p8.waitForTimeout(1800); await breed(h); }
   UIT('Geen pagina schuift zijwaarts (I16)', f8);
+  // N6: terug/sluiten brengt je precies terug naar het scherm ervoor; er blijft geen kaartje, menu of paneel van de vorige stap openstaan (Jidde 14 dec).
+  const f9 = [];
+  const p9 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  const openNu = () => p9.evaluate(() => { const o = []; const c = (sel, naam) => document.querySelectorAll(sel).forEach(e => o.push(naam)); c('#gebkaart.open', 'gebiedskaartje'); c('#pag.open', 'gebiedspagina'); c('#sv.open', 'soortkaart'); c('.artvel.open:not([hidden])', 'artikel'); c('#rondom.open', 'om je heen'); return o.sort().join(',') || 'niets'; });
+  const verwacht = async (stap, w) => { const n = await openNu(); if (n !== w) f9.push(stap + ': open is ' + n + ', verwacht ' + w); };
+  await p9.goto(BASE + '/ontdek/'); await p9.waitForFunction(() => window.__pagina); await p9.waitForTimeout(2500);
+  await p9.click('#hkaart'); await p9.waitForTimeout(1200);
+  if (await p9.evaluate(() => !!window.__gebiedKaart)) {
+    await p9.evaluate(() => window.__gebiedKaart('n88')); await p9.waitForTimeout(900); await verwacht('kaart > gebiedskaartje', 'gebiedskaartje');
+    await p9.click('#gebkaart .gk2-open'); await p9.waitForTimeout(900);
+    await p9.click('#terug'); await p9.waitForTimeout(800); await verwacht('kaartje > gebiedspagina > terug', 'niets');
+  } else f9.push('gebiedskaartje niet te openen (window.__gebiedKaart ontbreekt)');
+  await p9.evaluate(() => window.__pagina('n88')); await p9.waitForTimeout(900);
+  await p9.click('#terug'); await p9.waitForTimeout(700); await verwacht('gebiedspagina > terug', 'niets');
+  await p9.goto(BASE + '/ontdek/'); await p9.waitForTimeout(2500);
+  const mk9 = await p9.$('.mk2'); if (mk9) { await mk9.click(); await p9.waitForTimeout(700); await verwacht('start > artikel', 'artikel');
+    await p9.click('.artvel.open .artdicht'); await p9.waitForTimeout(700); await verwacht('artikel > sluiten', 'niets'); }
+  UIT('Terug laat niets van de vorige stap openstaan (N6)', f9);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

@@ -1113,7 +1113,7 @@ function start() {
       const bb = g.bbox, h = gk.offsetHeight || 190;
       kaart.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: { top: 90, bottom: h + 40, left: 40, right: 40 }, maxZoom: Math.max(kaart.getZoom(), 11.5), duration: 900 });
     }
-    window.__gebiedKaart = toonGebiedKaart;
+    window.__gebiedKaart = toonGebiedKaart; window.__sluitGk = sluitGk;
     if (NIEUWE_LABELS) {
       ['stip', 'naam', 'naamalles'].forEach(l => kaart.on('click', l, e => { e.preventDefault(); toonGebiedKaart(e.features[0].properties.id); }));
       kaart.on('click', e => { if (!e.defaultPrevented) sluitGk(); });
@@ -1664,7 +1664,7 @@ function pagina(id) {
   if (window.__heldKaart) window.__heldKaart(g, blad.querySelector('.held'));
   const pag = document.getElementById('pag');
   pag.classList.add('open');
-  const dicht = () => { pag.classList.remove('open'); document.getElementById('uitleg').classList.remove('weg'); };
+  const dicht = () => { pag.classList.remove('open'); document.getElementById('uitleg').classList.remove('weg'); if (window.__sluitGk) window.__sluitGk(); }; // terug = terug naar de kaart, zonder het kaartje van dit gebied (Jidde 14 dec, regel N6)
   document.getElementById('terug').onclick = dicht;
   pag.onclick = e => { if (e.target === pag) dicht(); };
   document.onkeydown = e => { if (e.key === 'Escape') dicht(); };
