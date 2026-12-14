@@ -1,0 +1,47 @@
+name: proef-kans-alles
+on:
+  push:
+    branches: [claude/project-thread-w0m9bh]
+    paths: [proef-kans/start-alles.txt]
+permissions:
+  contents: write
+jobs:
+  oogst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        maand: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        deel: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python proef-kans/oogst_bezoeken.py ${{ matrix.maand }} deel:${{ matrix.deel }}/3 b-${{ matrix.maand }}-${{ matrix.deel }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b-${{ matrix.maand }}-${{ matrix.deel }}
+          path: b-${{ matrix.maand }}-${{ matrix.deel }}.json
+  samen:
+    needs: oogst
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - run: |
+          mkdir -p proef-kans/alles
+          python - <<'P'
+          import json, glob, re
+          uit = {}
+          for f in glob.glob("art/*/b-*.json"):
+              m = re.search(r"b-(\d+)-\d+\.json", f).group(1)
+              uit.setdefault(m, {}).update(json.load(open(f)))
+          for m, d in uit.items():
+              json.dump(d, open(f"proef-kans/alles/bezoeken-{m}.json", "w"), separators=(",", ":"))
+          print({m: len(d) for m, d in uit.items()})
+          P
+          git config user.name "vogelapp-proef"; git config user.email "actions@users.noreply.github.com"
+          git add proef-kans/alles && git commit -m "Proef kans: Waarneming-bezoeken alle gebieden en maanden" && git push
