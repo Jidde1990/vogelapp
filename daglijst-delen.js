@@ -72,7 +72,7 @@ window.DaglijstDelen = (() => {
   function open() {
     const g = gegevens();
     S.gekozen = S.gekozen.filter(n => g.dag[n]).slice(0, 3); // alleen wat je zelf aantikte
-    const e = els(); e.achter.hidden = false; e.blad.hidden = false;
+    const e = els(); e.achter.hidden = false; e.blad.hidden = false; zetVast(true);
     if (typeof laadGebieden === 'function') laadGebieden();
     kies();
   }
@@ -86,7 +86,15 @@ window.DaglijstDelen = (() => {
   // zeldzaamste eerst: laagste landelijke kans deze maand (% eBird-lijsten in NL); onbekend = zeldzaam (Jidde 14 dec)
   const zeldzaam = n => { const k = D.kansNL && D.kansNL.kans && D.kansNL.kans[n]; return k != null ? k : 0; };
   const opZeldzaamheid = l => l.slice().sort((a, b) => zeldzaam(a) - zeldzaam(b) || a.localeCompare(b, 'nl'));
-  function sluit() { const e = els(); e.achter.hidden = true; e.blad.hidden = true; if (S.url) { URL.revokeObjectURL(S.url); S.url = null; } }
+  // pagina erachter vastzetten zolang het deelscherm open is (ook op iPhone, Jidde 14 dec 19:54)
+  let scrollY = 0;
+  function zetVast(aan) {
+    const b = document.body;
+    if (aan) { scrollY = window.scrollY; Object.assign(b.style, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%' }); }
+    else if (b.style.position === 'fixed') { Object.assign(b.style, { position: '', top: '', left: '', right: '', width: '' }); window.scrollTo(0, scrollY); }
+  }
+  window.addEventListener('hashchange', () => { const b = document.getElementById('dl-deel'); if (b && !b.hidden) sluit(); });
+  function sluit() { zetVast(false); const e = els(); e.achter.hidden = true; e.blad.hidden = true; if (S.url) { URL.revokeObjectURL(S.url); S.url = null; } }
   function kies() {
     const g = gegevens(); const e = els();
     const naam = localStorage.getItem(NAAM) || '';
