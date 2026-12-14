@@ -4,6 +4,7 @@ const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
 const ROOT = process.env.ROOT || require('path').resolve(__dirname, '..');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fouten }));
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1'; // zodat ook verzoeken van de service worker te sturen zijn (I18)
 const { chromium } = require('playwright-core');
 const fs = require('fs');
 const lees = f => JSON.parse(fs.readFileSync(ROOT + '/' + f));
@@ -162,6 +163,18 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const mk9 = await p9.$('.mk2'); if (mk9) { await mk9.click(); await p9.waitForTimeout(700); await verwacht('start > artikel', 'artikel');
     await p9.click('.artvel.open .artdicht'); await p9.waitForTimeout(700); await verwacht('artikel > sluiten', 'niets'); }
   UIT('Terug laat niets van de vorige stap openstaan (N6)', f9);
+  // I18: foto's laden ook als het netwerk even hapert; nooit een lege foto die pas na verversen verschijnt (Jidde 14 dec).
+  const f10 = [];
+  const c10 = await b.newContext({ viewport: { width: 390, height: 844 } }); const p10 = await c10.newPage();
+  await p10.goto(BASE + '/ontdek/'); await p10.waitForTimeout(2500); await p10.reload(); await p10.waitForTimeout(2000);
+  if (!(await p10.evaluate(() => !!navigator.serviceWorker.controller))) f10.push('service worker niet actief');
+  const keer = new Map(); await c10.route('**/fotos/*.jpg', r => { const u = r.request().url(); keer.set(u, (keer.get(u) || 0) + 1); if (keer.get(u) === 1) return r.abort('failed'); return r.continue(); });
+  await p10.evaluate(() => caches.keys().then(k => Promise.all(k.map(x => caches.delete(x)))));
+  await p10.reload(); await p10.waitForTimeout(5000);
+  const zonder10 = [...keer].filter(([u, n]) => n < 2).length;
+  if (!keer.size) f10.push('geen foto\'s opgehaald op het beginscherm');
+  if (zonder10) f10.push(zonder10 + ' van ' + keer.size + ' foto\'s bleven leeg na één mislukte poging (geen tweede poging)');
+  UIT('Foto\'s laden ook als het netwerk even hapert (I18)', f10);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
