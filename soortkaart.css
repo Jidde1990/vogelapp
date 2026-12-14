@@ -51,7 +51,7 @@ html.sk-vast,html.sk-vast body{overflow:hidden}
 .sk-gleg span{display:flex;align-items:center;gap:7px}
 .sk-gleg i{flex:none;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 1px 2px rgba(0,0,0,.25)}
 .sk-lgeb{width:12px;height:12px;background:#548F49}
-.sk-lmeld{width:8px;height:8px;background:#F08A3C;margin:0 2px}
+.sk-lmeld{width:10px;height:10px;background:#F08A3C;margin:0 2px}
 .sk-gkaartje{position:absolute;left:12px;right:12px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 14px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);animation:skop .22s ease}
 @keyframes skop{from{opacity:0;transform:translateY(10px)}}
 .sk-gk-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tekst)}
