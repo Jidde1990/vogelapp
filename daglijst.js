@@ -89,7 +89,7 @@ const Daglijst = (() => {
     const dagregel = !zien.length
       ? `<div class="dl-dagregel dl-leeg"><span class="dl-drt"><b>Je daglijst</b><small>Nog niets ingevoerd. Tik op + bij een vogel.</small></span></div>`
       : `<div class="dl-dagblok ${S.open ? 'open' : ''}">
-        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><b>Je daglijst <span class="dl-drn">${zien.length} ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</span></b></span>${PIJL}</button>
+        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><small>Je daglijst</small><b><span class="dl-drn">${zien.length}</span> ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</b></span><span class="dl-pijlrond">${PIJL}</span></button>
         ${S.open ? `<div class="dl-paneel">${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
           ${S.wis ? `<div class="dl-wisvraag"><span>Hele daglijst leegmaken? Dit kan je niet ongedaan maken.</span><div><button class="dl-wis-nee" data-dl="wisnee">Annuleer</button><button class="dl-wis-ja" data-dl="wisja">Leegmaken</button></div></div>`
             : `<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button><div class="dl-dagknoppen"><button class="dl-dicht dl-wis" data-dl="wis">Daglijst leegmaken</button><button class="dl-dicht" data-dl="open">Dichtklappen</button></div>`}</div>` : ''}
