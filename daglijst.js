@@ -81,7 +81,25 @@ const Daglijst = (() => {
       ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}`;
   }
 
+  // Plek vanzelf bepalen zodra de daglijst opent (Jidde 14 dec), ook als je terugkomt in de app.
+  // Stil: lukt het niet, dan blijft de knop "Bepaal plek" staan, zonder foutmelding.
+  function autoPlek() {
+    if (!('geolocation' in navigator) || UI.plekBezig || !location.hash.startsWith('#/daglijst')) return;
+    const p = huidigePlek(); if (p && Date.now() - p.t < 60000) return;
+    UI.plekBezig = true; teken(false);
+    navigator.geolocation.getCurrentPosition(pos => {
+      const n = { dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
+      localStorage.setItem(PLEK, JSON.stringify(n)); localStorage.removeItem('vogelapp.geenplek'); UI.plekMelding = '';
+      UI.plekBezig = false; laadGebieden().then(() => { if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); });
+    }, () => { UI.plekBezig = false; if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); },
+    { enableHighAccuracy: true, maximumAge: 30000, timeout: 20000 });
+  }
+  let binnen = false;
+  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/daglijst')) binnen = false; });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoPlek(); });
+
   function scherm() {
+    if (!binnen) { binnen = true; setTimeout(autoPlek, 0); }
     groepen();
     const dag = vandaagLijst(); const m = telling(dag);
     const zien = volgordeVanZien(dag);
