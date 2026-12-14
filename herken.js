@@ -1,5 +1,5 @@
 // Herken: een vogel herkennen op kenmerken (ontwerp akkoord Jidde 14 dec 2026).
-// Vragen: plek, grootte, kleuren, gedrag (of vlucht als hij in de lucht zat), daarna tot 2 slimme vragen.
+// Vragen: hier en vandaag?, plek, grootte, kleuren, gedrag (of vlucht als hij in de lucht zat), daarna tot 2 slimme vragen.
 // Rekent verdraagzaam: een fout antwoord maakt een soort minder waarschijnlijk, maar gooit hem er niet uit.
 // Kenmerken per soort: data/herken.json (bron: claude/herken/kenmerken/kenmerken-alle.txt).
 'use strict';
@@ -21,6 +21,7 @@ const Herken = (() => {
   };
   const BEK = { D: '<circle cx="14" cy="16" r="9"/><path d="M22 12l9 4-9 4z"/>', N: '<circle cx="14" cy="16" r="9"/><path d="M22 14.5l7 1.5-7 1.5z"/>', P: '<circle cx="14" cy="16" r="9"/><path d="M22 14c6-1 12 0 12 2.5S28 19 22 18.5z"/>', L: '<circle cx="11" cy="16" r="8"/><path d="M18 15l20 1.2-20 1.8z"/>', H: '<circle cx="14" cy="16" r="9"/><path d="M22 12c5 0 9 2 8 7-1-2-4-2-8-1z"/>' };
   const VR = {
+    hn: { t: 'Zag je hem hier en vandaag?', o: [['j', 'Ja, hier en vandaag'], ['n', 'Nee, ergens anders of eerder', 'bijvoorbeeld op vakantie of vorig jaar']] },
     pl: { t: 'Waar zag je hem?', u: 'Kies de plek die het best past.', o: [['W', 'Op het water'], ['O', 'Aan de waterkant of op het strand'], ['T', 'In de tuin, het park of de stad'], ['B', 'In het bos of in bomen'], ['V', 'Op gras, akker of heide'], ['L', 'Hoog in de lucht']] },
     cm: { t: 'Hoe groot was hij?', u: 'Schuif naar de vogel die er het meest op lijkt. Precies hoeft niet.' },
     kl: { t: 'Welke kleuren zag je?', u: 'Kies er maximaal drie. Alleen wat je echt opviel.', o: [['zwart', 'Zwart', '#1E1F24'], ['wit', 'Wit', '#FFFFFF'], ['grijs', 'Grijs', '#9AA0AE'], ['bruin', 'Bruin', '#8A5A36'], ['geel', 'Geel', '#F2CB2E'], ['oranje', 'Rood of oranje', 'linear-gradient(135deg,#D23A32 50%,#EC7A2C 50%)'], ['blauw', 'Blauw', '#3C79D2'], ['groen', 'Groen', '#3F9A55']] },
@@ -37,7 +38,7 @@ const Herken = (() => {
   // ---------- data ----------
   function laad() {
     if (st.data || st.laden) return st.laden;
-    st.laden = Promise.all([fetch('data/herken.json').then(r => r.json()), fetch('data/groepen.json').then(r => r.json())]).then(([h, g]) => {
+    st.laden = Promise.all([fetch('data/herken.json').then(r => r.json()), fetch('data/groepen.json').then(r => r.json()), laadGebieden()]).then(([h, g]) => {
       const slugVan = {}; for (const [slug, p] of Object.entries(D.soorten)) slugVan[p.naam] = slug;
       const kans = (D.kansNL && D.kansNL.kans) || {};
       st.data = Object.entries(h.soorten).filter(([n]) => slugVan[n]).map(([n, [cm, kl, pl, dt, sn, op, vl]]) => ({
@@ -66,7 +67,23 @@ const Herken = (() => {
     if (a.op) m *= a.op === 'X' ? (s.op.length ? .7 : 1) : (s.op.includes(a.op) ? 1 : .3);
     return m;
   }
-  const prior = s => .35 + .65 * Math.min(1, s.p / 25);
+  // Waar je bent (Jidde 14 dec): zag je hem hier en vandaag, dan telt de kans op deze plek;
+  // ergens anders of eerder, dan wegen gewone vogels maar licht mee.
+  function hier() {
+    const p = huidigePlek(); if (!p) return null;
+    const g = gebiedBijPlek(p);
+    if (g) { const k = g.kans && Object.keys(g.kans).length ? g.kans : null; return { naam: g.naam, in: true, kans: k, lijst: k ? null : g.soorten }; }
+    const o = omgeving(p); return o ? { naam: o.naam || 'je plek', in: false, kans: null, lijst: o.soorten } : null;
+  }
+  const kansHier = (s, h) => h && h.kans ? Math.max(h.kans[s.n] || 0, KANS_MIN[s.n] || 0) : null;
+  function prior(s) {
+    const nl = .35 + .65 * Math.min(1, s.p / 25);
+    if (st.A.hn === 'n') return .6 + .4 * Math.min(1, s.p / 25);
+    if (st.A.hn !== 'j') return nl;
+    const h = hier(); if (!h) return nl;
+    if (h.kans) { const k = kansHier(s, h); return k ? .3 + .7 * Math.min(1, k / 25) : .12; }
+    return h.lijst && h.lijst.includes(s.n) ? nl : nl * .4;
+  }
   const rang = () => st.data.map(s => { const m = match(s); return { s, m, f: m * prior(s) }; }).sort((a, b) => b.f - a.f);
   const mogelijk = r => r.filter(x => x.m >= .3);
   const heeft = (q, s, o) => q === 'sn' ? s.sn === o : o === 'X' ? !s.op.length : s.op.includes(o);
@@ -111,7 +128,7 @@ const Herken = (() => {
   function vraag() {
     const vi = st.volg.indexOf('dt'), vj = st.volg.indexOf('vl');
     if (st.A.pl === 'L' && vi > -1) { st.volg[vi] = 'vl'; delete st.A.dt; } else if (st.A.pl !== 'L' && vj > -1) { st.volg[vj] = 'dt'; delete st.A.vl; }
-    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 5), slim = st.stap >= 4;
+    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 6), slim = st.stap >= 5;
     const mg = mogelijk(rang()).map(x => x.s);
     const komt = o => o === 'X' || mg.some(s => heeft(q, s, o));
     let opts = V.o || [];
@@ -121,15 +138,31 @@ const Herken = (() => {
       <div class="hk-kop"><button class="hk-rond" data-hk="terug" aria-label="Terug">${ICON.terug}</button><div class="hk-voort">${Array.from({ length: tot }, (_, i) => `<span class="${i <= st.stap ? 'af' : ''}"></span>`).join('')}</div></div>
       ${balk()}
       <div class="hk-vraag">${slim ? '<span class="hk-slim">Slimme vraag</span>' : ''}<div class="hk-nr">Vraag ${st.stap + 1}</div><h2>${V.t}</h2>
-      <p class="hk-uitleg">${slim ? `Hierin verschillen de ${mg.length} vogels die nog over zijn het meest.` : V.u}</p>`;
+      <p class="hk-uitleg">${slim ? `Hierin verschillen de ${mg.length} vogels die nog over zijn het meest.` : q === 'hn' ? hnUitleg() : V.u}</p>`;
     if (q === 'pl') h += `<div class="hk-tegels">${opts.map(([k, t]) => `<button class="hk-tegel${st.A.pl === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><b>${t}</b></button>`).join('')}</div>`;
     if (q === 'cm') h += `<div class="hk-grootte"><div class="hk-maat" id="hk-maat"></div>${silRij([28, 40, 50, 62, 84], 'hk-gsil')}<input type="range" id="hk-schuif" min="0" max="100" step="0.5" value="${vUit(st.A.cm || 25).toFixed(1)}" aria-label="Grootte"></div><button class="hk-knop oranje" data-hk="volgende">Volgende</button>`;
     if (q === 'kl') h += `<div class="hk-kleuren">${opts.map(([k, t, c]) => `<button class="hk-kleur${(st.A.kl || []).includes(k) ? ' kies' : ''}" data-hk="kleur" data-k="${k}" aria-pressed="${(st.A.kl || []).includes(k)}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${k === 'wit' || k === 'geel' ? '#161A3A' : '#fff'}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${t}</button>`).join('')}</div><button class="hk-knop oranje" data-hk="volgende">Volgende</button>`;
-    if (q === 'dt' || q === 'op' || q === 'vl') h += `<div class="hk-tegels lijst">${opts.map(([k, t, u]) => `<button class="hk-tegel${st.A[q] === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><span><b>${t}</b>${u ? `<small>${u}</small>` : ''}</span></button>`).join('')}</div>`;
+    if (q === 'hn') opts = opts.map(o => o[0] === 'j' ? [o[0], o[1], hnPlek()] : o);
+    if (q === 'hn' || q === 'dt' || q === 'op' || q === 'vl') h += `<div class="hk-tegels lijst">${opts.map(([k, t, u]) => `<button class="hk-tegel${st.A[q] === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><span><b>${t}</b>${u ? `<small>${u}</small>` : ''}</span></button>`).join('')}</div>`;
     if (q === 'sn') h += `<div class="hk-tegels">${opts.map(([k, t, u]) => `<button class="hk-tegel${st.A.sn === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><svg class="hk-bek" viewBox="0 0 40 32" aria-hidden="true">${BEK[k]}</svg><b>${t}</b><small>${u}</small></button>`).join('')}</div>`;
     h += `<button class="hk-weetniet" data-hk="skip">Weet ik niet</button></div></div>`;
     if (slim && opts.length < 2) return null;
     return h;
+  }
+
+  function hnPlek() { const h = hier(); return h ? `${h.in ? 'in' : 'bij'} ${h.naam}` : huidigePlek() ? 'je plek zoeken…' : 'we bepalen je plek'; }
+  function hnUitleg() {
+    const h = hier();
+    return h ? `Je bent nu ${h.in ? 'in' : 'bij'} <b>${esc(h.naam)}</b>. Klopt dat, dan rekenen we met de vogels die hier deze maand zitten.`
+      : 'Dan rekenen we met de vogels die op je plek deze maand zitten.';
+  }
+  function zoekPlek() {
+    if (!('geolocation' in navigator)) return;
+    navigator.geolocation.getCurrentPosition(pos => {
+      localStorage.setItem(PLEK, JSON.stringify({ dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) }));
+      localStorage.removeItem('vogelapp.geenplek');
+      const bk = document.querySelector('.hk-balk'); if (bk && location.hash.startsWith('#/herken')) bk.outerHTML = balk();
+    }, () => localStorage.setItem('vogelapp.geenplek', '1'), { enableHighAccuracy: false, maximumAge: 60000, timeout: 15000 });
   }
 
   function redenen(s) {
@@ -145,10 +178,17 @@ const Herken = (() => {
   }
   const label = (x, top, eerste) => eerste ? ['', 'Past het best'] : x.f / top > .6 && x.m >= .3 ? ['', 'Past goed'] : x.m >= .3 ? ['mid', 'Kan ook'] : ['laag', 'Past minder'];
 
+  // Andere mogelijkheden (Jidde 14 dec): de best passende vogels plus de lijkt-op-soorten van de gekozen vogel,
+  // allemaal met dezelfde berekening en op volgorde van hoe goed ze passen.
+  function anderen(r, x, p) {
+    const lo = new Set(p.lijkt_op.map(o => o.naam));
+    const rest = r.filter(y => y !== x);
+    return [...rest.slice(0, 6), ...rest.slice(6).filter(y => lo.has(y.s.n))].sort((a, b) => b.f - a.f);
+  }
+
   function uitslag() {
     const r = rang(), top = r[0].f, x = (st.keuze && r.find(y => y.s.slug === st.keuze)) || r[0], s = x.s, p = D.soorten[s.slug], k = p.kenmerken;
-    const lb = label(x, top, x === r[0]), maand = MAANDEN[(D.maand || 12) - 1];
-    const slugVan = n => (st.data.find(y => y.n === n) || {}).slug || Object.keys(D.soorten).find(k => D.soorten[k].naam === n);
+    const lb = label(x, top, x === r[0]), maand = MAANDEN[(D.maand || 12) - 1], kh = st.A.hn === 'j' ? kansHier(s, hier()) : null;
     return `<div class="hk hk-uit">
       <div class="hk-kop"><button class="hk-rond" data-hk="naarvragen" aria-label="Terug naar de vragen">${ICON.terug}</button><h2 class="hk-koptitel">Dit past het best</h2></div>
       <div class="hk-top">
@@ -160,14 +200,13 @@ const Herken = (() => {
         <div class="hk-in">
           <span class="hk-past ${lb[0]}">${lb[1]}</span>
           <h2><a href="#/soort/${s.slug}">${esc(p.naam)}</a></h2>
-          <div class="hk-meta">${esc(p.status)} · in ${maand} ${s.p >= 1 ? `${Math.round(s.p)}%, ${woord(s.p)}` : 'zelden gezien'}</div>
+          <div class="hk-meta">${esc(p.status)} · ${kh != null ? `hier in ${maand} ${kh >= 1 ? `${Math.round(kh)}%, ${woord(kh)}` : 'zelden gezien'}` : `in ${maand} ${s.p >= 1 ? `${Math.round(s.p)}%, ${woord(s.p)}` : 'zelden gezien'}`}</div>
           <div class="hk-redenen">${redenen(s).map(([ok, t]) => `<span class="${ok ? '' : 'nee'}">${ok ? '' : 'niet: '}${esc(t)}</span>`).join('')}</div>
           <div class="hk-knoppen"><button class="hk-knop oranje" data-hk="ishem" data-naam="${esc(p.naam)}">Dit is hem, op mijn daglijst</button><a class="hk-knop rand" href="#/soort/${s.slug}">Bekijk soortpagina</a></div>
         </div>
       </div>
-      ${p.lijkt_op.length ? `<h3 class="hk-sec">Twijfel je? Vergelijk met</h3><div class="hk-vgl">${p.lijkt_op.map(l => { const sl = slugVan(l.naam); return `<${sl ? `button data-hk="kiesoort" data-s="${sl}"` : 'div'} class="hk-vk"><img src="${l.foto}" alt="" loading="lazy" style="object-position:${l.pos || '50% 50%'}"><b>${esc(l.naam)}</b><small>${esc(l.tekst)}</small></${sl ? 'button' : 'div'}>`; }).join('')}</div>` : ''}
       <h3 class="hk-sec">Andere mogelijkheden</h3>
-      <div class="hk-rijen">${r.filter(y => y !== x).slice(0, 6).map(y => { const q = D.soorten[y.s.slug], l = label(y, top, y === r[0]); return `<button class="hk-rij" data-hk="kiesoort" data-s="${y.s.slug}"><img src="${q.hero.foto}" alt="" loading="lazy" style="object-position:${q.hero.pos}"><span><b>${esc(q.naam)}</b><small>${esc(q.status)}</small></span><span class="hk-past ${l[0]}">${l[1]}</span></button>`; }).join('')}</div>
+      <div class="hk-rijen">${anderen(r, x, p).map(y => { const q = D.soorten[y.s.slug], l = label(y, top, y === r[0]), lo = p.lijkt_op.find(o => o.naam === q.naam); return `<button class="hk-rij" data-hk="kiesoort" data-s="${y.s.slug}"><img src="${q.hero.foto}" alt="" loading="lazy" style="object-position:${q.hero.pos}"><span><b>${esc(q.naam)}</b><small>${esc(lo ? lo.tekst : q.status)}</small></span><span class="hk-past ${l[0]}">${l[1]}</span></button>`; }).join('')}</div>
       <button class="hk-knop rand" data-hk="opnieuw">Opnieuw beginnen</button>
     </div>`;
   }
@@ -205,8 +244,8 @@ const Herken = (() => {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
-    if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['pl', 'cm', 'kl', 'dt']; st.fase = 'vraag'; herteken(); }
-    else if (a === 'kies') { st.A[q] = b.dataset.k; b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
+    if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; st.fase = 'vraag'; herteken(); }
+    else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn' && b.dataset.k === 'j' && !huidigePlek()) zoekPlek(); b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
     else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'volgende') volgende();
     else if (a === 'skip') { if (q === 'kl') st.A.kl = []; else delete st.A[q]; volgende(); }

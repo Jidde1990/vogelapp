@@ -76,11 +76,6 @@
 .hk-redenen span{font-size:12.5px;padding:4px 10px;border-radius:12px;background:var(--achter);color:var(--tekst)}
 .hk-redenen span.nee{background:#FCEBDF;color:#9A4A16}
 .hk-sec{font-size:16px;margin:22px 0 10px}
-.hk-vgl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hk-vk{background:#fff;border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border:none;padding:0;font-family:var(--font);color:var(--inkt);cursor:pointer}
-.hk-vk img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.hk-vk b{font-size:14.5px;padding:10px 12px 0}
-.hk-vk small{font-size:12.5px;color:var(--grijs);padding:2px 12px 12px;line-height:1.35}
 .hk-rijen{display:grid;gap:8px;margin-bottom:10px}
 .hk-rij{background:#fff;border-radius:16px;padding:10px 12px 10px 10px;display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:none;font-family:var(--font);color:var(--inkt);cursor:pointer}
 .hk-rij img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
