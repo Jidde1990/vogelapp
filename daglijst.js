@@ -53,7 +53,7 @@ const Daglijst = (() => {
       return `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rij(s.naam, m)).join('') || '<div class="infokaart">Geen vogelsoort gevonden met die naam.</div>'}`;
     }
     const { namen, plek } = verwachtHier();
-    if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Bepaal je plek, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
+    if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Gebruik je locatie, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
     const wissel = `<div class="dl-wissel" role="group" aria-label="Weergave"><button data-dl="weergave" data-w="kans" class="${S.weergave === 'kans' ? 'aan' : ''}">Grootste kans</button><button data-dl="weergave" data-w="groep" class="${S.weergave === 'groep' ? 'aan' : ''}">Per groep</button></div>`;
     if (S.weergave === 'kans') {
       return `<div class="lijstkop dl-kop"><span>VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(TOP, namen.length)}</span></span>${wissel}</div>`
@@ -73,11 +73,11 @@ const Daglijst = (() => {
     const p = huidigePlek(); const g = gebiedBijPlek(p);
     let tekst;
     if (UI.plekBezig) tekst = 'Plek bepalen…';
-    else if (!p) tekst = 'Bepaal je plek, dan zie je wat hier deze maand vliegt.';
+    else if (!p) tekst = 'Met je locatie zie je wat hier deze maand vliegt.';
     else if (!GEB) { laadGebieden().then(() => teken(false)); tekst = 'Gebied zoeken…'; }
     else if (g) tekst = `Je bent in ${esc(g.naam)}`;
     else { const o = omgeving(p); tekst = o ? `Je bent bij ${esc(o.naam || 'je plek')}` : 'Vogels rond je plek zoeken…'; }
-    return `<div class="dl-plekrij"><span>${tekst}</span><button class="knop-wit-rand klein" data-actie="plek">${p ? 'Opnieuw bepalen' : 'Bepaal plek'}</button></div>
+    return `<div class="dl-plekrij"><span>${tekst}</span>${p || UI.plekBezig ? `<button class="knop-wit-rand klein" data-actie="plek">Opnieuw bepalen</button>` : '<button class="dl-locknop" data-actie="plek">Gebruik je locatie</button>' /* opvallend als de plek niet vanzelf lukt (Jidde 14 dec) */}</div>
       ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}`;
   }
 

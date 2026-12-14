@@ -3,6 +3,7 @@
 .dl-plekrij{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 10px 10px 14px;font-size:13px}
 .dl-plekrij span{flex:1}
 .dl-plekrij .klein{flex:none}
+.dl-locknop{flex:none;min-height:40px;padding:0 16px;border:none;border-radius:20px;background:var(--blauw);color:#fff;font:700 13px var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(84,102,232,.3)}
 
 /* soortregel in de daglijst: alleen foto en naam (gedeelde soortregel, kleinere foto) */
 .dlrij{display:flex;align-items:center;gap:10px;margin-top:0}
