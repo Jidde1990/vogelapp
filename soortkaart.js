@@ -22,6 +22,7 @@ const Soortkaart = (() => {
   const speld = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
   const vergroot = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>';
   const kruis = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const meldPunten = p => p ? (p.punten || Object.values(p.gebieden || {}).flat()) : [];
   const href = id => 'ontdek/?g=' + encodeURIComponent(id) + '&terug=1';
   const kleur = f => KLEUREN[Math.min(4, Math.floor(f * 5))];
   const straal = f => 4 + 13 * Math.pow(f, 0.75);
@@ -42,7 +43,7 @@ const Soortkaart = (() => {
     const sec = document.querySelector('[data-soortkaart]'); if (!sec) return;
     const naam = sec.dataset.soortkaart, slug = sec.dataset.slug, tekst = sec.querySelector('.sk-tekst');
     if (((D.gevoelig || {}).soorten || []).includes(naam)) { tekst.textContent = 'Deze soort is gevoelig voor verstoring. Daarom laten we niet zien waar hij nu zit.'; return; }
-    const [d, geb] = await Promise.all([laadData(), laadGebieden()]);
+    const [d, geb, pt] = await Promise.all([laadData(), laadGebieden(), slug ? laadPunten(slug) : null]);
     if (!sec.isConnected) return;
     if (!d) { sec.hidden = true; return; }
     const perId = Object.fromEntries(geb.map(g => [g.id, g]));
@@ -54,9 +55,9 @@ const Soortkaart = (() => {
     const stip = x => { const f = fr(x.n);
       return `<circle cx="${X(x.g.punt[0]).toFixed(1)}" cy="${Y(x.g.punt[1]).toFixed(1)}" r="${straal(f).toFixed(1)}" fill="${kleur(f)}" stroke="#fff" stroke-width="2.5"/>`; };
     const vak = sec.querySelector('.sk-kaart');
-    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g filter="url(#sksch)">${lijst.slice().reverse().map(stip).join('')}</g></svg>
+    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g class="sk-oranje">${meldPunten(pt).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.2"/>`).join('')}</g><g filter="url(#sksch)">${lijst.slice().reverse().map(stip).join('')}</g></svg>
       <span class="sk-groter">${vergroot}Inzoomen</span>
-      <span class="sk-leg"><b>Hoe vaak hij gezien is, per gebied</b><span class="sk-legrij"><small>1×</small><span class="sk-maat">${[3, 5, 7.5].map((r, i) => `<i style="width:${r * 2}px;height:${r * 2}px;background:${KLEUREN[i * 2]}"></i>`).join('')}</span><small>${max}×</small></span></span>`;
+      <span class="sk-leg">${meldPunten(pt).length ? '<span class="sk-legmeld"><i></i>Waarnemingen, laatste 30 dagen</span>' : ''}<b>Hoe vaak hij gezien is, per gebied</b><span class="sk-legrij"><small>1×</small><span class="sk-maat">${[3, 5, 7.5].map((r, i) => `<i style="width:${r * 2}px;height:${r * 2}px;background:${KLEUREN[i * 2]}"></i>`).join('')}</span><small>${max}×</small></span></span>`;
     vak.hidden = false;
     vak.setAttribute('role', 'button'); vak.tabIndex = 0; vak.setAttribute('aria-label', 'Open de kaart om in te zoomen');
     vak.onclick = () => open();
@@ -67,7 +68,6 @@ const Soortkaart = (() => {
     lijstEl.onclick = e => { const b = e.target.closest('.sk-n'); if (b) open(b.dataset.gid); };
     naarKaart(sec);
     sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen en alle meldingen in Nederland te zien, op een gebied voor de gebiedspagina of op het aantal voor de meldingen in dat gebied.';
-    if (slug) laadPunten(slug); // alvast ophalen, dan opent de grote kaart meteen met de meldingen
   }
 
   // ---------- Grote kaart ----------
@@ -77,6 +77,12 @@ const Soortkaart = (() => {
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/maplibre/maplibre-gl.css'; document.head.appendChild(css);
     const s = document.createElement('script'); s.src = 'lib/maplibre/maplibre-gl.js'; s.onload = ok; s.onerror = () => { ml = null; nee(); }; document.head.appendChild(s);
   }));
+
+  // Zelfde ondergrond en plaatsnamen als de kaart op de beginpagina (Jidde 14 dec): soortkaart-basis.json = BASISLAGEN uit ontdek/index.html
+  let basis = null, plaatsen = null;
+  const laadBasis = () => basis && plaatsen ? Promise.resolve() : Promise.all([
+    fetch('soortkaart-basis.json').then(r => r.json()), fetch('ontdek/plaatsen.json').then(r => r.json()).catch(() => [])
+  ]).then(([b, pl]) => { basis = b; plaatsen = pl; });
 
   function bboxVan(g) {
     const pts = (g.vorm && g.vorm.length ? g.vorm.flat() : [g.punt]);
@@ -100,7 +106,7 @@ const Soortkaart = (() => {
     document.documentElement.classList.add('sk-vast');
     history.pushState({ skKaart: 1 }, '', location.href);
     try { await laadMapLibre(); } catch (e) { laag.querySelector('.sk-gkaart').innerHTML = '<p class="sk-fout">De kaart kon niet laden. Controleer je internet.</p>'; return; }
-    const p = h.slug ? await laadPunten(h.slug) : null;
+    const [p] = await Promise.all([h.slug ? laadPunten(h.slug) : null, laadBasis()]);
     if (laag.hidden) return;
     teken(h, p, gid);
   }
@@ -119,7 +125,8 @@ const Soortkaart = (() => {
     doel.innerHTML = '';
     const g0 = gid && h.lijst.find(x => x.g.id === gid);
     kaart = new maplibregl.Map({
-      container: doel, style: 'https://tiles.openfreemap.org/styles/positron', attributionControl: { compact: true },
+      container: doel, style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: basis },
+      attributionControl: { compact: true },
       bounds: g0 ? bboxVan(g0.g) : rondom(h.lijst), fitBoundsOptions: { padding: g0 ? { top: 80, bottom: 130, left: 30, right: 30 } : { top: 80, bottom: 90, left: 30, right: 30 }, maxZoom: 11 },
       dragRotate: false, pitchWithRotate: false, touchPitch: false
     });
@@ -135,12 +142,14 @@ const Soortkaart = (() => {
     const alle = p && p.punten ? p.punten : Object.values((p && p.gebieden) || {}).flat(); // oud formaat: alleen top 5 gebieden
     alle.forEach(([x, y, d]) => meld.features.push({ type: 'Feature', properties: { d }, geometry: { type: 'Point', coordinates: [x, y] } }));
     const metMeld = meld.features.length > 0;
-    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>Melding${p && p.vanaf ? ` sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste ${alle.length > 999 ? 'paar duizend' : alle.length})` : ''}</span>` : ''}`;
+    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>${p && p.vanaf ? `Waarnemingen sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste)` : 'Waarnemingen in de laatste 30 dagen'}</span>` : ''}`;
     kaart.on('load', () => {
-      // plaatsnamen in het Nederlands (Den Haag, België) in plaats van Engels
-      kaart.getStyle().layers.filter(l => l.type === 'symbol' && l.layout && l.layout['text-field']).forEach(l => {
-        try { kaart.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:nl'], ['get', 'name']]); } catch (e) { /* laag zonder naam */ }
-      });
+      kaart.addSource('plaatsen', { type: 'geojson', data: { type: 'FeatureCollection', features: plaatsen.map(q => ({ type: 'Feature', properties: { n: q[0], i: q[3] }, geometry: { type: 'Point', coordinates: [q[1], q[2]] } })) } });
+      // plaatsnamen klein en grijs, ónder de stippen en gebiedsnamen; steden eerst, dorpen pas verder ingezoomd (zoals op de beginpagina)
+      kaart.addLayer({ id: 'plaats', type: 'symbol', source: 'plaatsen', filter: ['>=', ['get', 'i'], ['step', ['zoom'], 100000, 8, 40000, 9, 15000, 10, 5000, 11, 1500, 12, 0]], layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['>=', ['get', 'i'], 50000], 11.5, 10.5], 'text-letter-spacing': 0.02,
+        'text-padding': 3, 'symbol-sort-key': ['-', 0, ['get', 'i']] },
+        paint: { 'text-color': ['case', ['>=', ['get', 'i'], 50000], '#767A8C', '#8A8E9E'], 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.2 } });
       kaart.addSource('geb', { type: 'geojson', data: gebieden });
       kaart.addSource('stip', { type: 'geojson', data: stippen });
       kaart.addSource('meld', { type: 'geojson', data: meld });
@@ -152,8 +161,13 @@ const Soortkaart = (() => {
       kaart.addLayer({ id: 'stip', type: 'circle', source: 'stip', maxzoom: 10.5, paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['*', ['get', 'r'], 0.75], 9, ['*', ['get', 'r'], 1.1]], 'circle-color': ['get', 'k'],
         'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 9.5, 1, 10.5, 0], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 9.5, 1, 10.5, 0] } });
-      kaart.addLayer({ id: 'naam', type: 'symbol', source: 'stip', minzoom: 7.5, layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': ['case', ['==', ['get', 'top'], 1], 13, 11.5], 'symbol-sort-key': ['-', 0, ['get', 'n']], 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-max-width': 9 },
-        paint: { 'text-color': '#1F2A44', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } });
+      // gebiedsnamen zoals op de beginpagina: rechts naast de stip, donkerblauw vet, vanaf zoom 8,2; top 5 met nummer
+      kaart.addLayer({ id: 'naam', type: 'symbol', source: 'stip', minzoom: 8.2, layout: {
+        'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8.2, 11, 12, 12.5],
+        'text-anchor': 'left', 'text-justify': 'left', 'text-radial-offset': ['+', 0.3, ['/', ['get', 'r'], 11]], 'text-max-width': 11, 'text-line-height': 1.1,
+        'text-padding': 3, 'symbol-sort-key': ['-', 0, ['get', 'n']] },
+        paint: { 'text-color': '#2E3252', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.5, 'text-halo-blur': 0.4,
+          'text-opacity': ['interpolate', ['linear'], ['zoom'], 8.2, 0, 8.45, 1] } });
       ['stip', 'geb-vlak', 'meld'].forEach(l => {
         kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; });
         kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; });
