@@ -53,7 +53,7 @@ const Daglijst = (() => {
       return `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rij(s.naam, m)).join('') || '<div class="infokaart">Geen vogelsoort gevonden met die naam.</div>'}`;
     }
     const { namen, plek } = verwachtHier();
-    if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Bepaal je plek, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
+    if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Gebruik je locatie, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
     const wissel = `<div class="dl-wissel" role="group" aria-label="Weergave"><button data-dl="weergave" data-w="kans" class="${S.weergave === 'kans' ? 'aan' : ''}">Grootste kans</button><button data-dl="weergave" data-w="groep" class="${S.weergave === 'groep' ? 'aan' : ''}">Per groep</button></div>`;
     if (S.weergave === 'kans') {
       return `<div class="lijstkop dl-kop"><span>VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(TOP, namen.length)}</span></span>${wissel}</div>`
@@ -73,15 +73,33 @@ const Daglijst = (() => {
     const p = huidigePlek(); const g = gebiedBijPlek(p);
     let tekst;
     if (UI.plekBezig) tekst = 'Plek bepalen…';
-    else if (!p) tekst = 'Bepaal je plek, dan zie je wat hier deze maand vliegt.';
+    else if (!p) tekst = 'Met je locatie zie je wat hier deze maand vliegt.';
     else if (!GEB) { laadGebieden().then(() => teken(false)); tekst = 'Gebied zoeken…'; }
     else if (g) tekst = `Je bent in ${esc(g.naam)}`;
     else { const o = omgeving(p); tekst = o ? `Je bent bij ${esc(o.naam || 'je plek')}` : 'Vogels rond je plek zoeken…'; }
-    return `<div class="dl-plekrij"><span>${tekst}</span><button class="knop-wit-rand klein" data-actie="plek">${p ? 'Opnieuw bepalen' : 'Bepaal plek'}</button></div>
+    return `<div class="dl-plekrij"><span>${tekst}</span>${p || UI.plekBezig ? `<button class="knop-wit-rand klein" data-actie="plek">Opnieuw bepalen</button>` : '<button class="dl-locknop" data-actie="plek">Gebruik je locatie</button>' /* opvallend als de plek niet vanzelf lukt (Jidde 14 dec) */}</div>
       ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}`;
   }
 
+  // Plek vanzelf bepalen zodra de daglijst opent (Jidde 14 dec), ook als je terugkomt in de app.
+  // Stil: lukt het niet, dan blijft de knop "Bepaal plek" staan, zonder foutmelding.
+  function autoPlek() {
+    if (!('geolocation' in navigator) || UI.plekBezig || !location.hash.startsWith('#/daglijst')) return;
+    const p = huidigePlek(); if (p && Date.now() - p.t < 60000) return;
+    UI.plekBezig = true; teken(false);
+    navigator.geolocation.getCurrentPosition(pos => {
+      const n = { dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
+      localStorage.setItem(PLEK, JSON.stringify(n)); localStorage.removeItem('vogelapp.geenplek'); UI.plekMelding = '';
+      UI.plekBezig = false; laadGebieden().then(() => { if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); });
+    }, () => { UI.plekBezig = false; if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); },
+    { enableHighAccuracy: true, maximumAge: 30000, timeout: 20000 });
+  }
+  let binnen = false;
+  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/daglijst')) binnen = false; });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoPlek(); });
+
   function scherm() {
+    if (!binnen) { binnen = true; setTimeout(autoPlek, 0); }
     groepen();
     const dag = vandaagLijst(); const m = telling(dag);
     const zien = volgordeVanZien(dag);
@@ -89,8 +107,8 @@ const Daglijst = (() => {
     const dagregel = !zien.length
       ? `<div class="dl-dagregel dl-leeg"><span class="dl-drt"><b>Je daglijst</b><small>Nog niets ingevoerd. Tik op + bij een vogel.</small></span></div>`
       : `<div class="dl-dagblok ${S.open ? 'open' : ''}">
-        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><b>Je daglijst <span class="dl-drn">${zien.length} ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</span></b></span>${PIJL}</button>
-        ${S.open ? `<div class="dl-paneel">${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
+        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><small>Je daglijst</small><b><span class="dl-drn">${zien.length}</span> ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</b></span><span class="dl-pijlrond">${PIJL}</span></button>
+        ${S.open ? `<div class="dl-paneel"><button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
           ${S.wis ? `<div class="dl-wisvraag"><span>Hele daglijst leegmaken? Dit kan je niet ongedaan maken.</span><div><button class="dl-wis-nee" data-dl="wisnee">Annuleer</button><button class="dl-wis-ja" data-dl="wisja">Leegmaken</button></div></div>`
             : `<div class="dl-dagknoppen"><button class="dl-dicht dl-wis" data-dl="wis">Daglijst leegmaken</button><button class="dl-dicht" data-dl="open">Dichtklappen</button></div>`}</div>` : ''}
       </div>`;
@@ -254,6 +272,13 @@ const Daglijst = (() => {
   }
   function sluitGroot() { const e = els(); if (GROOT) { GROOT.remove(); GROOT = null; } e.groot.hidden = true; e.groot.innerHTML = ''; }
 
+  // ---------- delen (daglijst-delen.js, pas laden als je erom vraagt) ----------
+  let DEEL = null;
+  function laadDelen() {
+    if (window.DaglijstDelen) return Promise.resolve();
+    return DEEL ||= new Promise((ok, fout) => { const s = document.createElement('script'); s.src = 'daglijst-delen.js'; s.onload = ok; s.onerror = () => { DEEL = null; fout(); }; document.head.appendChild(s); });
+  }
+
   // ---------- tikken ----------
   document.addEventListener('click', e => {
     const k = e.target.closest('[data-dl]');
@@ -270,6 +295,7 @@ const Daglijst = (() => {
     else if (a === 'wis') { S.wis = true; teken(false); }
     else if (a === 'wisnee') { S.wis = false; teken(false); }
     else if (a === 'wisja') { const l = lijsten(); delete l[vandaagStr()]; bewaar(l); S.wis = false; S.open = false; teken(false); }
+    else if (a === 'deel') laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
     else if (a === 'alles') { S.alles = !S.alles; teken(false); }
     else if (a === 'weergave') { S.weergave = d.w; S.gekozen = null; localStorage.setItem('vogelapp.dlweergave', d.w); teken(false); }
     else if (a === 'groep') {
