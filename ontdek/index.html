@@ -239,6 +239,17 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .klabel{margin:10px 0 0;font-size:13px;font-weight:700;color:#3445C4}
 .kuitleg{margin:6px 0 0;font-size:13px;line-height:1.4;color:#565B7A}
 .kgr{border-bottom:1px solid #E4E6EF}
+/* groepenbalk met iconen, zelfde opmaak als de daglijst (Jidde 14 dec) */
+.gbalk{position:sticky;top:calc(66px + env(safe-area-inset-top));z-index:3;transition:box-shadow .2s ease;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:10px 16px;background:#F3F4F8;scroll-padding-inline:16px}
+.gbalk::-webkit-scrollbar{display:none}
+.gbalk.vast{box-shadow:0 -70px 0 26px #F3F4F8,0 6px 10px -8px rgba(22,26,58,.18)} /* vastgeplakt onder de terugknop: lijst schuift er netjes onder */
+.gchip{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;border:none;background:none;padding:0;font:600 10.5px/1.15 'Plus Jakarta Sans',sans-serif;color:#565B7A;text-align:center;cursor:pointer}
+.grond{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .2s ease}
+.gico{width:36px;height:36px;background:#565B7A;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .2s ease}
+.galle svg{width:22px;height:22px;fill:none;stroke:#565B7A;stroke-width:2}
+.gchip.aan{color:#161A3A}.gchip.aan .grond{background:#E6E9FC}.gchip.aan .gico{background:#5466E8}.gchip.aan .galle svg{stroke:#5466E8}
+.gkop{padding-top:14px;font-size:13px;font-weight:700;color:#161A3A}.gkop small{font-weight:500;color:#565B7A;margin-left:4px;font-size:13px}
+.gbron{margin:14px 0 0;font-size:12px;line-height:1.4;color:#565B7A}
 .kgroep{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 2px;border:none;background:none;font:800 17px 'Plus Jakarta Sans',sans-serif;color:#161A3A;cursor:pointer;text-align:left}
 .kgroep span{flex:1}.kgroep small{font-size:12px;font-weight:700;color:#565B7A}.kgroep small i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
 .kgroep svg{flex:none;color:#565B7A;transition:transform .25s ease}.kgr.open .kgroep svg{transform:rotate(180deg)}
@@ -1109,7 +1120,7 @@ function start() {
         nh ? `${nh} kijkhut${nh > 1 ? 'ten' : ''}` : '', nt ? `${nt} uitkijktoren${nt > 1 ? 's' : ''}` : '', nb ? 'bezoekerscentrum' : ''].filter(Boolean);
       gk.innerHTML = `<div class="gk2-kop"><div class="gk2-t"><small>${esc(HABITAT_TEKST[g.habitat] || 'Vogelgebied')}</small><b>${esc(g.naam)}</b>`
         + (nwStand ? `<div class="gk2-p gk2-nw"><strong>${g.nw || 0}</strong> nieuwe vogelsoorten voor jou</div>` : '')
-        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
+        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : ''}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
         // afstand, hutten en bezoekerscentrum zie je al op de kaart (Jidde 13 dec): niet herhalen
         + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${heeftImport() && !gz.has(n) ? STER : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
@@ -1321,8 +1332,8 @@ function soortVel(naam, isNieuw) {
 // Kans = % eBird-lijsten in deze maand (alleen waar we die al hebben); anders volgorde 'vaakst gezien'.
 const APPDATA = {};
 fetch('gebied-info.json').then(r => r.json()).then(x => { APPDATA.info = x.gebieden || {}; }).catch(() => {});
-['soortenlijst', 'namen', 'gevoelig', 'landelijk', 'kans-landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
-const KL = { q: '', sort: 'kans', max: 15, open: new Set() }; // Jidde 11 dec (na gesprek Sharon): bouwen vanuit Noor, dus standaard Grootste kans; daarna Nog nooit gezien, Per groep
+['soortenlijst', 'groepen', 'namen', 'gevoelig', 'landelijk', 'kans-landelijk', 'kennemerduinen/kansen', 'kennemerduinen/meldingen', 'gebied-meldingen'].forEach(b => fetch('../data/' + b + '.json').then(r => r.json()).then(x => { APPDATA[b] = x; }).catch(() => {}));
+const KL = { q: '', sort: 'kans', max: 15, open: new Set(), g: '' }; // Jidde 11 dec (na gesprek Sharon): bouwen vanuit Noor, dus standaard Grootste kans; daarna Nog nooit gezien, Per groep
 function dagNr() { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
 function kansWoord(k) { return k >= 50 ? 'grote kans' : k >= 20 ? 'goede kans' : k >= 5 ? 'met wat geluk' : 'bijzonder'; }
 // Kenmerkend voor dit gebied (Jidde 11 dec 14:07): goede kans hier (>=20%) en hier veel vaker dan gemiddeld in Nederland (>=1,5x). Max 5, met foto.
@@ -1344,9 +1355,10 @@ function kanslijst(g, gezien) {
     Object.entries(m.kans).forEach(([k, p]) => { if (namen[k] && p >= 1) kans[namen[k]] = p; });
     Object.values((APPDATA['kennemerduinen/meldingen'] || {}).soorten || {}).forEach(x => { if (x.naam) meld[x.naam] = x.gezien; });
   }
+  const GRPN = APPDATA.groepen || {}; // zelfde groepen + iconen als de daglijst (data/groepen.json)
   const lijst = [...new Set([...(metKans ? Object.keys(kans) : []), ...(g.soorten || [])])].map((n, i) => {
     const v = vast[n] || {}; const f = v.feitjes || [];
-    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: v.groep || 'Overige vogels', status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: heeftImport() && !gezien.has(n) }; // label Nieuw alleen met gevulde kijklijst (Jidde 11 dec 14:14)
+    return { naam: n, rang: (g.soorten || []).indexOf(n), kans: kans[n] ?? null, gezien: meld[n] || 0, groep: (GRPN.groep || {})[n] || (GRPN.volgorde ? 'Overige vogels' : (v.groep || 'Overige vogels')), status: v.status || '', foto: v.foto ? AF(v.foto) : (D.fotos[n] || ''), pos: v.pos || (D.fotopos || {})[n] || '50% 50%', feit: f.length ? f[(dagNr() + n.length) % f.length] : '', nieuw: heeftImport() && !gezien.has(n) }; // label Nieuw alleen met gevulde kijklijst (Jidde 11 dec 14:14)
   });
   if (!lijst.length) { const sec = document.getElementById('s-lijst'); if (sec) sec.remove(); return; }
   const rang = x => metKans ? -(x.kans ?? -1) : (x.rang < 0 ? 999 : x.rang);
@@ -1354,7 +1366,7 @@ function kanslijst(g, gezien) {
     const q = KL.q.trim().toLowerCase();
     const rijen = lijst.filter(x => !q || x.naam.toLowerCase().includes(q));
     let groepen;
-    if (KL.sort === 'groep') { const gn = [...new Set(rijen.map(x => x.groep))]; groepen = gn.map(n => ({ n, s: rijen.filter(x => x.groep === n).sort((a, b) => rang(a) - rang(b)) })).sort((a, b) => rang(a.s[0]) - rang(b.s[0])); }
+    if (KL.sort === 'groep') { const vg = GRPN.volgorde || [], gn = [...new Set(rijen.map(x => x.groep))]; groepen = gn.map(n => ({ n, s: rijen.filter(x => x.groep === n).sort((a, b) => rang(a) - rang(b)) })).sort((a, b) => vg.length ? (vg.indexOf(a.n) + 1 || 99) - (vg.indexOf(b.n) + 1 || 99) : rang(a.s[0]) - rang(b.s[0])); }
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
     const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, gezien: 0, waar: false }) /* aantal keer gezien weg op gebiedspagina (Jidde 11 dec 14:18) */}${PIJL}</div>`;
@@ -1362,19 +1374,30 @@ function kanslijst(g, gezien) {
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
     const perGroep = KL.sort === 'groep'; // per groep: groepen ingeklapt, tik op een groep klapt hem open (Jidde 11 dec)
-    const html = perGroep
+    // per groep: groepenbalk met iconen + kopjes, net als de daglijst (Jidde 14 dec)
+    const ALLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>';
+    const metIco = perGroep && GRPN.icoon;
+    if (metIco && KL.g && !groepen.some(gr => gr.n === KL.g)) KL.g = '';
+    const html = metIco
+      ? `<div class="gbalk"><button class="gchip${KL.g ? '' : ' aan'}" data-kg=""><span class="grond galle">${ALLE}</span><span>Alle</span></button>${groepen.map(gr => `<button class="gchip${KL.g === gr.n ? ' aan' : ''}" data-kg="${esc(gr.n)}"><span class="grond">${GRPN.icoon[gr.n] ? `<span class="gico" style="--m:url(${GRPN.icoon[gr.n]})"></span>` : ''}</span><span>${esc(gr.n)}</span></button>`).join('')}</div>`
+        + groepen.filter(gr => !KL.g || gr.n === KL.g).map(gr => `<div class="gkop">${esc(gr.n)} <small>${gr.s.length}</small></div>${gr.s.map(rij).join('')}`).join('')
+        + (GRPN.makers && GRPN.makers.length ? `<p class="gbron">Vogelsilhouetten: PhyloPic. ${esc(GRPN.makers.join(' · '))}.</p>` : '')
+      : perGroep
       ? groepen.map(gr => { const open = !!q || KL.open.has(gr.n); const nw = gr.s.filter(x => x.nieuw).length;
           return `<div class="kgr${open ? ' open' : ''}"><button class="kgroep" data-kgroep="${esc(gr.n)}" aria-expanded="${open}"><span>${esc(gr.n)}</span><small>${gr.s.length} soorten${nw ? ` · <i></i>${nw === gr.s.length ? 'alle nieuw' : nw + ' nieuw'}` : ''}</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="kgrin">${open ? gr.s.map(rij).join('') : ''}</div></div>`; }).join('')
       : groepen.map(gr => { if (over <= 0) return ''; const deel = gr.s.slice(0, over); over -= deel.length; return deel.map(rij).join(''); }).join('');
     doos.querySelector('#kres').innerHTML = (html || '<p class="kleeg">Geen soort gevonden met die naam.</p>') + (!perGroep && totaal > KL.max ? `<button class="meer" id="kmeer">Toon nog ${Math.min(15, totaal - KL.max)} vogels</button>` : '');
-    doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
+    doos.querySelectorAll('[data-kg]').forEach(b => b.onclick = () => { KL.g = b.dataset.kg; teken(); const kr = doos.querySelector('#kres'), bl = kr.closest('.blad'); if (bl) { const d = kr.getBoundingClientRect().top - bl.getBoundingClientRect().top; if (d < 0) bl.scrollTop += d; } const a = doos.querySelector('.gchip.aan'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+        doos.querySelectorAll('[data-kgroep]').forEach(b => b.onclick = () => { const n = b.dataset.kgroep; KL.open.has(n) ? KL.open.delete(n) : KL.open.add(n); teken(); });
+    const gb = doos.querySelector('.gbalk'), gbl = gb && gb.closest('.blad');
+    if (gb && gbl && !gbl._gbalk) { gbl._gbalk = true; gbl.addEventListener('scroll', () => { const b = doos.querySelector('.gbalk'); if (b) b.classList.toggle('vast', b.getBoundingClientRect().top <= parseFloat(getComputedStyle(b).top) + 1 && gbl.scrollTop > 0); }, { passive: true }); }
     const km = doos.querySelector('#kmeer'); if (km) km.onclick = () => { KL.max += 15; teken(); };
     doos.querySelectorAll('[data-ksort]').forEach(b => { b.classList.toggle('aan', b.dataset.ksort === KL.sort); b.setAttribute('aria-pressed', b.dataset.ksort === KL.sort); }); // keuzeknop: de actieve knop hoeft niets te doen
     doos.querySelector('#klabel').textContent = q ? lab[KL.sort] : `${g.ns || lijst.length} vogelsoorten ${new Date().getMonth() === 11 ? 'deze maand' : 'in december'}, ${lab[KL.sort].charAt(0).toLowerCase() + lab[KL.sort].slice(1)}`; // aantal hier i.p.v. blokje (Jidde 11 dec 14:03)
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
     <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button><button data-ksort="nieuw">Niet in je kijklijst</button></div>
-    <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gemeld worden.</p>'}
+    <p class="klabel" id="klabel"></p>${metKans ? '' : '<p class="kuitleg">De soorten staan op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gezien worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
   doos.querySelector('#kq').oninput = e => { KL.q = e.target.value; KL.max = 15; teken(); };
