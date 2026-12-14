@@ -21,7 +21,7 @@ EXTRA = {
     "Reuzenstern": "Hydroprogne caspia", "Grote alexanderparkiet": "Psittacula eupatria", "Sprinkhaanzanger": "Locustella naevia",
     "Kwak": "Nycticorax nycticorax", "Porseleinhoen": "Porzana porzana", "Grauwe kiekendief": "Circus pygargus",
     "Dwergstern": "Sternula albifrons", "Roodpootvalk": "Falco vespertinus", "Grote karekiet": "Acrocephalus arundinaceus",
-    "Fluiter": "Phylloscopus sibilatrix", "Duinpieper": "Anthus campestris", "Ortolaan": "Emberiza hortulana",
+    "Fluiter": "Phylloscopus sibillatrix", "Duinpieper": "Anthus campestris", "Ortolaan": "Emberiza hortulana",
     "Nachtzwaluw": "Caprimulgus europaeus", "Roodmus": "Carpodacus erythrinus", "Orpheusspotvogel": "Hippolais polyglotta",
     "Kleine vliegenvanger": "Ficedula parva", "Kleinste jager": "Stercorarius longicaudus", "Krekelzanger": "Locustella fluviatilis",
     "Waterrietzanger": "Acrocephalus paludicola",
