@@ -156,7 +156,7 @@ const Soortkaart = (() => {
       kaart.addLayer({ id: 'geb-vlak', type: 'fill', source: 'geb', minzoom: 8, paint: { 'fill-color': ['get', 'k'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.22] } });
       kaart.addLayer({ id: 'geb-rand', type: 'line', source: 'geb', minzoom: 8, paint: { 'line-color': '#2E6A38', 'line-width': 1.5, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.7] } });
       kaart.addLayer({ id: 'meld', type: 'circle', source: 'meld', paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 1.8, 9, 3.5, 14, 6], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 9, 1.5],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3.2, 9, 5, 14, 8], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 1, 9, 1.5],
         'circle-opacity': 0.9 } });
       kaart.addLayer({ id: 'stip', type: 'circle', source: 'stip', maxzoom: 10.5, paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['*', ['get', 'r'], 0.75], 9, ['*', ['get', 'r'], 1.1]], 'circle-color': ['get', 'k'],
