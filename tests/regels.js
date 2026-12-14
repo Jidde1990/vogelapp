@@ -175,6 +175,21 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   if (!keer.size) f10.push('geen foto\'s opgehaald op het beginscherm');
   if (zonder10) f10.push(zonder10 + ' van ' + keer.size + ' foto\'s bleven leeg na één mislukte poging (geen tweede poging)');
   UIT('Foto\'s laden ook als het netwerk even hapert (I18)', f10);
+  // I19: nooit een soort weglaten omdat er geen soortpagina is; zonder pagina opent een tijdelijke pagina "komt er snel aan" (Jidde 14 dec).
+  const f11 = [];
+  const p11 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  await p11.goto(BASE + '/#/soort/testvogel-zonder-pagina'); await p11.waitForTimeout(1500);
+  if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('soort zonder pagina stuurt door naar ' + p11.url());
+  const t11 = await p11.evaluate(() => (document.querySelector('.soort-tijdelijk') || {}).innerText || '');
+  if (!/komt er snel aan/i.test(t11)) f11.push('geen tijdelijke pagina "komt er snel aan" voor een soort zonder pagina');
+  if (!/Testvogel zonder pagina/.test(t11)) f11.push('tijdelijke pagina noemt de soortnaam niet');
+  await p11.goto(BASE + '/ontdek/'); await p11.waitForFunction(() => window.__pagina); await p11.waitForTimeout(2500);
+  // elke soort uit een gebiedslijst of maandlijst met een soortpagina heeft een foto, anders valt hij weg uit kaartjes en blokken
+  const zf = await p11.evaluate(() => { const D = window.__D; const n = new Set(); D.gebieden.forEach(g => { (g.soorten || []).forEach(x => n.add(x)); Object.keys(g.kans || {}).forEach(x => n.add(x)); }); return [...n].filter(x => !D.fotos[x]); });
+  if (zf.length) f11.push(zf.length + ' gebiedssoorten zonder foto (vallen weg uit kaartjes): ' + zf.slice(0, 5).join(', '));
+  await p11.evaluate(() => window.__soortVel('Testvogel zonder pagina', false)); await p11.waitForTimeout(1800);
+  if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('tik op soort zonder pagina in Ontdek opent de tijdelijke pagina niet (' + p11.url() + ')');
+  UIT('Soorten zonder pagina blijven zichtbaar met tijdelijke pagina (I19)', f11);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

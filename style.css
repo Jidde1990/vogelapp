@@ -277,3 +277,9 @@ body.op-soort .scherm{padding-bottom:110px}
 .nwster.groot{width:22px;height:22px;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px}
 .duim{position:relative}
 .nwtekst{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#fff}.nwtekst i{width:11px;height:11px;border-radius:50%;background:#EE7F2D;box-shadow:0 0 0 2px #fff}
+/* tijdelijke soortpagina (Jidde 14 dec): soort zonder pagina blijft zichtbaar */
+.soort-held.leeg{height:200px;background:#CFD3C4}
+.tijdelijk-kaart{background:#fff;border-radius:16px;padding:16px 18px}
+.tijdelijk-kaart h3{margin:0 0 6px}
+.tijdelijk-kaart p{margin:0;line-height:1.5}
+.tijdelijk-status{margin-top:10px!important;color:#6b6f66;font-size:14px}

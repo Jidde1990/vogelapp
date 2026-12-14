@@ -514,7 +514,12 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-waar]')) { e.preventDefault(); e.target.click(); } }, true);
 Promise.all([fetch('data.json').then(r => r.json()), Maand.laad('../'),
   // Heb je al een plek? Dan de plaatsnamen meteen mee laden, zodat het beginscherm niet nog een keer opnieuw opbouwt (leek op dubbel laden).
-  ontdekPlek() ? fetch('plaatsen.json').then(r => r.json()).then(pl => { window.__PL = pl; }).catch(() => {}) : null]).then(([d]) => { Maand.zet(d.gebieden); if (Maand.data && Maand.data.fotos) d.fotos = { ...Maand.data.fotos, ...d.fotos }; return d; }).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
+  ontdekPlek() ? fetch('plaatsen.json').then(r => r.json()).then(pl => { window.__PL = pl; }).catch(() => {}) : null,
+  fetch('../data/soortenlijst.json').then(r => r.json()).catch(() => null)]).then(([d, , , sl]) => { Maand.zet(d.gebieden); if (Maand.data && Maand.data.fotos) d.fotos = { ...Maand.data.fotos, ...d.fotos };
+    // Foto's van alle soortpagina's erbij: anders vielen soorten zonder oude kaartfoto weg uit "Hier heb je nu kans op" e.d. (Jidde 14 dec, I19)
+    Object.entries((sl && sl.soorten) || {}).forEach(([n, v]) => { if (!v.foto) return; d.fotos = d.fotos || {}; d.fotopos = d.fotopos || {}; d.fotodoor = d.fotodoor || {};
+      if (!d.fotos[n]) { d.fotos[n] = AF(v.foto); d.fotopos[n] = d.fotopos[n] || v.pos || '50% 50%'; d.fotodoor[n] = d.fotodoor[n] || (v.door ? v.door + (v.lic ? ' (' + v.lic + ')' : '') : ''); } });
+    return d; }).then(nuBijzonder).then(d => { D = metEigenLijst(naarApp(d)); window.__D = D; start(); if (!window.__T && !/[#?&]g=/.test(location.href) && !/[?&]pag=/.test(location.search)) toonHome(); else document.getElementById('home').classList.add('weg'); });
 
 // fotopaden: de foto's staan in de app in ../fotos/
 function naarApp(x) {
@@ -1269,13 +1274,14 @@ function metLinks(tekst) {
   const re = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + namen.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])', 'gi');
   return t.replace(re, (m, voor, naam) => { const echt = namen.find(n => n.toLowerCase() === naam.toLowerCase()); return `${voor}<span class="naamlink" data-soort="${esc(echt)}" role="button" tabindex="0">${naam}</span>`; });
 }
+const maakSlug = n => String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function soortFrame(naam, isNieuw) {
-  const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
-  if (APPSOORTEN[v.slug] || !Object.keys(APPSOORTEN).length) {
-    // vanuit een open gebiedspagina geven we het gebied mee, zodat de soortpagina de kans hier kan tonen
-    const inGebied = HUIDIG && document.getElementById('pag').classList.contains('open');
-    location.href = '../#/soort/' + v.slug + (inGebied ? '?g=' + HUIDIG.id : ''); return true; }
-  return false; // geen volledige pagina: toon het korte soortvel
+  // Regel Jidde (14 dec): nooit een soort weglaten of half tonen omdat er geen pagina is; zonder pagina opent de tijdelijke pagina "komt er snel aan".
+  const v = (SOORTEN || {})[naam] || {}, slug = (v.slug && (APPSOORTEN[v.slug] || !Object.keys(APPSOORTEN).length)) ? v.slug : (Object.keys(APPSOORTEN).find(k => APPSOORTEN[k].naam === naam) || maakSlug(naam));
+  // vanuit een open gebiedspagina geven we het gebied mee, zodat de soortpagina de kans hier kan tonen
+  const inGebied = HUIDIG && document.getElementById('pag').classList.contains('open');
+  const q = [inGebied ? 'g=' + HUIDIG.id : '', APPSOORTEN[slug] ? '' : 'n=' + encodeURIComponent(naam)].filter(Boolean).join('&');
+  location.href = '../#/soort/' + slug + (q ? '?' + q : ''); return true;
 }
 function oudSoortFrame(naam, isNieuw) {
   const v = (SOORTEN || {})[naam]; if (!v || !v.slug) return false;
@@ -1287,6 +1293,7 @@ function oudSoortFrame(naam, isNieuw) {
   return true;
 }
 window.__sluitSoort = () => { const f = document.getElementById('sframe'); if (f) { f.classList.remove('open'); setTimeout(() => { if (!f.classList.contains('open')) f.src = 'about:blank'; }, 400); } };
+window.__soortVel = (n, nw) => soortVel(n, nw);
 function soortVel(naam, isNieuw) {
   if (soortFrame(naam, isNieuw)) return;
   const v = (SOORTEN || {})[naam], sv = document.getElementById('sv'), inh = document.getElementById('svin');

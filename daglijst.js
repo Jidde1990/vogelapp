@@ -34,7 +34,7 @@ const Daglijst = (() => {
 
   function rij(naam, m) {
     const s = D.alle[naam] || { naam };
-    const slug = s.pagina || slugVan(naam);
+    const slug = s.pagina || soortSlug(naam); // ook zonder pagina: tijdelijke pagina (Jidde 14 dec)
     const regel = SoortRegel.binnen({ naam, foto: s.foto, pos: s.pos, nieuw: heeftKijklijst() && !ooitGezien(naam) });
     const n = m[naam] || 0;
     return `<div class="dlrij krij ${n ? 'geteld' : ''}" data-naam="${esc(naam)}">
