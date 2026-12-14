@@ -16,12 +16,13 @@ def haal(params):
                 return json.load(r)
         except Exception as f:
             print("opnieuw", f, file=sys.stderr); time.sleep(5 * (p + 1))
-    raise RuntimeError(url)
+    return None
 
 def jaar(gid, y):
     vis, sp, off = set(), {}, 0
     while True:
         j = haal(dict(limit=300, offset=off, taxonKey=212, datasetKey=OBS, month=m, year=y, geometry=GEO[gid]))
+        if j is None: return gid, y, None, None
         for r in j["results"]:
             v = (r.get("recordedBy") or "?") + "|" + r.get("eventDate", "")[:10]
             vis.add(v)
@@ -34,12 +35,16 @@ uit_pad = HIER / f"bezoeken-{m}.json"
 uit = json.load(open(uit_pad)) if uit_pad.exists() else {}
 taken = [(g, y) for g in ids if g not in uit for y in range(2016, 2026)]
 acc = {}
-with cf.ThreadPoolExecutor(8) as ex:
+fout = set()
+with cf.ThreadPoolExecutor(5) as ex:
     for gid, y, vis, sp in ex.map(lambda t: jaar(*t), taken):
+        if vis is None: fout.add(gid); continue
         a = acc.setdefault(gid, [set(), {}])
         a[0] |= vis
         for k, s in sp.items(): a[1].setdefault(k, set()).update(s)
         print(gid, y, len(vis), flush=True)
 for gid, (vis, sp) in acc.items():
+    if gid in fout: continue
     uit[gid] = dict(V=len(vis), sp={str(k): len(s) for k, s in sp.items()})
 json.dump(uit, open(uit_pad, "w"), separators=(",", ":"))
+print('mislukt:', sorted(fout))
