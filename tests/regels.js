@@ -20,7 +20,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p.goto(BASE + '/ontdek/'); await p.waitForFunction(() => window.__pagina); await p.waitForTimeout(1500);
   for (const id of gebieden) {
     await p.evaluate(i => window.__pagina(i), id); await p.waitForTimeout(350);
-    const namen = await p.evaluate(() => [...document.querySelectorAll('#s-kenmerk .kmk')].filter(e => e.querySelector('[data-waar]')).map(e => e.dataset.soort));
+    const namen = await p.evaluate(() => [...document.querySelectorAll('#s-recent .kmk')].filter(e => e.querySelector('[data-waar]')).map(e => e.dataset.soort));
     if (namen.length > 4) f1.push(`${id}: ${namen.length} recente soorten (max 4)`);
     for (const n of namen) {
       const st = (vast[n] || {}).status, a = A[n];
@@ -120,7 +120,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   if (!ids6.length) f6.push('geen gebieden met recente meldingen in data/gebied-meldingen.json');
   for (const i of ids6) {
     await p6.evaluate(x => window.__pagina(x), i); await p6.waitForTimeout(500);
-    const r6 = await p6.evaluate(() => [...document.querySelectorAll('#s-kenmerk [data-soort]')].filter(e => /gezien in 30 dagen/.test(e.textContent)).map(e => [e.dataset.soort, !!e.querySelector('[data-waar]')]));
+    const r6 = await p6.evaluate(() => [...document.querySelectorAll('#s-recent [data-soort]')].filter(e => /gezien in 30 dagen/.test(e.textContent)).map(e => [e.dataset.soort, !!e.querySelector('[data-waar]')]));
     r6.filter(([n, link]) => !link && gmd[i].some(x => x.naam === n)).forEach(([n]) => f6.push(i + ': ' + n + ' heeft meldingen maar geen waarnemingslink'));
   }
   UIT('Bijzondere vogels hebben een waarnemingslink (I14)', f6);
