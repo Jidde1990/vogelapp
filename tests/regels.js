@@ -4,6 +4,7 @@ const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
 const ROOT = process.env.ROOT || require('path').resolve(__dirname, '..');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fouten }));
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1'; // zodat ook verzoeken van de service worker te sturen zijn (I18)
 const { chromium } = require('playwright-core');
 const fs = require('fs');
 const lees = f => JSON.parse(fs.readFileSync(ROOT + '/' + f));
@@ -131,6 +132,64 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const p7 = await c7.newPage();
   for (const r of [0, 1]) { await p7.goto(BASE + '/'); await p7.waitForTimeout(5000); const n = await p7.evaluate(() => window.__renders); if (n !== 1) f7.push('opening ' + (r + 1) + ': beginscherm ' + n + '× opgebouwd'); }
   UIT('Beginscherm bij openen maar één keer opgebouwd (I15)', f7);
+  // I16: geen enkele pagina schuift zijwaarts op 390px, alleen sliders binnen de pagina (Jidde 13 dec).
+  const f8 = [];
+  const p8 = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })).newPage();
+  const breed = async label => { const r = await p8.evaluate(() => { const W = document.documentElement.clientWidth, uit = [];
+    if (Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > W + 1) uit.push('document breder dan scherm');
+    document.querySelectorAll('*').forEach(e => { const st = getComputedStyle(e); if (/(auto|scroll)/.test(st.overflowY) && /(auto|scroll)/.test(st.overflowX) && (e.scrollHeight > e.clientHeight + 1 || e.matches('#home,.blad,.svin,.artblad,.dl-blad')) && e.scrollWidth > e.clientWidth + 1) uit.push((e.id || e.className) + ' schuift ' + (e.scrollWidth - e.clientWidth) + 'px zijwaarts'); });
+    return uit; }); r.forEach(x => f8.push(label + ': ' + x)); };
+  await p8.goto(BASE + '/ontdek/'); await p8.waitForFunction(() => window.__pagina); await p8.waitForTimeout(2500); await breed('start');
+  for (const g of ['n88', 'x2', 'n1a', 'n57a']) { await p8.evaluate(x => window.__pagina(x), g); await p8.waitForTimeout(900); await breed('gebied ' + g); }
+  await p8.evaluate(() => typeof soortVel === 'function' && soortVel('Brilduiker', false)); await p8.waitForTimeout(900); await breed('soortkaart');
+  await p8.goto(BASE + '/ontdek/'); await p8.waitForTimeout(2500); const mk = await p8.$('.mk2'); if (mk) { await mk.click(); await p8.waitForTimeout(700); await breed('artikel'); }
+  for (const h of ['#/soort/brilduiker', '#/soort/grote-zilverreiger', '#/daglijst']) { await p8.goto(BASE + '/' + h); await p8.waitForTimeout(1800); await breed(h); }
+  UIT('Geen pagina schuift zijwaarts (I16)', f8);
+  // N6: terug/sluiten brengt je precies terug naar het scherm ervoor; er blijft geen kaartje, menu of paneel van de vorige stap openstaan (Jidde 14 dec).
+  const f9 = [];
+  const p9 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  const openNu = () => p9.evaluate(() => { const o = []; const c = (sel, naam) => document.querySelectorAll(sel).forEach(e => o.push(naam)); c('#gebkaart.open', 'gebiedskaartje'); c('#pag.open', 'gebiedspagina'); c('#sv.open', 'soortkaart'); c('.artvel.open:not([hidden])', 'artikel'); c('#rondom.open', 'om je heen'); return o.sort().join(',') || 'niets'; });
+  const verwacht = async (stap, w) => { const n = await openNu(); if (n !== w) f9.push(stap + ': open is ' + n + ', verwacht ' + w); };
+  await p9.goto(BASE + '/ontdek/'); await p9.waitForFunction(() => window.__pagina); await p9.waitForTimeout(2500);
+  await p9.click('#hkaart'); await p9.waitForTimeout(1200);
+  if (await p9.evaluate(() => !!window.__gebiedKaart)) {
+    await p9.evaluate(() => window.__gebiedKaart('n88')); await p9.waitForTimeout(900); await verwacht('kaart > gebiedskaartje', 'gebiedskaartje');
+    await p9.click('#gebkaart .gk2-open'); await p9.waitForTimeout(900);
+    await p9.click('#terug'); await p9.waitForTimeout(800); await verwacht('kaartje > gebiedspagina > terug', 'niets');
+  } else f9.push('gebiedskaartje niet te openen (window.__gebiedKaart ontbreekt)');
+  await p9.evaluate(() => window.__pagina('n88')); await p9.waitForTimeout(900);
+  await p9.click('#terug'); await p9.waitForTimeout(700); await verwacht('gebiedspagina > terug', 'niets');
+  await p9.goto(BASE + '/ontdek/'); await p9.waitForTimeout(2500);
+  const mk9 = await p9.$('.mk2'); if (mk9) { await mk9.click(); await p9.waitForTimeout(700); await verwacht('start > artikel', 'artikel');
+    await p9.click('.artvel.open .artdicht'); await p9.waitForTimeout(700); await verwacht('artikel > sluiten', 'niets'); }
+  UIT('Terug laat niets van de vorige stap openstaan (N6)', f9);
+  // I18: foto's laden ook als het netwerk even hapert; nooit een lege foto die pas na verversen verschijnt (Jidde 14 dec).
+  const f10 = [];
+  const c10 = await b.newContext({ viewport: { width: 390, height: 844 } }); const p10 = await c10.newPage();
+  await p10.goto(BASE + '/ontdek/'); await p10.waitForTimeout(2500); await p10.reload(); await p10.waitForTimeout(2000);
+  if (!(await p10.evaluate(() => !!navigator.serviceWorker.controller))) f10.push('service worker niet actief');
+  const keer = new Map(); await c10.route('**/fotos/*.jpg', r => { const u = r.request().url(); keer.set(u, (keer.get(u) || 0) + 1); if (keer.get(u) === 1) return r.abort('failed'); return r.continue(); });
+  await p10.evaluate(() => caches.keys().then(k => Promise.all(k.map(x => caches.delete(x)))));
+  await p10.reload(); await p10.waitForTimeout(5000);
+  const zonder10 = [...keer].filter(([u, n]) => n < 2).length;
+  if (!keer.size) f10.push('geen foto\'s opgehaald op het beginscherm');
+  if (zonder10) f10.push(zonder10 + ' van ' + keer.size + ' foto\'s bleven leeg na één mislukte poging (geen tweede poging)');
+  UIT('Foto\'s laden ook als het netwerk even hapert (I18)', f10);
+  // I19: nooit een soort weglaten omdat er geen soortpagina is; zonder pagina opent een tijdelijke pagina "komt er snel aan" (Jidde 14 dec).
+  const f11 = [];
+  const p11 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  await p11.goto(BASE + '/#/soort/testvogel-zonder-pagina'); await p11.waitForTimeout(1500);
+  if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('soort zonder pagina stuurt door naar ' + p11.url());
+  const t11 = await p11.evaluate(() => (document.querySelector('.soort-tijdelijk') || {}).innerText || '');
+  if (!/komt er snel aan/i.test(t11)) f11.push('geen tijdelijke pagina "komt er snel aan" voor een soort zonder pagina');
+  if (!/Testvogel zonder pagina/.test(t11)) f11.push('tijdelijke pagina noemt de soortnaam niet');
+  await p11.goto(BASE + '/ontdek/'); await p11.waitForFunction(() => window.__pagina); await p11.waitForTimeout(2500);
+  // elke soort uit een gebiedslijst of maandlijst met een soortpagina heeft een foto, anders valt hij weg uit kaartjes en blokken
+  const zf = await p11.evaluate(() => { const D = window.__D; const n = new Set(); D.gebieden.forEach(g => { (g.soorten || []).forEach(x => n.add(x)); Object.keys(g.kans || {}).forEach(x => n.add(x)); }); return [...n].filter(x => !D.fotos[x]); });
+  if (zf.length) f11.push(zf.length + ' gebiedssoorten zonder foto (vallen weg uit kaartjes): ' + zf.slice(0, 5).join(', '));
+  await p11.evaluate(() => window.__soortVel('Testvogel zonder pagina', false)); await p11.waitForTimeout(1800);
+  if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('tik op soort zonder pagina in Ontdek opent de tijdelijke pagina niet (' + p11.url() + ')');
+  UIT('Soorten zonder pagina blijven zichtbaar met tijdelijke pagina (I19)', f11);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();
