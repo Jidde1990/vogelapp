@@ -22,3 +22,4 @@
 /* de algemene svg-regel (stroke) in style.css niet laten doorwerken */
 .mg-svg,.mg-svg text,.mg-svg rect{stroke:none}
 .mg-svg text{stroke:none;stroke-width:0}
+.mg-getal.mg-nul{font-size:14px;font-weight:700;color:var(--grijs);letter-spacing:0}

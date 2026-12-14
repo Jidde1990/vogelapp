@@ -32,7 +32,7 @@ const Maandgrafiek = (() => {
     const tik = rij.map((v, i) => `<rect x="${L + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent" data-m="${i}"><title>${MND[i]}: ${nl(v)}×</title></rect>`).join('');
     const let_ = LET.map((l, i) => `<text x="${x(i)}" y="${H - 5}" text-anchor="middle" class="mg-mnd${i === kies ? ' aan' : ''}">${l}</text>`).join('');
     sec.querySelector('.mg-kaart').innerHTML = `
-      <div class="mg-kop"><span class="mg-maand">${MND[kies].charAt(0).toUpperCase() + MND[kies].slice(1)}${kies === nu() ? ' <small>nu</small>' : ''}</span><span class="mg-getal">${nl(rij[kies])}<small>× gezien</small></span></div>
+      <div class="mg-kop"><span class="mg-maand">${MND[kies].charAt(0).toUpperCase() + MND[kies].slice(1)}${kies === nu() ? ' <small>nu</small>' : ''}</span>${rij[kies] ? `<span class="mg-getal">${nl(rij[kies])}<small>× gezien</small></span>` : '<span class="mg-getal mg-nul">bijna nooit gezien</span>'}</div>
       <svg viewBox="0 0 ${W} ${H}" class="mg-svg" role="img" aria-label="Aantal keer gezien per maand">${g}${mk}${let_}${tik}</svg>`;
     sec.querySelectorAll('[data-m]').forEach(r => r.addEventListener('click', () => teken(sec, rij, +r.dataset.m)));
   }
@@ -42,7 +42,7 @@ const Maandgrafiek = (() => {
       const rij = d && d.soorten && d.soorten[sec.dataset.maandgrafiek];
       if (!rij || Math.max(...rij) < 12) { sec.remove(); return; }  // te weinig waarnemingen voor een eerlijk beeld
       sec.hidden = false;
-      sec.querySelector('.mg-bron').textContent = `Gemiddeld aantal waarnemingen per maand in Nederland, ${d.jaren}. Bron: Waarneming.nl en eBird, via GBIF.org. Let op: als er meer vogelaars op pad zijn, komen er ook meer meldingen.`;
+      sec.querySelector('.mg-bron').textContent = `Gemiddeld aantal waarnemingen per maand in Nederland, ${d.jaren}. Bron: waarnemingen die Waarneming.nl en eBird openbaar delen, via GBIF.org. Let op: als er meer vogelaars op pad zijn, komen er ook meer meldingen.`;
       teken(sec, rij, nu());
     });
   }
