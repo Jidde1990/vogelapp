@@ -309,7 +309,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #gebkaart .gk2-vf{display:block;aspect-ratio:4/3;border-radius:10px;background:#E4E7EF center/cover}
 #gebkaart .gk2-vn{display:block;font-size:12px;font-weight:600;color:#161A3A;line-height:1.25;margin-top:4px}
 #gebkaart .gk2-nw strong{color:#B4561F}#gebkaart .gk2-nw{color:#B4561F;font-weight:600}
-#gebkaart .gk2-vf{position:relative}#gebkaart .gk2-nieuw{position:absolute;left:5px;top:5px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#DB7536;border-radius:6px;padding:2px 6px}
+#gebkaart .gk2-vf{position:relative}#gebkaart .gk2-bijz{position:absolute;left:5px;bottom:5px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:rgba(20,24,40,.72);border-radius:6px;padding:2px 6px}#gebkaart .gk2-nieuw{position:absolute;left:5px;top:5px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#DB7536;border-radius:6px;padding:2px 6px}
 #nwuitleg{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
 #nwuitleg.open{opacity:1;transform:none;pointer-events:auto}
 #nwuitleg small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}#nwuitleg b{display:block;font-size:17px;font-weight:800;color:#161A3A;line-height:1.25;margin-top:1px}
@@ -1104,7 +1104,12 @@ function start() {
       const g = gebied(id); if (!g) return; sluitBz();
       kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['all', ['==', ['get', 'id'], id], ['!=', ['get', 'rond'], 1]]);
       // Noor-kaartje (Jidde 13 dec): wat kan ik hier nu zien (foto's, opvallende soorten eerst), is het de moeite, hoe ver en wat is er
-      const opv = kenmerkend(g).map(x => x.n);
+      // Jidde 14 dec: realistisch maar zo bijzonder mogelijk: soorten met hier minstens 15% kans, de landelijk zeldzaamste eerst; daarna de rest op kans
+      const NLK = (Maand.data && Maand.data.kansNL && Maand.data.kansNL.kans) || (APPDATA['kans-landelijk'] || {}).kans || {};
+      // Jidde 14 dec 20:54: daarvoor de zeldzame soorten die hier recent (30 dagen) vaker dan 1 keer gezien zijn, door meerdere mensen
+      const GMn = Object.fromEntries((((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id] || []).map(x => [x.naam, x]));
+      const recent = recentBijzonder(g).filter(n => D.fotos[n] && (GMn[n].mensen || 0) >= 2).slice(0, 4);
+      const opv = [...recent, ...(g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 15 && !OVERAL.has(n) && D.fotos[n]).sort((a, b) => (NLK[a[0]] ?? 0.3) - (NLK[b[0]] ?? 0.3)).map(x => x[0]) : kenmerkend(g).map(x => x.n)).filter(n => !recent.includes(n))];
       const rest = (g.kans ? Object.entries(g.kans).sort((a, b) => b[1] - a[1]).map(x => x[0]) : (g.soorten || [])).filter(n => !OVERAL.has(n) && D.fotos[n] && !opv.includes(n));
       const nwStand = KV() === 'nw', gz = eigenGezien();
       const nieuw = nwStand ? (g.kans ? Object.entries(g.kans).filter(([n, k]) => k >= 5 && !gz.has(n) && D.fotos[n]).sort((a, b) => b[1] - a[1]).map(x => x[0]) : []) : [];
@@ -1120,7 +1125,7 @@ function start() {
         + (nwStand ? `<div class="gk2-p gk2-nw"><strong>${g.nw || 0}</strong> nieuwe vogelsoorten voor jou</div>` : '')
         + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : ''}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
         // afstand, hutten en bezoekerscentrum zie je al op de kaart (Jidde 13 dec): niet herhalen
-        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${heeftImport() && !gz.has(n) ? STER : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
+        + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${heeftImport() && !gz.has(n) ? STER : ''}${recent.includes(n) ? `<i class="gk2-bijz">${GMn[n].n}× gezien</i>` : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
       gk.querySelector('.bzk-x').onclick = sluitGk;
       gk.querySelectorAll('.gk2-v').forEach(el => el.onclick = () => soortVel(el.dataset.soort, false));
@@ -1405,12 +1410,19 @@ function kanslijst(g, gezien) {
 // ---------- Bijzondere vogels hier (Jidde 10 dec, i.p.v. 'Typisch voor hier') ----------
 // 1) recent gemeld én hier zelden op lijsten (alleen waar we meldingen hebben), 2) aangevuld met soorten die hier
 // in deze maand gemeld worden maar in weinig andere gebieden: landelijk schaars. Nooit gevoelige soorten.
+const BIJZ_EXOOT = new Set(['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Rotgans x', 'Muskuseend', 'Soepgans', 'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant']);
+// Zeldzame soorten die hier de laatste 30 dagen minstens 2× gemeld zijn (zelfde keuze als 'Bijzondere vogels hier'), zeldzaamste eerst.
+function recentBijzonder(g) {
+  const A = (Maand.data && Maand.data.aandeel) || (APPDATA.landelijk || {}).aandeel || {}, gev = new Set((APPDATA.gevoelig || {}).soorten || []), vast = (APPDATA.soortenlijst || {}).soorten || {};
+  const GM = ((APPDATA['gebied-meldingen'] || {}).gebieden || {})[g.id] || [];
+  return GM.filter(x => x.n >= 2 && !gev.has(x.naam) && !BIJZ_EXOOT.has(x.naam) && ((vast[x.naam] || {}).status !== 'Jaarvogel' || (A[x.naam] ?? 0) < 0.08)).map(x => x.naam);
+}
 function bijzondereHier(g, gezien) {
   const doos = document.getElementById('bijzhier'); if (!doos) return;
   const A = (Maand.data && Maand.data.aandeel) || (APPDATA.landelijk || {}).aandeel || {}, gev = new Set((APPDATA.gevoelig || {}).soorten || []);
   const vast = (APPDATA.soortenlijst || {}).soorten || {};
   const kies = [];
-  const EXOOT = new Set(['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Grote Canadese gans', 'Rotgans x', 'Muskuseend', 'Soepgans', 'Boerengans', 'Casarca', 'Indische gans', 'Zwarte zwaan', 'Fazant']);
+  const EXOOT = BIJZ_EXOOT;
   const ALIAS = { Bergvink: 'Keep' };
   const status = n => (vast[n] || {}).status || '';
   // geen gewone jaarvogels: een jaarvogel is alleen bijzonder als hij in heel weinig gebieden zit
