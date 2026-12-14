@@ -1285,6 +1285,11 @@
     "titel": "Ruim 32 jaar oud",
     "tekst": "De oudste bekende kokmeeuw ter wereld werd in 1978 als kuiken geringd in de Waterleidingduinen bij Zandvoort. In 2011 zag iemand hem nog in Zoetermeer: hij was toen ruim 32 jaar.",
     "lijst": ""
+   },
+   {
+    "titel": "Een koptelefoontje in de winter",
+    "tekst": "Buiten de broedtijd is de kop van de kokmeeuw wit, met alleen een donker vlekje achter het oog, als een koptelefoontje. In het voorjaar krijgt hij weer zijn chocoladebruine kap.",
+    "lijst": "'s Winters een witte kop met een donker 'koptelefoontje'."
    }
   ]
  },
@@ -2466,6 +2471,16 @@
     "titel": "Schelpen kraken",
     "tekst": "Is een mossel te hard? Dan vliegt hij ermee omhoog en laat hem op stenen of een weg vallen.",
     "lijst": ""
+   },
+   {
+    "titel": "Een meeuw op het dak",
+    "tekst": "Van oudsher broedt de zilvermeeuw op de grond langs de kust. Tegenwoordig nestelt hij ook vaak op daken in de stad.",
+    "lijst": "Broedt tegenwoordig ook op daken in de stad."
+   },
+   {
+    "titel": "Bruine jongen, grijze ouders",
+    "tekst": "Jonge zilvermeeuwen zijn gevlekt bruin. Ze lijken daardoor helemaal niet op hun ouders, met hun grijze rug en witte kop.",
+    "lijst": "Jongen zijn bruin gevlekt, ouders grijs-wit."
    }
   ]
  },
@@ -4472,6 +4487,11 @@
     "titel": "Wintergasten uit het noorden",
     "tekst": "In de winter krijgen onze kuifeenden gezelschap van soortgenoten uit Noord- en Centraal-Europa. Daardoor zie je er dan veel meer dan in de zomer.",
     "lijst": "'s Winters komen er kuifeenden uit Noord-Europa bij."
+   },
+   {
+    "titel": "Een geel oog en een kuifje",
+    "tekst": "Je herkent de kuifeend aan zijn felgele oog en het kuifje achter op zijn kop.",
+    "lijst": "Felgeel oog en een kuifje achter op de kop."
    }
   ]
  },
@@ -4970,6 +4990,11 @@
     "titel": "Lood in de maag",
     "tekst": "In Engeland was loodvergiftiging door visloodjes eind jaren zeventig de grootste doodsoorzaak van knobbelzwanen. Sinds het verbod op loden visgewichten in 1987 gaat het weer beter.",
     "lijst": "Loden visgewichtjes waren in Engeland ooit hun grootste doodsoorzaak."
+   },
+   {
+    "titel": "Wie heeft de grootste knobbel",
+    "tekst": "Op de snavel van de knobbelzwaan zit een zwarte knobbel. Bij het mannetje is die knobbel groter dan bij het vrouwtje.",
+    "lijst": "Het mannetje heeft een grotere knobbel dan het vrouwtje."
    }
   ]
  },
@@ -5133,6 +5158,16 @@
     "titel": "Hij roept zijn eigen naam",
     "tekst": "De kievit dankt zijn naam aan zijn roep. Ook in het Engels heet hij naar zijn roep: peewit.",
     "lijst": "Dankt zijn naam aan zijn roep, in het Engels ook: peewit."
+   },
+   {
+    "titel": "Op de vlucht voor de vorst",
+    "tekst": "In zachte winters blijven veel kieviten in Nederland. Maar als het gaat vriezen, trekken er veel weg naar Engeland.",
+    "lijst": "Bij vorst vluchten ze weg, bijvoorbeeld naar Engeland."
+   },
+   {
+    "titel": "Een kuif en een glanzende rug",
+    "tekst": "De kievit herken je aan zijn lange kuif op het achterhoofd. Van dichtbij glanst zijn rug groen en paars.",
+    "lijst": "Lange kuif en een groen-paars glanzende rug."
    }
   ],
   "zo_reist": {
@@ -5332,6 +5367,11 @@
     "titel": "Een eigen torenvalkkast",
     "tekst": "Vroeger broedden torenvalken vooral in oude kraaiennesten. Nu broeden ze in Nederland meestal in speciale nestkasten in open land, en het ophangen daarvan helpt ze echt.",
     "lijst": "Broedt nu vooral in speciale nestkasten in open land."
+   },
+   {
+    "titel": "Grijze kop voor het mannetje",
+    "tekst": "Een mannetje torenvalk heeft een grijze kop en een grijze staart met een zwarte band aan het eind. Het vrouwtje is bruiner, met een staart vol dwarsbandjes.",
+    "lijst": "Mannetje: grijze kop en staart; vrouwtje: bruin met gebandeerde staart."
    }
   ]
  },
@@ -5357,9 +5397,8 @@
     "tekst": "Een waterhoen wipt steeds met zijn staart en laat dan de witte veren eronder zien. Dat is waarschijnlijk een seintje: aan roofdieren dat hij ze al heeft gezien, en aan zijn jongen om hem te volgen."
    },
    {
-    "titel": "Op zoek naar open water",
-    "tekst": "De meeste waterhoentjes blijven 's winters in Nederland, vooral in het westen en zuidwesten, ook midden in de stad. Vriest het hard, dan trekken ze weg naar open water, en strenge winters kosten er veel het leven.",
-    "info": true
+    "titel": "Een rode snavel met een gele punt",
+    "tekst": "Het waterhoen herken je aan zijn felrode snavel met een gele punt."
    }
   ],
   "kenmerken": {
@@ -5479,6 +5518,11 @@
     "titel": "Een wit vlaggetje",
     "tekst": "Een waterhoen wipt steeds met zijn staart en laat dan de witte veren eronder zien. Dat is waarschijnlijk een seintje: aan roofdieren dat hij ze al heeft gezien, en aan zijn jongen om hem te volgen.",
     "lijst": "Seint met zijn witte onderstaart."
+   },
+   {
+    "titel": "Een rode snavel met een gele punt",
+    "tekst": "Het waterhoen herken je aan zijn felrode snavel met een gele punt.",
+    "lijst": "Felrode snavel met een gele punt."
    }
   ]
  },
@@ -5504,9 +5548,8 @@
     "tekst": "Huismussen trekken niet en gaan meestal niet ver van de plek waar ze uit het ei kwamen. Ze broeden in groepjes, elk jaar weer op dezelfde plek: onder dakpannen of in gaten in muren."
    },
    {
-    "titel": "Zo veel in Nederland",
-    "tekst": "Nederland telt 600.000 tot 1 miljoen broedparen huismussen (2018-2020). In de winter zijn er 2 tot 3 miljoen huismussen (2012/13-2014/15).",
-    "info": true
+    "titel": "Wonen onder de dakpannen",
+    "tekst": "Huismussen broeden het liefst onder dakpannen en in kieren van huizen. Kunnen ze daar niet meer in, dan helpt een mussenkast."
    }
   ],
   "kenmerken": {
@@ -5645,6 +5688,11 @@
     "titel": "Een echte thuisblijver",
     "tekst": "Huismussen trekken niet en gaan meestal niet ver van de plek waar ze uit het ei kwamen. Ze broeden in groepjes, elk jaar weer op dezelfde plek: onder dakpannen of in gaten in muren.",
     "lijst": "Blijft zijn hele leven dicht bij de plek waar hij geboren is."
+   },
+   {
+    "titel": "Wonen onder de dakpannen",
+    "tekst": "Huismussen broeden het liefst onder dakpannen en in kieren van huizen. Kunnen ze daar niet meer in, dan helpt een mussenkast.",
+    "lijst": "Broedt het liefst onder je dakpannen."
    }
   ]
  },
@@ -6115,6 +6163,16 @@
     "titel": "Hij weet waar zij trek in heeft",
     "tekst": "Onderzoekers in Cambridge gaven vrouwtjesgaaien eerst een buik vol van één soort larven. Daarna gaven de mannetjes hun partner juist de andere soort: ze leken te begrijpen waar zij nog trek in had.",
     "lijst": "Het mannetje voelt aan waar zijn vrouwtje trek in heeft."
+   },
+   {
+    "titel": "Invasies uit het oosten",
+    "tekst": "Als er elders in Europa weinig eikels zijn, komen er in de herfst gaaien van het vasteland naar het westen. In sommige jaren zijn dat er heel veel.",
+    "lijst": "Bij eikeltekort elders komen er in de herfst ineens veel gaaien."
+   },
+   {
+    "titel": "Een stukje blauw",
+    "tekst": "Op de vleugel van de gaai zit een felblauw vlak met fijne zwarte streepjes. Daaraan herken je hem meteen.",
+    "lijst": "Felblauw vleugelvlak met zwarte streepjes."
    }
   ]
  },
@@ -6449,6 +6507,11 @@
     "titel": "Nest achter de schors",
     "tekst": "De boomkruiper bouwt zijn nest het liefst achter een los stuk boomschors of in een smalle spleet in een stam. Daarin legt hij meestal 5 tot 7 eieren.",
     "lijst": "Nestelt achter losse boomschors."
+   },
+   {
+    "titel": "Een staart als steuntje",
+    "tekst": "De staartveren van de boomkruiper zijn stijf en puntig. Hij zet ze als steun tegen de stam bij het klimmen, waardoor de punten snel slijten.",
+    "lijst": "Steunt bij het klimmen op zijn stijve staart."
    }
   ]
  },
@@ -6749,6 +6812,16 @@
     "titel": "Een pincet als snavel",
     "tekst": "Met zijn fijne, spitse snavel peuzelt de putter zaadjes uit distels en kaardenbollen, waar andere vogels niet bij kunnen. Een kaardenbol in je tuin is in de winter dus een putterlokker.",
     "lijst": "Pikt met zijn spitse snavel zaadjes uit distels en kaardenbollen."
+   },
+   {
+    "titel": "Blijven of naar het zuiden",
+    "tekst": "Een deel van de putters blijft 's winters in Nederland, een ander deel trekt naar het zuiden.",
+    "lijst": "Sommige blijven, andere trekken 's winters naar het zuiden."
+   },
+   {
+    "titel": "Rood gezicht en gele streep",
+    "tekst": "Een volwassen putter heeft een rood gezicht en zwarte vleugels met een brede gele band.",
+    "lijst": "Rood gezicht en een brede gele band op zwarte vleugels."
    }
   ]
  },
@@ -6885,6 +6958,11 @@
     "titel": "Alles twee keer, of drie",
     "tekst": "Een zanglijster herhaalt elk stukje van zijn lied meestal twee tot drie keer voor hij aan het volgende begint. In Engeland heette hij daarom vroeger 'thricecock': de driemaalzanger.",
     "lijst": "Zingt elk stukje van zijn lied twee of drie keer."
+   },
+   {
+    "titel": "Pijlpuntjes op de borst",
+    "tekst": "De zanglijster heeft een lichte borst vol donkere vlekjes in de vorm van pijlpuntjes. Zijn rug is egaal bruin.",
+    "lijst": "Lichte borst vol donkere pijlpuntjes."
    }
   ],
   "zo_reist": {
@@ -7248,6 +7326,11 @@
     "titel": "Zwaaien met de lepel",
     "tekst": "Een lepelaar loopt door ondiep water en zwaait zijn platte snavel steeds van links naar rechts. Zo vangt hij zijn prooi op de tast, zonder te hoeven kijken.",
     "lijst": "Vangt op de tast door met zijn snavel te zwaaien."
+   },
+   {
+    "titel": "Een gele borstband in het voorjaar",
+    "tekst": "In de broedtijd krijgt een volwassen lepelaar een geeloranje vlek op zijn borst.",
+    "lijst": "In de broedtijd een geeloranje vlek op de borst."
    }
   ],
   "zo_reist": {
@@ -7816,9 +7899,8 @@
     "tekst": "Een deel van de tureluurs die je 's winters langs de kust ziet, komt uit IJsland. Ze broeden daar en overwinteren in West-Europa, onder meer op het wad."
    },
    {
-    "titel": "Drukste tijd in de zomer",
-    "tekst": "Nederland telt 16.000 tot 20.000 broedparen tureluurs (2018-2020). In juli en augustus is het hier het drukst: dan trekken er 37.000 tot 66.000 door (2016/17-2020/21).",
-    "info": true
+    "titel": "Felrode poten",
+    "tekst": "De tureluur herken je aan zijn felrode poten."
    }
   ],
   "kenmerken": {
@@ -7944,6 +8026,11 @@
     "titel": "Wintergasten uit IJsland",
     "tekst": "Een deel van de tureluurs die je 's winters langs de kust ziet, komt uit IJsland. Ze broeden daar en overwinteren in West-Europa, onder meer op het wad.",
     "lijst": "Veel wintertureluurs op het wad broeden in IJsland."
+   },
+   {
+    "titel": "Felrode poten",
+    "tekst": "De tureluur herken je aan zijn felrode poten.",
+    "lijst": "Felrode poten."
    }
   ],
   "zo_reist": {
@@ -8306,6 +8393,11 @@
     "titel": "Hoe langer de staart, hoe beter",
     "tekst": "Vrouwtjes boerenzwaluwen vallen op mannetjes met lange staartpunten. In een beroemd experiment maakte een onderzoeker de staart van mannetjes langer: die vonden sneller een vrouwtje en kregen meer jongen.",
     "lijst": "Vrouwtjes kiezen het mannetje met de langste staartpunten."
+   },
+   {
+    "titel": "Een huisje van modder",
+    "tekst": "De boerenzwaluw metselt zijn nest van modder en leem. Hij bouwt het meestal binnen, op een balk of richel in een stal of schuur.",
+    "lijst": "Metselt een modderen nestje op een balk in de stal."
    }
   ],
   "zo_reist": {
@@ -8351,9 +8443,8 @@
     "tekst": "De wintertaling is onze kleinste eend, maar 34 tot 38 centimeter lang. In de winter zitten er in Nederland 70.000 tot 100.000, veel van hen uit het Oostzeegebied en Rusland."
    },
    {
-    "titel": "Wat hij eet",
-    "tekst": "Wintertalingen zoeken hun eten door het wateroppervlak te zeven en door te grondelen. Ze eten kleine waterdiertjes zoals wormen en insecten, maar ook zaden van waterplanten, grassen en landbouwgewassen.",
-    "info": true
+    "titel": "Een groen masker",
+    "tekst": "Het mannetje wintertaling heeft een kastanjebruine kop met een brede groene vlek rond het oog. Zijn staart is zwart met geel."
    }
   ],
   "kenmerken": {
@@ -8499,6 +8590,11 @@
     "titel": "De kleinste eend",
     "tekst": "De wintertaling is onze kleinste eend, maar 34 tot 38 centimeter lang. In de winter zitten er in Nederland 70.000 tot 100.000, veel van hen uit het Oostzeegebied en Rusland.",
     "lijst": "Onze kleinste eend."
+   },
+   {
+    "titel": "Een groen masker",
+    "tekst": "Het mannetje wintertaling heeft een kastanjebruine kop met een brede groene vlek rond het oog. Zijn staart is zwart met geel.",
+    "lijst": "Mannetje: bruine kop met een groen masker rond het oog."
    }
   ]
  },
@@ -8524,9 +8620,8 @@
     "tekst": "In de broedtijd heeft het mannetje rietgors een zwarte kop met een witte halsband. In de winter verdwijnt het zwart grotendeels, en lijkt hij op het vrouwtje met haar gestreepte kop."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 67.000 tot 125.000 paar rietgorzen (2018-2020). In de winter zijn er 20.000 tot 40.000 (2012/13-2014/15).",
-    "info": true
+    "titel": "Witte randjes bij het wegvliegen",
+    "tekst": "Vliegt een rietgors weg, kijk dan naar zijn staart. De donkere staart heeft opvallende witte zijkanten."
    }
   ],
   "kenmerken": {
@@ -8668,6 +8763,11 @@
     "titel": "Zwarte kop alleen in de zomer",
     "tekst": "In de broedtijd heeft het mannetje rietgors een zwarte kop met een witte halsband. In de winter verdwijnt het zwart grotendeels, en lijkt hij op het vrouwtje met haar gestreepte kop.",
     "lijst": "Het mannetje heeft alleen in de zomer een zwarte kop."
+   },
+   {
+    "titel": "Witte randjes bij het wegvliegen",
+    "tekst": "Vliegt een rietgors weg, kijk dan naar zijn staart. De donkere staart heeft opvallende witte zijkanten.",
+    "lijst": "Bij wegvliegen: donkere staart met witte randen."
    }
   ]
  },
@@ -8693,9 +8793,8 @@
     "tekst": "De heggenmus lijkt een beetje op een huismus, maar is helemaal geen mus. Hij hoort bij een eigen familie: de heggenmussen."
    },
    {
-    "titel": "Scharrelaar onder de struiken",
-    "tekst": "De heggenmus zoekt zijn eten vooral op de grond onder struiken: insecten, spinnen en ook zaden. Zijn nest bouwt hij laag in een heg of dichte struik, en hij kan twee tot drie keer per jaar jongen krijgen.",
-    "info": true
+    "titel": "Scharrelen als een muis",
+    "tekst": "De heggenmus vliegt weinig en houdt zich verstopt in struiken en heggen. Op de grond sluipt hij rond als een muisje."
    }
   ],
   "kenmerken": {
@@ -8821,6 +8920,16 @@
     "titel": "Geen mus, ondanks zijn naam",
     "tekst": "De heggenmus lijkt een beetje op een huismus, maar is helemaal geen mus. Hij hoort bij een eigen familie: de heggenmussen.",
     "lijst": "Lijkt op een mus, maar is er geen."
+   },
+   {
+    "titel": "Scharrelen als een muis",
+    "tekst": "De heggenmus vliegt weinig en houdt zich verstopt in struiken en heggen. Op de grond sluipt hij rond als een muisje.",
+    "lijst": "Sluipt als een muisje onder de struiken."
+   },
+   {
+    "titel": "Een grijze kop en een spitse snavel",
+    "tekst": "Van achteren lijkt de heggenmus op een huismus. Maar hij heeft een grijze kop en borst en een dunne, spitse snavel.",
+    "lijst": "Grijze kop en spitse snavel: geen huismus."
    }
   ]
  },
@@ -8842,12 +8951,12 @@
     "tekst": "Mislukt het nest van een staartmees, dan geeft hij het niet op. Hij gaat helpen bij het voeren van de jongen van een familielid."
    },
    {
-    "titel": "Een nest vol veertjes",
-    "tekst": "Een staartmees bouwt een bolvormig nest van mos en korstmos, aan elkaar gehecht met spinrag. Van binnen bekleedt hij het met tot wel 1.500 veertjes. Een zacht donsbedje voor de jongen."
+    "titel": "Bezoek met een witte kop",
+    "tekst": "In Noord- en Oost-Europa hebben staartmezen een helemaal witte kop. In sommige winters komen die witkopstaartmezen naar ons toe, zoals in de grote invasie van 2010."
    },
    {
-    "titel": "Langer dan zijn lijf",
-    "tekst": "Zijn staart is langer dan de rest van zijn lijfje. In de winter kruipen staartmezen 's nachts dicht tegen elkaar aan op een tak om warm te blijven."
+    "titel": "Een nest vol veertjes",
+    "tekst": "Een staartmees bouwt een bolvormig nest van mos en korstmos, aan elkaar gehecht met spinrag. Van binnen bekleedt hij het met tot wel 1.500 veertjes. Een zacht donsbedje voor de jongen."
    }
   ],
   "kenmerken": {
@@ -8976,6 +9085,11 @@
     "titel": "Helpen bij de familie",
     "tekst": "Mislukt het nest van een staartmees, dan geeft hij het niet op. Hij gaat helpen bij het voeren van de jongen van een familielid.",
     "lijst": "Mislukt zijn nest, dan helpt hij familie met voeren."
+   },
+   {
+    "titel": "Bezoek met een witte kop",
+    "tekst": "In Noord- en Oost-Europa hebben staartmezen een helemaal witte kop. In sommige winters komen die witkopstaartmezen naar ons toe, zoals in de grote invasie van 2010.",
+    "lijst": "Soms komen er 's winters staartmezen met een helemaal witte kop."
    },
    {
     "titel": "Een nest vol veertjes",
@@ -9143,6 +9257,11 @@
     "titel": "Van één paar naar een volksstam",
     "tekst": "In 1926 broedde het eerste paar kleine mantelmeeuwen in Nederland, op Terschelling. Rond 2010 waren het er meer dan 100.000 paar.",
     "lijst": "In 1926 broedde hier het eerste paar, rond 2010 meer dan 100.000."
+   },
+   {
+    "titel": "Gele poten, donkere rug",
+    "tekst": "De kleine mantelmeeuw heeft gele poten en een veel donkerdere rug dan de zilvermeeuw. Daardoor haal je ze makkelijk uit elkaar.",
+    "lijst": "Gele poten en een donkergrijze rug."
    }
   ],
   "zo_reist": {
@@ -9514,9 +9633,8 @@
     "tekst": "Rond 1900 broedde de turkse tortel alleen in Klein-Azië, het huidige Turkije. In 1950 broedde het eerste paar in Nederland, op de Noord-Veluwe."
    },
    {
-    "titel": "Graaneter van het erf",
-    "tekst": "De turkse tortel eet vooral graan en zaden, die hij op de grond bij elkaar pikt. Daarom zie je hem veel op boerenerven en onder voedertafels in tuinen.",
-    "info": true
+    "titel": "Koeren in drie lettergrepen",
+    "tekst": "Het koeren van de turkse tortel bestaat meestal uit drie lettergrepen. Het vrouwtje koert iets hoger en zachter dan het mannetje."
    }
   ],
   "kenmerken": {
@@ -9621,6 +9739,16 @@
     "titel": "Vanuit Turkije Europa veroverd",
     "tekst": "Rond 1900 broedde de turkse tortel alleen in Klein-Azië, het huidige Turkije. In 1950 broedde het eerste paar in Nederland, op de Noord-Veluwe.",
     "lijst": "Broedde rond 1900 alleen in Turkije, sinds 1950 ook in Nederland."
+   },
+   {
+    "titel": "Koeren in drie lettergrepen",
+    "tekst": "Het koeren van de turkse tortel bestaat meestal uit drie lettergrepen. Het vrouwtje koert iets hoger en zachter dan het mannetje.",
+    "lijst": "Koert in drie lettergrepen; het vrouwtje iets hoger en zachter."
+   },
+   {
+    "titel": "Een zwart halsbandje",
+    "tekst": "Je herkent de turkse tortel aan zijn lichte, beigegrijze veren en het zwarte bandje in zijn nek.",
+    "lijst": "Beigegrijs met een zwart bandje in de nek."
    }
   ]
  },
@@ -10042,9 +10170,8 @@
     "tekst": "De fazant komt oorspronkelijk uit Azië. Vanaf de 18e eeuw werden er in Nederland grote aantallen gefokt en losgelaten voor de jacht; sinds 1978 is dat uitzetten afgebouwd en worden het er langzaam minder."
    },
    {
-    "titel": "Blijft dicht bij huis",
-    "tekst": "Fazanten trekken niet: ze blijven het hele jaar in de buurt van hun broedplek. In de winter klonteren ze wel samen in groepjes.",
-    "info": true
+    "titel": "Een heel nest vol kuikens",
+    "tekst": "Een fazantenhen legt meestal 10 tot 14 eieren en broedt ze helemaal alleen uit. De kuikens verlaten meteen het nest en lopen achter hun moeder aan."
    }
   ],
   "kenmerken": {
@@ -10177,6 +10304,11 @@
     "titel": "Uitgezet voor de jacht",
     "tekst": "De fazant komt oorspronkelijk uit Azië. Vanaf de 18e eeuw werden er in Nederland grote aantallen gefokt en losgelaten voor de jacht; sinds 1978 is dat uitzetten afgebouwd en worden het er langzaam minder.",
     "lijst": "Komt uit Azië en werd hier eeuwenlang uitgezet voor de jacht."
+   },
+   {
+    "titel": "Een heel nest vol kuikens",
+    "tekst": "Een fazantenhen legt meestal 10 tot 14 eieren en broedt ze helemaal alleen uit. De kuikens verlaten meteen het nest en lopen achter hun moeder aan.",
+    "lijst": "Hen broedt alleen, 10 tot 14 eieren."
    }
   ]
  },
@@ -10198,12 +10330,12 @@
     "tekst": "Bij wulpen heeft het vrouwtje een nog langere snavel dan het mannetje. Daarmee prikt ze dieper in het wad naar wormen, terwijl mannetjes vaker op het land regenwormen zoeken."
    },
    {
-    "titel": "'s Winters veel drukker",
-    "tekst": "In de zomer broeden er maar 3.300 tot 4.100 paar wulpen in Nederland. In de winter zitten er 140.000 tot 170.000."
+    "titel": "Jodelen in de lucht",
+    "tekst": "In het voorjaar maakt het mannetje wulp een baltsvlucht. Hij zingt daarbij een aanzwellend gejodel van fluittonen dat overgaat in trillers."
    },
    {
-    "titel": "De grootste steltloper",
-    "tekst": "De wulp is de grootste steltloper die je bij ons kunt zien. Je herkent hem aan zijn lange, naar beneden gebogen snavel."
+    "titel": "'s Winters veel drukker",
+    "tekst": "In de zomer broeden er maar 3.300 tot 4.100 paar wulpen in Nederland. In de winter zitten er 140.000 tot 170.000."
    }
   ],
   "kenmerken": {
@@ -10324,6 +10456,11 @@
     "titel": "Vrouwtjes hebben de langste snavel",
     "tekst": "Bij wulpen heeft het vrouwtje een nog langere snavel dan het mannetje. Daarmee prikt ze dieper in het wad naar wormen, terwijl mannetjes vaker op het land regenwormen zoeken.",
     "lijst": "Vrouwtjes hebben een langere snavel en zoeken vaker op het wad."
+   },
+   {
+    "titel": "Jodelen in de lucht",
+    "tekst": "In het voorjaar maakt het mannetje wulp een baltsvlucht. Hij zingt daarbij een aanzwellend gejodel van fluittonen dat overgaat in trillers.",
+    "lijst": "Jodelt in het voorjaar tijdens zijn baltsvlucht."
    },
    {
     "titel": "'s Winters veel drukker",
@@ -10735,8 +10872,8 @@
     "tekst": "In de veren van een ijsvogel zit geen blauwe kleurstof. Het blauw ontstaat doordat piepkleine sponsachtige structuren in de veren het licht weerkaatsen; het oranje op zijn buik is wel echte kleurstof."
    },
    {
-    "titel": "Snel weer terug",
-    "tekst": "Na de korte, strenge kou van 2018 halveerde het aantal ijsvogels in Nederland. Toch zijn ze snel terug, want een paartje kan twee of drie legsels per jaar grootbrengen."
+    "titel": "Het vrouwtje draagt lippenstift",
+    "tekst": "Mannetje en vrouwtje ijsvogel lijken sprekend op elkaar. Het verschil zit in de snavel: bij het vrouwtje is de basis oranjerood, bij het mannetje helemaal zwart."
    }
   ],
   "kenmerken": {
@@ -10849,9 +10986,24 @@
     "lijst": "Zijn blauw is geen kleurstof, maar een spel van licht."
    },
    {
+    "titel": "Het vrouwtje draagt lippenstift",
+    "tekst": "Mannetje en vrouwtje ijsvogel lijken sprekend op elkaar. Het verschil zit in de snavel: bij het vrouwtje is de basis oranjerood, bij het mannetje helemaal zwart.",
+    "lijst": "Vrouwtje heeft oranjerood aan de snavel, mannetje een zwarte snavel."
+   },
+   {
+    "titel": "Eerst tegen de tak",
+    "tekst": "Na een duik vliegt de ijsvogel met zijn vis terug naar zijn zitplek. Daar slaat hij de vis eerst tegen een tak voor hij hem doorslikt.",
+    "lijst": "Slaat zijn vis eerst tegen een tak voor hij hem doorslikt."
+   },
+   {
     "titel": "Snel weer terug",
     "tekst": "Na de korte, strenge kou van 2018 halveerde het aantal ijsvogels in Nederland. Toch zijn ze snel terug, want een paartje kan twee of drie legsels per jaar grootbrengen.",
     "lijst": "Een koude winter halveert ze, maar met twee of drie legsels per jaar zijn ze snel terug."
+   },
+   {
+    "titel": "Een tunnel in de oever",
+    "tekst": "De ijsvogel bouwt geen nest in een boom. Hij graaft een tunnel van minstens een halve meter diep in een steile oever.",
+    "lijst": "Graaft een tunnel van een halve meter in een steile oever."
    }
   ]
  },
@@ -10877,9 +11029,8 @@
     "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 2100 tot 3000 paar dodaarzen (2018-2020). In de winter zijn het er meer: 5800 tot 7700 (2016/17-2020/21).",
-    "info": true
+    "titel": "Roodbruine wangen in de zomer",
+    "tekst": "In de zomer heeft de dodaars roodbruine wangen en keel en een lichte vlek bij de basis van zijn snavel."
    }
   ],
   "kenmerken": {
@@ -11005,6 +11156,11 @@
     "titel": "Een drijvend nest",
     "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes.",
     "lijst": "Broedt op een drijvend vlot van waterplanten."
+   },
+   {
+    "titel": "Roodbruine wangen in de zomer",
+    "tekst": "In de zomer heeft de dodaars roodbruine wangen en keel en een lichte vlek bij de basis van zijn snavel.",
+    "lijst": "Zomers roodbruine wangen en een lichte vlek bij de snavel."
    }
   ]
  },
@@ -11026,14 +11182,12 @@
     "tekst": "Groenlingen worden de laatste jaren veel minder, door een ziekte die zich verspreidt waar veel vogels samen eten en drinken. Een schone voertafel en drinkschaal helpen om die verspreiding af te remmen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 58.000 tot 90.000 paar groenlingen (2018-2020). De laatste jaren gaat de soort achteruit.",
-    "info": true
+    "titel": "Groen met gele randjes",
+    "tekst": "Het mannetje groenling is groen, met felgeel op de vleugels en de staart. Het vrouwtje is een stuk doffer."
    },
    {
-    "titel": "Blijft meestal in de buurt",
-    "tekst": "De meeste groenlingen blijven het hele jaar in hun eigen omgeving; een deel trekt in de herfst naar het zuiden. Ze eten vooral zaden en bessen.",
-    "info": true
+    "titel": "Een snavel voor zaden",
+    "tekst": "De groenling heeft een dikke, stevige snavel, gemaakt om zaden te eten. Op de voertafel kiest hij graag zonnebloempitten."
    }
   ],
   "kenmerken": {
@@ -11168,6 +11322,16 @@
     "titel": "Ziek van de voertafel",
     "tekst": "Groenlingen worden de laatste jaren veel minder, door een ziekte die zich verspreidt waar veel vogels samen eten en drinken. Een schone voertafel en drinkschaal helpen om die verspreiding af te remmen.",
     "lijst": "Een schone voertafel helpt groenlingen tegen een gevaarlijke ziekte."
+   },
+   {
+    "titel": "Groen met gele randjes",
+    "tekst": "Het mannetje groenling is groen, met felgeel op de vleugels en de staart. Het vrouwtje is een stuk doffer.",
+    "lijst": "Groen met felgeel in vleugel en staart."
+   },
+   {
+    "titel": "Een snavel voor zaden",
+    "tekst": "De groenling heeft een dikke, stevige snavel, gemaakt om zaden te eten. Op de voertafel kiest hij graag zonnebloempitten.",
+    "lijst": "Dikke snavel, dol op zonnebloempitten."
    }
   ]
  },
@@ -11482,6 +11646,11 @@
     "titel": "In groepen over het boerenland",
     "tekst": "In de winter zwerven kneuen in grote groepen over het boerenland, op zoek naar zaden. Je ziet ze dan vooral op plekken waar veel voer te vinden is.",
     "lijst": "'s Winters in grote groepen op zoek naar zaad."
+   },
+   {
+    "titel": "Twee of drie nesten per jaar",
+    "tekst": "De kneu bouwt zijn nest laag in een struik. Een paar brengt meestal twee keer per jaar jongen groot, soms zelfs drie keer.",
+    "lijst": "Twee, soms drie nesten per jaar."
    }
   ],
   "zo_reist": {
@@ -11660,8 +11829,8 @@
     "tekst": "Zweedse onderzoekers volgden gierzwaluwen met minizendertjes: na de broedtijd zaten ze tien maanden lang 99 procent van de tijd in de lucht. Sommige landden geen enkele keer."
    },
    {
-    "titel": "Woningnood",
-    "tekst": "Gierzwaluwen broeden in gaten in gebouwen, zoals onder dakpannen en dakgoten. Steeds meer van die gaten verdwijnen, en dat is een van de redenen dat er minder gierzwaluwen zijn."
+    "titel": "Gierende benden boven de daken",
+    "tekst": "Groepjes gierzwaluwen vliegen met hoge snelheid rond de daken. Je hoort ze vaak eerder dan je ze ziet, aan hun schelle gegier."
    }
   ],
   "kenmerken": {
@@ -11768,9 +11937,19 @@
     "lijst": "Kan tien maanden in de lucht blijven zonder één keer te landen."
    },
    {
+    "titel": "Gierende benden boven de daken",
+    "tekst": "Groepjes gierzwaluwen vliegen met hoge snelheid rond de daken. Je hoort ze vaak eerder dan je ze ziet, aan hun schelle gegier.",
+    "lijst": "Jagen in gierende groepjes rond de daken."
+   },
+   {
     "titel": "Woningnood",
     "tekst": "Gierzwaluwen broeden in gaten in gebouwen, zoals onder dakpannen en dakgoten. Steeds meer van die gaten verdwijnen, en dat is een van de redenen dat er minder gierzwaluwen zijn.",
     "lijst": "Verliest nestgaten in gebouwen, en wordt daardoor zeldzamer."
+   },
+   {
+    "titel": "Maar een paar maanden hier",
+    "tekst": "De gierzwaluw is maar kort bij ons. Hij komt eind april of begin mei aan, brengt één nest jongen groot en vertrekt in juli of augustus weer naar Afrika.",
+    "lijst": "Is maar kort hier: van eind april tot de zomer."
    }
   ],
   "zo_reist": {
@@ -12007,9 +12186,8 @@
     "tekst": "Sinds de jaren tachtig worden de tafeleenden in Nederland geleidelijk minder. Niet alleen hier: ook elders in Europa gaat de soort achteruit."
    },
    {
-    "titel": "Wat hij eet",
-    "tekst": "De tafeleend is een alleseter die onder water naar zijn eten duikt. Hij eet zaden, wortels en waterplanten, maar ook insecten, larven, kikkers en kleine visjes.",
-    "info": true
+    "titel": "Rode kop, zwarte borst",
+    "tekst": "Het mannetje tafeleend heeft een roodbruine kop, een zwarte borst en een lichtgrijs lijf. Het vrouwtje is bruiner en valt minder op."
    }
   ],
   "kenmerken": {
@@ -12135,6 +12313,11 @@
     "titel": "Langzaam steeds minder",
     "tekst": "Sinds de jaren tachtig worden de tafeleenden in Nederland geleidelijk minder. Niet alleen hier: ook elders in Europa gaat de soort achteruit.",
     "lijst": "Wordt al sinds de jaren tachtig steeds zeldzamer, in heel Europa."
+   },
+   {
+    "titel": "Rode kop, zwarte borst",
+    "tekst": "Het mannetje tafeleend heeft een roodbruine kop, een zwarte borst en een lichtgrijs lijf. Het vrouwtje is bruiner en valt minder op.",
+    "lijst": "Roodbruine kop, zwarte borst, grijs lijf."
    }
   ]
  },
@@ -12160,8 +12343,8 @@
     "tekst": "Stormmeeuwen broedden vroeger in grote kolonies in de duinen, bij Schoorl zelfs tot 6.500 paar. Toen de vos de duinen veroverde, verdwenen die kolonies en gingen stormmeeuwen ook op daken broeden."
    },
    {
-    "titel": "Wormen zoeken in het weiland",
-    "tekst": "De stormmeeuw zoekt veel van zijn eten in weilanden en op het boerenland. Hij eet regenwormen, insecten en andere kleine diertjes, maar ook vis en afval."
+    "titel": "Een kleine zilvermeeuw",
+    "tekst": "De stormmeeuw lijkt op een kleine uitvoering van de zilvermeeuw. Let op het formaat: hij is duidelijk kleiner."
    }
   ],
   "kenmerken": {
@@ -12309,6 +12492,11 @@
     "titel": "Verdreven door de vos",
     "tekst": "Stormmeeuwen broedden vroeger in grote kolonies in de duinen, bij Schoorl zelfs tot 6.500 paar. Toen de vos de duinen veroverde, verdwenen die kolonies en gingen stormmeeuwen ook op daken broeden.",
     "lijst": "De vos verjoeg ze uit de duinen; nu broeden ze ook op daken."
+   },
+   {
+    "titel": "Een kleine zilvermeeuw",
+    "tekst": "De stormmeeuw lijkt op een kleine uitvoering van de zilvermeeuw. Let op het formaat: hij is duidelijk kleiner.",
+    "lijst": "Lijkt op een kleine zilvermeeuw."
    },
    {
     "titel": "Wormen zoeken in het weiland",
@@ -12495,9 +12683,8 @@
     "tekst": "Een kluut maait met zijn omhoog gebogen snavel heen en weer door ondiep water om kleine diertjes te vangen. In dieper water steekt hij zijn hele kop onder water."
    },
    {
-    "titel": "Zo veel in Nederland",
-    "tekst": "In Nederland broeden 6.500 tot 6.800 paar kluten (2025), vooral in het Wadden- en Deltagebied. De meeste trekken in de herfst weg; vanaf februari of maart komen ze terug.",
-    "info": true
+    "titel": "Zwart-wit op blauwe poten",
+    "tekst": "De kluut is wit met een opvallende zwarte tekening, en staat op lange, lichtblauwe poten. Samen met zijn omhoog gebogen snavel maakt dat hem onmiskenbaar."
    }
   ],
   "kenmerken": {
@@ -12646,6 +12833,11 @@
     "titel": "Duikt kopje onder",
     "tekst": "Een kluut maait met zijn omhoog gebogen snavel heen en weer door ondiep water om kleine diertjes te vangen. In dieper water steekt hij zijn hele kop onder water.",
     "lijst": "Maait met zijn wipsnavel door het water en gaat soms kopje onder."
+   },
+   {
+    "titel": "Zwart-wit op blauwe poten",
+    "tekst": "De kluut is wit met een opvallende zwarte tekening, en staat op lange, lichtblauwe poten. Samen met zijn omhoog gebogen snavel maakt dat hem onmiskenbaar.",
+    "lijst": "Zwart-wit, op lange lichtblauwe poten."
    }
   ],
   "zo_reist": {
@@ -13549,6 +13741,11 @@
     "titel": "Witte bles en zwarte strepen",
     "tekst": "Een volwassen kolgans herken je aan de witte bles rond de snavel en de zwarte dwarsstrepen op de buik.",
     "lijst": "Witte bles rond de snavel, zwarte strepen op de buik."
+   },
+   {
+    "titel": "Een roze snavel uit Siberië",
+    "tekst": "De kolganzen die bij ons overwinteren, broeden in Rusland en Siberië. Je herkent ze aan hun roze snavel en oranje poten.",
+    "lijst": "Roze snavel, oranje poten."
    }
   ],
   "zo_reist": {
@@ -13726,9 +13923,8 @@
     "tekst": "In het voorjaar duikt het mannetje steil naar beneden met twee staartveren opzij gestoken. De wind laat die veren trillen en dat klinkt als een mekkerende geit. Daarom heet hij ook wel hemelgeit."
    },
    {
-    "titel": "Afhankelijk van natte graslanden",
-    "tekst": "Waar natte graslanden worden drooggelegd, verdwijnt de watersnip als broedvogel. In de winter zijn het er juist meer, omdat er dan watersnippen uit het noorden en oosten van Europa bijkomen.",
-    "info": true
+    "titel": "Een snavel als een rietje",
+    "tekst": "De watersnip heeft een heel lange, rechte snavel. Daarmee prikt hij in de natte bodem op zoek naar eten."
    }
   ],
   "kenmerken": {
@@ -13833,6 +14029,11 @@
     "titel": "De hemelgeit",
     "tekst": "In het voorjaar duikt het mannetje steil naar beneden met twee staartveren opzij gestoken. De wind laat die veren trillen en dat klinkt als een mekkerende geit. Daarom heet hij ook wel hemelgeit.",
     "lijst": "Zijn staartveren mekkeren als een geit tijdens zijn duikvlucht: de hemelgeit."
+   },
+   {
+    "titel": "Een snavel als een rietje",
+    "tekst": "De watersnip heeft een heel lange, rechte snavel. Daarmee prikt hij in de natte bodem op zoek naar eten.",
+    "lijst": "Heel lange, rechte snavel om in natte grond te prikken."
    }
   ],
   "zo_reist": {
@@ -14039,6 +14240,11 @@
     "titel": "De lachende specht",
     "tekst": "Hoor je in het voorjaar iemand hard lachen in het bos? Dat is vaak de groene specht. In Engeland heet die roep 'yaffle'.",
     "lijst": "Zijn roep klinkt als een luide lach."
+   },
+   {
+    "titel": "Rood in de snor",
+    "tekst": "De groene specht heeft een rode kruin. Bij het mannetje zit er ook rood in de zwarte 'snor' onder het oog; bij het vrouwtje is die snor helemaal zwart.",
+    "lijst": "Mannetje heeft rood in zijn zwarte snor, vrouwtje niet."
    }
   ]
  },
@@ -14227,6 +14433,11 @@
     "titel": "Terug na het gif",
     "tekst": "In de jaren vijftig en zestig verdwenen veel sperwers door landbouwgif, dat hun eierschalen zo dun maakte dat ze braken. Na het verbod op dat gif kwamen ze terug.",
     "lijst": "Bijna verdwenen door landbouwgif, terug na het verbod."
+   },
+   {
+    "titel": "Gemaakt voor een verrassingsaanval",
+    "tekst": "De sperwer heeft brede vleugels met stompe punten en een lange staart. Hij jaagt vanuit een schuilplek en schiet op het laatste moment tevoorschijn.",
+    "lijst": "Jaagt vanuit een schuilplek en schiet dan ineens tevoorschijn."
    }
   ]
  },
@@ -15675,9 +15886,8 @@
     "tekst": "De steenloper wipt met zijn snavel steentjes, schelpen en zeewier om, en pikt wat eronder zit. Daar dankt hij zijn naam aan, ook in het Engels: turnstone."
    },
    {
-    "titel": "Thuis op dijken en strekdammen",
-    "tekst": "De steenloper broedt op de toendra in het hoge noorden en is bij ons vooral een wintergast. Je vindt hem aan de kust, het liefst op stenige plekken zoals dijken en strekdammen.",
-    "info": true
+    "titel": "Korte oranje pootjes",
+    "tekst": "De steenloper is een gedrongen steltloper met korte oranje poten. Zijn bovenkant is bont gevlekt, zijn buik wit."
    }
   ],
   "kenmerken": {
@@ -15823,6 +16033,11 @@
     "titel": "Hij keert alles om",
     "tekst": "De steenloper wipt met zijn snavel steentjes, schelpen en zeewier om, en pikt wat eronder zit. Daar dankt hij zijn naam aan, ook in het Engels: turnstone.",
     "lijst": "Keert steentjes en schelpen om voor het eten eronder."
+   },
+   {
+    "titel": "Korte oranje pootjes",
+    "tekst": "De steenloper is een gedrongen steltloper met korte oranje poten. Zijn bovenkant is bont gevlekt, zijn buik wit.",
+    "lijst": "Gedrongen, met korte oranje poten en een witte buik."
    }
   ],
   "zo_reist": {
@@ -15991,6 +16206,11 @@
     "titel": "Pas bij sneeuw in je tuin",
     "tekst": "Koperwieken eten 's winters vooral bessen en zoeken die meestal in open land, langs heggen en akkers. Pas als het hard vriest of sneeuwt, komen ze naar parken en tuinen.",
     "lijst": "Eet bessen in open land; komt pas bij vorst of sneeuw naar je tuin."
+   },
+   {
+    "titel": "Koperrode flanken",
+    "tekst": "De koperwiek heeft koperrode flanken, die je vooral goed ziet als hij vliegt. Boven zijn oog loopt een lichte wenkbrauwstreep.",
+    "lijst": "Koperrode flanken en een lichte streep boven het oog."
    }
   ],
   "zo_reist": {
@@ -17620,6 +17840,11 @@
     "titel": "Versterking uit het noorden",
     "tekst": "In de herfst trekken waterrallen uit Noord- en Midden-Europa naar hun winterplekken, ook door ons land. Een deel van die noordelijke vogels overwintert in Groot-Brittannië en Ierland.",
     "lijst": "In de herfst trekken waterrallen uit Noord- en Midden-Europa door ons land."
+   },
+   {
+    "titel": "Vaker gehoord dan gezien",
+    "tekst": "De waterral leeft verstopt in het riet en laat zich zelden zien. Lukt het toch, dan valt zijn lange rode snavel op.",
+    "lijst": "Zelden te zien, maar let op zijn lange rode snavel."
    }
   ],
   "zo_reist": {
