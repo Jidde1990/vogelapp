@@ -59,6 +59,11 @@ def main():
                 key = m["usageKey"]
         if not key:
             mis.append(naam); continue
+        # Oude sleutels (bijv. Havik na de naamswijziging naar Astur) wijzen naar een synoniem; tel dan de geaccepteerde soort.
+        info = haal(f"species/{key}", {})
+        if info.get("taxonomicStatus") != "ACCEPTED" and info.get("acceptedKey"):
+            print(f"  {naam}: {key} is synoniem, gebruik {info['acceptedKey']}")
+            key = info["acceptedKey"]
         j = haal("occurrence/search", {"country": "NL", "taxonKey": key, "year": f"{VAN},{TOT}",
                                          "datasetKey": [OBS_ORG, EBIRD], "occurrenceStatus": "PRESENT",
                                          "limit": 0, "facet": "month", "month.facetLimit": 12})
