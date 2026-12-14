@@ -1617,7 +1617,7 @@ function toonHome() {
   </div>`;
   const weg = () => { VANAF = 'home'; h.classList.add('weg'); };
   // korte tip bij openen van de kaart (Jidde 14 dec), bovenin zodat de duim hem niet bedekt
-  document.getElementById('hkaart').onclick = () => { weg(); setTimeout(() => { toast('Tik op een gebied om te zien welke vogels er zitten'); document.getElementById('toast').classList.add('boven'); }, 600); };
+  document.getElementById('hkaart').onclick = () => { weg(); setTimeout(() => { toast('Tik op een gebied voor meer informatie'); document.getElementById('toast').classList.add('boven'); }, 600); };
   document.getElementById('hzoek').onclick = () => { weg(); setTimeout(() => document.getElementById('zoek').focus(), 350); };
   h.onclick = e => {
     const am = e.target.closest('[data-artikel]'); if (am) { openArtikel(am.dataset.artikel); return; }
