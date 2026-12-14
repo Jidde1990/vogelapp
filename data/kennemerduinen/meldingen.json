@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-12",
+ "bijgewerkt": "2026-12-13",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "soorten": {
   "2474377": {
@@ -354,23 +354,23 @@
      "plek": "Strand Zuidpier "
     },
     {
-     "eerste": "2026-11-12",
-     "la": 52.425,
-     "laatst": "2026-12-06",
-     "lo": 4.526,
-     "n": 11,
-     "plek": "Strand en Noordzee"
-    },
-    {
      "eerste": "2026-11-16",
      "la": 52.38,
      "laatst": "2026-12-06",
      "lo": 4.526,
      "n": 5,
      "plek": "strand noord"
+    },
+    {
+     "eerste": "2026-11-18",
+     "la": 52.425,
+     "laatst": "2026-12-06",
+     "lo": 4.526,
+     "n": 10,
+     "plek": "Kennemerstrand"
     }
    ],
-   "gezien": 38,
+   "gezien": 37,
    "laatst": "2026-12-06",
    "naam": "Drieteenstrandloper",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
@@ -511,11 +511,11 @@
      "plek": "Kennemermeer"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-01",
      "lo": 4.599,
-     "n": 9,
+     "n": 8,
      "plek": "Vogelmeer"
     },
     {
@@ -535,7 +535,7 @@
      "plek": "Kennemermeer"
     }
    ],
-   "gezien": 46,
+   "gezien": 45,
    "laatst": "2026-12-06",
    "naam": "Aalscholver",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemerstrand",
@@ -635,11 +635,11 @@
      "plek": "Kennemermeer"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-05",
      "lo": 4.599,
-     "n": 10,
+     "n": 9,
      "plek": "Bruid van Haarlem"
     },
     {
@@ -659,7 +659,7 @@
      "plek": "Kennemermeer"
     }
    ],
-   "gezien": 29,
+   "gezien": 28,
    "laatst": "2026-12-05",
    "naam": "Goudhaan",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
@@ -693,15 +693,15 @@
      "plek": "Snoekebos"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-18",
      "la": 52.38,
      "laatst": "2026-11-18",
      "lo": 4.599,
-     "n": 2,
-     "plek": "Kraansvlak"
+     "n": 1,
+     "plek": "'t Wed"
     }
    ],
-   "gezien": 9,
+   "gezien": 8,
    "laatst": "2026-12-06",
    "naam": "Glanskop",
    "plek": "Nationaal Park Zuid-Kennemerland - Jachtduin",
@@ -759,11 +759,11 @@
   "2487883": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 19,
+     "n": 18,
      "plek": "Trommel"
     },
     {
@@ -775,7 +775,7 @@
      "plek": "Middenduin"
     }
    ],
-   "gezien": 20,
+   "gezien": 19,
    "laatst": "2026-12-06",
    "naam": "Kuifmees",
    "plek": "Nationaal Park Zuid-Kennemerland - Grote Tobbe",
@@ -784,11 +784,11 @@
   "2490266": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 17,
+     "n": 16,
      "plek": "Langerak, e.o."
     },
     {
@@ -824,7 +824,7 @@
      "plek": "Havens en sluizen"
     }
    ],
-   "gezien": 27,
+   "gezien": 26,
    "laatst": "2026-12-06",
    "naam": "Graspieper",
    "plek": "Nationaal Park Zuid-Kennemerland - Starreberg, e.o.",
@@ -1347,15 +1347,15 @@
   "2498009": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 28,
+     "n": 27,
      "plek": "Vogelmeer"
     }
    ],
-   "gezien": 28,
+   "gezien": 27,
    "laatst": "2026-12-06",
    "naam": "Bergeend",
    "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
@@ -1456,11 +1456,11 @@
   "2498255": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 29,
+     "n": 27,
      "plek": "Vogelmeer"
     },
     {
@@ -1480,7 +1480,7 @@
      "plek": "Meertje van Burdet"
     }
    ],
-   "gezien": 34,
+   "gezien": 32,
    "laatst": "2026-12-06",
    "naam": "Tafeleend",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
@@ -1505,15 +1505,15 @@
      "plek": "Kennemermeer"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-14",
      "la": 52.38,
      "laatst": "2026-11-30",
      "lo": 4.599,
-     "n": 4,
-     "plek": "Meertje van Burdet"
+     "n": 3,
+     "plek": "Middenduin"
     }
    ],
-   "gezien": 25,
+   "gezien": 24,
    "laatst": "2026-12-06",
    "naam": "Kuifeend",
    "plek": "Nationaal Park Zuid-Kennemerland - Kennemermeer",
@@ -1530,12 +1530,12 @@
      "plek": "Pieren / Noordzee (hoofdgebied)"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-24",
      "la": 52.425,
      "laatst": "2026-11-24",
      "lo": 4.599,
-     "n": 5,
-     "plek": "Vogelmeer"
+     "n": 1,
+     "plek": "Duinmeer"
     },
     {
      "eerste": "2026-11-21",
@@ -1546,7 +1546,7 @@
      "plek": "Kennemermeer"
     }
    ],
-   "gezien": 12,
+   "gezien": 8,
    "laatst": "2026-12-05",
    "naam": "Toppereend",
    "plek": "IJmuiden - Zuidpier",
@@ -1572,15 +1572,15 @@
   "2498326": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-14",
      "la": 52.425,
      "laatst": "2026-12-05",
      "lo": 4.599,
-     "n": 19,
+     "n": 18,
      "plek": "Vogelmeer"
     }
    ],
-   "gezien": 19,
+   "gezien": 18,
    "laatst": "2026-12-05",
    "naam": "Brilduiker",
    "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
@@ -1589,11 +1589,11 @@
   "2498343": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-14",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 10,
+     "n": 9,
      "plek": "Vogelmeer"
     },
     {
@@ -1613,7 +1613,7 @@
      "plek": "Strand Zuidpier "
     }
    ],
-   "gezien": 16,
+   "gezien": 15,
    "laatst": "2026-12-06",
    "naam": "Knobbelzwaan",
    "plek": "Nationaal Park Zuid-Kennemerland - Zuidervlak",
@@ -2248,17 +2248,9 @@
      "lo": 4.526,
      "n": 1,
      "plek": "Parkeerplaats Kennemermeer"
-    },
-    {
-     "eerste": "2026-11-12",
-     "la": 52.425,
-     "laatst": "2026-11-12",
-     "lo": 4.526,
-     "n": 1,
-     "plek": "Lattendel"
     }
    ],
-   "gezien": 2,
+   "gezien": 1,
    "laatst": "2026-11-21",
    "naam": "Kneu",
    "plek": "IJmuiden - Parkeerplaats Kennemermeer",
@@ -2275,15 +2267,15 @@
      "plek": "Kennemermeer"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-01",
      "lo": 4.599,
-     "n": 30,
+     "n": 27,
      "plek": "Vogelmeer"
     }
    ],
-   "gezien": 33,
+   "gezien": 30,
    "laatst": "2026-12-05",
    "naam": "Wintertaling",
    "plek": "IJmuiden - Parkeerplaats Kennemermeer",
@@ -2309,12 +2301,12 @@
   "8332393": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-06",
      "lo": 4.599,
-     "n": 26,
-     "plek": "Vogelmeer"
+     "n": 25,
+     "plek": "Langerak, e.o."
     },
     {
      "eerste": "2026-11-14",
@@ -2325,7 +2317,7 @@
      "plek": "Meertje van Burdet"
     }
    ],
-   "gezien": 27,
+   "gezien": 26,
    "laatst": "2026-12-06",
    "naam": "Slobeend",
    "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
@@ -2376,15 +2368,15 @@
      "plek": "Vogelmeer"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.38,
      "laatst": "2026-11-30",
      "lo": 4.599,
-     "n": 10,
-     "plek": "Middenduin"
+     "n": 9,
+     "plek": "'t Wed"
     }
    ],
-   "gezien": 19,
+   "gezien": 18,
    "laatst": "2026-12-06",
    "naam": "Krakeend",
    "plek": "Nationaal Park Zuid-Kennemerland - Duinmeer",
@@ -2417,12 +2409,12 @@
      "plek": "Kennemerstrand"
     },
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-14",
      "la": 52.425,
      "laatst": "2026-11-28",
      "lo": 4.526,
-     "n": 3,
-     "plek": "Strand en Noordzee"
+     "n": 2,
+     "plek": "Starredel"
     },
     {
      "eerste": "2026-11-13",
@@ -2433,7 +2425,7 @@
      "plek": "'t Wed"
     }
    ],
-   "gezien": 33,
+   "gezien": 32,
    "laatst": "2026-12-06",
    "naam": "Zwarte kraai",
    "plek": "Nationaal Park Zuid-Kennemerland - Oosterplas",
@@ -2484,12 +2476,12 @@
   "9616058": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-15",
      "la": 52.425,
      "laatst": "2026-12-05",
      "lo": 4.599,
-     "n": 8,
-     "plek": "Bruid van Haarlem"
+     "n": 7,
+     "plek": "Doorngat"
     },
     {
      "eerste": "2026-11-15",
@@ -2524,7 +2516,7 @@
      "plek": "'t Wed"
     }
    ],
-   "gezien": 18,
+   "gezien": 17,
    "laatst": "2026-12-05",
    "naam": "Torenvalk",
    "plek": "Nationaal Park Zuid-Kennemerland - Vinkenbaan",
@@ -2649,11 +2641,11 @@
   "9797180": {
    "cellen": [
     {
-     "eerste": "2026-11-12",
+     "eerste": "2026-11-13",
      "la": 52.425,
      "laatst": "2026-12-04",
      "lo": 4.599,
-     "n": 8,
+     "n": 7,
      "plek": "Grote Tobbe"
     },
     {
@@ -2689,7 +2681,7 @@
      "plek": "Middenduin"
     }
    ],
-   "gezien": 16,
+   "gezien": 15,
    "laatst": "2026-12-04",
    "naam": "Blauwe reiger",
    "plek": "Nationaal Park Zuid-Kennemerland - Vogelmeer",
@@ -2737,5 +2729,5 @@
    "wetenschappelijk": "Sturnus vulgaris"
   }
  },
- "van": "2026-11-12"
+ "van": "2026-11-13"
 }

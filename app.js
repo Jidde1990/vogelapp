@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -61,6 +61,16 @@ function bouwSoorten() {
   // Ontsnapte exoten (CSNA categorie E) nooit tonen; wilde soorten altijd, ook zonder soortpagina (Jidde 11 dec).
   (D.exoten.soorten || []).forEach(n => { delete alle[n]; });
   D.alle = alle;
+}
+
+// Jidde 14 dec: feitjes op de soortpagina wisselen elke 2 maanden als er meer dan 3 (leuke) zijn.
+// feitjes_pool = alle gecontroleerde leuke feitjes; anders de vaste 3 (leuk vóór info).
+function feitjesNu(p) {
+  const pool = p.feitjes_pool || [];
+  if (pool.length <= 3) return (p.feitjes || []).slice(0, 3);
+  const d = new Date(), periode = Math.floor((d.getFullYear() * 12 + d.getMonth()) / 2);
+  const start = (periode * 3) % pool.length;
+  return [0, 1, 2].map(i => pool[(start + i) % pool.length]);
 }
 
 function feitjeVanDeDag(s) {
@@ -268,12 +278,12 @@ function schermVandaag() {
 
 function heldBijzonder(s) {
   const f = feitjeVanDeDag(s);
-  const tag = s.pagina ? 'a' : 'div';
-  return `<${tag} ${s.pagina ? `href="#/soort/${s.pagina}"` : ''} class="held">
+  const tag = 'a';
+  return `<${tag} href="#/soort/${s.pagina || soortSlug(s.naam)}" class="held">
     ${s.foto ? `<img src="${s.foto}" alt="${esc(s.naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}
     <div class="held-verloop"></div>
     <span class="label-oranje">BIJZONDER HIER</span>
-    ${s.door ? `<span class="credit" tabindex="0">©<span>Foto: ${esc(s.door)} · ${esc(s.lic)}</span></span>` : ''}
+    ${s.door ? `<span class="credit" tabindex="0">©<span>Foto: ${esc(s.door)}${s.lic ? ' · ' + esc(s.lic) : ''}</span></span>` : ''}
     <div class="held-tekst">
       <div class="held-naam">${esc(s.naam)}</div>${nieuwTag(s.naam)}
       <div class="blokjes"><span>${s.gezien}× gezien in 30 dagen</span><span>laatst ${datumKort(s.laatst)}${s.plek ? ', ' + esc(s.plek) : ''}</span></div>
@@ -292,9 +302,13 @@ function rijVogel(s) {
       <span class="status">${esc(s.status)}${s.status_extra ? ', ' + esc(s.status_extra) : ''}${s.gezien ? ` · <span class="gezien">${s.gezien}× gezien</span>` : ''}</span>
       ${f ? `<span class="feit">${esc(f)}</span>` : ''}
     </div>`;
-  return s.pagina ? `<a class="rij" href="#/soort/${s.pagina}">${binnen}<span class="pijl">${ICON.pijl}</span></a>` : `<div class="rij">${binnen}</div>`;
+  return `<a class="rij" href="#/soort/${s.pagina || soortSlug(s.naam)}">${binnen}<span class="pijl">${ICON.pijl}</span></a>`;
 }
 
+// Adres voor een soort zonder (of met) pagina: kleine letters, streepjes (zoals seed.py).
+function maakSlug(naam) { return String(naam).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+// Regel Jidde (14 dec): nooit een soort weglaten omdat er geen pagina is. Zonder pagina linkt hij naar een tijdelijke pagina.
+function soortSlug(naam) { return slugVan(naam) || maakSlug(naam); }
 // Slug van de soortpagina bij een vogelnaam (of null als die pagina er nog niet is).
 function slugVan(naam) {
   if (!D.slugs) { D.slugs = {}; Object.values(D.soorten).forEach(p => { D.slugs[p.naam.toLowerCase()] = p.slug; }); }
@@ -312,7 +326,7 @@ function korteGrootte(t) {
 // 1) geopend vanuit een gebied met kansen: kans hier; 2) nu bijzonder: waar hij zit en hoe vaak gezien;
 // 3) anders: kans om hem in Nederland te zien (eBird-lijsten van deze maand). Onder 1% heet het 'bijzonder'.
 function kansTegel(p, vanGebied) {
-  const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
+  const tegel = (kop, groot, klein, getal = true) => `<div class="tegel groen"${kop.startsWith('KANS') ? ' data-kanstegel' : ''}><div class="tegel-kop">${kop}</div><div class="${getal ? 'tegel-getal' : 'tegel-groot'}">${groot}</div><div class="tegel-klein">${klein}</div></div>`;
   if (vanGebied) {
     const g = GEB && GEB.find(x => x.id === vanGebied);
     if (!g) { laadGebieden().then(() => { if (location.hash.includes('?g=')) teken(false); }); }
@@ -340,9 +354,39 @@ function naamMaat(naam) {
   return lang > 13 ? ` class="lang" style="font-size:${Math.min(40, Math.floor(560 / lang))}px"` : '';
 }
 
-function schermSoort(slug, vanGebied) {
+// "Zwarte specht" -> "zwarte specht" in een zin
+const kleineLetter = n => n.charAt(0).toLowerCase() + n.slice(1);
+
+// Tijdelijke soortpagina (regel Jidde 14 dec): de soort blijft zichtbaar, de echte pagina wordt zo snel mogelijk gemaakt.
+function naamBijSlug(slug) {
+  const kand = [...Object.keys(D.alle || {}), ...((D.nuBijz && D.nuBijz.soorten) || []).map(x => x.naam), ...Object.values(D.namen || {}), ...Object.values((D.vasteNamen && D.vasteNamen.namen) || {})];
+  return kand.find(n => n && maakSlug(n) === slug) || (s => s.charAt(0).toUpperCase() + s.slice(1))(decodeURIComponent(slug).replace(/-/g, ' '));
+}
+function schermTijdelijk(slug, naamHint) {
+  const naam = (naamHint && maakSlug(naamHint) === slug) ? naamHint : naamBijSlug(slug), s = (D.alle || {})[naam] || {};
+  const nb = ((D.nuBijz && D.nuBijz.soorten) || []).find(x => x.naam === naam) || {};
+  const foto = s.foto || nb.foto, pos = s.pos || nb.pos || '50% 50%', door = s.door || nb.door;
+  return `
+  <div class="soort soort-tijdelijk">
+    <div class="soort-held${foto ? '' : ' leeg'}">
+      ${foto ? `<img src="${esc(foto)}" alt="${esc(naam)}" style="object-position:${esc(pos)}">` : ''}
+      <div class="held-verloop hoog"></div>
+      <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
+      ${foto && door ? `<span class="credit onder" tabindex="0">©<span>Foto: ${esc(door)}${(s.lic || nb.lic) ? ' · ' + esc(s.lic || nb.lic) : ''}</span></span>` : ''}
+      <div class="soort-naam"><h1${naamMaat(naam)}>${esc(naam)}</h1></div>
+    </div>
+    <div class="soort-body">
+      <section class="tijdelijk-kaart"><h3>Deze pagina komt er snel aan</h3>
+        <p>We zoeken alles over deze vogel nu goed na: hoe je hem herkent, waar je kans hebt en leuke feitjes. Kijk binnenkort nog eens.</p>
+        ${s.status ? `<p class="tijdelijk-status">${esc(s.status)}${s.status_extra ? ', ' + esc(s.status_extra) : ''}</p>` : ''}
+      </section>
+    </div>
+  </div>`;
+}
+
+function schermSoort(slug, vanGebied, naamHint) {
   const p = D.soorten[slug];
-  if (!p) return schermVandaag();
+  if (!p) return schermTijdelijk(slug, naamHint);
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
   const n = aantal(p.naam);
@@ -353,7 +397,7 @@ function schermSoort(slug, vanGebied) {
       <img src="${p.hero.foto}" alt="${esc(p.naam)}" style="object-position:${p.hero.pos}">
       <div class="held-verloop hoog"></div>
       <a href="ontdek/" class="terug" data-actie="terug" aria-label="Terug">${ICON.terug}</a>
-      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)} · ${esc(p.hero.lic)}</span></span>
+      <span class="credit onder" tabindex="0">©<span>Foto: ${esc(p.hero.door)}${p.hero.lic ? ' · ' + esc(p.hero.lic) : ''}</span></span>
       <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${!heeftKijklijst() || ooitGezien(p.naam) ? '' : NWTEKST}</div>
     </div>
     <div class="soort-body">
@@ -362,10 +406,10 @@ function schermSoort(slug, vanGebied) {
         ${kansTegel(p, vanGebied)}
       </div>
       <section><h3>Zo herken je hem</h3>
-        <div class="kenmerk" style="aspect-ratio:${k.ratio}">
+        <div class="kenmerk${k.stijl === 'd' ? ' kenmerk-d' : ''}" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
           ${k.svg}
-          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${esc(l.tekst)}</span>`).join('')}
+          ${k.labels.map(l => `<span class="kenmerk-label" style="left:${l.x}%;top:${l.y}%">${(l.regels || [l.tekst]).map(esc).join('<br>')}</span>`).join('')}
           <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(k.credit)}</span></span>
         </div>
         <div class="strip">${p.kleden.map((g, i) => `
@@ -376,8 +420,8 @@ function schermSoort(slug, vanGebied) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <${slugVan(l.naam) ? `a href="#/soort/${slugVan(l.naam)}"` : 'div'} class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}
-            <div class="strip-tekst"><strong>${esc(l.naam)}${slugVan(l.naam) ? ` <span class="pijl-klein">${ICON.pijl}</span>` : ''}</strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></${slugVan(l.naam) ? 'a' : 'div'}>`).join('')}</div>
+          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}
+            <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
         ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
@@ -385,12 +429,14 @@ function schermSoort(slug, vanGebied) {
         <div class="kop-rij"><h2>Leuke <span class="accent">vogelfeitjes.</span></h2><button class="info-knop" data-actie="info" aria-label="Bronnen">i</button></div>
       </div>
       ${UI.info ? `<div class="infokaart">${esc(p.bronnen)}</div>` : ''}
-      <div class="feitjes">${p.feitjes.slice(0, 3).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
-      <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
+      <div class="feitjes">${feitjesNu(p).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
+      <section class="sk" data-soortkaart="${esc(p.naam)}" data-slug="${esc(slug)}"><h3>Waar is de ${esc(kleineLetter(p.naam))} veel gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
+      <section class="mg" data-maandgrafiek="${esc(p.naam)}" hidden><h3>Wanneer zie je de ${esc(kleineLetter(p.naam))}?</h3><p class="mg-tekst">Zo vaak is hij per maand gezien in Nederland. Tik op een maand voor het aantal.</p><div class="mg-kaart"></div><p class="mg-bron"></p></section>
       ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
           <p>${esc(p.zo_reist.tekst)}</p></div></section>` : ''}
+      <div class="kaartje"><strong>Leefgebied</strong><span>${esc(p.zo_vind_je)}</span></div>
     </div>
     <div class="actiebalk">
       <div class="actie-rij">
@@ -411,7 +457,7 @@ function kijker(slug, kleed, i) {
     <div class="kijker-kop"><div><strong>${esc(g.label)}</strong><span>${i + 1} van ${n}</span></div><button data-kijker="dicht" aria-label="Sluiten">×</button></div>
     <div class="kijker-foto"><img src="${s.img}" alt="${esc(s.cap)}">
       <button class="vorige" data-kijker="${i - 1}" aria-label="Vorige foto">‹</button><button class="volgende" data-kijker="${i + 1}" aria-label="Volgende foto">›</button>
-      <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(s.by)} · ${esc(s.lic)}</span></span></div>
+      <span class="credit hoek" tabindex="0">©<span>Foto: ${esc(s.by)}${s.lic ? ' · ' + esc(s.lic) : ''}</span></span></div>
     <p class="kijker-tekst">${esc(s.cap)}</p>
     <div class="kijker-duimen">${g.shots.map((x, k) => `<button data-kijker="${k}" class="${k === i ? 'actief' : ''}" aria-label="Foto ${k + 1}"><img src="${x.img}" alt=""></button>`).join('')}</div>`;
   el.dataset.slug = slug; el.dataset.kleed = kleed;
@@ -529,11 +575,14 @@ function teken(animatie = true) {
   if (location.hash.startsWith('#/vandaag')) { location.replace('ontdek/'); return; }
   const [, naam = 'vandaag', argQ = ''] = location.hash.split('/');
   // #/soort/<slug>?g=<gebied>: geopend vanuit een gebiedspagina
-  const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g');
+  const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : schermVandaag();
+  if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
+  if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
+  if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));

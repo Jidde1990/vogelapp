@@ -45,6 +45,30 @@ def doos(g):
     return min(los) - RAND_LO, min(las) - RAND_LA, max(los) + RAND_LO, max(las) + RAND_LA
 
 
+def vormen(g):
+    """Ringen van het gebied als lijsten (lo, la); leeg bij een puntgebied."""
+    ringen = g.get('ringen') or []
+    if isinstance(ringen, str):
+        ringen = [ringen] if ringen != 'None' else []
+    return [ontcijfer(r) for r in ringen if r]
+
+
+def binnen(lo, la, g, rs):
+    """Ligt de melding echt in dit gebied? (Jidde 14 dec: rosse franjepoot van de Zuidpier stond bij Zuid-Kennemerland.)
+    In de vorm (even-oneven over alle ringen) of binnen ~400 m van de rand; een puntgebied: binnen 2,5 km van het punt."""
+    if not rs:
+        plo, pla = g['punt']
+        return ((lo - plo) * 68) ** 2 + ((la - pla) * 111) ** 2 <= 2.5 ** 2
+    tel = False
+    for r in rs:
+        for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]):
+            if (y1 > la) != (y2 > la) and lo < (x2 - x1) * (la - y1) / ((y2 - y1) or 1e-12) + x1:
+                tel = not tel
+    if tel:
+        return True
+    return any(((lo - x) * 68) ** 2 + ((la - y) * 111) ** 2 <= 0.4 ** 2 for r in rs for x, y in r)
+
+
 def main():
     vandaag = datetime.date.today()
     van = vandaag - datetime.timedelta(days=DAGEN)
@@ -85,12 +109,17 @@ def main():
             if k < 5 and aandeel.get(naam, 1) < 0.5:
                 kand.append((aandeel.get(naam, 0), naam, f['name'], f['count']))
         kand.sort()
-        lijst = []
-        for _, naam, key, aantal in kand[:PER_GEBIED]:
-            cellen, mensen, laatst = {}, set(), ''
+        lijst, rs = [], vormen(g)
+        for _, naam, key, _bbox in kand[:PER_GEBIED * 3]:
+            if len(lijst) >= PER_GEBIED:
+                break
+            cellen, mensen, laatst, aantal = {}, set(), '', 0
             for i, r in enumerate(alle_records(speciesKey=key, **filters)):
                 if i >= 300:
                     break
+                if r.get('decimalLongitude') is None or not binnen(r['decimalLongitude'], r['decimalLatitude'], g, rs):
+                    continue  # alleen meldingen die echt in dit gebied liggen, niet in de rechthoek eromheen
+                aantal += 1
                 datum = (r.get('eventDate') or '')[:10]
                 mensen.add(r.get('recordedBy') or f"{datum}|{r.get('locality')}")
                 laatst = max(laatst, datum)
@@ -99,6 +128,8 @@ def main():
                     x = cellen.setdefault(c, {'la': c[0], 'lo': c[1], 'n': 0, 'eerste': datum, 'laatst': datum,
                                               'plek': (r.get('locality') or '').split(' - ')[0].strip()})
                     x['n'] += 1; x['eerste'] = min(x['eerste'], datum); x['laatst'] = max(x['laatst'], datum)
+            if aantal < 2:
+                continue
             lijst.append({'naam': naam, 'n': aantal, 'mensen': len(mensen), 'laatst': laatst,
                           'cellen': sorted(cellen.values(), key=lambda x: x['laatst'], reverse=True)[:40]})
         if lijst:
