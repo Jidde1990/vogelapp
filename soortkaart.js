@@ -142,7 +142,7 @@ const Soortkaart = (() => {
     const alle = p && p.punten ? p.punten : Object.values((p && p.gebieden) || {}).flat(); // oud formaat: alleen top 5 gebieden
     alle.forEach(([x, y, d]) => meld.features.push({ type: 'Feature', properties: { d }, geometry: { type: 'Point', coordinates: [x, y] } }));
     const metMeld = meld.features.length > 0;
-    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>Melding${p && p.vanaf ? ` sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste ${alle.length > 999 ? 'paar duizend' : alle.length})` : ''}</span>` : ''}`;
+    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>${p && p.vanaf ? `Waarnemingen sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste)` : 'Waarnemingen in de laatste 30 dagen'}</span>` : ''}`;
     kaart.on('load', () => {
       kaart.addSource('plaatsen', { type: 'geojson', data: { type: 'FeatureCollection', features: plaatsen.map(q => ({ type: 'Feature', properties: { n: q[0], i: q[3] }, geometry: { type: 'Point', coordinates: [q[1], q[2]] } })) } });
       // plaatsnamen klein en grijs, ónder de stippen en gebiedsnamen; steden eerst, dorpen pas verder ingezoomd (zoals op de beginpagina)
