@@ -1,0 +1,63 @@
+/* Soortpagina: "Waar is hij nu gezien?" Zelfde kaartje als op de beginpagina (Jidde 13 dec). */
+.sk h3{margin-bottom:4px}
+.sk-tekst{font-size:14px;line-height:1.45;color:var(--tekst);margin:0 0 10px}
+.sk-kaart{position:relative;display:block;width:100%;aspect-ratio:714/700;border-radius:26px;overflow:hidden;background:#B4CFF5 url('ontdek/kaart/start-basis.png') center/cover}
+.sk-dots{position:absolute;inset:0;width:100%;height:100%}
+.sk-dots a{cursor:pointer}
+.sk-leg{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;max-width:190px;background:rgba(255,255,255,.94);border-radius:12px;padding:9px 11px;text-align:left}
+.sk-leg b{font-size:10px;font-weight:500;line-height:1.3;color:#6B7090}
+.sk-legrij{display:flex;align-items:center;gap:6px}
+.sk-leg small{font-size:10px;font-weight:500;color:#6B7090}
+.sk-maat{display:inline-flex;align-items:center;gap:4px;margin:0 3px}
+.sk-maat i{border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(31,74,48,.35)}
+.sk-lijst{display:flex;flex-direction:column;background:#fff;border-radius:20px;margin-top:10px;padding:2px 14px}
+.sk-rij{display:flex;align-items:center;gap:10px;min-height:52px;font-size:14px}
+.sk-rij+.sk-rij{border-top:1px solid var(--lijn)}
+.sk-top{margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grijs)}
+.sk-nr{flex:none;width:22px;height:22px;border-radius:11px;background:var(--blauwlicht);color:var(--blauwdonker);display:grid;place-items:center;font-size:12px;font-weight:800}
+.sk-naam{flex:1;font-weight:700;min-width:0;color:inherit;text-decoration:none;padding:10px 0}
+.sk-n{flex:none;display:inline-flex;align-items:center;gap:4px;border:none;background:var(--blauwlicht);color:var(--blauwdonker);font:inherit;font-weight:700;font-size:13px;border-radius:999px;padding:7px 11px 7px 8px;cursor:pointer}
+.sk-n svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.sk-bron{font-size:12px;color:#8A8E9E;margin:8px 2px 0;line-height:1.4}
+
+/* Kans-tegel verwijst naar het kaartje */
+.sk{scroll-margin-top:72px}
+.tegel.sk-naar{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.tegel.sk-naar:active{transform:scale(.97)}
+
+.tegel.sk-naar{display:flex;flex-direction:column}
+.sk-naarknop{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:auto;transform:translateY(4px);background:#fff;color:var(--groentekst);font-size:12px;font-weight:700;border-radius:999px;padding:5px 9px 5px 7px;box-shadow:0 1px 3px rgba(31,74,48,.15)}
+.sk-naarknop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.duo .tegel-klein+.sk-naarknop{margin-top:8px}
+
+/* Klein kaartje: tik = grote kaart */
+.sk-kaart{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sk-groter{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.95);color:var(--inkt);font-size:12px;font-weight:700;border-radius:999px;padding:7px 11px 7px 9px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sk-groter svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Grote kaart */
+html.sk-vast,html.sk-vast body{overflow:hidden}
+.sk-groot{position:fixed;inset:0;z-index:60;background:#EEF1EA;opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
+.sk-groot.open{opacity:1;transform:none}
+.sk-groot .sk-gkaart{position:absolute;top:0;left:0;width:100%;height:100%}
+.sk-fout{padding:120px 24px;text-align:center;color:var(--tekst)}
+.sk-dicht{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:22px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;z-index:2}
+.sk-dicht svg{width:20px;height:20px;fill:none;stroke:var(--inkt);stroke-width:2.4;stroke-linecap:round}
+.sk-gkop{position:absolute;top:calc(17px + env(safe-area-inset-top));left:68px;right:14px;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;z-index:2}
+.sk-gkop b,.sk-gkop span{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.sk-gkop b{font-size:15px;border-radius:12px 12px 12px 4px;padding:6px 11px 2px}
+.sk-gkop span{font-size:12px;color:var(--grijs);border-radius:0 0 12px 12px;padding:0 11px 6px;margin-top:-1px;box-shadow:0 6px 8px -4px rgba(0,0,0,.12)}
+.sk-gleg{position:absolute;left:12px;bottom:calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 11px;font-size:11px;color:#4A4F66;z-index:1;max-width:62%}
+.sk-gleg span{display:flex;align-items:center;gap:7px}
+.sk-gleg i{flex:none;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 1px 2px rgba(0,0,0,.25)}
+.sk-lgeb{width:12px;height:12px;background:#548F49}
+.sk-lmeld{width:8px;height:8px;background:#F08A3C;margin:0 2px}
+.sk-gkaartje{position:absolute;left:12px;right:12px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 14px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);animation:skop .22s ease}
+@keyframes skop{from{opacity:0;transform:translateY(10px)}}
+.sk-gk-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tekst)}
+.sk-gk-tekst b{font-size:16px;color:var(--inkt)}
+.sk-gk-datum{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#C8641E}
+.sk-gk-knop{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--inkt);color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:999px;padding:10px 12px 10px 14px}
+.sk-gk-knop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sk-groot .maplibregl-ctrl-bottom-right{margin-bottom:calc(env(safe-area-inset-bottom))}
+.sk-gleg[hidden],.sk-gkaartje[hidden]{display:none}
