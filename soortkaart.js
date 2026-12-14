@@ -62,11 +62,11 @@ const Soortkaart = (() => {
     vak.onclick = () => open();
     vak.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
     const lijstEl = sec.querySelector('.sk-lijst');
-    lijstEl.innerHTML = lijst.slice(0, 5).map((x, i) =>
+    lijstEl.innerHTML = `<p class="sk-top">Top 5 gebieden</p>` + lijst.slice(0, 5).map((x, i) =>
       `<div class="sk-rij"><span class="sk-nr">${i + 1}</span><a class="sk-naam" href="${href(x.g.id)}">${esc(x.g.naam)}</a><button class="sk-n" data-gid="${esc(x.g.id)}" aria-label="Bekijk de ${x.n} meldingen in ${esc(x.g.naam)} op de kaart">${speld}${x.n}× gezien</button></div>`).join('');
     lijstEl.onclick = e => { const b = e.target.closest('.sk-n'); if (b) open(b.dataset.gid); };
     naarKaart(sec);
-    sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen, op een gebied voor de gebiedspagina of op het aantal voor de meldingen zelf.';
+    sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen en alle meldingen in Nederland te zien, op een gebied voor de gebiedspagina of op het aantal voor de meldingen in dat gebied.';
     if (slug) laadPunten(slug); // alvast ophalen, dan opent de grote kaart meteen met de meldingen
   }
 
@@ -127,14 +127,15 @@ const Soortkaart = (() => {
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     const gebieden = { type: 'FeatureCollection', features: [] }, stippen = { type: 'FeatureCollection', features: [] }, meld = { type: 'FeatureCollection', features: [] };
     h.lijst.forEach(x => {
-      const f = x.n / h.max, eig = { id: x.g.id, naam: x.g.naam, n: x.n, r: straal(f), k: kleur(f) };
+      const f = x.n / h.max, nr = h.lijst.indexOf(x) + 1;
+      const eig = { id: x.g.id, naam: x.g.naam, label: nr <= 5 ? nr + '. ' + x.g.naam : x.g.naam, top: nr <= 5 ? 1 : 0, n: x.n, r: straal(f), k: kleur(f) };
       stippen.features.push({ type: 'Feature', properties: eig, geometry: { type: 'Point', coordinates: x.g.punt } });
       if (x.g.vorm && x.g.vorm.length) gebieden.features.push({ type: 'Feature', properties: eig, geometry: { type: 'Polygon', coordinates: x.g.vorm.map(r => r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1] ? r : [...r, r[0]]) } });
     });
-    Object.entries((p && p.gebieden) || {}).forEach(([id, lijst]) => lijst.forEach(([x, y, d]) =>
-      meld.features.push({ type: 'Feature', properties: { id, d }, geometry: { type: 'Point', coordinates: [x, y] } })));
+    const alle = p && p.punten ? p.punten : Object.values((p && p.gebieden) || {}).flat(); // oud formaat: alleen top 5 gebieden
+    alle.forEach(([x, y, d]) => meld.features.push({ type: 'Feature', properties: { d }, geometry: { type: 'Point', coordinates: [x, y] } }));
     const metMeld = meld.features.length > 0;
-    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? '<span><i class="sk-lmeld"></i>Melding (zoom in, top 5 gebieden)</span>' : ''}`;
+    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>Melding${p && p.vanaf ? ` sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste ${alle.length > 999 ? 'paar duizend' : alle.length})` : ''}</span>` : ''}`;
     kaart.on('load', () => {
       // plaatsnamen in het Nederlands (Den Haag, België) in plaats van Engels
       kaart.getStyle().layers.filter(l => l.type === 'symbol' && l.layout && l.layout['text-field']).forEach(l => {
@@ -145,13 +146,13 @@ const Soortkaart = (() => {
       kaart.addSource('meld', { type: 'geojson', data: meld });
       kaart.addLayer({ id: 'geb-vlak', type: 'fill', source: 'geb', minzoom: 8, paint: { 'fill-color': ['get', 'k'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.22] } });
       kaart.addLayer({ id: 'geb-rand', type: 'line', source: 'geb', minzoom: 8, paint: { 'line-color': '#2E6A38', 'line-width': 1.5, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.7] } });
+      kaart.addLayer({ id: 'meld', type: 'circle', source: 'meld', paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 1.8, 9, 3.5, 14, 6], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 9, 1.5],
+        'circle-opacity': 0.9 } });
       kaart.addLayer({ id: 'stip', type: 'circle', source: 'stip', maxzoom: 10.5, paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['*', ['get', 'r'], 0.75], 9, ['*', ['get', 'r'], 1.1]], 'circle-color': ['get', 'k'],
         'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 9.5, 1, 10.5, 0], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 9.5, 1, 10.5, 0] } });
-      kaart.addLayer({ id: 'meld', type: 'circle', source: 'meld', minzoom: 8.5, paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3.5, 14, 6], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5,
-        'circle-opacity': ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.3, 0.95], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.3, 1] } });
-      kaart.addLayer({ id: 'naam', type: 'symbol', source: 'stip', minzoom: 7.5, layout: { 'text-field': ['get', 'naam'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-max-width': 9 },
+      kaart.addLayer({ id: 'naam', type: 'symbol', source: 'stip', minzoom: 7.5, layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': ['case', ['==', ['get', 'top'], 1], 13, 11.5], 'symbol-sort-key': ['-', 0, ['get', 'n']], 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-max-width': 9 },
         paint: { 'text-color': '#1F2A44', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } });
       ['stip', 'geb-vlak', 'meld'].forEach(l => {
         kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; });
@@ -159,7 +160,7 @@ const Soortkaart = (() => {
       });
       kaart.on('click', e => {
         const m = kaart.queryRenderedFeatures(e.point, { layers: ['meld'] })[0];
-        if (m) { toonKaartje(h, m.properties.id, m.properties.d); return; }
+        if (m) { toonMelding(h, m.properties.d, m.geometry.coordinates); return; }
         const s = kaart.queryRenderedFeatures(e.point, { layers: ['stip', 'geb-vlak'] })[0];
         if (s) toonKaartje(h, s.properties.id); else { laag.querySelector('.sk-gkaartje').hidden = true; laag.querySelector('.sk-gleg').hidden = false; }
       });
@@ -167,11 +168,19 @@ const Soortkaart = (() => {
     });
   }
 
+  // Tik op een oranje stip: datum, en het gebied als de melding in een gebied van de app ligt
+  function toonMelding(h, datum, [x, y]) {
+    const inGeb = h.lijst.find(z => (z.g.vorm || []).some(r => binnenRing(x, y, r)));
+    if (inGeb) return toonKaartje(h, inGeb.g.id, datum);
+    const el = laag.querySelector('.sk-gkaartje');
+    el.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span><b>Buiten de vogelgebieden van de app</b><span>Meldingen zijn afgerond op ongeveer 100 meter.</span></div>`;
+    el.hidden = false; laag.querySelector('.sk-gleg').hidden = true;
+  }
+
   function toonKaartje(h, id, datum) {
     const x = h.lijst.find(y => y.g.id === id); if (!x) return;
     const el = laag.querySelector('.sk-gkaartje');
-    const aantalMeld = ((punten[h.slug] || {}).gebieden || {})[id];
-    el.innerHTML = `<div class="sk-gk-tekst">${datum ? `<span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span>` : ''}<b>${esc(x.g.naam)}</b><span>${x.n}× gezien de laatste 30 dagen${aantalMeld && !datum ? ' · oranje stippen zijn de meldingen' : ''}</span></div>
+    el.innerHTML = `<div class="sk-gk-tekst">${datum ? `<span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span>` : ''}<b>${esc(x.g.naam)}</b><span>${h.lijst.indexOf(x) < 5 ? `Nummer ${h.lijst.indexOf(x) + 1} · ` : ''}${x.n}× gezien de laatste 30 dagen</span></div>
       <a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`;
     el.hidden = false; laag.querySelector('.sk-gleg').hidden = true;
     // vervang de kaart-stap in de geschiedenis, dan brengt 'terug' op de gebiedspagina je naar de soortpagina
