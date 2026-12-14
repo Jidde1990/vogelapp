@@ -130,7 +130,7 @@ window.DaglijstDelen = (() => {
 
   // ---------- tekenen ----------
   const laadBeeld = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  function kaartBeeld(g, venster) {
+  function kaartBeeld(g, venster, extra = 0) {
     return new Promise(ok => {
       if (!g.punten.length && !g.gebied) return ok(null);
       const klaar = (m, c) => { try { const d = document.createElement('canvas'); d.width = W; d.height = H; d.getContext('2d').drawImage(m.getCanvas(), 0, 0, W, H); ok({ beeld: d, project: ll => m.project(ll) }); } catch (e) { ok(null); } finally { setTimeout(() => { m.remove(); c.remove(); }, 0); } };
@@ -141,7 +141,7 @@ window.DaglijstDelen = (() => {
         const p = g.punten.length ? g.punten : [{ lat: g.gebied.punt[1], lon: g.gebied.punt[0] }];
         const m = new maplibregl.Map({ container: c, style: STIJL, pixelRatio: 1, preserveDrawingBuffer: true, interactive: false, attributionControl: false, fadeDuration: 0, center: [p[0].lon, p[0].lat], zoom: 14 });
         const mid = (venster.top + venster.onder) / 2;
-        const pad = venster.liggend ? { top: mid - 50, bottom: H - mid - 50, left: 90, right: 90 } : { top: venster.top + 50, bottom: H - venster.onder + 50, left: 340, right: 340 };
+        const pad = venster.liggend ? { top: mid - 40, bottom: H - mid - 40, left: 90 + extra, right: 90 + extra } : { top: venster.top + 50 + extra, bottom: H - venster.onder + 50 + extra, left: 360, right: 360 };
         m.once('load', () => {
           if (p.length > 1) { const lo = p.map(q => q.lon), la = p.map(q => q.lat); m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: pad, maxZoom: 16, duration: 0 }); }
           else { m.jumpTo({ zoom: 15 }); const xy = m.project([p[0].lon, p[0].lat]); const doel = { x: (pad.left + W - pad.right) / 2, y: (venster.top + venster.onder) / 2 }; m.panBy([xy.x - doel.x, xy.y - doel.y], { duration: 0 }); }
@@ -200,7 +200,17 @@ window.DaglijstDelen = (() => {
 
     // achtergrond: kaart
     c.fillStyle = ACHTER; c.fillRect(0, 0, W, H);
-    const kaart = await kaartBeeld(g, venster);
+    const kaartjes = keuze(g.zien).alle;
+    // Kaart + indeling; lukt de indeling niet netjes, dan zoomt de kaart verder uit en probeert het opnieuw (max 3 keer)
+    let kaart = null, ind = null;
+    for (let poging = 0; poging < 3; poging++) {
+      const k = await kaartBeeld(g, venster, poging * 90);
+      const i = indeling(k);
+      if (!ind || i.problemen.length < ind.problemen.length) { kaart = k; ind = i; }
+      if (!i.problemen.length || !k || g.punten.length < 2) break;
+    }
+    window.__dlControle = ind.problemen; // voor de tests
+    const { slots, SC, KW, KH, anker } = ind;
     if (kaart) {
       c.save(); if ('filter' in c) c.filter = 'blur(7px) saturate(25%)'; c.drawImage(kaart.beeld, 0, 0); c.restore();
       c.fillStyle = `rgba(243,244,248,${'filter' in c ? .72 : .86})`; c.fillRect(0, 0, W, H);
@@ -212,64 +222,80 @@ window.DaglijstDelen = (() => {
     const lw = tekst(c, 'vogelapp', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
 
     // route en hoogtepunten op de kaart
-    const kaartjes = keuze(g.zien).alle;
-    // REGEL kaartjes (Jidde 14 dec 18:43): elk kaartje staat zo dicht mogelijk bij zijn eigen plek, links of rechts van de
-    // route (die blijft in de middenstrook). Daarbij: kaartjes overlappen niet, een lijntje loopt nooit door een kaartje,
-    // lijntjes kruisen niet, zijn niet (bijna) horizontaal en liggen niet in elkaars verlengde. Zelfde plek: 1 boven 2 boven 3.
-    const VH = venster.onder - venster.top, GAT = 14;
-    const SC = Math.max(0.55, Math.min(1, venster.liggend ? ((VH - 110) / 2 - 16) / 242 : (VH - 28 - GAT) / (2 * 242) * 0.88)); // krap venster: kleinere kaartjes
-    const KW = 250 * SC, KH = 242 * SC;
-    const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
-    const stipXY = kaartjes.map(plekVan);
-    // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt
-    const anker = ([x, y], p) => [[x + 16 * SC, y + 16 * SC], [x + KW - 16 * SC, y + 16 * SC], [x + 16 * SC, y + KH - 16 * SC], [x + KW - 16 * SC, y + KH - 16 * SC]]
-      .map(([ax, ay]) => ({ x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) })).sort((a, b) => a.d - b.d)[0];
-    const hoek = l => Math.atan2(l[1].y - l[0].y, l[1].x - l[0].x);
-    const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
-    const door = (a, b, [x, y], m) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x + m && px < x + KW - m && py > y + m && py < y + KH - m) return true; } return false; };
-    const yMin = venster.top + 10, yMax = Math.max(yMin, venster.onder - KH - 10);
-    const opties = [];
-    const xs = []; for (let x = 40; x <= W - 40 - KW; x += 30) xs.push(x); xs.push(W - 40 - KW);
-    for (const x of xs) { for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]); opties.push([x, yMax]); }
-    // kaartjes staan naast, boven of onder de route, nooit eroverheen
-    const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
-    const routePunten = []; for (let i = 1; i < routeXY.length; i++) { const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
-    if (routeXY.length === 1) routePunten.push(routeXY[0]);
-    const opRoute = ([x, y]) => routePunten.some(p => p.x > x - 24 && p.x < x + KW + 24 && p.y > y - 24 && p.y < y + KH + 24);
-    const losScore = (h, i) => { // score van één kaartje op zichzelf
-      const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + h[0] * 0.01 + (opRoute(h) ? 2e5 : 0);
-      const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
-      let sc = len + (len < 60 ? 400 : 0);
-      if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
-      if (door(p, a, h, 20)) sc += 1e5;
-      if (opRoute(h)) sc += 2e5;
-      return sc;
-    };
-    const alleOpt = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s));
-    const kand = alleOpt.map(l => l.slice(0, 100));
-    let slots = kaartjes.map((_, i) => kand[i][0].h), beste = Infinity;
-    const overlap = (a, b) => a[0] < b[0] + KW + GAT && b[0] < a[0] + KW + GAT && a[1] < b[1] + KH + GAT && b[1] < a[1] + KH + GAT;
-    const zoek = (i, gekozen, som) => {
-      if (som >= beste) return;
-      if (i === kaartjes.length) {
-        let sc = som;
-        const lijnen = gekozen.map((h, k) => stipXY[k] ? [stipXY[k], anker(h, stipXY[k])] : null);
-        lijnen.forEach((l, k) => { if (!l) return;
-          gekozen.forEach((h, j) => { if (j !== k && door(l[0], l[1], h, -4)) sc += 1e5; });
-          lijnen.forEach((m, j) => { if (j <= k || !m) return;
-            if (kruist(l[0], l[1], m[0], m[1])) sc += 1e6;
-            const v = Math.abs(((hoek(l) - hoek(m)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
-            if (v < 0.3 || v > Math.PI - 0.3) sc += 3e4;
-            if (gekozen[k][0] === gekozen[j][0] && gekozen[k][1] > gekozen[j][1] && Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) < 40) sc += 50; // zelfde plek: laagste nummer boven
-          }); });
-        stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 14 && p.x < h[0] + KW + 14 && p.y > h[1] - 14 && p.y < h[1] + KH + 14)) sc += 1e5; });
-        if (sc < beste) { beste = sc; slots = gekozen.slice(); }
-        return;
-      }
-      for (const { h, s: ls } of kand[i]) if (!gekozen.some(o => overlap(o, h))) zoek(i + 1, [...gekozen, h], som + ls);
-    };
-    zoek(0, [], 0);
-    if (beste === Infinity) { slots = []; kaartjes.forEach((_, i) => { const v = alleOpt[i].find(({ h }) => !slots.some(o => overlap(o, h))) || alleOpt[i][0]; slots.push(v.h); }); }
+    // Indeling van de kaartjes bij een bepaalde kaart; geeft ook een lijst met problemen terug (controle, Jidde 14 dec 19:30).
+    function indeling(kaart) {
+      // REGEL kaartjes (Jidde 14 dec 18:43): elk kaartje staat zo dicht mogelijk bij zijn eigen plek, links of rechts van de
+      // route (die blijft in de middenstrook). Daarbij: kaartjes overlappen niet, een lijntje loopt nooit door een kaartje,
+      // lijntjes kruisen niet, zijn niet (bijna) horizontaal en liggen niet in elkaars verlengde. Zelfde plek: 1 boven 2 boven 3.
+      const VH = venster.onder - venster.top, GAT = 14;
+      const SC = Math.max(0.55, Math.min(1, venster.liggend ? ((VH - 110) / 2 - 16) / 242 : (VH - 28 - GAT) / (2 * 242) * 0.88)); // krap venster: kleinere kaartjes
+      const KW = 250 * SC, KH = 242 * SC;
+      const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
+      const stipXY = kaartjes.map(plekVan);
+      // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt
+      const anker = ([x, y], p) => [[x + 16 * SC, y + 16 * SC], [x + KW - 16 * SC, y + 16 * SC], [x + 16 * SC, y + KH - 16 * SC], [x + KW - 16 * SC, y + KH - 16 * SC]]
+        .map(([ax, ay]) => ({ x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) })).sort((a, b) => a.d - b.d)[0];
+      const hoek = l => Math.atan2(l[1].y - l[0].y, l[1].x - l[0].x);
+      const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
+      const door = (a, b, [x, y], m) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x + m && px < x + KW - m && py > y + m && py < y + KH - m) return true; } return false; };
+      const yMin = venster.top + 10, yMax = Math.max(yMin, venster.onder - KH - 10);
+      const opties = [];
+      const xs = []; for (let x = 40; x <= W - 40 - KW; x += 30) xs.push(x); xs.push(W - 40 - KW);
+      for (const x of xs) { for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]); opties.push([x, yMax]); }
+      // kaartjes staan naast, boven of onder de route, nooit eroverheen
+      const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
+      const routePunten = []; for (let i = 1; i < routeXY.length; i++) { const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
+      if (routeXY.length === 1) routePunten.push(routeXY[0]);
+      const opRoute = ([x, y], m = 50) => routePunten.some(p => p.x > x - m && p.x < x + KW + m && p.y > y - m && p.y < y + KH + m);
+      const losScore = (h, i) => { // score van één kaartje op zichzelf
+        const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + h[0] * 0.01 + (opRoute(h) ? 2e5 : 0);
+        const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
+        let sc = Math.abs(len - 150) + (len < 80 ? 3000 : 0) + (len > 380 ? (len - 380) * 20 : 0); // lijntje liefst ~150 px: duidelijk, niet te lang
+        if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
+        if (door(p, a, h, 20)) sc += 1e5;
+        if (opRoute(h)) sc += 2e5;
+        return sc;
+      };
+      const alleOpt = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s));
+      const kand = alleOpt.map(l => l.slice(0, 100));
+      let slots = kaartjes.map((_, i) => kand[i][0].h), beste = Infinity;
+      const overlap = (a, b) => a[0] < b[0] + KW + GAT && b[0] < a[0] + KW + GAT && a[1] < b[1] + KH + GAT && b[1] < a[1] + KH + GAT;
+      const zoek = (i, gekozen, som) => {
+        if (som >= beste) return;
+        if (i === kaartjes.length) {
+          let sc = som;
+          const lijnen = gekozen.map((h, k) => stipXY[k] ? [stipXY[k], anker(h, stipXY[k])] : null);
+          lijnen.forEach((l, k) => { if (!l) return;
+            gekozen.forEach((h, j) => { if (j !== k && door(l[0], l[1], h, -4)) sc += 1e5; });
+            lijnen.forEach((m, j) => { if (j <= k || !m) return;
+              if (Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) > 24 && kruist(l[0], l[1], m[0], m[1])) sc += 1e6;
+              const v = Math.abs(((hoek(l) - hoek(m)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+              if (v < 0.3 || v > Math.PI - 0.3) sc += 3e4;
+              if (gekozen[k][0] === gekozen[j][0] && gekozen[k][1] > gekozen[j][1] && Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) < 40) sc += 50; // zelfde plek: laagste nummer boven
+            }); });
+          stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 14 && p.x < h[0] + KW + 14 && p.y > h[1] - 14 && p.y < h[1] + KH + 14)) sc += 1e5; });
+          if (sc < beste) { beste = sc; slots = gekozen.slice(); }
+          return;
+        }
+        for (const { h, s: ls } of kand[i]) if (!gekozen.some(o => overlap(o, h))) zoek(i + 1, [...gekozen, h], som + ls);
+      };
+      zoek(0, [], 0);
+      if (beste === Infinity) { slots = []; kaartjes.forEach((_, i) => { const v = alleOpt[i].find(({ h }) => !slots.some(o => overlap(o, h))) || alleOpt[i][0]; slots.push(v.h); }); }
+      // CONTROLE: meet de gekozen indeling na. Lege lijst = netjes.
+      const problemen = [];
+      const lijnen = slots.map((h, k) => stipXY[k] ? [stipXY[k], anker(h, stipXY[k])] : null);
+      slots.forEach((h, k) => slots.forEach((o, j) => { if (j > k && overlap(h, o)) problemen.push(`kaartjes ${k + 1} en ${j + 1} overlappen`); }));
+      slots.forEach((h, k) => { if (opRoute(h, 30)) problemen.push(`kaartje ${k + 1} ligt te dicht op de route`); });
+      lijnen.forEach((l, k) => { if (!l) return;
+        const len = Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
+        if (len < 70) problemen.push(`lijntje ${k + 1} is te kort`);
+        if (len > 420) problemen.push(`lijntje ${k + 1} is te lang`);
+        if (Math.abs(l[1].y - l[0].y) < Math.abs(l[1].x - l[0].x) * 0.3) problemen.push(`lijntje ${k + 1} is bijna horizontaal`);
+        slots.forEach((h, j) => { if (j !== k && door(l[0], l[1], h, -4)) problemen.push(`lijntje ${k + 1} loopt door kaartje ${j + 1}`); });
+        lijnen.forEach((m, j) => { if (j > k && m && Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) > 24 && kruist(l[0], l[1], m[0], m[1])) problemen.push(`lijntjes ${k + 1} en ${j + 1} kruisen`); }); });
+      stipXY.forEach((p, k) => { if (p && slots.some(h => p.x > h[0] - 14 && p.x < h[0] + KW + 14 && p.y > h[1] - 14 && p.y < h[1] + KH + 14)) problemen.push(`stip ${k + 1} ligt onder een kaartje`); });
+      return { slots, SC, KW, KH, anker, problemen };
+    }
     if (kaart && g.punten.length > 1) {
       const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
       c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
