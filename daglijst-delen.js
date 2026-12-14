@@ -1,0 +1,284 @@
+// Deel je daglijst (ontwerp B3, akkoord Jidde 14 dec 07:27): één afbeelding (1080x1920, story-formaat) met
+// kaart van je ronde, je profiel, de cijfers van vandaag, 1 tot 3 hoogtepunten met foto en de hele lijst.
+// - Alles wat belangrijk is staat tussen y 250 en 1670 (Instagram legt boven en onder knoppen over een story).
+// - Kaart als achtergrond: rustig buiten het routevenster, volle kleur in het routevenster.
+// - Route en km uit de plekken waar je telde (keuze Jidde 14 dec), geen GPS-spoor.
+// - Gevoelige soorten: wel een fotokaartje, nooit een stip of precieze plek.
+// - Oranje = alleen nieuwe soorten; nummers en stippen van hoogtepunten donker.
+// Gebruikt hulpjes uit app.js: D, lijsten, vandaagLijst, vandaagStr, levenslijst, heeftKijklijst, ooitGezien, gebiedBijPlek, laadGebieden, omgeving, esc.
+'use strict';
+window.DaglijstDelen = (() => {
+  const W = 1080, H = 1920, INKT = '#161A3A', BLAUW = '#5466E8', ORANJE = '#F28C47', GRIJS = '#565B7A', ACHTER = '#F3F4F8';
+  const FONT = "'Plus Jakarta Sans', system-ui, sans-serif";
+  const NAAM = 'vogelapp.naam';
+  const S = { gekozen: [], url: null, blob: null, bezig: false };
+  const STIJL = 'https://tiles.openfreemap.org/styles/liberty';
+
+  // ---------- gegevens van vandaag ----------
+  function gegevens() {
+    const dag = vandaagLijst();
+    const tikken = [];
+    for (const [naam, r] of Object.entries(dag)) for (const t of r.tikken) tikken.push({ naam, ...t });
+    tikken.sort((a, b) => a.t - b.t);
+    const zien = Object.keys(dag).sort((a, b) => Math.min(...dag[a].tikken.map(t => t.t)) - Math.min(...dag[b].tikken.map(t => t.t)));
+    const aantal = n => dag[n].tikken.reduce((s, t) => s + (t.n || 1), 0);
+    const vogels = zien.reduce((s, n) => s + aantal(n), 0);
+    const punten = [];
+    for (const t of tikken) if (t.lat != null) { const l = punten[punten.length - 1]; if (!l || Math.abs(l.lat - t.lat) > 2e-5 || Math.abs(l.lon - t.lon) > 2e-5) punten.push({ lat: t.lat, lon: t.lon }); }
+    let km = 0; for (let i = 1; i < punten.length; i++) km += afstand(punten[i - 1], punten[i]);
+    const start = tikken.length ? tikken[0].t : Date.now(), eind = tikken.length ? tikken[tikken.length - 1].t : Date.now();
+    const kijk = heeftKijklijst();
+    const nieuw = new Set(kijk ? zien.filter(n => !ooitGezien(n)) : []);
+    const ooit = new Set(Object.keys(levenslijst().soorten || {}));
+    for (const l of Object.values(lijsten())) for (const n of Object.keys(l)) ooit.add(n);
+    const eerstePlek = tikken.find(t => t.lat != null);
+    const gebied = eerstePlek ? gebiedBijPlek({ lat: eerstePlek.lat, lon: eerstePlek.lon }) : null;
+    const omg = !gebied && eerstePlek ? omgeving({ lat: eerstePlek.lat, lon: eerstePlek.lon }) : null;
+    const plekNaam = gebied ? gebied.naam : omg && omg.naam ? omg.naam.split(',')[0] : null;
+    const gev = new Set((D.gevoelig && D.gevoelig.soorten) || []);
+    const eersteTik = n => dag[n].tikken.slice().sort((a, b) => a.t - b.t)[0];
+    return { dag, zien, aantal, vogels, punten, km, start, eind, nieuw, ooit: ooit.size, kijk, plekNaam, gebied, gev, eersteTik };
+  }
+  function afstand(a, b) {
+    const r = Math.PI / 180, dla = (b.lat - a.lat) * r, dlo = (b.lon - a.lon) * r;
+    const h = Math.sin(dla / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dlo / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  const uur = t => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+  function dagdeel(start, eind) {
+    const a = new Date(start).getHours(), b = new Date(eind).getHours();
+    if (eind - start > 5 * 3600000) return 'dag';
+    if (a < 12 && b < 13) return 'ochtend';
+    if (a >= 18) return 'avond';
+    if (a >= 12) return 'middag';
+    return 'dag';
+  }
+  // "in de Sliedrechtse Biesbosch", "in de Ankeveense Plassen"; namen met eigen lidwoord of zonder blijven zo
+  const metLidwoord = n => /^(De|Het|'t) /.test(n) || / (en|&) /.test(n) ? n : /(Biesbosch|[Pp]lassen|[Dd]uinen|Peel|Poort|Wal|Aa|Broek|Bos|Heide|Vennen|Wielen|Laagten|Wold|Uiterwaarden|Waarden)$/.test(n) ? `de ${n}` : n;
+  function duur(ms) { const m = Math.round(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} u ${String(m % 60).padStart(2, '0')}`; }
+
+  // ---------- scherm: hoogtepunten kiezen ----------
+  function els() {
+    let b = document.getElementById('dl-deel');
+    if (!b) {
+      document.body.insertAdjacentHTML('beforeend', '<div id="dl-deelachter" class="dl-achter" hidden></div><div id="dl-deel" class="dl-blad dl-deel" role="dialog" aria-label="Deel je daglijst" hidden></div>');
+      b = document.getElementById('dl-deel');
+      document.getElementById('dl-deelachter').addEventListener('click', sluit);
+      b.addEventListener('click', klik);
+      b.addEventListener('input', e => { if (e.target.id === 'dl-deelnaam') localStorage.setItem(NAAM, e.target.value.trim()); });
+    }
+    return { blad: b, achter: document.getElementById('dl-deelachter') };
+  }
+  function open() {
+    const g = gegevens();
+    S.gekozen = S.gekozen.filter(n => g.dag[n]).slice(0, 3);
+    if (!S.gekozen.length) S.gekozen = standaardKeuze(g);
+    const e = els(); e.achter.hidden = false; e.blad.hidden = false;
+    if (typeof laadGebieden === 'function') laadGebieden();
+    kies();
+  }
+  function standaardKeuze(g) { // eerst nieuwe soorten, dan de zeldzaamste (laagste kans landelijk)
+    const kans = n => (D.alle[n] && D.alle[n].kans != null ? D.alle[n].kans : 50);
+    return g.zien.slice().sort((a, b) => (g.nieuw.has(b) - g.nieuw.has(a)) || kans(a) - kans(b)).slice(0, Math.min(3, g.zien.length));
+  }
+  function sluit() { const e = els(); e.achter.hidden = true; e.blad.hidden = true; if (S.url) { URL.revokeObjectURL(S.url); S.url = null; } }
+  function kies() {
+    const g = gegevens(); const e = els();
+    const naam = localStorage.getItem(NAAM) || '';
+    e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
+      <label class="dl-dnaam">Je naam<input id="dl-deelnaam" type="text" maxlength="24" value="${esc(naam)}" placeholder="Bijv. Noor" autocomplete="given-name"></label>
+      <div class="dl-dkop">Kies je hoogtepunten <small>maximaal 3</small></div>
+      <div class="dl-dkeuze">${g.zien.map(n => { const s = D.alle[n] || {}; const i = S.gekozen.indexOf(n);
+        return `<button class="dl-dsoort ${i >= 0 ? 'aan' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${i >= 0}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join('')}</div>
+      <button class="dl-opslaan" data-dd="maak">Maak afbeelding</button>`;
+  }
+  function voorbeeld() {
+    const e = els();
+    const kanDelen = S.blob && navigator.canShare && navigator.canShare({ files: [new File([S.blob], 'daglijst.png', { type: 'image/png' })] });
+    e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Je afbeelding</b><small>Klaar om te delen.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
+      <img class="dl-dbeeld" src="${S.url}" alt="Afbeelding van je daglijst">
+      ${kanDelen ? '<button class="dl-opslaan" data-dd="deel">Delen</button>' : ''}
+      <a class="dl-dbewaar ${kanDelen ? '' : 'hoofd'}" href="${S.url}" download="daglijst-${vandaagStr()}.png">Afbeelding bewaren</a>
+      <button class="dl-dterug" data-dd="terug">Andere hoogtepunten kiezen</button>`;
+  }
+  function klik(ev) {
+    const k = ev.target.closest('[data-dd]'); if (!k) return;
+    const a = k.dataset.dd;
+    if (a === 'sluit') sluit();
+    else if (a === 'kies') {
+      const n = k.dataset.naam, i = S.gekozen.indexOf(n);
+      if (i >= 0) S.gekozen.splice(i, 1); else if (S.gekozen.length < 3) S.gekozen.push(n);
+      kies();
+    }
+    else if (a === 'terug') kies();
+    else if (a === 'maak' && !S.bezig) {
+      S.bezig = true; k.textContent = 'Afbeelding maken…'; k.disabled = true;
+      maak().then(blob => { S.blob = blob; if (S.url) URL.revokeObjectURL(S.url); S.url = URL.createObjectURL(blob); voorbeeld(); })
+        .catch(() => { k.textContent = 'Dat lukte niet. Probeer opnieuw'; k.disabled = false; })
+        .finally(() => { S.bezig = false; });
+    }
+    else if (a === 'deel' && S.blob) {
+      const f = new File([S.blob], `daglijst-${vandaagStr()}.png`, { type: 'image/png' });
+      navigator.share({ files: [f] }).catch(() => {});
+    }
+  }
+
+  // ---------- tekenen ----------
+  const laadBeeld = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  function kaartBeeld(g, venster) {
+    return new Promise(ok => {
+      if (!g.punten.length && !g.gebied) return ok(null);
+      const klaar = (m, c) => { try { const d = document.createElement('canvas'); d.width = W; d.height = H; d.getContext('2d').drawImage(m.getCanvas(), 0, 0, W, H); ok({ beeld: d, project: ll => m.project(ll) }); } catch (e) { ok(null); } finally { setTimeout(() => { m.remove(); c.remove(); }, 0); } };
+      const start = () => {
+        const c = document.createElement('div');
+        c.style.cssText = `position:fixed;left:-${W * 3}px;top:0;width:${W}px;height:${H}px;pointer-events:none`;
+        document.body.appendChild(c);
+        const p = g.punten.length ? g.punten : [{ lat: g.gebied.punt[1], lon: g.gebied.punt[0] }];
+        const m = new maplibregl.Map({ container: c, style: STIJL, pixelRatio: 1, preserveDrawingBuffer: true, interactive: false, attributionControl: false, fadeDuration: 0, center: [p[0].lon, p[0].lat], zoom: 14 });
+        const pad = { top: venster.top + 70, bottom: H - venster.onder + 50, left: 380, right: 90 };
+        m.once('load', () => {
+          if (p.length > 1) { const lo = p.map(q => q.lon), la = p.map(q => q.lat); m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: pad, maxZoom: 16, duration: 0 }); }
+          else { m.jumpTo({ zoom: 15 }); const xy = m.project([p[0].lon, p[0].lat]); const doel = { x: (pad.left + W - pad.right) / 2, y: (venster.top + venster.onder) / 2 }; m.panBy([xy.x - doel.x, xy.y - doel.y], { duration: 0 }); }
+          m.once('idle', () => klaar(m, c));
+        });
+        setTimeout(() => { if (c.isConnected) klaar(m, c); }, 12000);
+      };
+      if (window.maplibregl) return start();
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/maplibre/maplibre-gl.css'; document.head.appendChild(css);
+      const s = document.createElement('script'); s.src = 'lib/maplibre/maplibre-gl.js'; s.onload = start; s.onerror = () => ok(null); document.head.appendChild(s);
+    });
+  }
+  function rond(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+  function tekst(c, t, x, y, font, kleur, opt = {}) { c.font = font; c.fillStyle = kleur; c.textAlign = opt.align || 'left'; if ('letterSpacing' in c) c.letterSpacing = opt.ls || '0px'; c.fillText(t, x, y); if ('letterSpacing' in c) c.letterSpacing = '0px'; return c.measureText(t).width; }
+  function regels(c, t, font, max) { c.font = font; const w = t.split(' '); const r = []; let l = ''; for (const x of w) { const p = l ? l + ' ' + x : x; if (c.measureText(p).width > max && l) { r.push(l); l = x; } else l = p; } if (l) r.push(l); return r; }
+  function past(c, t, font, max) { c.font = font; if (c.measureText(t).width <= max) return t; while (t.length > 1 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
+  function fotoIn(c, img, x, y, w, h, r, pos) {
+    c.save(); rond(c, x, y, w, h, r); c.clip();
+    if (img) {
+      const [px, py] = (pos || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
+      const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s;
+      c.drawImage(img, (img.width - sw) * (isNaN(px) ? .5 : px), (img.height - sh) * (isNaN(py) ? .5 : py), sw, sh, x, y, w, h);
+    } else { c.fillStyle = '#E4E7FB'; c.fill(); }
+    c.restore();
+  }
+  function schaduw(c, blur, y, a) { c.shadowColor = `rgba(22,26,58,${a})`; c.shadowBlur = blur; c.shadowOffsetY = y; }
+  function geenSchaduw(c) { c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; }
+  function bol(c, x, y, r, kleur) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = kleur; c.fill(); }
+
+  async function maak() {
+    const g = gegevens();
+    if (typeof laadGebieden === 'function') await laadGebieden();
+    const g2 = gegevens(); Object.assign(g, { gebied: g2.gebied, plekNaam: g2.plekNaam });
+    const naam = (localStorage.getItem(NAAM) || '').trim();
+    await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+
+    // indeling bovenpaneel (hoogte hangt af van de titel)
+    const titel = `Een ${dagdeel(g.start, g.eind)} ${g.plekNaam ? `in ${metLidwoord(g.plekNaam)}` : 'buiten'}`;
+    const TF = `800 62px ${FONT}`, TB = W - 24 * 2 - 64;
+    let tr = regels(c, titel, TF, TB).slice(0, 3);
+    if (g.plekNaam && tr.length > 1) { const plek = metLidwoord(g.plekNaam).replace(/^de /, ''), voor = titel.slice(0, titel.length - plek.length).trim(); c.font = TF; if (c.measureText(voor).width <= TB && c.measureText(plek).width <= TB) tr = [voor, plek]; }
+    const PT = 250, binnen = 30;
+    const tY = PT + binnen + 22 + 18;
+    const rijY = tY + tr.length * 66 + 6;
+    const PB = rijY + 196 + 22;
+    const venster = { top: PB + 20, onder: 1210 };
+
+    // achtergrond: kaart
+    c.fillStyle = ACHTER; c.fillRect(0, 0, W, H);
+    const kaart = await kaartBeeld(g, venster);
+    if (kaart) {
+      c.save(); if ('filter' in c) c.filter = 'blur(7px) saturate(25%)'; c.drawImage(kaart.beeld, 0, 0); c.restore();
+      c.fillStyle = `rgba(243,244,248,${'filter' in c ? .72 : .86})`; c.fillRect(0, 0, W, H);
+      c.save(); c.beginPath(); c.rect(0, venster.top - 10, W, venster.onder - venster.top + 20); c.clip(); c.drawImage(kaart.beeld, 0, 0); c.restore();
+    }
+
+    // logo bovenin (valt in de story onder Instagram-knoppen; mag)
+    schaduw(c, 14, 4, .15); rond(c, 40, 150, 186, 56, 28); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
+    const lw = tekst(c, 'vogelapp', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
+
+    // route en hoogtepunten op de kaart
+    const kaartjes = S.gekozen.slice(0, 3);
+    const slots = [[40, venster.top + 10], [790, venster.top + 10], [40, venster.top + 264]];
+    if (kaart && g.punten.length > 1) {
+      const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
+      c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
+      c.beginPath(); xy.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke(); c.restore();
+      const a = xy[0], b = xy[xy.length - 1];
+      c.beginPath(); c.arc(a.x, a.y, 14, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 6; c.strokeStyle = BLAUW; c.stroke();
+      c.beginPath(); c.arc(b.x, b.y, 14, 0, Math.PI * 2); c.fillStyle = BLAUW; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff'; c.stroke();
+    }
+    const stippen = [];
+    kaartjes.forEach((n, i) => {
+      const t = g.eersteTik(n);
+      if (!kaart || g.gev.has(n) || !t || t.lat == null) return; // gevoelige soort: nooit een plek
+      const p = kaart.project([t.lon, t.lat]); const [kx, ky] = slots[i];
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(kx + 155, ky + 160); c.lineWidth = 4; c.strokeStyle = INKT; c.stroke();
+      stippen.push(p);
+    });
+    for (const p of stippen) { schaduw(c, 8, 2, .3); bol(c, p.x, p.y, 15, '#fff'); geenSchaduw(c); bol(c, p.x, p.y, 10, INKT); }
+    const fotos = await Promise.all(kaartjes.map(n => D.alle[n] && D.alle[n].foto ? laadBeeld(D.alle[n].foto) : null));
+    kaartjes.forEach((n, i) => {
+      const [x, y] = slots[i]; const t = g.eersteTik(n); const s = D.alle[n] || {};
+      schaduw(c, 30, 12, .28); rond(c, x, y, 250, 242, 26); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
+      fotoIn(c, fotos[i], x + 10, y + 10, 230, 150, 18, s.pos);
+      bol(c, x + 42, y + 42, 22, '#fff'); bol(c, x + 42, y + 42, 18, INKT); tekst(c, String(i + 1), x + 42, y + 50, `800 22px ${FONT}`, '#fff', { align: 'center' });
+      const nm = past(c, n, `700 26px ${FONT}`, g.nieuw.has(n) ? 200 : 222);
+      const nw = tekst(c, nm, x + 14, y + 194, `700 26px ${FONT}`, INKT);
+      if (g.nieuw.has(n)) bol(c, x + 14 + nw + 12, y + 185, 6, ORANJE);
+      const plek = g.gev.has(n) ? (g.gebied ? g.gebied.naam : '') : (g.plekNaam || '');
+      tekst(c, past(c, `${t ? uur(t.t) : ''}${plek ? ' · ' + plek : ''}`, `500 18px ${FONT}`, 222), x + 14, y + 222, `500 18px ${FONT}`, GRIJS);
+    });
+
+    // bovenpaneel
+    schaduw(c, 30, 10, .15); rond(c, 24, PT, W - 48, PB - PT, 32); c.fillStyle = 'rgba(243,244,248,.97)'; c.fill(); geenSchaduw(c);
+    const datum = new Date(g.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+    tekst(c, `${datum} · ${uur(g.start)} TOT ${uur(g.eind)}`, 56, PT + binnen + 22, `700 22px ${FONT}`, GRIJS, { ls: '2px' });
+    tr.forEach((r, i) => tekst(c, r, 56, tY + 52 + i * 66, `800 62px ${FONT}`, INKT, { ls: '-1.8px' }));
+    // profiel
+    rond(c, 44, rijY, 390, 196, 26); c.fillStyle = '#fff'; c.fill();
+    bol(c, 100, rijY + 98, 36, '#E4E7FB'); tekst(c, (naam[0] || '?').toUpperCase(), 100, rijY + 110, `700 34px ${FONT}`, BLAUW, { align: 'center' });
+    let py = rijY + 62;
+    tekst(c, past(c, naam || 'Vogelaar', `700 30px ${FONT}`, 270), 156, py, `700 30px ${FONT}`, INKT); py += 34;
+    const ooitR = regels(c, `${g.ooit} vogelsoorten ooit gezien`, `500 20px ${FONT}`, 262);
+    ooitR.forEach((r, i) => { if (i === 0) { const nb = tekst(c, String(g.ooit), 156, py, `700 20px ${FONT}`, INKT); tekst(c, r.slice(String(g.ooit).length), 156 + nb, py, `500 20px ${FONT}`, GRIJS); } else tekst(c, r, 156, py, `500 20px ${FONT}`, GRIJS); py += 26; });
+    if (g.kijk && g.nieuw.size) { bol(c, 162, py - 7, 6, ORANJE); tekst(c, `+${g.nieuw.size} nieuw vandaag`, 176, py, `600 20px ${FONT}`, '#B4561F'); }
+    // tegels
+    const tegels = [[String(g.zien.length), 'vogelsoorten vandaag gezien', true], [String(g.vogels), 'vogels geteld'], [g.punten.length > 1 ? `${g.km.toFixed(1).replace('.', ',')} km` : '–', 'gelopen'], [g.eind > g.start ? duur(g.eind - g.start) : '–', 'op pad']];
+    tegels.forEach(([w, l, hl], i) => {
+      const x = 448 + (i % 2) * 299, y = rijY + Math.floor(i / 2) * 103, tw = 289, th = 93;
+      rond(c, x, y, tw, th, 22); c.fillStyle = hl ? BLAUW : '#fff'; c.fill();
+      tekst(c, w, x + 20, y + (hl ? 48 : 46), `800 ${hl ? 40 : 34}px ${FONT}`, hl ? '#fff' : INKT, { ls: '-0.6px' });
+      tekst(c, past(c, l, `${hl ? 600 : 500} 17px ${FONT}`, tw - 30), x + 18, y + 78, `${hl ? 600 : 500} 17px ${FONT}`, hl ? '#fff' : GRIJS);
+    });
+
+    // onderpaneel: de hele lijst, genummerd, met "2×"
+    const LT = 1220, LB = 1545;
+    schaduw(c, 30, 10, .15); rond(c, 24, LT, W - 48, LB - LT, 32); c.fillStyle = 'rgba(243,244,248,.97)'; c.fill(); geenSchaduw(c);
+    const n = g.zien.length, kol = n > 48 ? 5 : 4, rij = Math.max(1, Math.ceil(n / kol));
+    const lh = Math.min(28.5, (LB - LT - 44) / rij), fs = Math.max(11, Math.min(19, lh * .68));
+    const kw = (W - 48 - 60 - (kol - 1) * 22) / kol;
+    g.zien.forEach((s, i) => {
+      const k = Math.floor(i / rij), r = i % rij, x = 54 + k * (kw + 22), y = LT + 22 + r * lh + lh * .72;
+      tekst(c, `${i + 1}.`, x + 30, y, `400 ${fs}px ${FONT}`, '#9EA3BD', { align: 'right' });
+      const tel = `${g.aantal(s)}×`; c.font = `600 ${fs}px ${FONT}`; const tb = c.measureText(tel).width;
+      const ruimte = kw - 40 - tb - 8 - (g.nieuw.has(s) ? fs * .7 : 0);
+      const nm = past(c, s, `500 ${fs}px ${FONT}`, ruimte);
+      const nw = tekst(c, nm, x + 38, y, `500 ${fs}px ${FONT}`, INKT);
+      if (g.nieuw.has(s)) bol(c, x + 38 + nw + fs * .45, y - fs * .33, fs * .22, ORANJE);
+      tekst(c, tel, x + kw, y, `600 ${fs}px ${FONT}`, BLAUW, { align: 'right' });
+      c.fillStyle = '#E1E3EC'; c.fillRect(x, y + lh * .28, kw, 1);
+    });
+
+    // voetbalk
+    rond(c, 24, 1560, W - 48, 110, 28); c.fillStyle = INKT; c.fill();
+    const vw = tekst(c, 'vogelapp', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); tekst(c, '.', 58 + vw, 1628, `800 42px ${FONT}`, ORANJE);
+    tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
+    tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
+
+    return new Promise((ok, fout) => cv.toBlob(b => b ? ok(b) : fout(new Error('leeg')), 'image/png'));
+  }
+
+  window.__dlDeel = { maak, gegevens };
+  return { open };
+})();

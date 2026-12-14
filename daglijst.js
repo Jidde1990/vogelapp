@@ -92,7 +92,7 @@ const Daglijst = (() => {
         <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><b>Je daglijst <span class="dl-drn">${zien.length} ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</span></b></span>${PIJL}</button>
         ${S.open ? `<div class="dl-paneel">${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
           ${S.wis ? `<div class="dl-wisvraag"><span>Hele daglijst leegmaken? Dit kan je niet ongedaan maken.</span><div><button class="dl-wis-nee" data-dl="wisnee">Annuleer</button><button class="dl-wis-ja" data-dl="wisja">Leegmaken</button></div></div>`
-            : `<div class="dl-dagknoppen"><button class="dl-dicht dl-wis" data-dl="wis">Daglijst leegmaken</button><button class="dl-dicht" data-dl="open">Dichtklappen</button></div>`}</div>` : ''}
+            : `<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button><div class="dl-dagknoppen"><button class="dl-dicht dl-wis" data-dl="wis">Daglijst leegmaken</button><button class="dl-dicht" data-dl="open">Dichtklappen</button></div>`}</div>` : ''}
       </div>`;
     return `
     <div class="kop dl-titel">
@@ -254,6 +254,13 @@ const Daglijst = (() => {
   }
   function sluitGroot() { const e = els(); if (GROOT) { GROOT.remove(); GROOT = null; } e.groot.hidden = true; e.groot.innerHTML = ''; }
 
+  // ---------- delen (daglijst-delen.js, pas laden als je erom vraagt) ----------
+  let DEEL = null;
+  function laadDelen() {
+    if (window.DaglijstDelen) return Promise.resolve();
+    return DEEL ||= new Promise((ok, fout) => { const s = document.createElement('script'); s.src = 'daglijst-delen.js'; s.onload = ok; s.onerror = () => { DEEL = null; fout(); }; document.head.appendChild(s); });
+  }
+
   // ---------- tikken ----------
   document.addEventListener('click', e => {
     const k = e.target.closest('[data-dl]');
@@ -270,6 +277,7 @@ const Daglijst = (() => {
     else if (a === 'wis') { S.wis = true; teken(false); }
     else if (a === 'wisnee') { S.wis = false; teken(false); }
     else if (a === 'wisja') { const l = lijsten(); delete l[vandaagStr()]; bewaar(l); S.wis = false; S.open = false; teken(false); }
+    else if (a === 'deel') laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
     else if (a === 'alles') { S.alles = !S.alles; teken(false); }
     else if (a === 'weergave') { S.weergave = d.w; S.gekozen = null; localStorage.setItem('vogelapp.dlweergave', d.w); teken(false); }
     else if (a === 'groep') {

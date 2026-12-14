@@ -110,3 +110,20 @@
 .dl-hiergroot{white-space:nowrap;position:absolute;z-index:3;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;border-radius:22px;border:none;background:#fff;color:var(--blauwdonker);font:700 14px var(--font);padding:0 18px;box-shadow:0 2px 10px rgba(22,26,58,.25)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.dl-blad,.dl-groot,.dl-paneel,.dl-achter{animation:none}}
+
+/* Deel je daglijst (ontwerp B3, Jidde 14 dec) */
+.dl-deelknop{display:block;width:calc(100% - 24px);margin:10px 12px 6px;min-height:46px;border:none;border-radius:14px;background:var(--blauw,#5466E8);color:#fff;font:700 15px var(--font)}
+.dl-deel{gap:12px}
+.dl-dnaam{display:flex;flex-direction:column;gap:6px;font:600 13px var(--font);color:var(--grijs)}
+.dl-dnaam input{min-height:44px;border:1px solid #E1E3EC;border-radius:12px;padding:0 12px;font:500 16px var(--font);color:var(--inkt)}
+.dl-dkop{font:700 15px var(--font);color:var(--inkt)}.dl-dkop small{font-weight:500;color:var(--grijs);margin-left:4px}
+.dl-dkeuze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:44dvh;overflow-y:auto}
+.dl-dsoort{position:relative;display:flex;flex-direction:column;gap:4px;border:2px solid transparent;border-radius:14px;background:var(--achter,#F3F4F8);padding:4px 4px 8px;font:600 12px var(--font);color:var(--inkt);text-align:left}
+.dl-dsoort img,.dl-dsoort .dl-letter{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:grid;place-items:center}
+.dl-dsoort span{padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-dsoort.aan{border-color:var(--inkt,#161A3A);background:#fff}
+.dl-dsoort b{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--inkt,#161A3A);color:#fff;font:700 13px var(--font);display:grid;place-items:center;border:2px solid #fff}
+.dl-dbeeld{width:100%;max-height:58dvh;object-fit:contain;border-radius:14px;background:var(--achter,#F3F4F8)}
+.dl-dbewaar{display:grid;place-items:center;min-height:44px;border-radius:14px;border:1px solid #E1E3EC;color:var(--inkt);font:700 15px var(--font);text-decoration:none}
+.dl-dbewaar.hoofd{background:var(--blauw,#5466E8);color:#fff;border:none}
+.dl-dterug{min-height:40px;border:none;background:none;color:var(--grijs);font:600 13px var(--font)}
