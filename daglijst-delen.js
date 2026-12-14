@@ -208,40 +208,55 @@ window.DaglijstDelen = (() => {
 
     // route en hoogtepunten op de kaart
     const kaartjes = keuze(g.zien).alle;
-    // Kaartjes in de hoeken van het kaartvenster; per keer de indeling kiezen waarbij de lijntjes
-    // niet kruisen, niet over een ander kaartje lopen en zo kort mogelijk zijn (Jidde 14 dec 18:33).
-    const KW = 250, KH = 242;
-    const onderY = Math.max(venster.onder - KH - 10, venster.top + KH + 22);
-    const hoeken = [[40, venster.top + 10], [790, venster.top + 10], [40, onderY], [790, onderY]];
+    // REGEL kaartjes (Jidde 14 dec 18:43): elk kaartje staat zo dicht mogelijk bij zijn eigen plek, links of rechts van de
+    // route (die blijft in de middenstrook). Daarbij: kaartjes overlappen niet, een lijntje loopt nooit door een kaartje,
+    // lijntjes kruisen niet, zijn niet (bijna) horizontaal en liggen niet in elkaars verlengde. Zelfde plek: 1 boven 2 boven 3.
+    const GAT = 14, SC = Math.max(0.62, Math.min(1, (venster.onder - venster.top - 28 - GAT) / (2 * 242))); // krap venster: kleinere kaartjes
+    const KW = 250 * SC, KH = 242 * SC;
     const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
     const stipXY = kaartjes.map(plekVan);
-    // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt (nooit horizontaal, Jidde 14 dec 18:40)
-    const anker = ([x, y], p) => [[x + 16, y + 16], [x + KW - 16, y + 16], [x + 16, y + KH - 16], [x + KW - 16, y + KH - 16]]
+    // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt
+    const anker = ([x, y], p) => [[x + 16 * SC, y + 16 * SC], [x + KW - 16 * SC, y + 16 * SC], [x + 16 * SC, y + KH - 16 * SC], [x + KW - 16 * SC, y + KH - 16 * SC]]
       .map(([ax, ay]) => ({ x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) })).sort((a, b) => a.d - b.d)[0];
     const hoek = l => Math.atan2(l[1].y - l[0].y, l[1].x - l[0].x);
     const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
-    const doorKaart = (a, b, [x, y]) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x - 4 && px < x + KW + 4 && py > y - 4 && py < y + KH + 4) return true; } return false; };
-    let slots = hoeken.slice(0, kaartjes.length), beste = Infinity;
-    const perm = (rest, gekozen) => {
-      if (gekozen.length === kaartjes.length) {
-        const lijnen = gekozen.map((h, i) => stipXY[i] ? [stipXY[i], anker(h, stipXY[i])] : null);
-        let score = 0;
-        lijnen.forEach((l, i) => { if (!l) return; score += Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
-          gekozen.forEach((h, j) => { if (j !== i && doorKaart(l[0], l[1], h)) score += 1e5; });
-          stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 12 && p.x < h[0] + KW + 12 && p.y > h[1] - 12 && p.y < h[1] + KH + 12)) score += 1e5; });
-          const dx = Math.abs(l[1].x - l[0].x), dy = Math.abs(l[1].y - l[0].y);
-          if (dy < dx * 0.3) score += 3e4; // bijna horizontaal
-          lijnen.forEach((m, j) => { if (j <= i || !m) return;
-            if (kruist(l[0], l[1], m[0], m[1])) score += 1e6;
+    const door = (a, b, [x, y], m) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x + m && px < x + KW - m && py > y + m && py < y + KH - m) return true; } return false; };
+    const yMin = venster.top + 10, yMax = Math.max(yMin, venster.onder - KH - 10);
+    const opties = [];
+    for (const x of [40, W - 40 - KW]) for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]);
+    for (const x of [40, W - 40 - KW]) opties.push([x, yMax]);
+    const losScore = (h, i) => { // score van één kaartje op zichzelf
+      const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + (h[0] > 100 ? 5 : 0);
+      const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
+      let sc = len + (len < 60 ? 400 : 0);
+      if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
+      if (door(p, a, h, 20)) sc += 1e5;
+      return sc;
+    };
+    const kand = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s).slice(0, 40));
+    let slots = kaartjes.map((_, i) => kand[i][0].h), beste = Infinity;
+    const overlap = (a, b) => a[0] < b[0] + KW + GAT && b[0] < a[0] + KW + GAT && a[1] < b[1] + KH + GAT && b[1] < a[1] + KH + GAT;
+    const zoek = (i, gekozen, som) => {
+      if (som >= beste) return;
+      if (i === kaartjes.length) {
+        let sc = som;
+        const lijnen = gekozen.map((h, k) => stipXY[k] ? [stipXY[k], anker(h, stipXY[k])] : null);
+        lijnen.forEach((l, k) => { if (!l) return;
+          gekozen.forEach((h, j) => { if (j !== k && door(l[0], l[1], h, -4)) sc += 1e5; });
+          lijnen.forEach((m, j) => { if (j <= k || !m) return;
+            if (kruist(l[0], l[1], m[0], m[1])) sc += 1e6;
             const v = Math.abs(((hoek(l) - hoek(m)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
-            if (v < 0.35 || v > Math.PI - 0.35) score += 3e4; // twee lijntjes in elkaars verlengde of over elkaar
+            if (v < 0.3 || v > Math.PI - 0.3) sc += 3e4;
+            if (gekozen[k][0] === gekozen[j][0] && gekozen[k][1] > gekozen[j][1] && Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) < 40) sc += 50; // zelfde plek: laagste nummer boven
           }); });
-        if (score < beste) { beste = score; slots = gekozen; }
+        stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 14 && p.x < h[0] + KW + 14 && p.y > h[1] - 14 && p.y < h[1] + KH + 14)) sc += 1e5; });
+        if (sc < beste) { beste = sc; slots = gekozen.slice(); }
         return;
       }
-      rest.forEach((h, i) => perm(rest.filter((_, j) => j !== i), [...gekozen, h]));
+      for (const { h, s: ls } of kand[i]) if (!gekozen.some(o => overlap(o, h))) zoek(i + 1, [...gekozen, h], som + ls);
     };
-    perm(hoeken, []);
+    zoek(0, [], 0);
+    if (beste === Infinity) { slots = []; kaartjes.forEach((_, i) => { const v = kand[i].find(({ h }) => !slots.some(o => overlap(o, h))) || kand[i][0]; slots.push(v.h); }); }
     if (kaart && g.punten.length > 1) {
       const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
       c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
@@ -261,8 +276,9 @@ window.DaglijstDelen = (() => {
     for (const p of stippen) { schaduw(c, 8, 2, .3); bol(c, p.x, p.y, 15, '#fff'); geenSchaduw(c); bol(c, p.x, p.y, 10, INKT); }
     const fotos = await Promise.all(kaartjes.map(n => D.alle[n] && D.alle[n].foto ? laadBeeld(D.alle[n].foto) : null));
     kaartjes.forEach((n, i) => {
-      const [x, y] = slots[i]; const t = g.eersteTik(n); const s = D.alle[n] || {};
-      schaduw(c, 30, 12, .28); rond(c, x, y, KW, KH, 26); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
+      const t = g.eersteTik(n); const s = D.alle[n] || {};
+      c.save(); c.translate(slots[i][0], slots[i][1]); c.scale(SC, SC); const x = 0, y = 0;
+      schaduw(c, 30, 12, .28); rond(c, x, y, 250, 242, 26); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
       fotoIn(c, fotos[i], x + 10, y + 10, 230, 150, 18, s.pos);
       bol(c, x + 42, y + 42, 22, '#fff'); bol(c, x + 42, y + 42, 18, INKT); tekst(c, String(i + 1), x + 42, y + 50, `800 22px ${FONT}`, '#fff', { align: 'center' });
       const nm = past(c, n, `700 26px ${FONT}`, g.nieuw.has(n) ? 200 : 222);
@@ -270,6 +286,7 @@ window.DaglijstDelen = (() => {
       if (g.nieuw.has(n)) bol(c, x + 14 + nw + 12, y + 185, 6, ORANJE);
       const plek = g.gev.has(n) ? (g.gebied ? g.gebied.naam : '') : (g.plekNaam || '');
       tekst(c, past(c, `${t ? uur(t.t) : ''}${plek ? ' · ' + plek : ''}`, `500 18px ${FONT}`, 222), x + 14, y + 222, `500 18px ${FONT}`, GRIJS);
+      c.restore();
     });
 
     // bovenpaneel
