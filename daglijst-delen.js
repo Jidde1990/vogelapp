@@ -215,7 +215,10 @@ window.DaglijstDelen = (() => {
     const hoeken = [[40, venster.top + 10], [790, venster.top + 10], [40, onderY], [790, onderY]];
     const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
     const stipXY = kaartjes.map(plekVan);
-    const anker = ([x, y], p) => ({ x: Math.max(x, Math.min(x + KW, p.x)), y: Math.max(y, Math.min(y + KH, p.y)) });
+    // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt (nooit horizontaal, Jidde 14 dec 18:40)
+    const anker = ([x, y], p) => [[x + 16, y + 16], [x + KW - 16, y + 16], [x + 16, y + KH - 16], [x + KW - 16, y + KH - 16]]
+      .map(([ax, ay]) => ({ x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) })).sort((a, b) => a.d - b.d)[0];
+    const hoek = l => Math.atan2(l[1].y - l[0].y, l[1].x - l[0].x);
     const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
     const doorKaart = (a, b, [x, y]) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x - 4 && px < x + KW + 4 && py > y - 4 && py < y + KH + 4) return true; } return false; };
     let slots = hoeken.slice(0, kaartjes.length), beste = Infinity;
@@ -226,7 +229,13 @@ window.DaglijstDelen = (() => {
         lijnen.forEach((l, i) => { if (!l) return; score += Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
           gekozen.forEach((h, j) => { if (j !== i && doorKaart(l[0], l[1], h)) score += 1e5; });
           stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 12 && p.x < h[0] + KW + 12 && p.y > h[1] - 12 && p.y < h[1] + KH + 12)) score += 1e5; });
-          lijnen.forEach((m, j) => { if (j > i && m && kruist(l[0], l[1], m[0], m[1])) score += 1e6; }); });
+          const dx = Math.abs(l[1].x - l[0].x), dy = Math.abs(l[1].y - l[0].y);
+          if (dy < dx * 0.3) score += 3e4; // bijna horizontaal
+          lijnen.forEach((m, j) => { if (j <= i || !m) return;
+            if (kruist(l[0], l[1], m[0], m[1])) score += 1e6;
+            const v = Math.abs(((hoek(l) - hoek(m)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+            if (v < 0.35 || v > Math.PI - 0.35) score += 3e4; // twee lijntjes in elkaars verlengde of over elkaar
+          }); });
         if (score < beste) { beste = score; slots = gekozen; }
         return;
       }
