@@ -140,7 +140,7 @@ window.DaglijstDelen = (() => {
         document.body.appendChild(c);
         const p = g.punten.length ? g.punten : [{ lat: g.gebied.punt[1], lon: g.gebied.punt[0] }];
         const m = new maplibregl.Map({ container: c, style: STIJL, pixelRatio: 1, preserveDrawingBuffer: true, interactive: false, attributionControl: false, fadeDuration: 0, center: [p[0].lon, p[0].lat], zoom: 14 });
-        const pad = { top: venster.top + 70, bottom: H - venster.onder + 50, left: 380, right: 90 };
+        const pad = { top: venster.top + 50, bottom: H - venster.onder + 50, left: 340, right: 340 };
         m.once('load', () => {
           if (p.length > 1) { const lo = p.map(q => q.lon), la = p.map(q => q.lat); m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: pad, maxZoom: 16, duration: 0 }); }
           else { m.jumpTo({ zoom: 15 }); const xy = m.project([p[0].lon, p[0].lat]); const doel = { x: (pad.left + W - pad.right) / 2, y: (venster.top + venster.onder) / 2 }; m.panBy([xy.x - doel.x, xy.y - doel.y], { duration: 0 }); }
@@ -187,7 +187,11 @@ window.DaglijstDelen = (() => {
     const tY = PT + binnen + 22 + 18;
     const rijY = tY + tr.length * 66 + 6;
     const PB = rijY + 196 + 22;
-    const venster = { top: PB + 20, onder: 1210 };
+    // onderpaneel past zich aan het aantal soorten aan; het kaartvenster vult de ruimte ertussen
+    const LB = 1545, n = g.zien.length, kol = n > 48 ? 5 : 4, rij = Math.max(1, Math.ceil(n / kol));
+    const lh = Math.min(28.5, (325 - 44) / rij), fs = Math.max(11, Math.min(19, lh * .68));
+    const LT = Math.round(LB - rij * lh - 44);
+    const venster = { top: PB + 20, onder: LT - 10 };
 
     // achtergrond: kaart
     c.fillStyle = ACHTER; c.fillRect(0, 0, W, H);
@@ -204,7 +208,31 @@ window.DaglijstDelen = (() => {
 
     // route en hoogtepunten op de kaart
     const kaartjes = keuze(g.zien).alle;
-    const slots = [[40, venster.top + 10], [790, venster.top + 10], [40, venster.top + 264]];
+    // Kaartjes in de hoeken van het kaartvenster; per keer de indeling kiezen waarbij de lijntjes
+    // niet kruisen, niet over een ander kaartje lopen en zo kort mogelijk zijn (Jidde 14 dec 18:33).
+    const KW = 250, KH = 242;
+    const onderY = Math.max(venster.onder - KH - 10, venster.top + KH + 22);
+    const hoeken = [[40, venster.top + 10], [790, venster.top + 10], [40, onderY], [790, onderY]];
+    const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
+    const stipXY = kaartjes.map(plekVan);
+    const anker = ([x, y], p) => ({ x: Math.max(x, Math.min(x + KW, p.x)), y: Math.max(y, Math.min(y + KH, p.y)) });
+    const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
+    const doorKaart = (a, b, [x, y]) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x - 4 && px < x + KW + 4 && py > y - 4 && py < y + KH + 4) return true; } return false; };
+    let slots = hoeken.slice(0, kaartjes.length), beste = Infinity;
+    const perm = (rest, gekozen) => {
+      if (gekozen.length === kaartjes.length) {
+        const lijnen = gekozen.map((h, i) => stipXY[i] ? [stipXY[i], anker(h, stipXY[i])] : null);
+        let score = 0;
+        lijnen.forEach((l, i) => { if (!l) return; score += Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
+          gekozen.forEach((h, j) => { if (j !== i && doorKaart(l[0], l[1], h)) score += 1e5; });
+          stipXY.forEach(p => { if (p && gekozen.some(h => p.x > h[0] - 12 && p.x < h[0] + KW + 12 && p.y > h[1] - 12 && p.y < h[1] + KH + 12)) score += 1e5; });
+          lijnen.forEach((m, j) => { if (j > i && m && kruist(l[0], l[1], m[0], m[1])) score += 1e6; }); });
+        if (score < beste) { beste = score; slots = gekozen; }
+        return;
+      }
+      rest.forEach((h, i) => perm(rest.filter((_, j) => j !== i), [...gekozen, h]));
+    };
+    perm(hoeken, []);
     if (kaart && g.punten.length > 1) {
       const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
       c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
@@ -217,15 +245,15 @@ window.DaglijstDelen = (() => {
     kaartjes.forEach((n, i) => {
       const t = g.eersteTik(n);
       if (!kaart || g.gev.has(n) || !t || t.lat == null) return; // gevoelige soort: nooit een plek
-      const p = kaart.project([t.lon, t.lat]); const [kx, ky] = slots[i];
-      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(kx + 155, ky + 160); c.lineWidth = 4; c.strokeStyle = INKT; c.stroke();
+      const p = kaart.project([t.lon, t.lat]); const a = anker(slots[i], p);
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(a.x, a.y); c.lineWidth = 4; c.strokeStyle = INKT; c.stroke();
       stippen.push(p);
     });
     for (const p of stippen) { schaduw(c, 8, 2, .3); bol(c, p.x, p.y, 15, '#fff'); geenSchaduw(c); bol(c, p.x, p.y, 10, INKT); }
     const fotos = await Promise.all(kaartjes.map(n => D.alle[n] && D.alle[n].foto ? laadBeeld(D.alle[n].foto) : null));
     kaartjes.forEach((n, i) => {
       const [x, y] = slots[i]; const t = g.eersteTik(n); const s = D.alle[n] || {};
-      schaduw(c, 30, 12, .28); rond(c, x, y, 250, 242, 26); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
+      schaduw(c, 30, 12, .28); rond(c, x, y, KW, KH, 26); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
       fotoIn(c, fotos[i], x + 10, y + 10, 230, 150, 18, s.pos);
       bol(c, x + 42, y + 42, 22, '#fff'); bol(c, x + 42, y + 42, 18, INKT); tekst(c, String(i + 1), x + 42, y + 50, `800 22px ${FONT}`, '#fff', { align: 'center' });
       const nm = past(c, n, `700 26px ${FONT}`, g.nieuw.has(n) ? 200 : 222);
@@ -258,10 +286,7 @@ window.DaglijstDelen = (() => {
     });
 
     // onderpaneel: de hele lijst, genummerd, met "2×"
-    const LT = 1220, LB = 1545;
     schaduw(c, 30, 10, .15); rond(c, 24, LT, W - 48, LB - LT, 32); c.fillStyle = 'rgba(243,244,248,.97)'; c.fill(); geenSchaduw(c);
-    const n = g.zien.length, kol = n > 48 ? 5 : 4, rij = Math.max(1, Math.ceil(n / kol));
-    const lh = Math.min(28.5, (LB - LT - 44) / rij), fs = Math.max(11, Math.min(19, lh * .68));
     const kw = (W - 48 - 60 - (kol - 1) * 22) / kol;
     g.zien.forEach((s, i) => {
       const k = Math.floor(i / rij), r = i % rij, x = 54 + k * (kw + 22), y = LT + 22 + r * lh + lh * .72;
