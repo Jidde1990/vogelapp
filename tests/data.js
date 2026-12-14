@@ -20,7 +20,7 @@ function binnen(lo, la, g, rs) {
   if (!rs.length) { const [plo, pla] = g.punt; return ((lo - plo) * 68) ** 2 + ((la - pla) * 111) ** 2 <= 2.5 ** 2; }
   let tel = false;
   for (const r of rs) for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; if ((y1 > la) !== (y2 > la) && lo < (x2 - x1) * (la - y1) / ((y2 - y1) || 1e-12) + x1) tel = !tel; }
-  return tel || rs.some(r => r.some(([x, y]) => ((lo - x) * 68) ** 2 + ((la - y) * 111) ** 2 <= 0.4 ** 2));
+  return tel || rs.some(r => r.some(([x, y]) => ((lo - x) * 68) ** 2 + ((la - y) * 111) ** 2 <= 0.6 ** 2)); // iets ruimer dan het script (0,4 km): soort-punten zijn afgerond
 }
 const fouten = [];
 const gm = lees('data/gebied-meldingen.json'), od = lees('ontdek/data.json'), soorten = lees('data/soorten.json') || {};
