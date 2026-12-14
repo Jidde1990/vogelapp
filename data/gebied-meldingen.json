@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-12",
+ "bijgewerkt": "2026-12-13",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "dagen": 30,
  "gebieden": {
@@ -81,11 +81,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.93,
       "laatst": "2026-12-06",
       "lo": 4.015,
-      "n": 30,
+      "n": 29,
       "plek": "Voorne"
      },
      {
@@ -97,17 +97,17 @@
       "plek": "Voorne"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.885,
       "laatst": "2026-11-28",
       "lo": 4.015,
-      "n": 5,
+      "n": 4,
       "plek": "Voorne"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 39,
-    "n": 43,
+    "mensen": 37,
+    "n": 41,
     "naam": "Strandleeuwerik"
    },
    {
@@ -497,17 +497,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.065,
       "laatst": "2026-12-06",
       "lo": 4.818,
-      "n": 116,
+      "n": 114,
       "plek": "Waarder"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 33,
-    "n": 116,
+    "n": 114,
     "naam": "Koereiger"
    },
    {
@@ -613,12 +613,12 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-26",
       "la": 51.885,
       "laatst": "2026-11-26",
       "lo": 4.672,
-      "n": 2,
-      "plek": "Kinderdijk"
+      "n": 1,
+      "plek": "Ridderkerk"
      },
      {
       "eerste": "2026-11-23",
@@ -630,8 +630,8 @@
      }
     ],
     "laatst": "2026-11-26",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Witgat"
    },
    {
@@ -703,25 +703,25 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.885,
       "laatst": "2026-12-06",
       "lo": 4.745,
-      "n": 136,
+      "n": 122,
       "plek": "Brandwijk"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.885,
       "laatst": "2026-11-26",
       "lo": 4.818,
-      "n": 6,
+      "n": 5,
       "plek": "Brandwijk"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 111,
-    "n": 142,
+    "mensen": 104,
+    "n": 127,
     "naam": "Velduil"
    },
    {
@@ -743,17 +743,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.885,
       "laatst": "2026-11-26",
       "lo": 4.818,
-      "n": 3,
+      "n": 2,
       "plek": "Brandwijk"
      }
     ],
     "laatst": "2026-11-26",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Roek"
    },
    {
@@ -927,35 +927,11 @@
       "lo": 4.015,
       "n": 33,
       "plek": "Kwade Hoek"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 4.088,
-      "n": 1,
-      "plek": "Grevelingen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 4.161,
-      "n": 1,
-      "plek": "Grevelingen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 4.015,
-      "n": 2,
-      "plek": "Grevelingen"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 28,
-    "n": 37,
+    "mensen": 26,
+    "n": 33,
     "naam": "Zilverplevier"
    }
   ],
@@ -1153,30 +1129,6 @@
     "mensen": 2,
     "n": 2,
     "naam": "Koereiger"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-30",
-      "la": 51.705,
-      "laatst": "2026-11-30",
-      "lo": 4.526,
-      "n": 1,
-      "plek": "Strijen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.75,
-      "laatst": "2026-11-12",
-      "lo": 4.453,
-      "n": 1,
-      "plek": "Numansdorp"
-     }
-    ],
-    "laatst": "2026-11-30",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Grote gele kwikstaart"
    }
   ],
   "n112": [
@@ -1587,30 +1539,6 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-20",
-      "la": 51.795,
-      "laatst": "2026-11-20",
-      "lo": 4.745,
-      "n": 1,
-      "plek": "Sliedrechtse Biesbosch"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.75,
-      "laatst": "2026-11-12",
-      "lo": 4.745,
-      "n": 1,
-      "plek": "Brabantse Biesbosch"
-     }
-    ],
-    "laatst": "2026-11-20",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Kerkuil"
-   },
-   {
-    "cellen": [
-     {
       "eerste": "2026-12-06",
       "la": 51.795,
       "laatst": "2026-12-06",
@@ -1631,6 +1559,30 @@
     "mensen": 4,
     "n": 4,
     "naam": "Kluut"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-28",
+      "la": 51.795,
+      "laatst": "2026-12-06",
+      "lo": 4.891,
+      "n": 20,
+      "plek": "Brabantse Biesbosch"
+     },
+     {
+      "eerste": "2026-12-06",
+      "la": 51.75,
+      "laatst": "2026-12-06",
+      "lo": 4.745,
+      "n": 1,
+      "plek": "Brabantse Biesbosch"
+     }
+    ],
+    "laatst": "2026-12-06",
+    "mensen": 20,
+    "n": 21,
+    "naam": "Krooneend"
    }
   ],
   "n114": [
@@ -1683,19 +1635,11 @@
       "lo": 4.161,
       "n": 5,
       "plek": "Krammersluizen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 4.161,
-      "n": 1,
-      "plek": "Grevelingen"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 8,
-    "n": 9,
+    "n": 8,
     "naam": "Zilverplevier"
    },
    {
@@ -1741,17 +1685,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.705,
       "laatst": "2026-11-14",
       "lo": 4.161,
-      "n": 5,
+      "n": 2,
       "plek": "Grevelingen"
      }
     ],
     "laatst": "2026-11-14",
-    "mensen": 4,
-    "n": 5,
+    "mensen": 2,
+    "n": 2,
     "naam": "Roodhalsfuut"
    },
    {
@@ -1791,11 +1735,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.795,
       "laatst": "2026-11-29",
       "lo": 3.869,
-      "n": 17,
+      "n": 16,
       "plek": "Brouwersdam"
      },
      {
@@ -1816,8 +1760,8 @@
      }
     ],
     "laatst": "2026-11-29",
-    "mensen": 40,
-    "n": 43,
+    "mensen": 39,
+    "n": 42,
     "naam": "Grote stern"
    },
    {
@@ -1871,11 +1815,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.75,
       "laatst": "2026-12-06",
       "lo": 3.796,
-      "n": 70,
+      "n": 69,
       "plek": "Brouwersdam"
      },
      {
@@ -1887,17 +1831,17 @@
       "plek": "Brouwersdam"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.795,
       "laatst": "2026-11-15",
       "lo": 3.869,
-      "n": 2,
+      "n": 1,
       "plek": "Brouwersdam"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 64,
-    "n": 80,
+    "mensen": 62,
+    "n": 78,
     "naam": "Kanoet"
    },
    {
@@ -1957,19 +1901,11 @@
       "lo": 3.869,
       "n": 1,
       "plek": "Kerkwerve"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 3.796,
-      "n": 1,
-      "plek": "Serooskerke (SD)"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 9,
-    "n": 9,
+    "mensen": 8,
+    "n": 8,
     "naam": "Rosse grutto"
    }
   ],
@@ -2163,17 +2099,17 @@
       "plek": "Wissenkerke"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.615,
       "laatst": "2026-11-15",
       "lo": 3.796,
-      "n": 2,
-      "plek": "Colijnsplaat"
+      "n": 1,
+      "plek": "Wissenkerke"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 2,
-    "n": 4,
+    "n": 3,
     "naam": "Zilverplevier"
    }
   ],
@@ -2319,17 +2255,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.48,
       "laatst": "2026-12-05",
       "lo": 4.234,
-      "n": 38,
+      "n": 37,
       "plek": "Oesterdam"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 29,
-    "n": 38,
+    "n": 37,
     "naam": "Sneeuwgors"
    },
    {
@@ -2543,19 +2479,11 @@
       "lo": 3.796,
       "n": 2,
       "plek": "Wissenkerke"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.615,
-      "laatst": "2026-11-12",
-      "lo": 3.796,
-      "n": 1,
-      "plek": "Wissenkerke"
      }
     ],
     "laatst": "2026-11-23",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Kemphaan"
    }
   ],
@@ -2781,17 +2709,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.48,
       "laatst": "2026-12-05",
       "lo": 4.234,
-      "n": 38,
+      "n": 37,
       "plek": "Oesterdam"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 29,
-    "n": 38,
+    "n": 37,
     "naam": "Sneeuwgors"
    }
   ],
@@ -3085,23 +3013,7 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 51.345,
-      "laatst": "2026-12-02",
-      "lo": 3.358,
-      "n": 12,
-      "plek": "Cadzand Bad"
-     }
-    ],
-    "laatst": "2026-12-02",
-    "mensen": 7,
-    "n": 12,
-    "naam": "Zilverplevier"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.345,
       "laatst": "2026-12-02",
       "lo": 3.358,
@@ -3112,6 +3024,22 @@
     "laatst": "2026-12-02",
     "mensen": 7,
     "n": 11,
+    "naam": "Zilverplevier"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-13",
+      "la": 51.345,
+      "laatst": "2026-12-02",
+      "lo": 3.358,
+      "n": 10,
+      "plek": "Cadzand Bad"
+     }
+    ],
+    "laatst": "2026-12-02",
+    "mensen": 7,
+    "n": 10,
     "naam": "Bontbekplevier"
    },
    {
@@ -3311,17 +3239,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.48,
       "laatst": "2026-12-05",
       "lo": 4.234,
-      "n": 38,
+      "n": 37,
       "plek": "Oesterdam"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 29,
-    "n": 38,
+    "n": 37,
     "naam": "Sneeuwgors"
    }
   ],
@@ -3921,11 +3849,11 @@
       "plek": "Leenderbos, Groote Heide & De Plateaux"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.39,
       "laatst": "2026-12-01",
       "lo": 5.475,
-      "n": 6,
+      "n": 5,
       "plek": "Aalst (NB)"
      },
      {
@@ -3947,7 +3875,7 @@
     ],
     "laatst": "2026-12-05",
     "mensen": 9,
-    "n": 14,
+    "n": 13,
     "naam": "Zwarte specht"
    },
    {
@@ -4009,11 +3937,11 @@
       "plek": "Soerendonk"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-27",
       "la": 51.39,
       "laatst": "2026-11-27",
       "lo": 5.475,
-      "n": 4,
+      "n": 3,
       "plek": "Aalst (NB)"
      },
      {
@@ -4027,7 +3955,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 5,
-    "n": 6,
+    "n": 5,
     "naam": "Grote lijster"
    }
   ],
@@ -4188,22 +4116,6 @@
    }
   ],
   "n139": [
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 51.525,
-      "laatst": "2026-11-21",
-      "lo": 5.986,
-      "n": 2,
-      "plek": "Venray"
-     }
-    ],
-    "laatst": "2026-11-21",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Bosuil"
-   },
    {
     "cellen": [
      {
@@ -4607,12 +4519,12 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-21",
       "la": 51.165,
       "laatst": "2026-12-06",
       "lo": 6.132,
-      "n": 23,
-      "plek": "Nationaal Park de Meinweg"
+      "n": 22,
+      "plek": "Meinweg"
      },
      {
       "eerste": "2026-11-13",
@@ -4625,7 +4537,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 2,
-    "n": 33,
+    "n": 32,
     "naam": "Kuifmees"
    }
   ],
@@ -4633,34 +4545,18 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 53.055,
       "laatst": "2026-12-04",
       "lo": 6.059,
-      "n": 16,
+      "n": 15,
       "plek": "Beetsterzwaag"
      }
     ],
     "laatst": "2026-12-04",
     "mensen": 6,
-    "n": 16,
+    "n": 15,
     "naam": "Middelste bonte specht"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 53.055,
-      "laatst": "2026-11-13",
-      "lo": 6.132,
-      "n": 2,
-      "plek": "Beetsterzwaag"
-     }
-    ],
-    "laatst": "2026-11-13",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Glanskop"
    },
    {
     "cellen": [
@@ -5585,20 +5481,20 @@
       "plek": "Vledder"
      },
      {
-      "eerste": "2026-11-12",
-      "la": 52.875,
-      "laatst": "2026-11-22",
-      "lo": 6.351,
-      "n": 2,
-      "plek": "Boterveen"
-     },
-     {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-22",
       "la": 52.875,
       "laatst": "2026-11-22",
       "lo": 6.278,
-      "n": 3,
+      "n": 2,
       "plek": "Drents-Friese Wold"
+     },
+     {
+      "eerste": "2026-11-22",
+      "la": 52.875,
+      "laatst": "2026-11-22",
+      "lo": 6.351,
+      "n": 1,
+      "plek": "Eemster"
      },
      {
       "eerste": "2026-11-22",
@@ -5618,8 +5514,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 25,
-    "n": 29,
+    "mensen": 23,
+    "n": 27,
     "naam": "Kraanvogel"
    },
    {
@@ -5877,11 +5773,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-30",
       "la": 52.785,
       "laatst": "2026-11-30",
       "lo": 6.351,
-      "n": 2,
+      "n": 1,
       "plek": "De Wolden (gemeente)"
      },
      {
@@ -5926,8 +5822,8 @@
      }
     ],
     "laatst": "2026-11-30",
-    "mensen": 11,
-    "n": 11,
+    "mensen": 10,
+    "n": 10,
     "naam": "Kraanvogel"
    },
    {
@@ -6005,11 +5901,11 @@
       "plek": "Dwingelderveld"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.83,
       "laatst": "2026-12-05",
       "lo": 6.424,
-      "n": 4,
+      "n": 3,
       "plek": "Dwingelderveld"
      },
      {
@@ -6022,8 +5918,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 7,
-    "n": 8,
+    "mensen": 6,
+    "n": 7,
     "naam": "Kuifmees"
    },
    {
@@ -6169,22 +6065,6 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.785,
-      "laatst": "2026-11-12",
-      "lo": 5.986,
-      "n": 2,
-      "plek": "Weerribben"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Bruine kiekendief"
-   },
-   {
-    "cellen": [
-     {
       "eerste": "2026-11-27",
       "la": 52.83,
       "laatst": "2026-11-27",
@@ -6267,22 +6147,6 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.785,
-      "laatst": "2026-11-12",
-      "lo": 5.986,
-      "n": 2,
-      "plek": "Weerribben"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Bruine kiekendief"
-   },
-   {
-    "cellen": [
-     {
       "eerste": "2026-11-18",
       "la": 52.785,
       "laatst": "2026-11-21",
@@ -6321,22 +6185,6 @@
     "mensen": 4,
     "n": 4,
     "naam": "Oeverloper"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 52.56,
-      "laatst": "2026-11-12",
-      "lo": 6.132,
-      "n": 19,
-      "plek": "Zwolle"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 18,
-    "n": 19,
-    "naam": "Pestvogel"
    },
    {
     "cellen": [
@@ -6449,6 +6297,46 @@
     "mensen": 8,
     "n": 8,
     "naam": "Roek"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-12-05",
+      "la": 52.515,
+      "laatst": "2026-12-05",
+      "lo": 5.986,
+      "n": 1,
+      "plek": "Zalk"
+     },
+     {
+      "eerste": "2026-11-14",
+      "la": 52.515,
+      "laatst": "2026-12-04",
+      "lo": 6.132,
+      "n": 16,
+      "plek": "Zwolle"
+     },
+     {
+      "eerste": "2026-11-27",
+      "la": 52.56,
+      "laatst": "2026-11-27",
+      "lo": 6.132,
+      "n": 1,
+      "plek": "Zwolle"
+     },
+     {
+      "eerste": "2026-11-17",
+      "la": 52.515,
+      "laatst": "2026-11-17",
+      "lo": 6.059,
+      "n": 1,
+      "plek": "Zwolle"
+     }
+    ],
+    "laatst": "2026-12-05",
+    "mensen": 6,
+    "n": 19,
+    "naam": "Steenuil"
    }
   ],
   "n38": [
@@ -6503,17 +6391,17 @@
       "plek": "Beek (Ubbergen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-18",
       "la": 51.84,
       "laatst": "2026-11-23",
       "lo": 5.84,
-      "n": 4,
+      "n": 3,
       "plek": "Nijmegen"
      }
     ],
     "laatst": "2026-11-25",
-    "mensen": 5,
-    "n": 5,
+    "mensen": 4,
+    "n": 4,
     "naam": "Bosuil"
    },
    {
@@ -6865,19 +6753,11 @@
       "lo": 6.205,
       "n": 12,
       "plek": "Warnsveld"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.56,
-      "laatst": "2026-11-12",
-      "lo": 6.132,
-      "n": 19,
-      "plek": "Zwolle"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 33,
-    "n": 34,
+    "mensen": 15,
+    "n": 15,
     "naam": "Pestvogel"
    },
    {
@@ -7017,55 +6897,15 @@
       "lo": 6.205,
       "n": 1,
       "plek": "Zwolle"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-11-12",
-      "lo": 6.205,
-      "n": 1,
-      "plek": "Deventer"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.975,
-      "laatst": "2026-11-12",
-      "lo": 5.913,
-      "n": 1,
-      "plek": "Arnhem"
      }
     ],
     "laatst": "2026-12-01",
-    "mensen": 8,
-    "n": 9,
+    "mensen": 6,
+    "n": 7,
     "naam": "Zwarte roodstaart"
    }
   ],
   "n38c": [
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-26",
-      "la": 51.93,
-      "laatst": "2026-11-26",
-      "lo": 5.329,
-      "n": 1,
-      "plek": "Buren (Gld.)"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.84,
-      "laatst": "2026-11-12",
-      "lo": 5.913,
-      "n": 1,
-      "plek": "Nijmegen"
-     }
-    ],
-    "laatst": "2026-11-26",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Pestvogel"
-   },
    {
     "cellen": [
      {
@@ -7085,11 +6925,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-21",
       "la": 51.795,
       "laatst": "2026-11-22",
       "lo": 5.475,
-      "n": 3,
+      "n": 2,
       "plek": "Lithoijen"
      },
      {
@@ -7102,8 +6942,8 @@
      }
     ],
     "laatst": "2026-11-22",
-    "mensen": 3,
-    "n": 4,
+    "mensen": 2,
+    "n": 3,
     "naam": "Velduil"
    },
    {
@@ -7157,11 +6997,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-18",
       "la": 51.84,
       "laatst": "2026-11-23",
       "lo": 5.84,
-      "n": 4,
+      "n": 3,
       "plek": "Nijmegen"
      },
      {
@@ -7174,8 +7014,8 @@
      }
     ],
     "laatst": "2026-11-23",
-    "mensen": 5,
-    "n": 5,
+    "mensen": 4,
+    "n": 4,
     "naam": "Bosuil"
    },
    {
@@ -7193,6 +7033,86 @@
     "mensen": 16,
     "n": 16,
     "naam": "Kuifduiker"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-12-06",
+      "la": 51.84,
+      "laatst": "2026-12-06",
+      "lo": 5.402,
+      "n": 1,
+      "plek": "Ophemert"
+     },
+     {
+      "eerste": "2026-12-06",
+      "la": 51.885,
+      "laatst": "2026-12-06",
+      "lo": 5.84,
+      "n": 2,
+      "plek": "Oosterhout (GE)"
+     },
+     {
+      "eerste": "2026-11-29",
+      "la": 51.84,
+      "laatst": "2026-11-29",
+      "lo": 5.913,
+      "n": 1,
+      "plek": "Ooijpolder"
+     },
+     {
+      "eerste": "2026-11-23",
+      "la": 51.885,
+      "laatst": "2026-11-23",
+      "lo": 5.621,
+      "n": 1,
+      "plek": "Afferden (Gld.)"
+     },
+     {
+      "eerste": "2026-11-21",
+      "la": 51.885,
+      "laatst": "2026-11-21",
+      "lo": 5.694,
+      "n": 2,
+      "plek": "Winssen"
+     },
+     {
+      "eerste": "2026-11-18",
+      "la": 51.885,
+      "laatst": "2026-11-18",
+      "lo": 5.475,
+      "n": 1,
+      "plek": "Wamel"
+     },
+     {
+      "eerste": "2026-11-16",
+      "la": 51.885,
+      "laatst": "2026-11-16",
+      "lo": 5.913,
+      "n": 1,
+      "plek": "Lent"
+     },
+     {
+      "eerste": "2026-11-15",
+      "la": 51.795,
+      "laatst": "2026-11-15",
+      "lo": 5.402,
+      "n": 2,
+      "plek": "Lith"
+     },
+     {
+      "eerste": "2026-11-14",
+      "la": 51.885,
+      "laatst": "2026-11-14",
+      "lo": 5.402,
+      "n": 2,
+      "plek": "Tiel"
+     }
+    ],
+    "laatst": "2026-12-06",
+    "mensen": 11,
+    "n": 13,
+    "naam": "Steenuil"
    }
   ],
   "n38d": [
@@ -7279,11 +7199,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.975,
       "laatst": "2026-12-06",
       "lo": 5.694,
-      "n": 26,
+      "n": 25,
       "plek": "Wageningen-Hoog"
      },
      {
@@ -7296,8 +7216,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 23,
-    "n": 39,
+    "mensen": 22,
+    "n": 38,
     "naam": "Bosuil"
    },
    {
@@ -7409,11 +7329,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.37,
       "laatst": "2026-12-02",
       "lo": 5.183,
-      "n": 6,
+      "n": 5,
       "plek": "Terschelling"
      },
      {
@@ -7426,8 +7346,8 @@
      }
     ],
     "laatst": "2026-12-02",
-    "mensen": 7,
-    "n": 8,
+    "mensen": 6,
+    "n": 7,
     "naam": "Rosse grutto"
    },
    {
@@ -7471,30 +7391,6 @@
     "mensen": 6,
     "n": 12,
     "naam": "Bokje"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-12-05",
-      "la": 52.47,
-      "laatst": "2026-12-05",
-      "lo": 6.643,
-      "n": 1,
-      "plek": "Engbertsdijksvenen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.425,
-      "laatst": "2026-11-12",
-      "lo": 6.643,
-      "n": 2,
-      "plek": "Vriezenveen"
-     }
-    ],
-    "laatst": "2026-12-05",
-    "mensen": 3,
-    "n": 3,
-    "naam": "Smelleken"
    },
    {
     "cellen": [
@@ -7575,6 +7471,30 @@
     "mensen": 6,
     "n": 13,
     "naam": "Veldleeuwerik"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-12-01",
+      "la": 52.515,
+      "laatst": "2026-12-05",
+      "lo": 6.643,
+      "n": 2,
+      "plek": "Kloosterhaar"
+     },
+     {
+      "eerste": "2026-11-27",
+      "la": 52.47,
+      "laatst": "2026-11-27",
+      "lo": 6.643,
+      "n": 1,
+      "plek": "Engbertsdijksvenen"
+     }
+    ],
+    "laatst": "2026-12-05",
+    "mensen": 3,
+    "n": 3,
+    "naam": "Kneu"
    }
   ],
   "n42": [
@@ -7765,19 +7685,11 @@
       "lo": 5.84,
       "n": 1,
       "plek": "Ameland"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 53.46,
-      "laatst": "2026-11-12",
-      "lo": 5.694,
-      "n": 1,
-      "plek": "Ameland"
      }
     ],
     "laatst": "2026-11-16",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Kanoet"
    },
    {
@@ -7849,36 +7761,20 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-11-14",
-      "lo": 5.402,
-      "n": 4,
-      "plek": "Nijkerkernauw"
-     }
-    ],
-    "laatst": "2026-11-14",
-    "mensen": 4,
-    "n": 4,
-    "naam": "Roodhalsfuut"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-12-06",
-      "lo": 5.475,
-      "n": 26,
-      "plek": "Nijkerk"
-     },
-     {
       "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.402,
       "n": 18,
       "plek": "Bunschoten"
+     },
+     {
+      "eerste": "2026-11-19",
+      "la": 52.245,
+      "laatst": "2026-12-06",
+      "lo": 5.475,
+      "n": 22,
+      "plek": "Nijkerk"
      },
      {
       "eerste": "2026-12-04",
@@ -7898,8 +7794,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 24,
-    "n": 46,
+    "mensen": 21,
+    "n": 42,
     "naam": "Steenuil"
    },
    {
@@ -7957,6 +7853,30 @@
     "mensen": 5,
     "n": 5,
     "naam": "Appelvink"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-14",
+      "la": 52.245,
+      "laatst": "2026-12-05",
+      "lo": 5.475,
+      "n": 4,
+      "plek": "Nuldernauw"
+     },
+     {
+      "eerste": "2026-11-14",
+      "la": 52.245,
+      "laatst": "2026-11-25",
+      "lo": 5.548,
+      "n": 10,
+      "plek": "Nuldernauw"
+     }
+    ],
+    "laatst": "2026-12-05",
+    "mensen": 11,
+    "n": 14,
+    "naam": "Witgat"
    }
   ],
   "n57": [
@@ -8033,19 +7953,11 @@
       "lo": 6.132,
       "n": 1,
       "plek": "Windesheim"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.975,
-      "laatst": "2026-11-12",
-      "lo": 5.694,
-      "n": 1,
-      "plek": "Wageningen"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 5,
-    "n": 5,
+    "mensen": 4,
+    "n": 4,
     "naam": "Oeverloper"
    },
    {
@@ -8169,19 +8081,11 @@
       "lo": 5.84,
       "n": 2,
       "plek": "Kootwijk"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.975,
-      "laatst": "2026-11-12",
-      "lo": 5.913,
-      "n": 1,
-      "plek": "Arnhem"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 9,
-    "n": 9,
+    "mensen": 8,
+    "n": 8,
     "naam": "Zwarte roodstaart"
    },
    {
@@ -8227,19 +8131,11 @@
       "lo": 5.767,
       "n": 4,
       "plek": "Ede"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.11,
-      "laatst": "2026-11-12",
-      "lo": 5.84,
-      "n": 1,
-      "plek": "Hoge Veluwe"
      }
     ],
     "laatst": "2026-12-01",
-    "mensen": 8,
-    "n": 8,
+    "mensen": 7,
+    "n": 7,
     "naam": "Kruisbek"
    },
    {
@@ -8553,11 +8449,11 @@
       "plek": "Hoenderloo"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.065,
       "laatst": "2026-12-03",
       "lo": 5.84,
-      "n": 8,
+      "n": 7,
       "plek": "Hoge Veluwe"
      },
      {
@@ -8570,8 +8466,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 5,
-    "n": 13,
+    "mensen": 4,
+    "n": 12,
     "naam": "Geelgors"
    },
    {
@@ -8645,30 +8541,6 @@
     "mensen": 4,
     "n": 5,
     "naam": "Barmsijs"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-23",
-      "la": 52.065,
-      "laatst": "2026-11-23",
-      "lo": 5.913,
-      "n": 1,
-      "plek": "Hoenderloo"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.11,
-      "laatst": "2026-11-12",
-      "lo": 5.84,
-      "n": 2,
-      "plek": "Hoge Veluwe"
-     }
-    ],
-    "laatst": "2026-11-23",
-    "mensen": 3,
-    "n": 3,
-    "naam": "Zeearend"
    }
   ],
   "n57d": [
@@ -8689,19 +8561,11 @@
       "lo": 5.767,
       "n": 4,
       "plek": "Ede"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.11,
-      "laatst": "2026-11-12",
-      "lo": 5.84,
-      "n": 1,
-      "plek": "Hoge Veluwe"
      }
     ],
     "laatst": "2026-12-01",
-    "mensen": 8,
-    "n": 8,
+    "mensen": 7,
+    "n": 7,
     "naam": "Kruisbek"
    },
    {
@@ -8849,19 +8713,11 @@
       "lo": 5.84,
       "n": 4,
       "plek": "Ede"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.11,
-      "laatst": "2026-11-12",
-      "lo": 5.84,
-      "n": 1,
-      "plek": "Hoge Veluwe"
      }
     ],
     "laatst": "2026-12-01",
-    "mensen": 5,
-    "n": 7,
+    "mensen": 4,
+    "n": 6,
     "naam": "Barmsijs"
    }
   ],
@@ -9013,56 +8869,6 @@
     "naam": "IJsduiker"
    }
   ],
-  "n73a": [
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-13",
-      "la": 52.605,
-      "laatst": "2026-11-13",
-      "lo": 5.402,
-      "n": 1,
-      "plek": "Marker Wadden"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.605,
-      "laatst": "2026-11-12",
-      "lo": 5.329,
-      "n": 4,
-      "plek": "Marker Wadden"
-     }
-    ],
-    "laatst": "2026-11-13",
-    "mensen": 3,
-    "n": 5,
-    "naam": "Zilverplevier"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 52.605,
-      "laatst": "2026-11-12",
-      "lo": 5.402,
-      "n": 1,
-      "plek": "Marker Wadden"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.605,
-      "laatst": "2026-11-12",
-      "lo": 5.329,
-      "n": 1,
-      "plek": "Marker Wadden"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Zwarte ruiter"
-   }
-  ],
   "n74": [
    {
     "cellen": [
@@ -9159,11 +8965,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-19",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.475,
-      "n": 26,
+      "n": 22,
       "plek": "Nijkerk"
      },
      {
@@ -9216,8 +9022,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 25,
-    "n": 36,
+    "mensen": 22,
+    "n": 32,
     "naam": "Steenuil"
    },
    {
@@ -9329,17 +9135,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.29,
       "laatst": "2026-11-27",
       "lo": 5.329,
-      "n": 10,
-      "plek": "Zeewolde"
+      "n": 4,
+      "plek": "Zeewolde (gemeente)"
      }
     ],
     "laatst": "2026-11-27",
-    "mensen": 10,
-    "n": 10,
+    "mensen": 4,
+    "n": 4,
     "naam": "Ruigpootbuizerd"
    },
    {
@@ -9353,17 +9159,17 @@
       "plek": "Eemnes"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-01",
       "lo": 5.11,
-      "n": 7,
+      "n": 6,
       "plek": "'s-Graveland"
      }
     ],
     "laatst": "2026-12-03",
     "mensen": 4,
-    "n": 8,
+    "n": 7,
     "naam": "Bosuil"
    },
    {
@@ -9403,17 +9209,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 52.47,
       "laatst": "2026-12-06",
       "lo": 5.402,
-      "n": 21,
+      "n": 19,
       "plek": "Oostvaardersplassen"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 18,
-    "n": 21,
+    "mensen": 16,
+    "n": 19,
     "naam": "Zilverplevier"
    },
    {
@@ -9541,19 +9347,11 @@
       "lo": 6.205,
       "n": 3,
       "plek": "Lauwersmeer"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 53.415,
-      "laatst": "2026-11-12",
-      "lo": 6.205,
-      "n": 2,
-      "plek": "Lauwersoog"
      }
     ],
     "laatst": "2026-11-30",
-    "mensen": 5,
-    "n": 5,
+    "mensen": 3,
+    "n": 3,
     "naam": "Zwartkop"
    },
    {
@@ -9591,41 +9389,41 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 53.325,
       "laatst": "2026-11-16",
       "lo": 6.132,
-      "n": 6,
+      "n": 5,
       "plek": "Lauwersmeer"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.37,
       "laatst": "2026-11-13",
       "lo": 6.132,
-      "n": 2,
+      "n": 1,
       "plek": "Lauwersmeer"
      }
     ],
     "laatst": "2026-11-16",
-    "mensen": 7,
-    "n": 8,
+    "mensen": 6,
+    "n": 6,
     "naam": "Rosse franjepoot"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.415,
       "laatst": "2026-11-13",
       "lo": 6.205,
-      "n": 6,
+      "n": 4,
       "plek": "Lauwersoog"
      }
     ],
     "laatst": "2026-11-13",
-    "mensen": 2,
-    "n": 6,
+    "mensen": 1,
+    "n": 4,
     "naam": "Dwergmeeuw"
    },
    {
@@ -9647,17 +9445,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.415,
       "laatst": "2026-11-14",
       "lo": 6.205,
-      "n": 7,
+      "n": 5,
       "plek": "Lauwersoog"
      }
     ],
     "laatst": "2026-11-14",
-    "mensen": 7,
-    "n": 7,
+    "mensen": 5,
+    "n": 5,
     "naam": "Paarse strandloper"
    }
   ],
@@ -9845,17 +9643,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.47,
       "laatst": "2026-12-06",
       "lo": 4.672,
-      "n": 83,
+      "n": 82,
       "plek": "Velsen-Noord/Beverwijk"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 77,
-    "n": 83,
+    "n": 82,
     "naam": "Grote burgemeester"
    },
    {
@@ -10195,22 +9993,6 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.38,
-      "laatst": "2026-11-13",
-      "lo": 4.526,
-      "n": 2,
-      "plek": "Zandvoort"
-     }
-    ],
-    "laatst": "2026-11-13",
-    "mensen": 1,
-    "n": 2,
-    "naam": "Jan-van-gent"
-   },
-   {
-    "cellen": [
-     {
       "eerste": "2026-11-14",
       "la": 52.335,
       "laatst": "2026-12-05",
@@ -10235,11 +10017,11 @@
       "plek": "Amsterdamse Waterleidingduinen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 52.38,
       "laatst": "2026-12-04",
       "lo": 4.526,
-      "n": 13,
+      "n": 12,
       "plek": "Zandvoort"
      },
      {
@@ -10253,7 +10035,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 13,
-    "n": 20,
+    "n": 19,
     "naam": "Drieteenstrandloper"
    },
    {
@@ -10303,6 +10085,38 @@
     "mensen": 4,
     "n": 4,
     "naam": "Appelvink"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-14",
+      "la": 52.335,
+      "laatst": "2026-12-05",
+      "lo": 4.526,
+      "n": 15,
+      "plek": "Amsterdamse Waterleidingduinen"
+     },
+     {
+      "eerste": "2026-11-23",
+      "la": 52.38,
+      "laatst": "2026-11-30",
+      "lo": 4.526,
+      "n": 2,
+      "plek": "Amsterdamse Waterleidingduinen"
+     },
+     {
+      "eerste": "2026-11-13",
+      "la": 52.335,
+      "laatst": "2026-11-25",
+      "lo": 4.599,
+      "n": 2,
+      "plek": "Amsterdamse Waterleidingduinen"
+     }
+    ],
+    "laatst": "2026-12-05",
+    "mensen": 16,
+    "n": 19,
+    "naam": "Raaf"
    }
   ],
   "n89": [
@@ -10365,11 +10179,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 52.605,
       "laatst": "2026-12-01",
       "lo": 4.891,
-      "n": 7,
+      "n": 6,
       "plek": "Schermerhorn"
      },
      {
@@ -10382,8 +10196,8 @@
      }
     ],
     "laatst": "2026-12-01",
-    "mensen": 6,
-    "n": 8,
+    "mensen": 5,
+    "n": 7,
     "naam": "Lepelaar"
    }
   ],
@@ -10473,11 +10287,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.515,
       "laatst": "2026-12-06",
       "lo": 4.745,
-      "n": 43,
+      "n": 39,
       "plek": "Krommenie"
      },
      {
@@ -10498,18 +10312,18 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 16,
-    "n": 46,
+    "mensen": 15,
+    "n": 42,
     "naam": "Koereiger"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-18",
       "la": 52.47,
       "laatst": "2026-12-06",
       "lo": 4.818,
-      "n": 5,
+      "n": 4,
       "plek": "Wormerland"
      },
      {
@@ -10523,7 +10337,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 2,
-    "n": 6,
+    "n": 5,
     "naam": "Lepelaar"
    },
    {
@@ -10715,17 +10529,17 @@
       "plek": "Purmerend"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 52.47,
       "laatst": "2026-11-21",
       "lo": 4.964,
-      "n": 4,
+      "n": 2,
       "plek": "Purmerend"
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 6,
-    "n": 7,
+    "mensen": 4,
+    "n": 5,
     "naam": "Koereiger"
    }
   ],
@@ -11017,17 +10831,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.183,
-      "n": 18,
+      "n": 17,
       "plek": "Hilversum"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 3,
-    "n": 18,
+    "mensen": 2,
+    "n": 17,
     "naam": "Kuifmees"
    }
   ],
@@ -11099,11 +10913,11 @@
       "plek": "Westbroek"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.11,
       "laatst": "2026-12-05",
       "lo": 5.11,
-      "n": 17,
+      "n": 16,
       "plek": "Utrecht"
      },
      {
@@ -11117,7 +10931,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 9,
-    "n": 25,
+    "n": 24,
     "naam": "Steenuil"
    },
    {
@@ -11171,35 +10985,27 @@
       "lo": 5.037,
       "n": 5,
       "plek": "Nederhorst den Berg"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-11-12",
-      "lo": 5.037,
-      "n": 1,
-      "plek": "Nederhorst den Berg"
      }
     ],
     "laatst": "2026-11-18",
-    "mensen": 6,
-    "n": 6,
+    "mensen": 5,
+    "n": 5,
     "naam": "IJsduiker"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.11,
-      "n": 8,
+      "n": 7,
       "plek": "'s-Graveland"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 4,
-    "n": 8,
+    "n": 7,
     "naam": "Bosuil"
    },
    {
@@ -11253,17 +11059,17 @@
       "plek": "Hilversum (gemeente)"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-04",
       "lo": 5.183,
-      "n": 9,
+      "n": 8,
       "plek": "Hilversum"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 2,
-    "n": 26,
+    "mensen": 1,
+    "n": 25,
     "naam": "Kuifmees"
    },
    {
@@ -11293,35 +11099,27 @@
       "lo": 5.037,
       "n": 2,
       "plek": "Nederhorst den Berg"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-11-12",
-      "lo": 5.037,
-      "n": 1,
-      "plek": "Nederhorst den Berg"
      }
     ],
     "laatst": "2026-11-18",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "IJsduiker"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.11,
-      "n": 8,
+      "n": 7,
       "plek": "'s-Graveland"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 4,
-    "n": 8,
+    "n": 7,
     "naam": "Bosuil"
    },
    {
@@ -11383,11 +11181,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.183,
-      "n": 19,
+      "n": 18,
       "plek": "Hilversum"
      },
      {
@@ -11400,8 +11198,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 2,
-    "n": 36,
+    "mensen": 1,
+    "n": 35,
     "naam": "Kuifmees"
    }
   ],
@@ -11749,17 +11547,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.11,
       "laatst": "2026-12-06",
       "lo": 4.234,
-      "n": 22,
+      "n": 21,
       "plek": "Scheveningen"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 10,
-    "n": 22,
+    "n": 21,
     "naam": "Jan-van-gent"
    },
    {
@@ -11855,11 +11653,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-19",
       "la": 52.29,
       "laatst": "2026-12-04",
       "lo": 4.964,
-      "n": 9,
+      "n": 8,
       "plek": "Amsterdam"
      },
      {
@@ -11872,8 +11670,8 @@
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 6,
-    "n": 10,
+    "mensen": 5,
+    "n": 9,
     "naam": "Grote gele kwikstaart"
    },
    {
@@ -12207,17 +12005,17 @@
       "plek": "Westbroek"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.11,
       "laatst": "2026-12-05",
       "lo": 5.11,
-      "n": 17,
+      "n": 16,
       "plek": "Utrecht"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 8,
-    "n": 23,
+    "n": 22,
     "naam": "Steenuil"
    },
    {
@@ -12273,11 +12071,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 52.065,
       "laatst": "2026-12-06",
       "lo": 5.183,
-      "n": 16,
+      "n": 15,
       "plek": "Bunnik"
      },
      {
@@ -12290,8 +12088,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 4,
-    "n": 17,
+    "mensen": 3,
+    "n": 16,
     "naam": "Bosuil"
    },
    {
@@ -12385,11 +12183,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.065,
       "laatst": "2026-12-05",
       "lo": 5.183,
-      "n": 14,
+      "n": 13,
       "plek": "Utrecht"
      },
      {
@@ -12418,8 +12216,8 @@
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 16,
-    "n": 25,
+    "mensen": 15,
+    "n": 24,
     "naam": "Grote gele kwikstaart"
    }
   ],
@@ -12681,11 +12479,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.93,
       "laatst": "2026-12-06",
       "lo": 4.015,
-      "n": 30,
+      "n": 29,
       "plek": "Voorne"
      },
      {
@@ -12697,17 +12495,17 @@
       "plek": "Voorne"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.885,
       "laatst": "2026-11-28",
       "lo": 4.015,
-      "n": 5,
+      "n": 4,
       "plek": "Voorne"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 39,
-    "n": 43,
+    "mensen": 37,
+    "n": 41,
     "naam": "Strandleeuwerik"
    },
    {
@@ -12851,17 +12649,17 @@
       "plek": "Het Scheur"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-22",
       "la": 51.93,
       "laatst": "2026-11-22",
       "lo": 4.307,
-      "n": 2,
+      "n": 1,
       "plek": "Vlaardingen"
      }
     ],
     "laatst": "2026-12-02",
     "mensen": 1,
-    "n": 6,
+    "n": 5,
     "naam": "Oeverloper"
    },
    {
@@ -12899,17 +12697,17 @@
       "plek": "Schipluiden"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-19",
       "la": 51.93,
       "laatst": "2026-11-19",
       "lo": 4.307,
-      "n": 4,
-      "plek": "Vlaardingse Vlietlanden"
+      "n": 3,
+      "plek": "Schipluiden"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 6,
-    "n": 11,
+    "n": 10,
     "naam": "Kleine rietgans"
    },
    {
@@ -13111,11 +12909,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 52.2,
       "laatst": "2026-12-06",
       "lo": 4.453,
-      "n": 12,
+      "n": 10,
       "plek": "Voorhout"
      },
      {
@@ -13129,7 +12927,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 8,
-    "n": 14,
+    "n": 12,
     "naam": "Lepelaar"
    }
   ],
@@ -13371,12 +13169,12 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-21",
       "la": 51.795,
       "laatst": "2026-12-04",
       "lo": 4.672,
-      "n": 4,
-      "plek": "Dordrecht"
+      "n": 3,
+      "plek": "Zwijndrecht"
      },
      {
       "eerste": "2026-11-23",
@@ -13388,8 +13186,8 @@
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 5,
-    "n": 7,
+    "mensen": 4,
+    "n": 6,
     "naam": "Grote gele kwikstaart"
    }
   ],
@@ -13551,17 +13349,17 @@
       "plek": "Beek (Ubbergen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-18",
       "la": 51.84,
       "laatst": "2026-11-23",
       "lo": 5.84,
-      "n": 4,
+      "n": 3,
       "plek": "Nijmegen"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 6,
-    "n": 7,
+    "mensen": 5,
+    "n": 6,
     "naam": "Bosuil"
    },
    {
@@ -13681,17 +13479,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-21",
       "la": 52.155,
       "laatst": "2026-11-21",
       "lo": 6.059,
-      "n": 3,
-      "plek": "Klarenbeek"
+      "n": 2,
+      "plek": "Brummen"
      }
     ],
     "laatst": "2026-11-21",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Zeearend"
    }
   ],
@@ -13699,17 +13497,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.75,
       "laatst": "2026-11-22",
       "lo": 5.84,
-      "n": 11,
+      "n": 10,
       "plek": "Kraaijenbergse Plassen 4"
      }
     ],
     "laatst": "2026-11-22",
-    "mensen": 11,
-    "n": 11,
+    "mensen": 10,
+    "n": 10,
     "naam": "Parelduiker"
    },
    {
@@ -13763,12 +13561,12 @@
       "plek": "Kraaijenbergse Plassen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-25",
       "la": 51.75,
       "laatst": "2026-11-25",
       "lo": 5.767,
-      "n": 5,
-      "plek": "Overasselt"
+      "n": 2,
+      "plek": "Gassel"
      },
      {
       "eerste": "2026-11-22",
@@ -13780,8 +13578,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 13,
-    "n": 19,
+    "mensen": 10,
+    "n": 16,
     "naam": "Steenuil"
    },
    {
@@ -13803,11 +13601,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.75,
       "laatst": "2026-12-06",
       "lo": 5.84,
-      "n": 57,
+      "n": 52,
       "plek": "Kraaijenbergse Plassen 7"
      },
      {
@@ -13820,8 +13618,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 41,
-    "n": 58,
+    "mensen": 37,
+    "n": 53,
     "naam": "Krooneend"
    }
   ],
@@ -13871,11 +13669,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-19",
       "la": 52.245,
       "laatst": "2026-12-06",
       "lo": 5.475,
-      "n": 26,
+      "n": 22,
       "plek": "Nijkerk"
      },
      {
@@ -13888,8 +13686,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 19,
-    "n": 27,
+    "mensen": 16,
+    "n": 23,
     "naam": "Steenuil"
    },
    {
@@ -13903,17 +13701,17 @@
       "plek": "Nuldernauw"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-04",
       "lo": 5.548,
-      "n": 14,
+      "n": 13,
       "plek": "Nuldernauw"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 22,
-    "n": 40,
+    "n": 39,
     "naam": "Kemphaan"
    },
    {
@@ -13967,11 +13765,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.245,
       "laatst": "2026-12-04",
       "lo": 5.475,
-      "n": 10,
+      "n": 9,
       "plek": "Nijkerkernauw"
      },
      {
@@ -13984,8 +13782,8 @@
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 4,
-    "n": 11,
+    "mensen": 3,
+    "n": 10,
     "naam": "Ringmus"
    }
   ],
@@ -14185,19 +13983,11 @@
       "lo": 4.672,
       "n": 5,
       "plek": "Spaarnwoude"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.425,
-      "laatst": "2026-11-12",
-      "lo": 4.745,
-      "n": 3,
-      "plek": "Spaarnwoude"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 14,
-    "n": 22,
+    "mensen": 13,
+    "n": 19,
     "naam": "Koereiger"
    },
    {
@@ -14325,19 +14115,11 @@
       "lo": 5.84,
       "n": 1,
       "plek": "Kampen"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 52.515,
-      "laatst": "2026-11-12",
-      "lo": 5.986,
-      "n": 1,
-      "plek": "Wilsum"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 6,
-    "n": 8,
+    "mensen": 5,
+    "n": 7,
     "naam": "Lepelaar"
    },
    {
@@ -14391,25 +14173,25 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-21",
       "la": 52.515,
       "laatst": "2026-12-05",
       "lo": 5.913,
-      "n": 8,
+      "n": 7,
       "plek": "Kampen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-30",
       "la": 52.515,
       "laatst": "2026-11-30",
       "lo": 5.986,
-      "n": 3,
+      "n": 1,
       "plek": "Kampen"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 10,
-    "n": 11,
+    "mensen": 8,
+    "n": 8,
     "naam": "Zeearend"
    }
   ],
@@ -14719,11 +14501,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.19,
       "laatst": "2026-11-30",
       "lo": 6.57,
-      "n": 6,
+      "n": 4,
       "plek": "Groningen"
      },
      {
@@ -14737,7 +14519,7 @@
     ],
     "laatst": "2026-11-30",
     "mensen": 5,
-    "n": 7,
+    "n": 5,
     "naam": "Pestvogel"
    },
    {
@@ -15151,17 +14933,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 53.28,
       "laatst": "2026-11-16",
       "lo": 6.132,
-      "n": 4,
+      "n": 3,
       "plek": "Fogelsanghstate"
      }
     ],
     "laatst": "2026-11-16",
     "mensen": 1,
-    "n": 4,
+    "n": 3,
     "naam": "Grote gele kwikstaart"
    },
    {
@@ -15191,17 +14973,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 53.28,
       "laatst": "2026-12-05",
       "lo": 6.132,
-      "n": 7,
+      "n": 6,
       "plek": "Fogelsanghstate"
      }
     ],
     "laatst": "2026-12-05",
     "mensen": 1,
-    "n": 7,
+    "n": 6,
     "naam": "Keep"
    },
    {
@@ -15249,11 +15031,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.425,
       "laatst": "2026-12-04",
       "lo": 4.745,
-      "n": 9,
+      "n": 8,
       "plek": "Spaarndam"
      },
      {
@@ -15266,18 +15048,18 @@
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 9,
-    "n": 10,
+    "mensen": 8,
+    "n": 9,
     "naam": "Witgat"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-18",
       "la": 52.47,
       "laatst": "2026-12-06",
       "lo": 4.818,
-      "n": 5,
+      "n": 4,
       "plek": "Wormerland"
      },
      {
@@ -15291,7 +15073,7 @@
     ],
     "laatst": "2026-12-06",
     "mensen": 2,
-    "n": 6,
+    "n": 5,
     "naam": "Lepelaar"
    },
    {
@@ -15495,11 +15277,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.75,
       "laatst": "2026-12-06",
       "lo": 3.796,
-      "n": 70,
+      "n": 69,
       "plek": "Brouwersdam"
      },
      {
@@ -15512,8 +15294,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 62,
-    "n": 77,
+    "mensen": 61,
+    "n": 76,
     "naam": "Kanoet"
    },
    {
@@ -15559,26 +15341,34 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-20",
-      "la": 51.705,
-      "laatst": "2026-11-20",
-      "lo": 3.869,
-      "n": 1,
-      "plek": "Kerkwerve"
+      "eerste": "2026-11-26",
+      "la": 51.75,
+      "laatst": "2026-12-05",
+      "lo": 3.796,
+      "n": 3,
+      "plek": "Brouwersdam"
      },
      {
-      "eerste": "2026-11-12",
-      "la": 51.705,
-      "laatst": "2026-11-12",
-      "lo": 3.796,
+      "eerste": "2026-12-05",
+      "la": 51.75,
+      "laatst": "2026-12-05",
+      "lo": 3.869,
+      "n": 2,
+      "plek": "Brouwersdam"
+     },
+     {
+      "eerste": "2026-12-04",
+      "la": 51.66,
+      "laatst": "2026-12-04",
+      "lo": 3.723,
       "n": 1,
-      "plek": "Serooskerke (SD)"
+      "plek": "Westenschouwen"
      }
     ],
-    "laatst": "2026-11-20",
-    "mensen": 2,
-    "n": 2,
-    "naam": "Rosse grutto"
+    "laatst": "2026-12-05",
+    "mensen": 6,
+    "n": 6,
+    "naam": "Alk"
    }
   ],
   "u43": [
@@ -15667,17 +15457,17 @@
       "plek": "Maashorst"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.705,
       "laatst": "2026-11-30",
       "lo": 5.548,
-      "n": 10,
+      "n": 9,
       "plek": "Heesch"
      }
     ],
     "laatst": "2026-12-03",
     "mensen": 9,
-    "n": 15,
+    "n": 14,
     "naam": "Steenuil"
    },
    {
@@ -15689,19 +15479,11 @@
       "lo": 5.621,
       "n": 5,
       "plek": "Maashorst"
-     },
-     {
-      "eerste": "2026-11-12",
-      "la": 51.75,
-      "laatst": "2026-11-12",
-      "lo": 5.548,
-      "n": 1,
-      "plek": "Heesch"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 6,
-    "n": 6,
+    "mensen": 5,
+    "n": 5,
     "naam": "Middelste bonte specht"
    },
    {
@@ -15823,17 +15605,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.3,
       "laatst": "2026-12-06",
       "lo": 5.767,
-      "n": 5,
+      "n": 4,
       "plek": "Ospel"
      }
     ],
     "laatst": "2026-12-06",
     "mensen": 3,
-    "n": 5,
+    "n": 4,
     "naam": "Steenuil"
    },
    {
@@ -15905,17 +15687,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 50.94,
       "laatst": "2026-11-26",
       "lo": 5.913,
-      "n": 13,
+      "n": 11,
       "plek": "Doenrade"
      }
     ],
     "laatst": "2026-11-26",
-    "mensen": 10,
-    "n": 13,
+    "mensen": 9,
+    "n": 11,
     "naam": "Grauwe gors"
    },
    {
@@ -16049,11 +15831,11 @@
       "plek": "Meerssen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-25",
       "la": 50.94,
       "laatst": "2026-11-27",
       "lo": 5.913,
-      "n": 5,
+      "n": 4,
       "plek": "Schinnen"
      },
      {
@@ -16107,7 +15889,7 @@
     ],
     "laatst": "2026-11-29",
     "mensen": 10,
-    "n": 16,
+    "n": 15,
     "naam": "Kraanvogel"
    }
   ],
@@ -16335,25 +16117,25 @@
       "plek": "A1"
      },
      {
-      "eerste": "2026-11-12",
-      "la": 52.245,
-      "laatst": "2026-12-02",
-      "lo": 5.11,
-      "n": 9,
-      "plek": "Hilversum"
-     },
-     {
       "eerste": "2026-11-16",
       "la": 52.245,
       "laatst": "2026-12-02",
       "lo": 5.183,
       "n": 4,
       "plek": "Hilversum"
+     },
+     {
+      "eerste": "2026-11-25",
+      "la": 52.245,
+      "laatst": "2026-12-02",
+      "lo": 5.11,
+      "n": 5,
+      "plek": "Hilversum (gemeente)"
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 8,
-    "n": 14,
+    "mensen": 5,
+    "n": 10,
     "naam": "Ooievaar"
    }
   ],
@@ -16621,17 +16403,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.93,
       "laatst": "2026-12-06",
       "lo": 5.84,
-      "n": 18,
+      "n": 17,
       "plek": "Elst (GE)"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 16,
-    "n": 18,
+    "mensen": 15,
+    "n": 17,
     "naam": "Baardman"
    }
   ],
@@ -16751,22 +16533,6 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.335,
-      "laatst": "2026-11-12",
-      "lo": 5.037,
-      "n": 4,
-      "plek": "Amsterdam"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 4,
-    "n": 4,
-    "naam": "Kuifduiker"
-   },
-   {
-    "cellen": [
-     {
       "eerste": "2026-11-22",
       "la": 52.335,
       "laatst": "2026-11-25",
@@ -16875,6 +16641,22 @@
     "mensen": 1,
     "n": 2,
     "naam": "Groenling"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-22",
+      "la": 52.335,
+      "laatst": "2026-11-29",
+      "lo": 4.964,
+      "n": 2,
+      "plek": "Diemen"
+     }
+    ],
+    "laatst": "2026-11-29",
+    "mensen": 2,
+    "n": 2,
+    "naam": "Groene specht"
    }
   ],
   "u8": [
@@ -17083,17 +16865,17 @@
       "plek": "Achterberg"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.975,
       "laatst": "2026-11-14",
       "lo": 5.475,
-      "n": 2,
+      "n": 1,
       "plek": "Amerongen"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 6,
-    "n": 11,
+    "mensen": 5,
+    "n": 10,
     "naam": "Steenuil"
    },
    {
@@ -17147,20 +16929,20 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
-      "la": 52.155,
-      "laatst": "2026-12-06",
-      "lo": 5.402,
-      "n": 3,
-      "plek": "Amersfoort"
-     },
-     {
       "eerste": "2026-11-15",
       "la": 52.065,
       "laatst": "2026-12-06",
       "lo": 5.256,
       "n": 8,
       "plek": "Zeist"
+     },
+     {
+      "eerste": "2026-12-06",
+      "la": 52.155,
+      "laatst": "2026-12-06",
+      "lo": 5.402,
+      "n": 1,
+      "plek": "Amersfoort"
      },
      {
       "eerste": "2026-12-06",
@@ -17188,8 +16970,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 11,
-    "n": 14,
+    "mensen": 9,
+    "n": 12,
     "naam": "Middelste bonte specht"
    }
   ],
@@ -17463,11 +17245,11 @@
       "plek": "Wageningen"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.975,
       "laatst": "2026-12-03",
       "lo": 5.694,
-      "n": 19,
+      "n": 18,
       "plek": "Wageningen"
      },
      {
@@ -17480,8 +17262,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 26,
-    "n": 27,
+    "mensen": 25,
+    "n": 26,
     "naam": "Steenuil"
    },
    {
@@ -17847,11 +17629,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.2,
       "laatst": "2026-12-06",
       "lo": 4.453,
-      "n": 14,
+      "n": 12,
       "plek": "Voorhout"
      },
      {
@@ -17864,8 +17646,8 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 12,
-    "n": 15,
+    "mensen": 11,
+    "n": 13,
     "naam": "Patrijs"
    },
    {
@@ -17887,17 +17669,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.2,
       "laatst": "2026-12-02",
       "lo": 4.38,
-      "n": 9,
+      "n": 8,
       "plek": "Katwijk aan Zee"
      }
     ],
     "laatst": "2026-12-02",
-    "mensen": 4,
-    "n": 9,
+    "mensen": 3,
+    "n": 8,
     "naam": "Kleine mantelmeeuw"
    }
   ],
@@ -18037,12 +17819,12 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-26",
       "la": 51.885,
       "laatst": "2026-11-26",
       "lo": 4.672,
-      "n": 2,
-      "plek": "Kinderdijk"
+      "n": 1,
+      "plek": "Ridderkerk"
      },
      {
       "eerste": "2026-11-23",
@@ -18054,8 +17836,8 @@
      }
     ],
     "laatst": "2026-11-26",
-    "mensen": 3,
-    "n": 3,
+    "mensen": 2,
+    "n": 2,
     "naam": "Witgat"
    },
    {
@@ -18215,11 +17997,11 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.795,
       "laatst": "2026-11-20",
       "lo": 4.672,
-      "n": 7,
+      "n": 6,
       "plek": "Dordrecht"
      },
      {
@@ -18232,8 +18014,8 @@
      }
     ],
     "laatst": "2026-11-20",
-    "mensen": 8,
-    "n": 8,
+    "mensen": 7,
+    "n": 7,
     "naam": "Lepelaar"
    },
    {
@@ -18387,17 +18169,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 51.525,
       "laatst": "2026-12-05",
       "lo": 3.431,
-      "n": 39,
+      "n": 38,
       "plek": "Westkapelle"
      }
     ],
     "laatst": "2026-12-05",
-    "mensen": 22,
-    "n": 39,
+    "mensen": 21,
+    "n": 38,
     "naam": "Sneeuwgors"
    }
   ],
@@ -18421,49 +18203,33 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.65,
       "laatst": "2026-11-20",
-      "lo": 4.818,
-      "n": 9,
-      "plek": "Heerhugowaard"
-     }
-    ],
-    "laatst": "2026-11-20",
-    "mensen": 7,
-    "n": 9,
-    "naam": "Geoorde fuut"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 52.65,
-      "laatst": "2026-11-13",
-      "lo": 4.818,
-      "n": 3,
-      "plek": "Heerhugowaard"
-     }
-    ],
-    "laatst": "2026-11-13",
-    "mensen": 2,
-    "n": 3,
-    "naam": "Topper"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 52.65,
-      "laatst": "2026-12-06",
       "lo": 4.818,
       "n": 8,
       "plek": "Heerhugowaard"
      }
     ],
+    "laatst": "2026-11-20",
+    "mensen": 7,
+    "n": 8,
+    "naam": "Geoorde fuut"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-14",
+      "la": 52.65,
+      "laatst": "2026-12-06",
+      "lo": 4.818,
+      "n": 7,
+      "plek": "Heerhugowaard"
+     }
+    ],
     "laatst": "2026-12-06",
     "mensen": 4,
-    "n": 8,
+    "n": 7,
     "naam": "Witgat"
    },
    {
@@ -18505,6 +18271,22 @@
     "mensen": 1,
     "n": 2,
     "naam": "Grote gele kwikstaart"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-11-24",
+      "la": 52.65,
+      "laatst": "2026-11-30",
+      "lo": 4.818,
+      "n": 3,
+      "plek": "Heerhugowaard"
+     }
+    ],
+    "laatst": "2026-11-30",
+    "mensen": 1,
+    "n": 3,
+    "naam": "Pontische meeuw"
    }
   ],
   "x5": [
@@ -18559,12 +18341,12 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-12-03",
       "la": 51.975,
       "laatst": "2026-12-03",
       "lo": 4.38,
-      "n": 2,
-      "plek": "Ackerdijksche Plassen e.o."
+      "n": 1,
+      "plek": "Schiedam"
      },
      {
       "eerste": "2026-11-22",
@@ -18576,25 +18358,9 @@
      }
     ],
     "laatst": "2026-12-03",
-    "mensen": 3,
-    "n": 3,
-    "naam": "Lepelaar"
-   },
-   {
-    "cellen": [
-     {
-      "eerste": "2026-11-12",
-      "la": 51.975,
-      "laatst": "2026-11-12",
-      "lo": 4.453,
-      "n": 2,
-      "plek": "Pijnacker"
-     }
-    ],
-    "laatst": "2026-11-12",
-    "mensen": 1,
+    "mensen": 2,
     "n": 2,
-    "naam": "Grote gele kwikstaart"
+    "naam": "Lepelaar"
    },
    {
     "cellen": [
@@ -18611,17 +18377,33 @@
     "mensen": 5,
     "n": 7,
     "naam": "Barmsijs"
+   },
+   {
+    "cellen": [
+     {
+      "eerste": "2026-12-03",
+      "la": 51.975,
+      "laatst": "2026-12-05",
+      "lo": 4.38,
+      "n": 9,
+      "plek": "Schiedam"
+     }
+    ],
+    "laatst": "2026-12-05",
+    "mensen": 7,
+    "n": 9,
+    "naam": "Kleine zwaan"
    }
   ],
   "x7": [
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.975,
       "laatst": "2026-12-04",
       "lo": 5.621,
-      "n": 13,
+      "n": 12,
       "plek": "Wageningen"
      },
      {
@@ -18634,8 +18416,8 @@
      }
     ],
     "laatst": "2026-12-04",
-    "mensen": 12,
-    "n": 15,
+    "mensen": 11,
+    "n": 14,
     "naam": "Steenuil"
    },
    {
@@ -18665,17 +18447,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.975,
       "laatst": "2026-11-17",
       "lo": 5.621,
-      "n": 4,
+      "n": 2,
       "plek": "Wageningen"
      }
     ],
     "laatst": "2026-11-17",
-    "mensen": 4,
-    "n": 4,
+    "mensen": 2,
+    "n": 2,
     "naam": "Ringmus"
    },
    {
@@ -18713,11 +18495,11 @@
       "plek": "Veenendaal"
      },
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-13",
       "la": 52.02,
       "laatst": "2026-12-04",
       "lo": 5.621,
-      "n": 18,
+      "n": 17,
       "plek": "Ede (gemeente)"
      },
      {
@@ -18730,18 +18512,18 @@
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 17,
-    "n": 33,
+    "mensen": 16,
+    "n": 32,
     "naam": "Ooievaar"
    },
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-14",
       "la": 51.975,
       "laatst": "2026-11-27",
       "lo": 5.621,
-      "n": 11,
+      "n": 9,
       "plek": "Achterberg"
      },
      {
@@ -18754,8 +18536,8 @@
      }
     ],
     "laatst": "2026-11-27",
-    "mensen": 10,
-    "n": 13,
+    "mensen": 9,
+    "n": 11,
     "naam": "Toendrarietgans"
    }
   ],
@@ -18837,17 +18619,17 @@
    {
     "cellen": [
      {
-      "eerste": "2026-11-12",
+      "eerste": "2026-11-15",
       "la": 51.66,
       "laatst": "2026-12-06",
       "lo": 5.329,
-      "n": 20,
+      "n": 19,
       "plek": "Sint-Michielsgestel"
      }
     ],
     "laatst": "2026-12-06",
-    "mensen": 16,
-    "n": 20,
+    "mensen": 15,
+    "n": 19,
     "naam": "Bosuil"
    },
    {
@@ -18940,5 +18722,5 @@
    }
   ]
  },
- "van": "2026-11-12"
+ "van": "2026-11-13"
 }
