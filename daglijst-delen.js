@@ -233,8 +233,6 @@ window.DaglijstDelen = (() => {
       const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
       const stipXY = kaartjes.map(plekVan);
       // lijntje vertrekt schuin uit de hoek van het kaartje die het dichtst bij de stip ligt
-      const anker = ([x, y], p) => [[x + 16 * SC, y + 16 * SC], [x + KW - 16 * SC, y + 16 * SC], [x + 16 * SC, y + KH - 16 * SC], [x + KW - 16 * SC, y + KH - 16 * SC]]
-        .map(([ax, ay]) => ({ x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) })).sort((a, b) => a.d - b.d)[0];
       const hoek = l => Math.atan2(l[1].y - l[0].y, l[1].x - l[0].x);
       const kruist = (a, b, c2, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)); return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b); };
       const door = (a, b, [x, y], m) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x + m && px < x + KW - m && py > y + m && py < y + KH - m) return true; } return false; };
@@ -246,12 +244,23 @@ window.DaglijstDelen = (() => {
       const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
       const routePunten = []; for (let i = 1; i < routeXY.length; i++) { const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
       if (routeXY.length === 1) routePunten.push(routeXY[0]);
+      // kruist het lijntje van stip p naar a de route? (stukjes route vlak bij de eigen stip tellen niet)
+      const overRoute = (p, a) => { for (let i = 1; i < routeXY.length; i++) { const r1 = routeXY[i - 1], r2 = routeXY[i];
+        if (Math.hypot(r1.x - p.x, r1.y - p.y) < 22 || Math.hypot(r2.x - p.x, r2.y - p.y) < 22) continue;
+        if (kruist(p, a, r1, r2)) return true; } return false; };
+      // lijntje zit vast aan een hoek of het midden van een rand van het kaartje: het punt dat de route niet kruist
+      // en het dichtst bij de stip ligt (Jidde 14 dec 19:42: zwarte lijnen nooit over de route)
+      const anker = ([x, y], p) => { const i = 16 * SC;
+        return [[x + i, y + i], [x + KW - i, y + i], [x + i, y + KH - i], [x + KW - i, y + KH - i], [x + KW / 2, y + i], [x + KW / 2, y + KH - i], [x + i, y + KH / 2], [x + KW - i, y + KH / 2]]
+          .map(([ax, ay]) => { const a = { x: ax, y: ay }; return { x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) + (overRoute(p, a) ? 1e4 : 0) + (Math.abs(ay - p.y) < Math.abs(ax - p.x) * 0.3 ? 400 : 0) }; })
+          .sort((a, b) => a.d - b.d)[0]; };
       const opRoute = ([x, y], m = 50) => routePunten.some(p => p.x > x - m && p.x < x + KW + m && p.y > y - m && p.y < y + KH + m);
       const losScore = (h, i) => { // score van één kaartje op zichzelf
         const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + h[0] * 0.01 + (opRoute(h) ? 2e5 : 0);
         const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
         let sc = Math.abs(len - 150) + (len < 80 ? 3000 : 0) + (len > 380 ? (len - 380) * 20 : 0); // lijntje liefst ~150 px: duidelijk, niet te lang
         if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
+        if (overRoute(p, a)) sc += 5e4;
         if (door(p, a, h, 20)) sc += 1e5;
         if (opRoute(h)) sc += 2e5;
         return sc;
@@ -291,6 +300,7 @@ window.DaglijstDelen = (() => {
         if (len < 70) problemen.push(`lijntje ${k + 1} is te kort`);
         if (len > 420) problemen.push(`lijntje ${k + 1} is te lang`);
         if (Math.abs(l[1].y - l[0].y) < Math.abs(l[1].x - l[0].x) * 0.3) problemen.push(`lijntje ${k + 1} is bijna horizontaal`);
+        if (overRoute(l[0], l[1])) problemen.push(`lijntje ${k + 1} loopt over de route`);
         slots.forEach((h, j) => { if (j !== k && door(l[0], l[1], h, -4)) problemen.push(`lijntje ${k + 1} loopt door kaartje ${j + 1}`); });
         lijnen.forEach((m, j) => { if (j > k && m && Math.hypot(l[0].x - m[0].x, l[0].y - m[0].y) > 24 && kruist(l[0], l[1], m[0], m[1])) problemen.push(`lijntjes ${k + 1} en ${j + 1} kruisen`); }); });
       stipXY.forEach((p, k) => { if (p && slots.some(h => p.x > h[0] - 14 && p.x < h[0] + KW + 14 && p.y > h[1] - 14 && p.y < h[1] + KH + 14)) problemen.push(`stip ${k + 1} ligt onder een kaartje`); });
