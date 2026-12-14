@@ -140,7 +140,8 @@ window.DaglijstDelen = (() => {
         document.body.appendChild(c);
         const p = g.punten.length ? g.punten : [{ lat: g.gebied.punt[1], lon: g.gebied.punt[0] }];
         const m = new maplibregl.Map({ container: c, style: STIJL, pixelRatio: 1, preserveDrawingBuffer: true, interactive: false, attributionControl: false, fadeDuration: 0, center: [p[0].lon, p[0].lat], zoom: 14 });
-        const pad = { top: venster.top + 50, bottom: H - venster.onder + 50, left: 340, right: 340 };
+        const mid = (venster.top + venster.onder) / 2;
+        const pad = venster.liggend ? { top: mid - 50, bottom: H - mid - 50, left: 90, right: 90 } : { top: venster.top + 50, bottom: H - venster.onder + 50, left: 340, right: 340 };
         m.once('load', () => {
           if (p.length > 1) { const lo = p.map(q => q.lon), la = p.map(q => q.lat); m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: pad, maxZoom: 16, duration: 0 }); }
           else { m.jumpTo({ zoom: 15 }); const xy = m.project([p[0].lon, p[0].lat]); const doel = { x: (pad.left + W - pad.right) / 2, y: (venster.top + venster.onder) / 2 }; m.panBy([xy.x - doel.x, xy.y - doel.y], { duration: 0 }); }
@@ -192,6 +193,10 @@ window.DaglijstDelen = (() => {
     const lh = Math.min(28.5, (325 - 44) / rij), fs = Math.max(11, Math.min(19, lh * .68));
     const LT = Math.round(LB - rij * lh - 44);
     const venster = { top: PB + 20, onder: LT - 10 };
+    // liggende route (veel breder dan hoog): route in een middenband, kaartjes erboven en eronder (Jidde 14 dec 19:21)
+    if (g.punten.length > 1) { const la = g.punten.map(p => p.lat), lo = g.punten.map(p => p.lon);
+      const bx = (Math.max(...lo) - Math.min(...lo)) * Math.cos(la[0] * Math.PI / 180), by = Math.max(...la) - Math.min(...la);
+      venster.liggend = bx > by * 1.3; }
 
     // achtergrond: kaart
     c.fillStyle = ACHTER; c.fillRect(0, 0, W, H);
@@ -211,7 +216,8 @@ window.DaglijstDelen = (() => {
     // REGEL kaartjes (Jidde 14 dec 18:43): elk kaartje staat zo dicht mogelijk bij zijn eigen plek, links of rechts van de
     // route (die blijft in de middenstrook). Daarbij: kaartjes overlappen niet, een lijntje loopt nooit door een kaartje,
     // lijntjes kruisen niet, zijn niet (bijna) horizontaal en liggen niet in elkaars verlengde. Zelfde plek: 1 boven 2 boven 3.
-    const GAT = 14, SC = Math.max(0.62, Math.min(1, (venster.onder - venster.top - 28 - GAT) / (2 * 242))); // krap venster: kleinere kaartjes
+    const VH = venster.onder - venster.top, GAT = 14;
+    const SC = Math.max(0.55, Math.min(1, venster.liggend ? ((VH - 110) / 2 - 16) / 242 : (VH - 28 - GAT) / (2 * 242) * 0.88)); // krap venster: kleinere kaartjes
     const KW = 250 * SC, KH = 242 * SC;
     const plekVan = n => { const t = g.eersteTik(n); return kaart && !g.gev.has(n) && t && t.lat != null ? kaart.project([t.lon, t.lat]) : null; };
     const stipXY = kaartjes.map(plekVan);
@@ -223,17 +229,24 @@ window.DaglijstDelen = (() => {
     const door = (a, b, [x, y], m) => { for (let t = 0.04; t < 0.97; t += 0.04) { const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t; if (px > x + m && px < x + KW - m && py > y + m && py < y + KH - m) return true; } return false; };
     const yMin = venster.top + 10, yMax = Math.max(yMin, venster.onder - KH - 10);
     const opties = [];
-    for (const x of [40, W - 40 - KW]) for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]);
-    for (const x of [40, W - 40 - KW]) opties.push([x, yMax]);
+    const xs = []; for (let x = 40; x <= W - 40 - KW; x += 30) xs.push(x); xs.push(W - 40 - KW);
+    for (const x of xs) { for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]); opties.push([x, yMax]); }
+    // kaartjes staan naast, boven of onder de route, nooit eroverheen
+    const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
+    const routePunten = []; for (let i = 1; i < routeXY.length; i++) { const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
+    if (routeXY.length === 1) routePunten.push(routeXY[0]);
+    const opRoute = ([x, y]) => routePunten.some(p => p.x > x - 24 && p.x < x + KW + 24 && p.y > y - 24 && p.y < y + KH + 24);
     const losScore = (h, i) => { // score van één kaartje op zichzelf
-      const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + (h[0] > 100 ? 5 : 0);
+      const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + h[0] * 0.01 + (opRoute(h) ? 2e5 : 0);
       const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
       let sc = len + (len < 60 ? 400 : 0);
       if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
       if (door(p, a, h, 20)) sc += 1e5;
+      if (opRoute(h)) sc += 2e5;
       return sc;
     };
-    const kand = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s).slice(0, 40));
+    const alleOpt = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s));
+    const kand = alleOpt.map(l => l.slice(0, 100));
     let slots = kaartjes.map((_, i) => kand[i][0].h), beste = Infinity;
     const overlap = (a, b) => a[0] < b[0] + KW + GAT && b[0] < a[0] + KW + GAT && a[1] < b[1] + KH + GAT && b[1] < a[1] + KH + GAT;
     const zoek = (i, gekozen, som) => {
@@ -256,7 +269,7 @@ window.DaglijstDelen = (() => {
       for (const { h, s: ls } of kand[i]) if (!gekozen.some(o => overlap(o, h))) zoek(i + 1, [...gekozen, h], som + ls);
     };
     zoek(0, [], 0);
-    if (beste === Infinity) { slots = []; kaartjes.forEach((_, i) => { const v = kand[i].find(({ h }) => !slots.some(o => overlap(o, h))) || kand[i][0]; slots.push(v.h); }); }
+    if (beste === Infinity) { slots = []; kaartjes.forEach((_, i) => { const v = alleOpt[i].find(({ h }) => !slots.some(o => overlap(o, h))) || alleOpt[i][0]; slots.push(v.h); }); }
     if (kaart && g.punten.length > 1) {
       const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
       c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
