@@ -1,4 +1,4 @@
-// N4/N5/I4: start op 'Waar kan je vogelen?', oude links ook, menu Ontdek + Herken + Daglijst, lijst max 15 + Laad meer.
+// N4/N5/I4: start op 'Waar kan je vogelen?', oude links ook, menu Ontdek + Herken + Daglijst + Jij, lijst max 15 + Laad meer.
 const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fouten }));
@@ -12,12 +12,12 @@ const { chromium } = require('playwright-core');
     const ok = await p.evaluate(() => { const h = document.getElementById('home'); return !!h && !h.classList.contains('weg') && /Waar (ga|kan) je/.test(h.textContent) && !document.getElementById('pag')?.classList.contains('open'); });
     if (!ok) f.push('opent niet op de startpagina: ' + pad);
     const menu = await p.evaluate(() => [...document.querySelectorAll('#appnav a')].map(a => a.textContent.trim()));
-    if (menu.join('|') !== 'Ontdek|Herken|Daglijst') f.push('menu op ' + pad + ' is ' + menu.join(', '));
+    if (menu.join('|') !== 'Ontdek|Herken|Daglijst|Jij') f.push('menu op ' + pad + ' is ' + menu.join(', '));
     await p.close();
   }
   const p = await ctx.newPage(); await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(1500);
   const menu = await p.evaluate(() => [...document.querySelectorAll('.tabs a')].map(a => a.textContent.trim()));
-  if (menu.join('|') !== 'Ontdek|Herken|Daglijst') f.push('menu daglijst is ' + menu.join(', '));
+  if (menu.join('|') !== 'Ontdek|Herken|Daglijst|Jij') f.push('menu daglijst is ' + menu.join(', '));
   await p.goto(BASE + '/ontdek/#g=n88'); await p.waitForTimeout(4000);
   const n = await p.evaluate(() => ({ rijen: document.querySelectorAll('.krij').length, meer: !!document.getElementById('kmeer'), titel: [...document.querySelectorAll('#blad h3')].map(h => h.textContent) }));
   if (n.rijen > 15) f.push('soortenlijst gebied toont ' + n.rijen + ' (max 15)');

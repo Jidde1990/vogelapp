@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken, #/jij
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -543,6 +543,7 @@ function importeerExport(tekst) {
 function eersteMelder(naam) {
   const s = D.alle[naam];
   if (!s || (s.kans ?? 0) >= 5 || s.laatst === vandaagStr()) return;
+  try { const l = JSON.parse(localStorage.getItem('vogelapp.eerste') || '[]'); l.push({ dag: vandaagStr(), naam }); localStorage.setItem('vogelapp.eerste', JSON.stringify(l)); } catch (e) {} // telt mee op Jij
   const el = $('#beloning');
   el.innerHTML = `<div class="beloning-kaart">
     <div class="beloning-foto">${s.foto ? `<img src="${s.foto}" alt="${esc(naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}<span class="label-oranje">JIJ BENT DE EERSTE</span></div>
@@ -578,8 +579,9 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
+  if (naam === 'jij') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
