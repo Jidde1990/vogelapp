@@ -190,6 +190,17 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p11.evaluate(() => window.__soortVel('Testvogel zonder pagina', false)); await p11.waitForTimeout(1800);
   if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('tik op soort zonder pagina in Ontdek opent de tijdelijke pagina niet (' + p11.url() + ')');
   UIT('Soorten zonder pagina blijven zichtbaar met tijdelijke pagina (I19)', f11);
+  // I20: geen teksten die twijfel over de data uitstralen, zoals "nog weinig vogellijsten" of "rekenen we nog uit" (Jidde 14 dec).
+  const f12 = [], TWIJFEL = /weinig (vogel)?lijsten|weinig gemeld|weinig gegevens|weinig data|nog uit\b|erop lijken|geschat|schatting|ongeveer berekend|niet zeker of/i;
+  const p12 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  await p12.goto(BASE + '/ontdek/'); await p12.waitForFunction(() => window.__pagina); await p12.waitForTimeout(2500);
+  const kijk12 = async w => { const t = await p12.evaluate(() => document.body.innerText); const m = t.match(TWIJFEL); if (m) f12.push(w + ': "' + t.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ') + '"'); };
+  await kijk12('start');
+  for (const g of ['n3', 'n6', 'n19', 'n1', 'n72', 'n88']) { await p12.evaluate(x => window.__pagina(x), g); await p12.waitForTimeout(900); await kijk12('gebied ' + g); await p12.evaluate(() => document.getElementById('terug').click()); await p12.waitForTimeout(400); }
+  await p12.click('#hkaart'); await p12.waitForTimeout(1200);
+  if (await p12.evaluate(() => !!window.__gebiedKaart)) for (const g of ['n1', 'n72', 'n3']) { await p12.evaluate(x => window.__gebiedKaart(x), g); await p12.waitForTimeout(700); await kijk12('kaartje ' + g); }
+  for (const h of ['#/daglijst', '#/herken', '#/soort/brilduiker']) { await p12.goto(BASE + '/' + h); await p12.waitForTimeout(1500); await kijk12(h); }
+  UIT('Geen teksten die twijfel over de data uitstralen (I20)', f12);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

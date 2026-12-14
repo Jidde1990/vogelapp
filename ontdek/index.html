@@ -1107,7 +1107,7 @@ function start() {
         nh ? `${nh} kijkhut${nh > 1 ? 'ten' : ''}` : '', nt ? `${nt} uitkijktoren${nt > 1 ? 's' : ''}` : '', nb ? 'bezoekerscentrum' : ''].filter(Boolean);
       gk.innerHTML = `<div class="gk2-kop"><div class="gk2-t"><small>${esc(HABITAT_TEKST[g.habitat] || 'Vogelgebied')}</small><b>${esc(g.naam)}</b>`
         + (nwStand ? `<div class="gk2-p gk2-nw"><strong>${g.nw || 0}</strong> nieuwe vogelsoorten voor jou</div>` : '')
-        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : 'Nog weinig gemeld'}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
+        + `<div class="gk2-p">${(g.ns || 0) >= 10 ? `<strong>${g.ns}</strong> vogelsoorten deze maand` : ''}${nuTijd ? ` · <span class="gk2-goed">${esc(nuTijd)}</span>` : ''}</div>${besteT ? `<div class="gk2-p">${esc(besteT)}</div>` : ''}</div><button class="bzk-x" type="button" aria-label="Sluiten">×</button></div>`
         // afstand, hutten en bezoekerscentrum zie je al op de kaart (Jidde 13 dec): niet herhalen
         + (top.length >= 2 ? `<div class="gk2-nu"><div class="gk2-nukop">Hier heb je nu kans op</div><div class="gk2-vogels">${top.map(n => `<div class="gk2-v" data-soort="${esc(n)}" role="button" tabindex="0"><span class="gk2-vf" style="${foto(n)}">${heeftImport() && !gz.has(n) ? STER : ''}</span><span class="gk2-vn">${esc(n)}</span></div>`).join('')}</div></div>` : '')
         + `<div class="bzk-knop"><button class="gk2-open" type="button">Bekijk gebied ${'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}</button><a class="gk2-route" href="https://www.google.com/maps/dir/?api=1&destination=${g.punt[1]},${g.punt[0]}" target="_blank" rel="noopener">Route</a></div>`;
@@ -1372,7 +1372,7 @@ function kanslijst(g, gezien) {
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
     <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button><button data-ksort="nieuw">Niet in je kijklijst</button></div>
-    <p class="klabel" id="klabel"></p>${metKans && g.kansbron === 'regio' ? '<p class="kuitleg">Hier zijn nog weinig vogellijsten. Daarom rekenen we de kansen mee met gebieden in de buurt die erop lijken.</p>' : ''}${metKans ? '' : '<p class="kuitleg">Kansen per soort rekenen we voor dit gebied nog uit. Tot dan staan de soorten op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gemeld worden.</p>'}
+    <p class="klabel" id="klabel"></p>${metKans ? '' : '<p class="kuitleg">De soorten staan op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gezien worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
   doos.querySelector('#kq').oninput = e => { KL.q = e.target.value; KL.max = 15; teken(); };
