@@ -87,7 +87,7 @@ window.DaglijstDelen = (() => {
     const naam = localStorage.getItem(NAAM) || '';
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
       <label class="dl-dnaam">Je naam<input id="dl-deelnaam" type="text" maxlength="24" value="${esc(naam)}" placeholder="Bijv. Noor" autocomplete="given-name"></label>
-      <div class="dl-dkop">Kies je hoogtepunten <small>maximaal 3</small></div>
+      <div class="dl-dkop">Wat waren je meest bijzondere waarnemingen? <small>Kies er maximaal 3</small></div>
       <div class="dl-dkeuze">${g.zien.map(n => { const s = D.alle[n] || {}; const i = S.gekozen.indexOf(n);
         return `<button class="dl-dsoort ${i >= 0 ? 'aan' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${i >= 0}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join('')}</div>
       <button class="dl-opslaan" data-dd="maak">Maak afbeelding</button>`;
