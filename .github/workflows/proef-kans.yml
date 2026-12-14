@@ -1,0 +1,18 @@
+name: proef-kans
+on:
+  push:
+    branches: [claude/project-thread-w0m9bh]
+    paths: [proef-kans/start.txt]
+permissions:
+  contents: write
+jobs:
+  oogst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while read m ids; do [ -n "$m" ] && python proef-kans/oogst_bezoeken.py "$m" "$ids"; done < proef-kans/start.txt
+      - run: |
+          git config user.name "vogelapp-proef"; git config user.email "actions@users.noreply.github.com"
+          git add proef-kans/bezoeken-*.json && git commit -m "Proef kans: Waarneming-bezoeken" && git push
