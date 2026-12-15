@@ -163,8 +163,8 @@ const Profiel = (() => {
     if (!gezien.size) return '';
     const heeftKaart = alleWaarnemingen().some(binnenNL), m = miniKaart();
     return `<section><h2 class="pf-h">Al je waarnemingen</h2>
-      <label class="veld pf-zoek">Zoek naar een vogel<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
-      <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q.trim() && !st.exact ? '' : ' hidden'}>${st.q.trim() && !st.exact ? zoekRijen(st.q) : ''}</div>
+      <div class="pf-zoekwrap"><label class="veld pf-zoek">Zoek naar een vogel<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
+      <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q.trim() && !st.exact ? '' : ' hidden'}>${st.q.trim() && !st.exact ? zoekRijen(st.q) : ''}</div></div>
       ${heeftKaart ? `<button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de grote kaart"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="pfstippen" fill="#5466E8" stroke="#fff" stroke-width="2">${m.stippen}</g></svg>
       <span class="sk-groter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>Inzoomen</span></button>` : ''}</section>`;
   }
@@ -376,6 +376,8 @@ const Profiel = (() => {
     const dg = e.target.closest('[data-pfdag]');
     if (dg) { st.dagOpen = st.dagOpen === dg.dataset.pfdag ? null : dg.dataset.pfdag; herteken(); return; }
     if (e.target.closest('[data-actie="pf-dagen"]')) { st.alleDagen = !st.alleDagen; herteken(); return; }
+    // zoekresultaten liggen over het kaartje heen; tik ernaast = dicht
+    if (!e.target.closest('.pf-zoekwrap')) { const u = $('#pfzoekuit'); if (u && !u.hidden) u.hidden = true; }
     const kies = e.target.closest('[data-pfkies]');
     if (kies) {
       if (!$('#pfstippen') || kies.dataset.met === '0') { openKaart(kies.dataset.pfkies); return; } // geen kaartje of geen plek: uitleg op de grote kaart

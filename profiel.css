@@ -122,3 +122,5 @@
 .pf-kleg i{width:8px;height:8px;border-radius:50%;background:#5466E8;box-shadow:0 0 0 1px #fff}
 .pf-kleg i.oranje{background:#F28C47}
 .pf-keerste{color:#C2621F!important;font-weight:700}
+.pf-zoekwrap{position:relative;z-index:4}
+.pf-zoekwrap .pf-zoekuit{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;max-height:min(330px,55vh);overflow-y:auto;box-shadow:0 8px 24px rgba(22,26,58,.18)}
