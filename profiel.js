@@ -212,10 +212,11 @@ const Profiel = (() => {
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     kaart.on('load', () => {
       // Waarnemingen dicht bij elkaar samen in één bolletje met het aantal; tik = inzoomen
-      kaart.addSource('mijn', { type: 'geojson', cluster: true, clusterRadius: 28, clusterMaxZoom: 15, data: { type: 'FeatureCollection', features: punten.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
+      kaart.addSource('mijn', { type: 'geojson', cluster: false, // PROEF Jidde 15 dec: alle puntjes los, niet samengevoegd
+         data: { type: 'FeatureCollection', features: punten.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
       kaart.addLayer({ id: 'groep', type: 'circle', source: 'mijn', filter: ['has', 'point_count'], paint: { 'circle-radius': ['step', ['get', 'point_count'], 13, 5, 16, 20, 20], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
       kaart.addLayer({ id: 'groep-n', type: 'symbol', source: 'mijn', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
-      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 6, 12, 8], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 4.5, 10, 6, 14, 8], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
       kaart.on('click', 'groep', async e => {
         const f = e.features[0]; const z = await kaart.getSource('mijn').getClusterExpansionZoom(f.properties.cluster_id);
         kaart.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
