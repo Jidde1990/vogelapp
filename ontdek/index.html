@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vogelapp: waar kan je nu veel vogels zien?</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -28,19 +28,19 @@
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#161A3A;background:#E4E8FB;overflow:hidden}
 #kaart{position:fixed;inset:0}
-.kop{position:fixed;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2;max-width:560px}
+.kop{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;z-index:2;max-width:560px}
 .logo{font-weight:800;font-size:17px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(22,26,58,.12)}
 .logo span{color:#F28C47}
 .zoek{flex:1;min-height:44px;border:none;border-radius:22px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 10px rgba(22,26,58,.12)}
-.tags{position:fixed;left:12px;top:66px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
+.tags{position:fixed;left:12px;top:calc(66px + env(safe-area-inset-top));z-index:2;display:flex;gap:6px;flex-wrap:wrap}
 .tag[hidden]{display:none}
 .tag{background:#161A3A;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px}
-.stand{position:fixed;left:12px;top:66px;z-index:2;display:flex;background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 8px rgba(22,26,58,.15)}.stand[hidden]{display:none}
+.stand{position:fixed;left:12px;top:calc(66px + env(safe-area-inset-top));z-index:2;display:flex;background:#fff;border-radius:20px;padding:3px;box-shadow:0 2px 8px rgba(22,26,58,.15)}.stand[hidden]{display:none}
 .stand button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#6B6F86;padding:0 12px;min-height:34px;border-radius:17px;transition:background .2s ease,color .2s ease}
 .stand button[aria-pressed=true]{background:#161A3A;color:#fff}
 .tag.licht{background:#fff;color:#565B7A;font-weight:600}
 .uitleg.weg{opacity:0}
-.uitleg{position:fixed;left:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.94);border-radius:14px;padding:9px 11px;font-size:12px;font-weight:600;line-height:1.7;transition:opacity .3s ease}
+.uitleg{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;background:rgba(255,255,255,.94);border-radius:14px;padding:9px 11px;font-size:12px;font-weight:600;line-height:1.7;transition:opacity .3s ease}
 .uitleg i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#5466E8;margin-right:6px;vertical-align:-1px}
 .uitleg i.r{box-shadow:0 0 0 2px #fff,0 0 0 4px #F28C47}
 .uitleg i.h{background:#161A3A;box-shadow:0 0 0 2px #fff}
@@ -48,7 +48,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 .lbl span{display:block;font-size:12px;font-weight:700;color:#161A3A;background:rgba(255,255,255,.94);border-radius:8px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(22,26,58,.12);opacity:0;transition:opacity .2s ease}
 .lbl.aan span{opacity:1}
 .hutlbl span{font-size:11px;font-weight:600;background:rgba(22,26,58,.9);color:#fff}
-.vel{position:fixed;left:10px;right:10px;bottom:10px;z-index:3;background:#fff;border-radius:26px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(22,26,58,.22);transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto}
+.vel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;background:#fff;border-radius:26px;padding:16px 18px 18px;box-shadow:0 10px 40px rgba(22,26,58,.22);transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto}
 .vel.open{transform:none}
 .vogel .ft{position:relative}.rang{position:absolute;left:8px;top:8px;min-width:24px;height:24px;border-radius:12px;background:#161A3A;color:#fff;font:800 12px/24px 'Plus Jakarta Sans',sans-serif;text-align:center;padding:0 6px;box-sizing:border-box}
 /* startscherm "Waar kan je vogelen?" */
@@ -62,7 +62,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 #appnav a.actief span{max-width:96px;margin-left:7px;opacity:1}
 #home.weg + #appnav{opacity:0;transform:translate(-50%,16px);pointer-events:none}
 .naamlink{color:#3445C4;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(84,102,232,.35);text-underline-offset:3px}
-.hw{max-width:480px;margin:0 auto;padding:16px 18px 110px;display:flex;flex-direction:column;gap:26px}
+.hw{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:26px}
 .hkop{display:flex;justify-content:space-between;align-items:center}
 .hkop .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}.hkop .logo span{color:#F28C47}
 .hplek{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#3445C4;background:#E9ECFD;border-radius:12px;padding:5px 10px;cursor:pointer}
@@ -138,7 +138,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 .vk b{font-size:15px;font-weight:800}
 .vk .nwk{font-size:12px;font-weight:700;color:#3445C4}
 .vk .w{font-size:12px;line-height:1.35;color:#2E3252}
-.hnaar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:none}
+.hnaar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:none}
 #sframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#F3F4F8;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #sframe.open{transform:none}
 @media (prefers-reduced-motion: reduce){#sframe{transition:none}}
@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 /* gebiedspagina */
 .pag{position:fixed;inset:0;z-index:5;background:rgba(22,26,58,.28);opacity:0;pointer-events:none;transition:opacity .35s ease}
 .pag.open{opacity:1;pointer-events:auto}
-.blad{position:absolute;top:0;bottom:0;right:0;left:0;margin:0 auto;max-width:460px;background:#F3F4F8;overflow-y:auto;overscroll-behavior:contain;transform:translateX(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:110px}
+.blad{position:absolute;top:0;bottom:0;right:0;left:0;margin:0 auto;max-width:460px;background:#F3F4F8;overflow-y:auto;overscroll-behavior:contain;transform:translateX(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .pag.open .blad{transform:none}
 .held{position:relative;height:330px;background:#161A3A center/cover no-repeat;color:#fff}
 .held:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,58,.35) 0,rgba(22,26,58,0) 28%,rgba(22,26,58,0) 45%,rgba(22,26,58,.82) 100%)}
@@ -271,7 +271,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .credits{margin:22px 0 0;background:#fff;border-radius:18px;padding:0 16px}
 .credits summary{min-height:50px;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer}
 .credits p{margin:0 0 14px;font-size:14px;line-height:1.5}
-.cta{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;padding:14px 16px 18px;background:linear-gradient(180deg,rgba(243,244,248,0),#F3F4F8 30%);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1) .1s}
+.cta{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(243,244,248,0),#F3F4F8 30%);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1) .1s}
 .pag.open .cta{transform:none}
 .cta .knop{margin:0;box-shadow:0 6px 20px rgba(242,140,71,.35)}
 .laden{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;color:#565B7A}
@@ -282,16 +282,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .pil svg{color:#5466E8;flex:none}
 .pil:active{transform:scale(.97)}
 .hutnaam{font-size:12px;font-weight:700;color:#1F4436;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 6px;max-width:132px;line-height:1.25;pointer-events:none;box-shadow:0 1px 3px rgba(22,26,58,.12)}
-#toast{position:fixed;left:50%;bottom:62px;z-index:4;transform:translate(-50%,20px);background:#161A3A;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:14px;width:max-content;max-width:min(222px, calc(100% - 32px));box-sizing:border-box;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(62px + env(safe-area-inset-bottom));z-index:4;transform:translate(-50%,20px);background:#161A3A;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:14px;width:max-content;max-width:min(222px, calc(100% - 32px));box-sizing:border-box;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;text-align:center}
 #toast.aan{opacity:1;transform:translate(-50%,0)}#toast.boven{top:118px;bottom:auto!important;transform:translate(-50%,-20px)}#toast.boven.aan{transform:translate(-50%,0)}
 /* bezoekerscentra (kaart-thread 11 dec): naamkaartje naast het oranje i-icoon + tikkaart */
 .bznaam{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:none;cursor:pointer;background:rgba(255,255,255,.96);border-radius:8px;padding:3px 8px 4px;box-shadow:0 1px 4px rgba(22,26,58,.16),inset 3px 0 0 #D9622B;font-family:'Plus Jakarta Sans',sans-serif;text-align:left;max-width:170px;opacity:0;animation:bzin .3s ease forwards}
 .bznaam b{font-size:12px;font-weight:700;color:#161A3A;line-height:1.25;white-space:normal}
 .bznaam small{font-size:10px;font-weight:600;color:#B4501F;line-height:1.2}
 @keyframes bzin{to{opacity:1}}
-#bzkaart{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:#fff;border-radius:18px;padding:14px 14px 14px 16px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
+#bzkaart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;background:#fff;border-radius:18px;padding:14px 14px 14px 16px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
 #bzkaart.open{opacity:1;transform:none;pointer-events:auto}
-#gebkaart{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:#fff;border-radius:18px;padding:14px 14px 14px 14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
+#gebkaart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;background:#fff;border-radius:18px;padding:14px 14px 14px 14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
 #gebkaart.open{opacity:1;transform:none;pointer-events:auto}
 #gebkaart .gk2-kop{display:flex;align-items:flex-start;gap:12px}
 #gebkaart .gk2-ft{flex:none;width:56px;height:56px;border-radius:14px;background:#E4E7EF center/cover}
@@ -314,7 +314,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 #gebkaart .gk2-vn{display:block;font-size:12px;font-weight:600;color:#161A3A;line-height:1.25;margin-top:4px}
 #gebkaart .gk2-nw strong{color:#B4561F}#gebkaart .gk2-nw{color:#B4561F;font-weight:600}
 #gebkaart .gk2-vf{position:relative}#gebkaart .gk2-bijz{position:absolute;left:5px;bottom:5px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:rgba(20,24,40,.72);border-radius:6px;padding:2px 6px}#gebkaart .gk2-nieuw{position:absolute;left:5px;top:5px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#DB7536;border-radius:6px;padding:2px 6px}
-#nwuitleg{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
+#nwuitleg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(22,26,58,.22);transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;font-family:'Plus Jakarta Sans',sans-serif}
 #nwuitleg.open{opacity:1;transform:none;pointer-events:auto}
 #nwuitleg small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}#nwuitleg b{display:block;font-size:17px;font-weight:800;color:#161A3A;line-height:1.25;margin-top:1px}
 #nwuitleg .gk2-kop{display:flex;align-items:flex-start;gap:12px}#nwuitleg .gk2-t{flex:1}
@@ -397,7 +397,7 @@ button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer
 .pil .pt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
 .pil small{font-size:11px;font-weight:600;color:#565B7A}
 .pil .pnu{margin-left:4px;font-size:10.5px;font-weight:700;color:#1D6B3A;background:#DDF3E4;border-radius:6px;padding:1px 6px}
-.res{position:fixed;left:12px;right:12px;top:62px;z-index:5;max-width:560px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(22,26,58,.2);overflow:hidden;display:none}
+.res{position:fixed;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:5;max-width:560px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(22,26,58,.2);overflow:hidden;display:none}
 .res.open{display:block}
 .res button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 14px;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#161A3A;text-align:left;cursor:pointer}
 .res button+button{border-top:1px solid #EEF0F5}
@@ -405,10 +405,10 @@ button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer
 .res i{flex:none;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;background:#EEF0FD;color:#5466E8}
 .res i.g{background:#5466E8;color:#fff}
 .res span small{display:block;font-size:12px;font-weight:600;color:#565B7A}
-.mijn{position:fixed;right:10px;bottom:106px;z-index:2;width:44px;height:44px;border:none;border-radius:22px;background:#fff;color:#5466E8;display:grid;place-items:center;box-shadow:0 2px 10px rgba(22,26,58,.18);cursor:pointer}
+.mijn{position:fixed;right:10px;bottom:calc(106px + env(safe-area-inset-bottom));z-index:2;width:44px;height:44px;border:none;border-radius:22px;background:#fff;color:#5466E8;display:grid;place-items:center;box-shadow:0 2px 10px rgba(22,26,58,.18);cursor:pointer}
 .mijn.zoekt svg{animation:puls 1.2s ease-in-out infinite}
 @keyframes puls{50%{opacity:.35}}
-.rondom{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(22,26,58,.16);padding:12px 0 14px;transform:translateY(110%);transition:transform .35s ease}
+.rondom{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(22,26,58,.16);padding:12px 0 calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}
 .rondom.open{transform:none}
 .rkop{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
 .rkop b{font-size:16px}
@@ -420,10 +420,10 @@ button.tip{font:inherit;text-align:left;border:none;color:inherit;cursor:pointer
 .rk .af{display:inline-block;background:#5466E8;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;margin-right:6px}
 .rk span{font-size:12px;font-weight:600;color:#565B7A}
 .rondom.open~.uitleg,body.rond .uitleg{opacity:0}
-body.rond .mijn{bottom:250px}
+body.rond .mijn{bottom:calc(250px + env(safe-area-inset-bottom))}
 body.rond .maplibregl-ctrl-bottom-right{transform:translateY(-142px);transition:transform .35s ease}
 .maplibregl-ctrl-bottom-right{transition:transform .35s ease}
-body.rond #toast{bottom:170px}
+body.rond #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .pinplaats{width:16px;height:16px;border-radius:8px;background:#161A3A;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(22,26,58,.35)}
 
 /* v5: kleur = nieuw voor jou, grootte = soorten */
