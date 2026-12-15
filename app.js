@@ -520,7 +520,7 @@ function importeerExport(tekst) {
   const [kop, ...rijen] = leesCsv(tekst.replace(/^\uFEFF/, ''));
   const k = n => kop.indexOf(n);
   const iNaam = k('species name'), iWet = k('scientific name'), iGroep = k('species group'), iDatum = k('date');
-  const iTijd = k('time'), iAantal = k('number'), iPlek = k('location'), iLat = k('lat'), iLng = k('lng');
+  const iTijd = k('time'), iAantal = k('number'), iPlek = k('location'), iLat = k('lat'), iLng = k('lng'), iLand = k('country');
   if (iNaam < 0 || iWet < 0) throw new Error('Dit lijkt geen export van Waarneming.nl.');
   // Onze namen opzoeken: via wetenschappelijke naam, anders via de naam zonder hoofdletters.
   const opWet = {};
@@ -532,6 +532,7 @@ function importeerExport(tekst) {
   const plekken = {}, plekNamen = [], plekNr = {};
   for (const r of rijen) {
     if (iGroep >= 0 && r[iGroep] !== 'Vogels') continue;
+    if (iLand >= 0 && r[iLand] && !/^(nederland|netherlands|nl)$/i.test(r[iLand].trim())) continue; // alleen Nederland
     const wet = (r[iWet] || '').split(' ').slice(0, 2).join(' ');
     const ruw = (r[iNaam] || '').replace(/ ssp .*$/, '');
     const naam = opWet[wet] || opNaam[ruw.toLowerCase()] || ruw.charAt(0) + ruw.slice(1).toLowerCase();

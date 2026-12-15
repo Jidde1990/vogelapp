@@ -74,11 +74,13 @@ const Profiel = (() => {
   }
 
 
-  // Soorten dit jaar: alles wat je dit jaar op een daglijst telde, plus Waarneming-soorten met eerste datum dit jaar
+  // Soorten dit jaar: alles wat je dit jaar op een daglijst telde, plus alles uit je Waarneming-export met een datum in dit jaar
   function soortenDitJaar(jaar) {
     const set = new Set();
     for (const [dag, l] of Object.entries(lijsten())) if (dag.startsWith(jaar)) Object.keys(l).forEach(n => { if ((l[n].tikken || []).length) set.add(n); });
     for (const [n, d] of Object.entries(levenslijst().soorten || {})) if ((d || '').startsWith(jaar)) set.add(n);
+    // ook Waarneming-soorten die je eerder al zag maar dit jaar opnieuw (alle datums uit de export)
+    for (const [n, rij] of Object.entries(exportPlekken()?.soorten || {})) if (rij.some(w => w[0].startsWith(jaar))) set.add(n);
     return set.size;
   }
   const dagNaam = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', year: iso.slice(0, 4) === vandaagStr().slice(0, 4) ? undefined : 'numeric' }).replace(/\./g, '');
@@ -219,10 +221,9 @@ const Profiel = (() => {
         ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
       </section>` + instellingen(naam);
 
-    // "+N nieuw": de laatste 30 dagen, of anders dit jaar; niet tonen als het gelijk is aan je hele lijst
-    const grens = new Date(Date.now() - 30 * 864e5).toLocaleDateString('sv-SE'), jaar = vandaagStr().slice(0, 4);
-    const recent = Object.values(eerst).filter(e => e.dag >= grens).length;
-    const plus = recent && recent < totaal ? `<b>+${recent} nieuw</b> in de laatste 30 dagen` : '';
+    // Kopblok (Jidde 15 dec 12:50): totaal in Nederland, daarvan dit jaar, en hoeveel dit jaar nieuw op je lijst kwamen
+    const jaar = vandaagStr().slice(0, 4);
+    const nieuwJaar = Object.values(eerst).filter(e => (e.dag || '').startsWith(jaar)).length;
     const ditJaar = soortenDitJaar(jaar);
     const vogels = dagen.reduce((s, d) => s + d.vogels, 0);
     const pl = plekken(dagen);
@@ -231,11 +232,9 @@ const Profiel = (() => {
 
     return kop + account + `
     <section class="pf-kaart pf-lijst">
-      <div class="pf-getallen">
-        <div class="pf-getal"><b>${fmt(totaal)}</b><span>vogelsoort${totaal === 1 ? '' : 'en'} ooit gezien</span></div>
-        <div class="pf-getal pf-jaar"><b>${fmt(ditJaar)}</b><span>in ${jaar}</span></div>
-      </div>
-      ${plus ? `<p class="pf-plus">${plus}</p>` : ''}
+      <div class="pf-getal"><b>${fmt(totaal)}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
+      <p class="pf-zin">Daarvan heb je er dit jaar <b>${fmt(ditJaar)}</b> gezien.</p>
+      <p class="pf-zin">Dit jaar heb je <b>${fmt(nieuwJaar)}</b> nieuwe vogelsoort${nieuwJaar === 1 ? '' : 'en'} toegevoegd aan je lijst.</p>
     </section>
     ${daglijstenBlok(dagen, pl, vogels)}
     ${zoekBlok(gezien)}
