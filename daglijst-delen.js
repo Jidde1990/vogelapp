@@ -24,8 +24,12 @@ window.DaglijstDelen = (() => {
     const aantal = n => dag[n].tikken.reduce((s, t) => s + (t.n || 1), 0);
     const vogels = zien.reduce((s, n) => s + aantal(n), 0);
     const punten = [];
-    for (const t of tikken) if (t.lat != null) { const l = punten[punten.length - 1]; if (!l || Math.abs(l.lat - t.lat) > 2e-5 || Math.abs(l.lon - t.lon) > 2e-5) punten.push({ lat: t.lat, lon: t.lon }); }
-    let km = 0; for (let i = 1; i < punten.length; i++) km += afstand(punten[i - 1], punten[i]);
+    for (const t of tikken) if (t.lat != null) { const l = punten[punten.length - 1]; if (!l || Math.abs(l.lat - t.lat) > 2e-5 || Math.abs(l.lon - t.lon) > 2e-5) punten.push({ lat: t.lat, lon: t.lon, t: t.t }); }
+    // Een dag met meerdere gebieden (bijv. Texel, met de auto ertussen; Jidde 15 dec): de route valt uiteen in stukken.
+    // Nieuw stuk bij een sprong van meer dan 2 km of meer dan 45 minuten tussen twee telplekken. Km = alleen binnen de stukken.
+    const stukken = [];
+    punten.forEach((p, i) => { const v = punten[i - 1]; if (!v || afstand(v, p) > 2 || p.t - v.t > 45 * 60000) stukken.push([p]); else stukken[stukken.length - 1].push(p); });
+    let km = 0; for (const st of stukken) for (let i = 1; i < st.length; i++) km += afstand(st[i - 1], st[i]);
     const start = tikken.length ? tikken[0].t : Date.now(), eind = tikken.length ? tikken[tikken.length - 1].t : Date.now();
     const kijk = heeftKijklijst();
     const nieuw = new Set(kijk ? zien.filter(n => !ooitGezien(n)) : []);
@@ -37,7 +41,9 @@ window.DaglijstDelen = (() => {
     const plekNaam = gebied ? gebied.naam : omg && omg.naam ? omg.naam.split(',')[0] : null;
     const gev = new Set((D.gevoelig && D.gevoelig.soorten) || []);
     const eersteTik = n => dag[n].tikken.slice().sort((a, b) => a.t - b.t)[0];
-    return { dag, zien, aantal, vogels, punten, km, start, eind, nieuw, ooit: ooit.size, kijk, plekNaam, gebied, gev, eersteTik };
+    // gebieden van de dag, in volgorde van bezoek (één per stuk)
+    const gebieden = []; for (const st of stukken) { const gb = gebiedBijPlek(st[0]); if (gb && !gebieden.some(x => x.id === gb.id)) gebieden.push(gb); }
+    return { dag, zien, aantal, vogels, punten, stukken, gebieden, km, start, eind, nieuw, ooit: ooit.size, kijk, plekNaam, gebied, gev, eersteTik };
   }
   function afstand(a, b) {
     const r = Math.PI / 180, dla = (b.lat - a.lat) * r, dlo = (b.lon - a.lon) * r;
@@ -182,16 +188,17 @@ window.DaglijstDelen = (() => {
   async function maak() {
     const g = gegevens();
     if (typeof laadGebieden === 'function') await laadGebieden();
-    const g2 = gegevens(); Object.assign(g, { gebied: g2.gebied, plekNaam: g2.plekNaam });
+    const g2 = gegevens(); Object.assign(g, { gebied: g2.gebied, plekNaam: g2.plekNaam, gebieden: g2.gebieden });
+    const veel = g.gebieden.length > 1; // meerdere gebieden: titel en plek per kaartje anders
     const naam = (localStorage.getItem(NAAM) || '').trim();
     await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})));
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
 
     // indeling bovenpaneel (hoogte hangt af van de titel)
-    const titel = `Een ${dagdeel(g.start, g.eind)} ${g.plekNaam ? `in ${metLidwoord(g.plekNaam)}` : 'buiten'}`;
+    const titel = veel ? `Een ${dagdeel(g.start, g.eind)} langs ${g.gebieden.length} vogelgebieden` : `Een ${dagdeel(g.start, g.eind)} ${g.plekNaam ? `in ${metLidwoord(g.plekNaam)}` : 'buiten'}`;
     const TF = `800 62px ${FONT}`, TB = W - 24 * 2 - 64;
     let tr = regels(c, titel, TF, TB).slice(0, 3);
-    if (g.plekNaam && tr.length > 1) { const plek = metLidwoord(g.plekNaam).replace(/^de /, ''), voor = titel.slice(0, titel.length - plek.length).trim(); c.font = TF; if (c.measureText(voor).width <= TB && c.measureText(plek).width <= TB) tr = [voor, plek]; }
+    if (!veel && g.plekNaam && tr.length > 1) { const plek = metLidwoord(g.plekNaam).replace(/^de /, ''), voor = titel.slice(0, titel.length - plek.length).trim(); c.font = TF; if (c.measureText(voor).width <= TB && c.measureText(plek).width <= TB) tr = [voor, plek]; }
     const PT = 250, binnen = 30;
     const tY = PT + binnen + 22 + 18;
     const rijY = tY + tr.length * 66 + 6;
@@ -250,10 +257,12 @@ window.DaglijstDelen = (() => {
       for (const x of xs) { for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]); opties.push([x, yMax]); }
       // kaartjes staan naast, boven of onder de route, nooit eroverheen
       const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
-      const routePunten = []; for (let i = 1; i < routeXY.length; i++) { const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
+      // alleen stukjes binnen één stuk route; de autorit tussen twee gebieden is geen route
+      const zelfdeStuk = []; { let i = 0; g.stukken.forEach(st => st.forEach((_, j) => { zelfdeStuk[i++] = j > 0; })); }
+      const routePunten = []; for (let i = 1; i < routeXY.length; i++) { if (!zelfdeStuk[i]) { routePunten.push(routeXY[i]); continue; } const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
       if (routeXY.length === 1) routePunten.push(routeXY[0]);
       // kruist het lijntje van stip p naar a de route? (stukjes route vlak bij de eigen stip tellen niet)
-      const overRoute = (p, a) => { for (let i = 1; i < routeXY.length; i++) { const r1 = routeXY[i - 1], r2 = routeXY[i];
+      const overRoute = (p, a) => { for (let i = 1; i < routeXY.length; i++) { if (!zelfdeStuk[i]) continue; const r1 = routeXY[i - 1], r2 = routeXY[i];
         if (Math.hypot(r1.x - p.x, r1.y - p.y) < 22 || Math.hypot(r2.x - p.x, r2.y - p.y) < 22) continue;
         if (kruist(p, a, r1, r2)) return true; } return false; };
       // lijntje zit vast aan een hoek of het midden van een rand van het kaartje: het punt dat de route niet kruist
@@ -315,12 +324,15 @@ window.DaglijstDelen = (() => {
       return { slots, SC, KW, KH, anker, problemen };
     }
     if (kaart && g.punten.length > 1) {
-      const xy = g.punten.map(p => kaart.project([p.lon, p.lat]));
-      c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
-      c.beginPath(); xy.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke(); c.restore();
-      const a = xy[0], b = xy[xy.length - 1];
-      c.beginPath(); c.arc(a.x, a.y, 14, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 6; c.strokeStyle = BLAUW; c.stroke();
-      c.beginPath(); c.arc(b.x, b.y, 14, 0, Math.PI * 2); c.fillStyle = BLAUW; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff'; c.stroke();
+      // elk stuk route apart, met eigen begin (wit) en eind (blauw); geen lijn over de autorit ertussen
+      for (const st of g.stukken) {
+        const xy = st.map(p => kaart.project([p.lon, p.lat]));
+        if (xy.length > 1) { c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
+          c.beginPath(); xy.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke(); c.restore(); }
+        const a = xy[0], b = xy[xy.length - 1];
+        c.beginPath(); c.arc(a.x, a.y, 14, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 6; c.strokeStyle = BLAUW; c.stroke();
+        if (xy.length > 1) { c.beginPath(); c.arc(b.x, b.y, 14, 0, Math.PI * 2); c.fillStyle = BLAUW; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff'; c.stroke(); }
+      }
     }
     const stippen = [];
     kaartjes.forEach((n, i) => {
@@ -341,7 +353,8 @@ window.DaglijstDelen = (() => {
       const nm = past(c, n, `700 26px ${FONT}`, g.nieuw.has(n) ? 200 : 222);
       const nw = tekst(c, nm, x + 14, y + 194, `700 26px ${FONT}`, INKT);
       if (g.nieuw.has(n)) bol(c, x + 14 + nw + 12, y + 185, 6, ORANJE);
-      const plek = g.gev.has(n) ? (g.gebied ? g.gebied.naam : '') : (g.plekNaam || '');
+      const eigen = veel && t && t.lat != null ? gebiedBijPlek({ lat: t.lat, lon: t.lon }) : null; // meerdere gebieden: gebied van deze waarneming
+      const plek = eigen ? eigen.naam : g.gev.has(n) ? (g.gebied ? g.gebied.naam : '') : (g.plekNaam || '');
       tekst(c, past(c, `${t ? uur(t.t) : ''}${plek ? ' · ' + plek : ''}`, `500 18px ${FONT}`, 222), x + 14, y + 222, `500 18px ${FONT}`, GRIJS);
       c.restore();
     });
