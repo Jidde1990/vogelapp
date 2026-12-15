@@ -4,7 +4,14 @@
 const Profiel = (() => {
   const NAAM = 'vogelapp.naam';
   const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '' };
-  let GRP = null, GRP_BEZIG = false, GEB_KLAAR = false;
+  let GRP = null, GRP_BEZIG = false, GEB_KLAAR = false, PL = null, PL_BEZIG = false;
+  // Buiten een vogelgebied: de dichtstbijzijnde plaats (ontdek/plaatsen.json: [naam, lon, lat, inwoners]); verder dan 3 km = "bij <plaats>" (Jidde 15 dec)
+  function plaatsBij(p) {
+    if (!PL || !p || p.lat == null) return null;
+    const c = Math.cos(p.lat * Math.PI / 180); let best = null, bd = Infinity;
+    for (const [naam, lon, lat] of PL) { const dx = (lon - p.lon) * c, dy = lat - p.lat, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = naam; } }
+    return best ? (Math.sqrt(bd) * 111 > 3 ? 'bij ' + best : best) : null;
+  }
   const leesNaam = () => { try { return (localStorage.getItem(NAAM) || '').trim(); } catch (e) { return ''; } };
   const aantalVan = t => t.n || 1;
   const fmt = n => n.toLocaleString('nl-NL');
@@ -15,6 +22,7 @@ const Profiel = (() => {
       fetch('data/groepen.json').then(r => r.json()).then(j => { GRP = j; herteken(); }).catch(() => { GRP = { volgorde: [], groep: {}, icoon: {} }; });
     }
     if (!GEB_KLAAR) laadGebieden().then(() => { GEB_KLAAR = true; herteken(); });
+    if (!PL && !PL_BEZIG) { PL_BEZIG = true; fetch('ontdek/plaatsen.json').then(r => r.json()).then(j => { PL = j; herteken(); }).catch(() => { PL_BEZIG = false; }); }
   }
   function herteken() { if (location.hash.startsWith('#/jij')) { const y = scrollY; teken(false); scrollTo(0, y); } }
 
@@ -35,7 +43,8 @@ const Profiel = (() => {
         if (!eerst[n] || dag < eerst[n].dag) eerst[n] = { dag, bron: 'daglijst', plek: p ? { lat: p.lat, lon: p.lon } : null };
       }
       const g = plekken.length && GEB_KLAAR ? meestGebied(plekken) : null;
-      dagen.push({ dag, soorten: namen.length, namen, vogels, gebied: g });
+      const mid = plekken.length ? plekken[Math.floor(plekken.length / 2)] : null;
+      dagen.push({ dag, soorten: namen.length, namen, vogels, gebied: g, plaats: g ? null : plaatsBij(mid) });
     }
     return { eerst, dagen };
   }
@@ -106,7 +115,7 @@ const Profiel = (() => {
         const open = st.dagOpen === d.dag;
         const soorten = open ? Object.entries(dl[d.dag]).filter(([, r]) => (r.tikken || []).length)
           .sort((a, b) => a[1].eerste - b[1].eerste).map(([n, r]) => [n, r.tikken.reduce((x, t) => x + aantalVan(t), 0)]) : [];
-        return `<button class="pf-gr pf-dag" data-pfdag="${d.dag}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : 'Buiten een vogelgebied'}</span></span><span class="pf-tel">${d.soorten} <small>soorten</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
+        return `<button class="pf-gr pf-dag" data-pfdag="${d.dag}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : d.plaats ? esc(d.plaats.charAt(0).toUpperCase() + d.plaats.slice(1)) : 'Geen plek bewaard'}</span></span><span class="pf-tel">${d.soorten} <small>soort${d.soorten === 1 ? "" : "en"}</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
           ${open ? `<div class="pf-daglijst">${soorten.map(([n, a]) => `<span><a ${link(n) ? `href="${link(n)}"` : ''}>${esc(n)}</a><i>${a} gezien</i></span>`).join('')}</div>` : ''}`;
       }).join('')}${af.length > 5 ? `<button class="pf-link pf-meer" data-actie="pf-dagen">${st.alleDagen ? 'Minder daglijsten' : `Alle ${af.length} daglijsten`}</button>` : ''}</div></section>`;
   }
@@ -218,7 +227,7 @@ const Profiel = (() => {
         if (!f) { kj.hidden = true; return; }
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
         const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
-        const plek = g ? g.naam : p.wn && p.plek ? p.plek : 'Buiten een vogelgebied';
+        const pb = plaatsBij(p), plek = g ? g.naam : p.wn && p.plek ? p.plek : pb ? pb.charAt(0).toUpperCase() + pb.slice(1) : 'Buiten een vogelgebied';
         kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span></div>`;
         kj.hidden = false;
       });
