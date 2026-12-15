@@ -1617,6 +1617,7 @@
    "lic": "CC BY",
    "pagina": "cettis-zanger",
    "feitjes": [
+    "Hij heeft maar tien staartveren, waar de meeste zangvogels er twaalf hebben.",
     "Je hoort zijn knallende lied, maar ziet hem bijna nooit.",
     "Broedt pas sinds 1973 in Nederland."
    ]
@@ -3384,7 +3385,9 @@
    "pagina": "matkop",
    "feitjes": [
     "Hakt zelf zijn nestholte uit in zacht, dood hout.",
-    "Lijkt op de glanskop, maar heeft een lichte baan op de vleugel."
+    "Je herkent hem het best aan zijn rekkende 'dèèh dèèh'-roep.",
+    "Lijkt op de glanskop, maar heeft een lichte baan op de vleugel.",
+    "Hij leeft het hele jaar in jong, vochtig loofbos."
    ]
   },
   "Roodhalsfuut": {
@@ -3441,7 +3444,8 @@
    "pagina": "smelleken",
    "feitjes": [
     "Onze kleinste valk grijpt zangvogels in volle vlucht.",
-    "Mannetje blauwgrijs met oranjebruine borst; vrouwtje bruin."
+    "Mannetje blauwgrijs met oranjebruine borst; vrouwtje bruin.",
+    "In de winter jaagt hij vooral boven open akkers en kwelders bij de kust."
    ]
   },
   "Parelduiker": {
@@ -3455,6 +3459,7 @@
    "pagina": "parelduiker",
    "feitjes": [
     "Kan amper lopen: nest altijd vlak aan het water.",
+    "Hij bouwt zijn nest pal aan het water.",
     "Witte vlek achter op de flank en een rechte snavel."
    ]
   },
@@ -3468,6 +3473,7 @@
    "lic": "CC BY",
    "pagina": "alk",
    "feitjes": [
+    "Meestal wordt een alk zo'n 13 jaar, maar er is er een van 41 bekend.",
     "Legt maar één ei; vader en moeder broeden om de beurt.",
     "Lijkt op een zeekoet, maar met een dikke, stompe snavel."
    ]
@@ -3602,6 +3608,7 @@
    "feitjes": [
     "Zijn lied klinkt als een rammelende sleutelbos.",
     "Van 1.200 paar rond 1975 naar 2 à 3 paar in 2025.",
+    "Op modern boerenland vindt hij te weinig zaden en insecten.",
     "Grote, bruin gestreepte gors die tussen de gewassen broedt."
    ]
   },
@@ -4256,7 +4263,8 @@
    "feitjes": [
     "Verliest na het broeden de felle kleuren van zijn snavel.",
     "Broedt in een hol en legt meestal maar één ei.",
-    "Heeft een tekening rond het oog die op eyeliner lijkt."
+    "Heeft een tekening rond het oog die op eyeliner lijkt.",
+    "Klimaatverandering en overbevissing maken zijn vis schaarser."
    ]
   },
   "Noordse stern": {
@@ -5043,6 +5051,7 @@
    "lic": "CC0",
    "pagina": "korhoen",
    "feitjes": [
+    "In het voorjaar balten de hanen samen op een vaste plek.",
     "Bij de balts zet de zwarte haan zijn gekrulde staart op en toont hij wit."
    ]
   },
@@ -5058,6 +5067,20 @@
    "feitjes": [
     "Hij graaft een nesttunnel in een steile zandwand.",
     "Hij vangt bijen, hommels en andere angeldragers in de vlucht."
+   ]
+  },
+  "Waterspreeuw": {
+   "groep": "Overige vogels",
+   "status": "Jaarvogel",
+   "status_extra": "zeer zeldzaam, broedt soms in Zuid-Limburg; in de winter een enkele uit Noord-Europa",
+   "foto": "fotos/4f2ddc0c8e70807f255bcac7d9375de5.jpg",
+   "pos": "50% 45%",
+   "door": "Scarlet Rifles",
+   "lic": "CC0",
+   "pagina": "waterspreeuw",
+   "feitjes": [
+    "Deze zangvogel jaagt onder water op insectenlarven.",
+    "Donker met een witte borst, bijna altijd bij snel stromend water."
    ]
   }
  }
