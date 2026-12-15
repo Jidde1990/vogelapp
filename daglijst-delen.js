@@ -256,7 +256,7 @@ window.DaglijstDelen = (() => {
       const xs = []; for (let x = 40; x <= W - 40 - KW; x += 30) xs.push(x); xs.push(W - 40 - KW);
       for (const x of xs) { for (let y = yMin; y <= yMax; y += 16) opties.push([x, y]); opties.push([x, yMax]); }
       // kaartjes staan naast, boven of onder de route, nooit eroverheen
-      const routeXY = kaart && g.punten.length > 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
+      const routeXY = kaart && g.punten.length > 1 && g.stukken.length === 1 ? g.punten.map(p => kaart.project([p.lon, p.lat])) : [];
       // alleen stukjes binnen één stuk route; de autorit tussen twee gebieden is geen route
       const zelfdeStuk = []; { let i = 0; g.stukken.forEach(st => st.forEach((_, j) => { zelfdeStuk[i++] = j > 0; })); }
       const routePunten = []; for (let i = 1; i < routeXY.length; i++) { if (!zelfdeStuk[i]) { routePunten.push(routeXY[i]); continue; } const a = routeXY[i - 1], b = routeXY[i], st = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 12)); for (let k = 0; k <= st; k++) routePunten.push({ x: a.x + (b.x - a.x) * k / st, y: a.y + (b.y - a.y) * k / st }); }
@@ -324,8 +324,8 @@ window.DaglijstDelen = (() => {
       return { slots, SC, KW, KH, anker, problemen };
     }
     if (kaart && g.punten.length > 1) {
-      // elk stuk route apart, met eigen begin (wit) en eind (blauw); geen lijn over de autorit ertussen
-      for (const st of g.stukken) {
+      // meerdere wandelingen ver uit elkaar (bijv. Texel met de auto ertussen): geen route, alleen de hoogtepunten (Jidde 15 dec)
+      for (const st of g.stukken.length === 1 ? g.stukken : []) {
         const xy = st.map(p => kaart.project([p.lon, p.lat]));
         if (xy.length > 1) { c.save(); c.strokeStyle = BLAUW; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash([2, 15]);
           c.beginPath(); xy.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke(); c.restore(); }
