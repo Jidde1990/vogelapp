@@ -92,7 +92,8 @@
 /* Kopblok (Jidde 15 dec): blij en uitnodigend, maar rustig en professioneel */
 .pf-held{position:relative;overflow:hidden;margin:0 0 22px;padding:22px 20px 18px;border-radius:24px;color:#fff;
   background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 55%),linear-gradient(150deg,#5E70F0 0%,#4153D6 55%,#3445C4 100%);
-  box-shadow:0 12px 28px -14px rgba(52,69,196,.55);animation:vin .3s ease both}
+  box-shadow:0 12px 28px -14px rgba(52,69,196,.55)}
+.pf-held-in{animation:vin .3s ease both}
 .pf-held-getal{display:flex;flex-direction:column;gap:6px}
 .pf-held-getal b{font-size:64px;font-weight:800;letter-spacing:-.045em;line-height:.95;font-variant-numeric:tabular-nums}
 .pf-held-getal span{font-size:16px;font-weight:700;line-height:1.35;max-width:16em;opacity:.95}

@@ -303,12 +303,12 @@ const Profiel = (() => {
     const grp = perGroep(gezien);
 
     return kop + account + `
-    <section class="pf-held">
-      <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(totaal)}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
+    <section class="pf-held${heldIn ? ' pf-held-in' : ''}">
+      <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(telNu(totaal))}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
       ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
       <div class="pf-held-tegels">
-        <div><b data-tel="${ditJaar}">${fmt(ditJaar)}</b><span>daarvan dit jaar gezien</span></div>
-        <div><b data-tel="${nieuwJaar}">${fmt(nieuwJaar)}</b><span>nieuw op je lijst in ${jaar}</span></div>
+        <div><b data-tel="${ditJaar}">${fmt(telNu(ditJaar))}</b><span>daarvan dit jaar gezien</span></div>
+        <div><b data-tel="${nieuwJaar}">${fmt(telNu(nieuwJaar))}</b><span>nieuw op je lijst in ${jaar}</span></div>
       </div>
     </section>
     ${daglijstenBlok(dagen, pl, vogels)}
@@ -339,18 +339,22 @@ const Profiel = (() => {
     </div><p class="bron">${typeof Account !== 'undefined' && Account.ingelogd() ? 'Je lijst staat veilig in je account en op deze telefoon.' : 'Alles blijft op deze telefoon.'} Je naam staat ook op de afbeelding als je een daglijst deelt.</p></section>`;
   }
 
-  // Getallen bovenaan tellen één keer per bezoek rustig op (subtiel, niet bij "minder beweging")
+  // Getallen bovenaan tellen één keer per bezoek rustig op (Jidde 15 dec: soepeler en langer). Het scherm kan tijdens het
+  // tellen opnieuw getekend worden (groepen, gebieden, plaatsen komen binnen): daarom rekent scherm() de tussenstand zelf uit.
+  const TEL_DUUR = 2200;
+  let telStart = null, heldIn = true;
+  const telNu = x => { if (telStart == null) return x; const t = Math.min(1, (performance.now() - telStart) / TEL_DUUR); return Math.round(x * (1 - Math.pow(1 - t, 4))); };
   function na() {
-    if (sessionStorage.getItem('vogelapp.pfTel') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const els = [...document.querySelectorAll('.pf-held [data-tel]')]; if (!els.length) return;
+    if (telStart != null || sessionStorage.getItem('vogelapp.pfTel') || matchMedia('(prefers-reduced-motion: reduce)').matches) { heldIn = false; return; }
+    if (!document.querySelector('.pf-held [data-tel]')) return;
     sessionStorage.setItem('vogelapp.pfTel', '1');
-    const start = performance.now(), duur = 900;
-    const stap = nu => {
-      const t = Math.min(1, (nu - start) / duur), e = 1 - Math.pow(1 - t, 3);
-      els.forEach(el => { el.textContent = fmt(Math.round(+el.dataset.tel * e)); });
-      if (t < 1) requestAnimationFrame(stap);
+    telStart = performance.now();
+    const stap = () => {
+      document.querySelectorAll('.pf-held [data-tel]').forEach(el => { const v = fmt(telNu(+el.dataset.tel)); if (el.textContent !== v) el.textContent = v; });
+      if (performance.now() - telStart < TEL_DUUR) requestAnimationFrame(stap);
+      else { telStart = null; document.querySelectorAll('.pf-held [data-tel]').forEach(el => { el.textContent = fmt(+el.dataset.tel); }); }
     };
-    requestAnimationFrame(stap);
+    stap(); requestAnimationFrame(() => { heldIn = false; });
   }
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-pfgroep]');
