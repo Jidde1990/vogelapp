@@ -1,16 +1,16 @@
 {
- "bijgewerkt": "2026-12-13",
+ "bijgewerkt": "2026-12-14",
  "bron": "Observation.org via GBIF, CC BY-NC 4.0",
  "regel": "Regel van Jidde (10 dec 2026), naar model van Waarneming:\n- ZELDZAAM (rood): staat er altijd in, zodra hij de afgelopen 14 dagen gemeld is.\n- SCHAARS (geel): alleen als hij op één plek vaker (>= 3 meldingen) en door meerdere mensen (>= 2) gemeld is,\n  en de laatste melding hooguit 3 dagen oud is (hij zit er nog). Eenmalig of overvliegend telt niet.\n- Nooit gevoelige soorten, exoten of ontsnapte kooivogels.\n- Volgorde: eerst zeldzaam, daarna schaars; binnen elke groep de soort die door de meeste mensen gezien is eerst.",
  "soorten": [
   {
    "cellen": [
     {
-     "eerste": "2026-11-29",
+     "eerste": "2026-11-30",
      "la": 52.29,
      "laatst": "2026-12-06",
      "lo": 5.329,
-     "n": 63,
+     "n": 55,
      "plek": "Zeewolde"
     },
     {
@@ -46,11 +46,11 @@
      "plek": "Noordeloos"
     },
     {
-     "eerste": "2026-11-29",
+     "eerste": "2026-12-02",
      "la": 52.29,
      "laatst": "2026-12-02",
      "lo": 5.402,
-     "n": 2,
+     "n": 1,
      "plek": "Zeewolde"
     },
     {
@@ -72,8 +72,8 @@
    ],
    "laatst": "2026-12-06",
    "label": "ZELDZAAM",
-   "mensen": 88,
-   "n": 99,
+   "mensen": 82,
+   "n": 90,
    "naam": "Steppekiekendief",
    "plek": "Zeewolde (Flevoland)",
    "plekken": 9,
@@ -244,6 +244,6 @@
    "wet": "Elanus caeruleus"
   }
  ],
- "van": "2026-11-29",
+ "van": "2026-11-30",
  "wacht_op_pagina": []
 }

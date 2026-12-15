@@ -55,9 +55,9 @@ const Soortkaart = (() => {
     const stip = x => { const f = fr(x.n);
       return `<circle cx="${X(x.g.punt[0]).toFixed(1)}" cy="${Y(x.g.punt[1]).toFixed(1)}" r="${straal(f).toFixed(1)}" fill="${kleur(f)}" stroke="#fff" stroke-width="2.5"/>`; };
     const vak = sec.querySelector('.sk-kaart');
-    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g class="sk-oranje">${meldPunten(pt).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.2"/>`).join('')}</g><g filter="url(#sksch)">${lijst.slice().reverse().map(stip).join('')}</g></svg>
+    vak.innerHTML = `<svg class="sk-dots" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="sksch" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F4A30" flood-opacity=".28"/></filter></defs><g class="sk-oranje">${meldPunten(pt).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5"/>`).join('')}</g><g filter="url(#sksch)">${lijst.slice(0, 5).reverse().map(stip).join('')}</g></svg>
       <span class="sk-groter">${vergroot}Inzoomen</span>
-      <span class="sk-leg">${meldPunten(pt).length ? '<span class="sk-legmeld"><i></i>Waarnemingen, laatste 30 dagen</span>' : ''}<b>Hoe vaak hij gezien is, per gebied</b><span class="sk-legrij"><small>1×</small><span class="sk-maat">${[3, 5, 7.5].map((r, i) => `<i style="width:${r * 2}px;height:${r * 2}px;background:${KLEUREN[i * 2]}"></i>`).join('')}</span><small>${max}×</small></span></span>`;
+      <span class="sk-leg">${meldPunten(pt).length ? '<span class="sk-legmeld"><i></i>Waarnemingen, laatste 30 dagen</span>' : ''}<span class="sk-legmeld sk-leggroen"><i></i>Top 5 gebieden, meest gezien</span></span>`;
     vak.hidden = false;
     vak.setAttribute('role', 'button'); vak.tabIndex = 0; vak.setAttribute('aria-label', 'Open de kaart om in te zoomen');
     vak.onclick = () => open();
@@ -131,6 +131,7 @@ const Soortkaart = (() => {
       dragRotate: false, pitchWithRotate: false, touchPitch: false
     });
     kaart.touchZoomRotate.disableRotation();
+    typeof herstelTegels === 'function' && herstelTegels(kaart);
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     const gebieden = { type: 'FeatureCollection', features: [] }, stippen = { type: 'FeatureCollection', features: [] }, meld = { type: 'FeatureCollection', features: [] };
     h.lijst.forEach(x => {
@@ -156,7 +157,7 @@ const Soortkaart = (() => {
       kaart.addLayer({ id: 'geb-vlak', type: 'fill', source: 'geb', minzoom: 8, paint: { 'fill-color': ['get', 'k'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.22] } });
       kaart.addLayer({ id: 'geb-rand', type: 'line', source: 'geb', minzoom: 8, paint: { 'line-color': '#2E6A38', 'line-width': 1.5, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.7] } });
       kaart.addLayer({ id: 'meld', type: 'circle', source: 'meld', paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 1.8, 9, 3.5, 14, 6], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 9, 1.5],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3.2, 9, 5, 14, 8], 'circle-color': '#F08A3C', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 1, 9, 1.5],
         'circle-opacity': 0.9 } });
       kaart.addLayer({ id: 'stip', type: 'circle', source: 'stip', maxzoom: 10.5, paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['*', ['get', 'r'], 0.75], 9, ['*', ['get', 'r'], 1.1]], 'circle-color': ['get', 'k'],

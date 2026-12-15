@@ -76,15 +76,14 @@ const Herken = (() => {
     const o = omgeving(p); return o ? { naam: o.naam || 'je plek', in: false, kans: null, lijst: o.soorten } : null;
   }
   const kansHier = (s, h) => h && h.kans ? Math.max(h.kans[s.n] || 0, KANS_MIN[s.n] || 0) : null;
-  function prior(s) {
+  function prior(s, h) { // h = hier(), één keer per berekening (anders hapert de grootte-schuif)
     const nl = .35 + .65 * Math.min(1, s.p / 25);
     if (st.A.hn === 'n') return .6 + .4 * Math.min(1, s.p / 25);
-    if (st.A.hn !== 'j') return nl;
-    const h = hier(); if (!h) return nl;
+    if (st.A.hn !== 'j' || !h) return nl;
     if (h.kans) { const k = kansHier(s, h); return k ? .3 + .7 * Math.min(1, k / 25) : .12; }
     return h.lijst && h.lijst.includes(s.n) ? nl : nl * .4;
   }
-  const rang = () => st.data.map(s => { const m = match(s); return { s, m, f: m * prior(s) }; }).sort((a, b) => b.f - a.f);
+  const rang = () => { const h = st.A.hn === 'j' ? hier() : null; return st.data.map(s => { const m = match(s); return { s, m, f: m * prior(s, h) }; }).sort((a, b) => b.f - a.f); };
   const mogelijk = r => r.filter(x => x.m >= .3);
   const heeft = (q, s, o) => q === 'sn' ? s.sn === o : o === 'X' ? !s.op.length : s.op.includes(o);
   function entropie(q, lijst) {

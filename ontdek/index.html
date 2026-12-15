@@ -16,6 +16,7 @@
 <script src="../lib/maand.js"></script>
 <link href="../lib/waarnemingen.css" rel="stylesheet">
 <script src="../lib/waarnemingen.js"></script>
+<script src="../lib/kaartherstel.js"></script>
 <style>
 /* VOICE: rustig, vriendelijk, zoals de rest van de Vogelapp-schets
    IDEA: een veldkaart waar je met twee vingers in duikt
@@ -125,7 +126,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 .gk .gr svg{width:15px;height:15px;flex:none;fill:none;stroke:#5466E8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .gk .gr strong{font-weight:700;color:#161A3A}
 .gk .nubest{font-weight:700;color:#1D6B3A;background:#DDF3E4;border-radius:8px;padding:1px 7px}
-.gk .nwt{font-weight:700;color:#161A3A}.gk .nwt i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
+.gk .nwt{font-weight:700;color:#161A3A;white-space:nowrap}.gk .nwt i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
 .gk .c{display:flex;gap:10px;font-size:12px;font-weight:700;color:#161A3A}
 .gk .c i,.vk .nwk i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
 .vk{flex:none;width:176px;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;border:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column}
@@ -765,6 +766,7 @@ function start() {
     bounds: [[3.3, 50.72], [7.25, 53.58]], fitBoundsOptions: { padding: { top: 110, bottom: 70, left: 28, right: 28 } },
     minZoom: 6, maxZoom: 14, maxBounds: [[1.0, 49.8], [9.5, 54.6]], attributionControl: false, dragRotate: false, pitchWithRotate: false });
   kaart.touchZoomRotate.disableRotation();
+  herstelTegels(kaart);
   kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   window.__kaart = kaart;
   // Proef (Jidde 13 dec, ?kantel=aan): kantelen gaat mee met inzoomen; beginbeeld recht, kantelt vanaf de eerste stap inzoomen, op maximale zoom 14 maximaal gekanteld (60 graden)
@@ -945,6 +947,7 @@ function start() {
       });
       const div = document.createElement('div'); div.className = 'heldkaart'; div.setAttribute('aria-hidden', 'true'); el.prepend(div);
       mini = new maplibregl.Map({ container: div, style: st, bounds: bb, fitBoundsOptions: { padding: pad, maxZoom: 13.5 }, interactive: false, attributionControl: false, fadeDuration: 0 });
+      herstelTegels(mini);
       mini.on('styleimagemissing', e => { if (IMG[e.id] && !mini.hasImage(e.id)) mini.addImage(e.id, IMG[e.id], { pixelRatio: 2 }); });
       mini.once('load', zet);
     };
@@ -1602,7 +1605,7 @@ function toonHome() {
     .sort((a, b) => b.ns - a.ns || (a.km ?? 0) - (b.km ?? 0)).slice(0, 4);
   // Nieuw voor jou, vlak bij huis: soorten uit de gebieden rond jouw plek die je nog niet zag
   const nieuwBij = (() => {
-    if (!plek) return [];
+    if (!plek || !EIGEN()) return []; // alleen met een kijklijst (Jidde 15 dec)
     const gezien = new Set(D.gezien_voorbeeld || []), st = D.statussen || {};
     const rond = [...metKm].sort((a, b) => a.km - b.km).filter((x, i) => i < 3 || x.km < 30).slice(0, 10);
     const tel = {};
@@ -1615,7 +1618,7 @@ function toonHome() {
   const kmTxt = km => km == null ? '' : km < 1 ? 'hier' : km + ' km';
   const plekNaam = plek ? plaatsBij(plek) : '';
   const tijdTxt = t => !t ? '' : t.goed ? '<span class="nubest">Nu een goede tijd</span>' : t.nu ? '<span class="nubest">Nu de beste tijd</span>' : `<span>Beste tijd: <strong>${MAANDEN[t.top[0]]}</strong> en <strong>${MAANDEN[t.top[1]]}</strong></span>`;
-  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span>${g.hab ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-9 6-12M12 20c0-4 1.5-7 5-9"/></svg>${esc(g.hab)}</span>` : ''}<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c3-4 7-5 10-3l6-2-3 5c0 4-3 7-8 7H5l3-3c-2-1-3-2-4-4z"/><circle cx="15.5" cy="10" r=".6"/></svg><span>${g.ns} verschillende vogelsoorten${g.nw < g.ns ? ` · <span class="nwt"><i></i>${g.nw} nieuw</span>` : ''}</span></span>${g.tijd ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${tijdTxt(g.tijd)}</span>` : ''}</span></button>`;
+  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span>${g.hab ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-9 6-12M12 20c0-4 1.5-7 5-9"/></svg>${esc(g.hab)}</span>` : ''}<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c3-4 7-5 10-3l6-2-3 5c0 4-3 7-8 7H5l3-3c-2-1-3-2-4-4z"/><circle cx="15.5" cy="10" r=".6"/></svg><span>${g.ns} verschillende vogelsoorten${EIGEN() && g.nw < g.ns ? ` · <span class="nwt"><i></i>${g.nw}&nbsp;nieuw</span>` : ''}</span></span>${g.tijd ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${tijdTxt(g.tijd)}</span>` : ''}</span></button>`;
   const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
