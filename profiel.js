@@ -185,7 +185,7 @@ const Profiel = (() => {
       laag = document.createElement('div'); laag.className = 'sk-groot pf-groot'; laag.hidden = true;
       laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${KRUIS}</button><div class="sk-gkop"></div>
         <div class="pf-kzoek" hidden><input type="search" placeholder="Zoek een soort op de kaart" autocomplete="off" aria-label="Zoek een soort op de kaart"><div class="pf-ksug"></div></div>
-        <div class="pf-kleg" hidden><span><i></i>Waarneming</span><span><i class="oranje"></i>Eerste keer gezien</span></div>
+        <div class="pf-kleg" hidden><span><i></i>Waarneming</span><span><i class="oranje"></i>Nieuw dit jaar</span></div>
         <div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
       laag.querySelector('.sk-dicht').onclick = () => history.back();
@@ -202,10 +202,10 @@ const Profiel = (() => {
       doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Laad je Waarneming-lijst opnieuw in (bij Instellingen), dan komen ook de plekken op de kaart.`}</p>`;
       return;
     }
-    // Eerste keer gezien (Jidde 15 dec): de vroegste stip per soort in oranje, als dat ook echt je eerste waarneming ooit was
-    const E = gegevens().eerst, vroegst = {};
+    // Nieuw dit jaar (Jidde 15 dec): de stip waar je een soort dit jaar voor het eerst ooit zag, in oranje
+    const E = gegevens().eerst, vroegst = {}, JAAR = vandaagStr().slice(0, 4);
     punten.forEach((p, i) => { const sn = p.soort || n; if (vroegst[sn] === undefined || p.t < punten[vroegst[sn]].t) vroegst[sn] = i; });
-    Object.entries(vroegst).forEach(([sn, i]) => { if (E[sn] && punten[i].dag === E[sn].dag) punten[i].eerste = true; });
+    Object.entries(vroegst).forEach(([sn, i]) => { if (E[sn] && punten[i].dag === E[sn].dag && E[sn].dag.startsWith(JAAR)) punten[i].eerste = true; });
     const zoek = laag.querySelector('.pf-kzoek'); zoek.hidden = !alle; zoek.querySelector('input').value = ''; zoek.querySelector('.pf-ksug').innerHTML = '';
     laag.querySelector('.pf-kleg').hidden = !punten.some(p => p.eerste);
     try { await Promise.all([laadMapLibre(), laadBasis()]); } catch (e) { doel.innerHTML = '<p class="sk-fout">De kaart kon niet laden. Controleer je internet.</p>'; return; }
@@ -239,7 +239,7 @@ const Profiel = (() => {
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
         const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
         const pb = plaatsBij(p), plek = g ? g.naam : p.wn && p.plek ? p.plek : pb ? pb.charAt(0).toUpperCase() + pb.slice(1) : 'Buiten een vogelgebied';
-        kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span>${p.eerste ? '<span class="pf-keerste">Eerste keer gezien</span>' : ''}</div>`;
+        kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span>${p.eerste ? `<span class="pf-keerste">Nieuwe vogelsoort in ${p.dag.slice(0, 4)}</span>` : ''}</div>`;
         kj.hidden = false;
       });
       // Zoeken op de kaart (Jidde 15 dec): alleen de stipjes van de gekozen soort
