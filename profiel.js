@@ -157,7 +157,9 @@ const Profiel = (() => {
   // Afgeronde daglijsten (vandaag loopt nog): datum, plek, aantallen. Tik = welke soorten.
   function daglijstenBlok(dagen, pl, vogels) {
     const af = dagen.filter(d => d.dag !== vandaagStr()).reverse();
-    if (!af.length) return '';
+    if (!af.length) return `<section><h2 class="pf-h">Jouw daglijsten</h2><div class="pf-kaart pf-leegdag">
+      <p>${dagen.length ? 'Je daglijst van vandaag komt hier te staan zodra de dag voorbij is.' : 'Je hebt nog geen daglijst opgeslagen. Tel je vogels op een daglijst, dan zie je hier per dag waar je was en wat je zag.'}</p>
+      ${dagen.length ? '' : '<a class="knop-donker" href="#/daglijst">Begin een daglijst</a>'}</div></section>`;
     const dl = lijsten(); const toon = st.alleDagen ? af : af.slice(0, 5);
     return `<section><h2 class="pf-h">Jouw daglijsten</h2>
       <p class="pf-sub">${fmt(dagen.length)} dag${dagen.length === 1 ? '' : 'en'} op pad · ${fmt(vogels)} vogels geteld${pl.length ? ` · ${pl.length} vogelgebied${pl.length === 1 ? '' : 'en'}` : ''}</p>

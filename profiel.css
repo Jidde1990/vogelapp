@@ -83,3 +83,4 @@
 .pf-zoekuit[hidden]{display:none}
 .pf-kaartknop{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--inkt);border-radius:14px;padding:7px 12px}
 .pf-geen{margin:0;padding:12px 0;font-size:14px;color:var(--grijs)}
+.pf-leegdag p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--tekst)}.pf-leegdag p:last-child{margin:0}.pf-leegdag .knop-donker{display:inline-flex}
