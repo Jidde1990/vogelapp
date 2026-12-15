@@ -121,8 +121,8 @@ const Daglijst = (() => {
     const dagregel = !zien.length
       ? `<div class="dl-dagregel dl-leeg"><span class="dl-drt"><b>Je daglijst</b><small>Nog niets ingevoerd. Tik op + bij een vogel.</small></span></div>`
       : `<div class="dl-dagblok ${S.open ? 'open' : ''}">
-        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><small>${af ? `Je daglijst · afgerond om ${uur(af)}` : 'Je daglijst'}</small><b><span class="dl-drn">${zien.length}</span> ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</b></span><span class="dl-pijlrond">${PIJL}</span></button>
-        ${S.open ? `<div class="dl-paneel">${af ? `<p class="dl-afgerond">Je daglijst is afgerond en opgeslagen. Tel je vandaag nog een vogel, dan gaat hij vanzelf weer open.</p>` : ''}<div class="dl-paneelknoppen"><button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>${af ? '' : '<button class="dl-afrondknop" data-dl="afronden">Afronden</button>'}</div>${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
+        <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><small>${af ? `Je daglijst · opgeslagen om ${uur(af)}` : 'Je daglijst'}</small><b><span class="dl-drn">${zien.length}</span> ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</b></span><span class="dl-pijlrond">${PIJL}</span></button>
+        ${S.open ? `<div class="dl-paneel">${af ? `<p class="dl-afgerond">Je daglijst is opgeslagen. Tel je vandaag nog een vogel, dan gaat hij vanzelf weer open.</p>` : ''}<div class="dl-paneelknoppen">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
           ${S.wis ? `<div class="dl-wisvraag"><span>Hele daglijst leegmaken? Dit kan je niet ongedaan maken.</span><div><button class="dl-wis-nee" data-dl="wisnee">Annuleer</button><button class="dl-wis-ja" data-dl="wisja">Leegmaken</button></div></div>`
             : `<div class="dl-dagknoppen"><button class="dl-dicht dl-wis" data-dl="wis">Daglijst leegmaken</button><button class="dl-dicht" data-dl="open">Dichtklappen</button></div>`}</div>` : ''}
       </div>`;
@@ -315,6 +315,7 @@ const Daglijst = (() => {
     else if (a === 'wisnee') { S.wis = false; teken(false); }
     else if (a === 'wisja') { const l = lijsten(); delete l[vandaagStr()]; bewaar(l); S.wis = false; S.open = false; teken(false); }
     else if (a === 'afronden') rondAf();
+    else if (a === 'opslaandeel') { rondAf(); laadDelen().then(() => DaglijstDelen.open()).catch(() => {}); } // Opslaan en delen (Jidde 15 dec)
     else if (a === 'deel') laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
     else if (a === 'alles') { S.alles = !S.alles; teken(false); }
     else if (a === 'weergave') { S.weergave = d.w; S.gekozen = null; localStorage.setItem('vogelapp.dlweergave', d.w); teken(false); }
