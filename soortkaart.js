@@ -139,6 +139,7 @@ const Soortkaart = (() => {
     });
     const alle = p && p.punten ? p.punten : Object.values((p && p.gebieden) || {}).flat(); // oud formaat: alleen top 5 gebieden
     alle.forEach(([x, y, d]) => meld.features.push({ type: 'Feature', properties: { d }, geometry: { type: 'Point', coordinates: [x, y] } }));
+    window.__skStippen = stippen.features.length; // voor de controle: grote kaart toont evenveel gebieden als het kleine kaartje
     const metMeld = meld.features.length > 0;
     laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Top 5 gebieden, meest gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>${p && p.vanaf ? `Waarnemingen sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste)` : 'Waarnemingen in de laatste 30 dagen'}</span>` : ''}`;
     kaart.on('load', () => {
