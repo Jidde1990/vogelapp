@@ -58,11 +58,12 @@ const Herken = (() => {
   // ---------- rekenen ----------
   function match(s, a = st.A) {
     let m = 1;
-    if (a.pl) m *= s.pl.includes(a.pl) || (a.pl === 'L' && s.vl.some(v => 'cbg'.includes(v))) ? 1 : a.pl === 'L' ? .5 : .25;
-    if (a.vl) m *= s.vl.includes(a.vl) ? 1 : .3;
+    // In de lucht (Jidde 15 dec): elke vogel kan vliegen, dus mild; 'gewoon rechtuit' past bij iedere vogel.
+    if (a.pl) m *= a.pl !== 'L' ? (s.pl.includes(a.pl) ? 1 : .25) : s.pl.includes('L') || s.vl.some(v => 'cb'.includes(v)) ? 1 : s.vl.includes('g') ? .6 : .5;
+    if (a.vl) m *= a.vl === 'r' || s.vl.includes(a.vl) ? 1 : .3;
     if (a.cm) { const g = Math.log(s.cm / a.cm); m *= Math.max(.04, Math.exp(-((g / SD) ** 2))); }
     for (const k of a.kl || []) m *= s.kl.includes(k) ? 1 : .3;
-    if (a.dt) m *= s.dt.includes(a.dt) ? 1 : .3;
+    if (a.dt) m *= s.dt.includes(a.dt) ? 1 : a.dt === 'v' ? .6 : .3;
     if (a.sn) m *= s.sn === a.sn ? 1 : .3;
     if (a.op) m *= a.op === 'X' ? (s.op.length ? .7 : 1) : (s.op.includes(a.op) ? 1 : .3);
     return m;
@@ -169,8 +170,8 @@ const Herken = (() => {
     if (A.pl) r.push([s.pl.includes(A.pl) || (A.pl === 'L' && s.vl.some(v => 'cbg'.includes(v))), PW[A.pl]]);
     if (A.cm) { const g = s.cm / A.cm; r.push([g < 1.6 && g > .62, g >= 1.6 ? `groter: ± ${s.cm} cm` : g <= .62 ? `kleiner: ± ${s.cm} cm` : `± ${s.cm} cm`]); }
     for (const k of A.kl || []) r.push([s.kl.includes(k), k === 'oranje' ? 'rood of oranje' : k]);
-    if (A.dt) r.push([s.dt.includes(A.dt), WD[A.dt]]);
-    if (A.vl) r.push([s.vl.includes(A.vl), VR.vl.o.find(o => o[0] === A.vl)[1].toLowerCase()]);
+    if (A.dt) r.push([s.dt.includes(A.dt) || A.dt === 'v', WD[A.dt]]);
+    if (A.vl) r.push([A.vl === 'r' || s.vl.includes(A.vl), VR.vl.o.find(o => o[0] === A.vl)[1].toLowerCase()]);
     if (A.sn) r.push([s.sn === A.sn, WD[A.sn]]);
     if (A.op && A.op !== 'X') r.push([s.op.includes(A.op), OPW[A.op]]);
     return r;
@@ -255,5 +256,7 @@ const Herken = (() => {
     else if (a === 'ishem') { tik(b.dataset.naam); b.textContent = 'Staat op je daglijst'; b.disabled = true; }
   });
 
-  return { scherm, na, laad };
+  // Alleen voor de controle (tests/herken.js): rangorde van soorten bij een set antwoorden.
+  const proef = A => { const oud = st.A; st.A = A; const r = rang().map(x => x.s.n); st.A = oud; return r; };
+  return { scherm, na, laad, proef };
 })();
