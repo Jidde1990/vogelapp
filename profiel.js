@@ -338,7 +338,7 @@ const Profiel = (() => {
       const g = e.plek && GEB_KLAAR ? gebiedBijPlek(e.plek) : null; const l = link(n);
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
     }).join('')}</div></section>` : ''}
-    ${grp.length ? `<section><h2 class="pf-h">Jouw lijst per groep</h2><div class="pf-kaart pf-rijen">${(st.alleGroepen ? grp : grp.slice(0, 6)).map(r => {
+    ${grp.length ? `<section><h2 class="pf-h">Jouw lijst vs. vogels per groep</h2><div class="pf-kaart pf-rijen">${(st.alleGroepen ? grp : grp.slice(0, 6)).map(r => {
       const open = st.open === r.n; const mist = r.alle.filter(n => !gezien.has(n)).sort((a, b) => (D.alle[b]?.kans ?? 0) - (D.alle[a]?.kans ?? 0));
       return `<button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
         ${open ? `<div class="pf-mist">${mist.length ? `Nog niet gezien: ${mist.slice(0, 8).map(n => link(n) ? `<a href="${link(n)}">${esc(n)}</a>` : esc(n)).join(', ')}${mist.length > 8 ? ` en nog ${mist.length - 8}` : ''}` : 'Je hebt ze allemaal gezien!'}</div>` : ''}`;
