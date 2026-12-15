@@ -124,3 +124,9 @@
 .pf-keerste{color:#C2621F!important;font-weight:700}
 .pf-zoekwrap{position:relative;z-index:4}
 .pf-zoekwrap .pf-zoekuit{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;max-height:min(330px,55vh);overflow-y:auto;box-shadow:0 8px 24px rgba(22,26,58,.18)}
+/* Kaartje: stipjes ploppen op na het kiezen van een soort (subtiel) */
+#pfstippen circle{transform-box:fill-box;transform-origin:center}
+.pf-pop{animation:pfpop .45s cubic-bezier(.3,1.4,.5,1) both}
+.pf-ring{fill:none;stroke:#5466E8;stroke-width:3;opacity:0;animation:pfring .9s ease-out both}
+@keyframes pfpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pfring{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}

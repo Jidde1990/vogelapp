@@ -157,7 +157,8 @@ const Profiel = (() => {
     const soorten = new Set(w.map(x => x.soort)).size;
     const sub = w.length ? `${fmt(w.length)} waarneming${w.length === 1 ? '' : 'en'}${soorten > 1 || !st.q.trim() ? ` van ${fmt(soorten)} soort${soorten === 1 ? '' : 'en'}` : ''} op ${fmt(plekken.size)} plek${plekken.size === 1 ? '' : 'ken'}`
       : st.q.trim() ? 'Van deze zoekopdracht is geen plek bewaard.' : '';
-    return { sub, stippen: [...plekken.values()].map(x => `<circle cx="${KX(x.lon).toFixed(1)}" cy="${KY(x.lat).toFixed(1)}" r="6"/>`).join('') };
+    const pl = [...plekken.values()];
+    return { sub, pl, stippen: pl.map(x => `<circle cx="${KX(x.lon).toFixed(1)}" cy="${KY(x.lat).toFixed(1)}" r="6"/>`).join('') };
   }
   function alleKaartBlok(gezien) {
     if (!gezien.size) return '';
@@ -168,9 +169,14 @@ const Profiel = (() => {
       ${heeftKaart ? `<button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de grote kaart"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="pfstippen" fill="#5466E8" stroke="#fff" stroke-width="2">${m.stippen}</g></svg>
       <span class="sk-groter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>Inzoomen</span></button>` : ''}</section>`;
   }
-  function werkMiniBij() {
+  function werkMiniBij(anim = false) {
     const g = $('#pfstippen'); if (!g) return;
-    g.innerHTML = miniKaart().stippen;
+    const m = miniKaart();
+    if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { g.innerHTML = m.stippen; return; }
+    // Soort gekozen (Jidde 15 dec): stipjes ploppen één voor één op met een zachte ring eromheen
+    const d = i => Math.min(i * 45, 700);
+    g.innerHTML = m.pl.map((x, i) => { const cx = KX(x.lon).toFixed(1), cy = KY(x.lat).toFixed(1);
+      return `<circle class="pf-ring" cx="${cx}" cy="${cy}" r="6" style="animation-delay:${d(i)}ms"/><circle class="pf-pop" cx="${cx}" cy="${cy}" r="6" style="animation-delay:${d(i)}ms"/>`; }).join('');
   }
   function zoekRijen(q) {
     q = q.trim().toLowerCase(); if (!q) return '';
@@ -382,7 +388,7 @@ const Profiel = (() => {
     if (kies) {
       if (!$('#pfstippen') || kies.dataset.met === '0') { openKaart(kies.dataset.pfkies); return; } // geen kaartje of geen plek: uitleg op de grote kaart
       st.q = kies.dataset.pfkies; st.exact = true; const i = $('#pfzoek'); if (i) { i.value = st.q; i.blur(); }
-      const uit = $('#pfzoekuit'); uit.innerHTML = ''; uit.hidden = true; werkMiniBij(); return;
+      const uit = $('#pfzoekuit'); uit.innerHTML = ''; uit.hidden = true; werkMiniBij(true); return;
     }
     const kb = e.target.closest('[data-pfkaart]');
     if (kb) { openKaart(kb.dataset.pfkaart || null, st.q.trim() ? { q: st.q, exact: st.exact } : null); return; }
