@@ -280,12 +280,15 @@ const Daglijst = (() => {
   }
 
   // ---------- tikken ----------
+  // Knop Aanpassen op het kleine kaartje: verschijnt bij tikken én meteen zodra je over het kaartje schuift (Jidde 15 dec).
+  function toonAanpas(mini) { mini.classList.add('toon'); clearTimeout(mini._t); mini._t = setTimeout(() => mini.classList.remove('toon'), 4000); mini.querySelector('.dl-aanpas').tabIndex = 0; }
+  document.addEventListener('pointerdown', e => { const mini = e.target.closest && e.target.closest('#dl-mini'); if (mini && !e.target.closest('[data-dl]')) toonAanpas(mini); }, { passive: true });
   document.addEventListener('click', e => {
     const k = e.target.closest('[data-dl]');
     if (!k) {
       if (e.target.id === 'dl-achter' && S.blad) sluitBlad();
       const mini = e.target.closest('#dl-mini');
-      if (mini) { mini.classList.add('toon'); clearTimeout(mini._t); mini._t = setTimeout(() => mini.classList.remove('toon'), 4000); mini.querySelector('.dl-aanpas').tabIndex = 0; }
+      if (mini) toonAanpas(mini);
       return;
     }
     e.preventDefault();
