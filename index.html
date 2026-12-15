@@ -53,6 +53,10 @@
       <span>Jij</span>
     </a>
   </nav>
+  <script>/* meteen de juiste (of vorige) tab tonen, zodat de balk niet eerst leeg is */
+  (function () { let t = null; try { t = sessionStorage.getItem('vogelapp.vorigetab'); } catch (_) {}
+    const h = (location.hash.match(/^#\/([a-z]+)/) || [])[1]; t = t || ({ soort: 'ontdek', doorsturen: 'daglijst' })[h] || h;
+    const a = t && document.querySelector('.tabs a[data-tab="' + t + '"]'); if (a) a.classList.add('actief'); })();</script>
 </div>
 <div id="kijker" class="kijker" hidden role="dialog" aria-label="Foto's"></div>
 <div id="beloning" class="beloning" hidden role="dialog"></div>

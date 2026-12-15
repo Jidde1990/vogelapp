@@ -598,8 +598,26 @@ function teken(animatie = true) {
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));
+  zetTab(tab);
 }
+
+// Menubalk: de open tab schuift breed. Kom je van de Ontdek-pagina (aparte pagina), dan start de balk
+// op de vorige tab en schuift hij daarna door, zodat de animatie ook dan loopt (Jidde 15 dec).
+function zetTab(tab) {
+  const zet = t => document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === t));
+  let vorige = null;
+  try { vorige = sessionStorage.getItem('vogelapp.vorigetab'); sessionStorage.removeItem('vogelapp.vorigetab'); } catch (_) {}
+  if (!vorige || vorige === tab || !document.querySelector(`.tabs a[data-tab="${vorige}"]`)) return zet(tab);
+  document.querySelectorAll('.tabs a, .tabs a span').forEach(el => el.style.transition = 'none');
+  zet(vorige); void document.querySelector('.tabs').offsetWidth;
+  document.querySelectorAll('.tabs a, .tabs a span').forEach(el => el.style.transition = '');
+  requestAnimationFrame(() => requestAnimationFrame(() => zet(tab)));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('.tabs a[data-tab="ontdek"]'); if (!a) return;
+  const nu = document.querySelector('.tabs a.actief');
+  try { if (nu) sessionStorage.setItem('vogelapp.vorigetab', nu.dataset.tab); } catch (_) {}
+});
 
 // Daglijst opnieuw tekenen met een zachte schuif-animatie: rijen glijden naar hun nieuwe plek.
 function tekenMetSchuif() {

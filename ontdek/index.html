@@ -59,7 +59,10 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 #appnav a.actief{flex-grow:2.4;background:#fff;color:#161A3A}
 #appnav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}
 #appnav a span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0}
-#appnav a.actief span{max-width:96px;margin-left:7px;opacity:1}
+#appnav a{transition:flex-grow .3s ease,background .25s ease,color .25s ease}
+#appnav a span{transition:max-width .3s ease,margin-left .3s ease,opacity .2s ease}
+#appnav a.actief span{max-width:96px;margin-left:7px;opacity:1;transition:max-width .3s ease,margin-left .3s ease,opacity .25s ease .08s}
+@media (prefers-reduced-motion:reduce){#appnav a,#appnav a span{transition:none}}
 #home.weg + #appnav{opacity:0;transform:translate(-50%,16px);pointer-events:none}
 .naamlink{color:#3445C4;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(84,102,232,.35);text-underline-offset:3px}
 .hw{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:26px}
@@ -461,11 +464,26 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <div class="uitleg" id="uitleg"></div>
 <div id="home" role="main" aria-label="Waar kan je nu veel vogels zien?"></div>
 <nav id="appnav" aria-label="Hoofdmenu">
-  <a href="./" class="actief" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Ontdek</span></a>
-  <a href="../#/herken"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15.5h4M5 12l2.5-6h2.5l.5 5M19 12l-2.5-6H14l-.5 5"/></svg><span>Herken</span></a>
-  <a href="../#/daglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daglijst</span></a>
-  <a href="../#/jij"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Jij</span></a>
+  <a data-tab="ontdek" href="./" class="actief" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Ontdek</span></a>
+  <a data-tab="herken" href="../#/herken"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15.5h4M5 12l2.5-6h2.5l.5 5M19 12l-2.5-6H14l-.5 5"/></svg><span>Herken</span></a>
+  <a data-tab="daglijst" href="../#/daglijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daglijst</span></a>
+  <a data-tab="jij" href="../#/jij"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Jij</span></a>
 </nav>
+<script>
+/* Menubalk: kom je van een andere tab, dan start de balk daar en schuift hij naar Ontdek (Jidde 15 dec). */
+(function () {
+  const nav = document.getElementById('appnav'), links = [...nav.querySelectorAll('a')];
+  const zet = t => links.forEach(a => { const ja = a.dataset.tab === t; a.classList.toggle('actief', ja); if (ja) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  let vorige = null;
+  try { vorige = sessionStorage.getItem('vogelapp.vorigetab'); sessionStorage.removeItem('vogelapp.vorigetab'); } catch (_) {}
+  if (vorige && vorige !== 'ontdek' && links.some(a => a.dataset.tab === vorige)) {
+    const el = [...links, ...nav.querySelectorAll('span')];
+    el.forEach(x => x.style.transition = 'none'); zet(vorige); void nav.offsetWidth; el.forEach(x => x.style.transition = '');
+    requestAnimationFrame(() => requestAnimationFrame(() => zet('ontdek')));
+  }
+  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.dataset.tab !== 'ontdek') try { sessionStorage.setItem('vogelapp.vorigetab', 'ontdek'); } catch (_) {} });
+})();
+</script>
 <div id="toast" role="status"></div>
 <div id="bzkaart" role="dialog" aria-label="Bezoekerscentrum" aria-hidden="true"></div>
 <div id="gebkaart" class="bzk2" role="dialog" aria-label="Vogelgebied" aria-hidden="true"></div>
