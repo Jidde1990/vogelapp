@@ -53,8 +53,8 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 /* startscherm "Waar kan je vogelen?" */
 #home{position:fixed;inset:0;z-index:4;background:#F3F4F8;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .35s ease,transform .35s ease}
 #home.weg{opacity:0;transform:translateY(16px);pointer-events:none}
-#appnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));z-index:5;display:flex;gap:4px;background:#161A3A;border-radius:30px;padding:6px;transition:opacity .35s ease,transform .35s ease}
-#appnav a{flex:1 1 0;min-width:0;min-height:46px;border-radius:24px;color:#C9CCE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-decoration:none}
+#appnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));z-index:5;display:flex;gap:4px;background:#161A3A;border-radius:28px;padding:6px;box-shadow:0 8px 24px rgba(22,26,58,.18);box-sizing:border-box;transition:opacity .35s ease,transform .35s ease}
+#appnav a{flex:1 1 0;min-width:0;min-height:44px;border-radius:22px;color:#C9CCE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-decoration:none}
 #appnav a.actief{flex-grow:2.4;background:#fff;color:#161A3A}
 #appnav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}
 #appnav a span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0}
