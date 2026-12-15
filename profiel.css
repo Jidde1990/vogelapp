@@ -64,8 +64,6 @@
 .acc-zeker{padding:10px 0 12px;border-top:1px solid #EEF0F6}
 .acc-zeker p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--tekst)}
 .acc-rood{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:#B3261E;color:#fff;font-weight:700;font-size:12px}
-/* vier knoppen in de menubalk */
-.tabs a{gap:5px;font-size:12.5px}
 .pf-meer{display:block;width:100%;text-align:center;border-top:1px solid #EEF0F6}
 .pf-getallen{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
 .pf-getallen .pf-getal{flex-direction:column;align-items:flex-start;gap:4px}
