@@ -243,6 +243,7 @@ const Daglijst = (() => {
     laadLib().then(() => {
       if (!S.blad || MINI) return;
       MINI = new maplibregl.Map({ container: 'dl-minivlak', style: STIJL, center: midden(S.blad), zoom: S.blad.lat != null ? 15.5 : 7, interactive: false, attributionControl: false, fadeDuration: 0 });
+      typeof herstelTegels === 'function' && herstelTegels(MINI, typeof STIJL === 'string' ? STIJL : null);
     }).catch(() => {});
   }
   function zetMini() { if (MINI && S.blad) MINI.jumpTo({ center: midden(S.blad), zoom: S.blad.lat != null ? Math.max(MINI.getZoom(), 15) : 7 }); }
@@ -259,6 +260,7 @@ const Daglijst = (() => {
     laadLib().then(() => {
       GROOT = new maplibregl.Map({ container: 'dl-grootvlak', style: STIJL, center: midden(b), zoom: b.lat != null ? (MINI ? MINI.getZoom() : 15.5) : 7, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
       GROOT.touchZoomRotate.disableRotation();
+      typeof herstelTegels === 'function' && herstelTegels(GROOT, typeof STIJL === 'string' ? STIJL : null);
       const kies = e.groot.querySelector('.dl-kies'), hier = e.groot.querySelector('.dl-hiergroot');
       const werkBij = () => {
         const c = GROOT.getCenter(); const pos = { lat: c.lat, lon: c.lng };

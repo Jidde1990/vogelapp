@@ -148,6 +148,7 @@ window.DaglijstDelen = (() => {
         document.body.appendChild(c);
         const p = g.punten.length ? g.punten : [{ lat: g.gebied.punt[1], lon: g.gebied.punt[0] }];
         const m = new maplibregl.Map({ container: c, style: STIJL, pixelRatio: 1, preserveDrawingBuffer: true, interactive: false, attributionControl: false, fadeDuration: 0, center: [p[0].lon, p[0].lat], zoom: 14 });
+        typeof herstelTegels === 'function' && herstelTegels(m, typeof STIJL === 'string' ? STIJL : null);
         const mid = (venster.top + venster.onder) / 2;
         const pad = venster.liggend ? { top: mid - 40, bottom: H - mid - 40, left: 90 + extra, right: 90 + extra } : { top: venster.top + 50 + extra, bottom: H - venster.onder + 50 + extra, left: 360, right: 360 };
         m.once('load', () => {
