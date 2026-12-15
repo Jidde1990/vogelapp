@@ -3,7 +3,7 @@
 // (vogelapp.levenslijst: soort + eerste datum). Later komt dit ook uit je account (account.js).
 const Profiel = (() => {
   const NAAM = 'vogelapp.naam';
-  const st = { open: null, naamBewerk: false, alleGroepen: false };
+  const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '' };
   let GRP = null, GRP_BEZIG = false, GEB_KLAAR = false;
   const leesNaam = () => { try { return (localStorage.getItem(NAAM) || '').trim(); } catch (e) { return ''; } };
   const aantalVan = t => t.n || 1;
@@ -144,6 +144,124 @@ const Profiel = (() => {
     return Object.values(per).sort((a, b) => b.dagen - a.dagen || b.soorten.size - a.soorten.size);
   }
 
+
+  // Soorten dit jaar: alles wat je dit jaar op een daglijst telde, plus Waarneming-soorten met eerste datum dit jaar
+  function soortenDitJaar(jaar) {
+    const set = new Set();
+    for (const [dag, l] of Object.entries(lijsten())) if (dag.startsWith(jaar)) Object.keys(l).forEach(n => { if ((l[n].tikken || []).length) set.add(n); });
+    for (const [n, d] of Object.entries(levenslijst().soorten || {})) if ((d || '').startsWith(jaar)) set.add(n);
+    return set.size;
+  }
+  const dagNaam = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', year: iso.slice(0, 4) === vandaagStr().slice(0, 4) ? undefined : 'numeric' }).replace(/\./g, '');
+
+  // Afgeronde daglijsten (vandaag loopt nog): datum, plek, aantallen. Tik = welke soorten.
+  function daglijstenBlok(dagen, pl, vogels) {
+    const af = dagen.filter(d => d.dag !== vandaagStr()).reverse();
+    if (!af.length) return '';
+    const dl = lijsten(); const toon = st.alleDagen ? af : af.slice(0, 5);
+    return `<section><h2 class="pf-h">Jouw daglijsten</h2>
+      <p class="pf-sub">${fmt(dagen.length)} dag${dagen.length === 1 ? '' : 'en'} op pad · ${fmt(vogels)} vogels geteld${pl.length ? ` · ${pl.length} vogelgebied${pl.length === 1 ? '' : 'en'}` : ''}</p>
+      <div class="pf-kaart pf-rijen">${toon.map(d => {
+        const open = st.dagOpen === d.dag;
+        const soorten = open ? Object.entries(dl[d.dag]).filter(([, r]) => (r.tikken || []).length)
+          .sort((a, b) => a[1].eerste - b[1].eerste).map(([n, r]) => [n, r.tikken.reduce((x, t) => x + aantalVan(t), 0)]) : [];
+        return `<button class="pf-gr pf-dag" data-pfdag="${d.dag}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : 'Buiten een vogelgebied'}</span></span><span class="pf-tel">${d.soorten} <small>soorten</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
+          ${open ? `<div class="pf-daglijst">${soorten.map(([n, a]) => `<span><a ${link(n) ? `href="${link(n)}"` : ''}>${esc(n)}</a><i>${a} gezien</i></span>`).join('')}</div>` : ''}`;
+      }).join('')}${af.length > 5 ? `<button class="pf-link pf-meer" data-actie="pf-dagen">${st.alleDagen ? 'Minder daglijsten' : `Alle ${af.length} daglijsten`}</button>` : ''}</div></section>`;
+  }
+
+  // "Waar zag ik hem ook alweer?" Zoeken in je eigen soorten, kaartje met je eigen waarnemingen.
+  function zoekBlok(gezien) {
+    if (!gezien.size) return '';
+    return `<section><h2 class="pf-h">Waar zag ik hem?</h2>
+      <label class="veld pf-zoek">Zoek in jouw vogelsoorten<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
+      <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q ? '' : ' hidden'}>${st.q ? zoekRijen(st.q) : ''}</div></section>`;
+  }
+  function waarnemingen(n) {
+    const uit = [];
+    for (const [dag, l] of Object.entries(lijsten())) (l[n]?.tikken || []).forEach(t => uit.push({ dag, t: t.t, n: aantalVan(t), lat: t.lat, lon: t.lon }));
+    return uit.sort((a, b) => b.t - a.t);
+  }
+  function zoekRijen(q) {
+    q = q.trim().toLowerCase(); if (!q) return '';
+    const { eerst } = gegevens();
+    const namen = Object.keys(eerst).filter(n => n.toLowerCase().includes(q)).sort((a, b) => (a.toLowerCase().startsWith(q) ? 0 : 1) - (b.toLowerCase().startsWith(q) ? 0 : 1) || a.localeCompare(b, 'nl')).slice(0, 8);
+    if (!namen.length) return `<p class="pf-geen">Geen soort in jouw lijst gevonden met “${esc(q)}”.</p>`;
+    return namen.map(n => {
+      const w = waarnemingen(n), met = w.filter(x => x.lat != null).length;
+      const regel = w.length ? `${w.length}× geteld · laatst ${esc(datumKort(w[0].dag))}` : `Uit je Waarneming-lijst · eerst ${esc(datumKort(eerst[n].dag))}`;
+      return `<button class="pf-gr" data-pfkaart="${esc(n)}"><span class="pf-rij">${img(n, 'pf-d')}<span class="pf-t"><b>${esc(n)}</b><span>${regel}</span></span><span class="pf-kaartknop">${met ? 'Kaart' : 'Bekijk'}</span></span></button>`;
+    }).join('');
+  }
+
+  // ---------- kaartje met je eigen waarnemingen (zelfde stijl als de soortkaart) ----------
+  let ml = null, basis = null, laag = null, kaart = null;
+  const laadMapLibre = () => ml || (ml = new Promise((ok, nee) => {
+    if (window.maplibregl) return ok();
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/maplibre/maplibre-gl.css'; document.head.appendChild(css);
+    const sc = document.createElement('script'); sc.src = 'lib/maplibre/maplibre-gl.js'; sc.onload = ok; sc.onerror = () => { ml = null; nee(); }; document.head.appendChild(sc);
+  }));
+  const laadBasis = () => basis ? Promise.resolve(basis) : fetch('soortkaart-basis.json').then(r => r.json()).then(b => (basis = b));
+  const KRUIS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  async function openKaart(n) {
+    const w = waarnemingen(n), punten = w.filter(x => x.lat != null);
+    if (!laag) {
+      laag = document.createElement('div'); laag.className = 'sk-groot pf-groot'; laag.hidden = true;
+      laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${KRUIS}</button><div class="sk-gkop"></div><div class="sk-gkaartje" hidden></div>`;
+      document.body.appendChild(laag);
+      laag.querySelector('.sk-dicht').onclick = () => history.back();
+      addEventListener('popstate', () => { if (!laag.hidden) sluitKaart(); });
+    }
+    laag.querySelector('.sk-gkop').innerHTML = `<b>${esc(n)}</b><span>${punten.length ? `${punten.length === 1 ? 'Jouw waarneming' : `Jouw ${punten.length} waarnemingen`}` : 'Nog geen plek bekend'}</span>`;
+    const kj = laag.querySelector('.sk-gkaartje'); kj.hidden = true;
+    laag.hidden = false; requestAnimationFrame(() => laag.classList.add('open'));
+    document.documentElement.classList.add('sk-vast'); history.pushState({ pfKaart: 1 }, '', location.href);
+    const doel = laag.querySelector('.sk-gkaart');
+    if (!punten.length) {
+      if (kaart) { kaart.remove(); kaart = null; }
+      const e = gegevens().eerst[n];
+      doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Die lijst bewaart geen plek. Tel je hem op een daglijst, dan zie je hem hier op de kaart.`}</p>`;
+      return;
+    }
+    try { await Promise.all([laadMapLibre(), laadBasis()]); } catch (e) { doel.innerHTML = '<p class="sk-fout">De kaart kon niet laden. Controleer je internet.</p>'; return; }
+    if (laag.hidden) return;
+    if (kaart) { kaart.remove(); kaart = null; } doel.innerHTML = '';
+    const xs = punten.map(p => p.lon), ys = punten.map(p => p.lat);
+    kaart = new maplibregl.Map({ container: doel,
+      style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: basis },
+      attributionControl: { compact: true }, bounds: [[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]],
+      fitBoundsOptions: { padding: { top: 90, bottom: 140, left: 40, right: 40 }, maxZoom: 13 }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+    kaart.touchZoomRotate.disableRotation();
+    typeof herstelTegels === 'function' && herstelTegels(kaart);
+    kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    kaart.on('load', () => {
+      // Waarnemingen dicht bij elkaar samen in één bolletje met het aantal; tik = inzoomen
+      kaart.addSource('mijn', { type: 'geojson', cluster: true, clusterRadius: 28, clusterMaxZoom: 15, data: { type: 'FeatureCollection', features: punten.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
+      kaart.addLayer({ id: 'groep', type: 'circle', source: 'mijn', filter: ['has', 'point_count'], paint: { 'circle-radius': ['step', ['get', 'point_count'], 13, 5, 16, 20, 20], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
+      kaart.addLayer({ id: 'groep-n', type: 'symbol', source: 'mijn', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
+      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 6, 12, 8], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+      kaart.on('click', 'groep', async e => {
+        const f = e.features[0]; const z = await kaart.getSource('mijn').getClusterExpansionZoom(f.properties.cluster_id);
+        kaart.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
+      });
+      ['mijn', 'groep'].forEach(l => { kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; }); kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; }); });
+      kaart.on('click', e => {
+        if (kaart.queryRenderedFeatures(e.point, { layers: ['groep'] }).length) { kj.hidden = true; return; }
+        const f = kaart.queryRenderedFeatures(e.point, { layers: ['mijn'] })[0];
+        if (!f) { kj.hidden = true; return; }
+        const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
+        const tijd = new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+        kj.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))} · ${esc(tijd)}</span><b>${g ? esc(g.naam) : 'Buiten een vogelgebied'}</b><span>${p.n} gezien</span></div>`;
+        kj.hidden = false;
+      });
+      if (punten.length === 1) kaart.once('idle', () => kaart.fire('click', { point: kaart.project([punten[0].lon, punten[0].lat]) }));
+    });
+  }
+  function sluitKaart() {
+    laag.classList.remove('open'); document.documentElement.classList.remove('sk-vast');
+    setTimeout(() => { if (!laag.classList.contains('open')) laag.hidden = true; }, 250);
+  }
+
   // ---------- scherm ----------
   function scherm() {
     if (!D.alle || !D.soortenlijst) return '<section class="pf-kop"><div class="streep"></div><h1>Jij</h1></section>'; // data nog niet binnen
@@ -164,8 +282,9 @@ const Profiel = (() => {
 
     // "+N nieuw": de laatste 30 dagen, of anders dit jaar; niet tonen als het gelijk is aan je hele lijst
     const grens = new Date(Date.now() - 30 * 864e5).toLocaleDateString('sv-SE'), jaar = vandaagStr().slice(0, 4);
-    const recent = Object.values(eerst).filter(e => e.dag >= grens).length, ditJaar = Object.values(eerst).filter(e => e.dag.startsWith(jaar)).length;
-    const plus = recent && recent < totaal ? `<b>+${recent} nieuw</b> in de laatste 30 dagen` : ditJaar && ditJaar < totaal ? `<b>+${ditJaar} nieuw</b> in ${jaar}` : '';
+    const recent = Object.values(eerst).filter(e => e.dag >= grens).length;
+    const plus = recent && recent < totaal ? `<b>+${recent} nieuw</b> in de laatste 30 dagen` : '';
+    const ditJaar = soortenDitJaar(jaar);
     const vogels = dagen.reduce((s, d) => s + d.vogels, 0);
     const pl = plekken(dagen);
     const nieuw = Object.entries(eerst).filter(([n]) => D.alle[n]).sort((a, b) => b[1].dag.localeCompare(a[1].dag)).slice(0, 8);
@@ -175,15 +294,15 @@ const Profiel = (() => {
 
     return kop + account + `
     <section class="pf-kaart pf-lijst">
-      <div class="pf-getal"><b>${fmt(totaal)}</b><span>vogelsoort${totaal === 1 ? '' : 'en'} in jouw lijst</span></div>
+      <div class="pf-getallen">
+        <div class="pf-getal"><b>${fmt(totaal)}</b><span>vogelsoort${totaal === 1 ? '' : 'en'} ooit gezien</span></div>
+        <div class="pf-getal pf-jaar"><b>${fmt(ditJaar)}</b><span>in ${jaar}</span></div>
+      </div>
       ${plus ? `<p class="pf-plus">${plus}</p>` : ''}
       ${groei(eerst)}
     </section>
-    ${dagen.length ? `<section class="pf-tegels">
-      <div><b>${fmt(dagen.length)}</b><span>dag${dagen.length === 1 ? '' : 'en'} op pad</span></div>
-      <div><b>${fmt(vogels)}</b><span>vogels geteld</span></div>
-      <div><b>${fmt(pl.length)}</b><span>vogelgebied${pl.length === 1 ? '' : 'en'}</span></div>
-    </section>` : ''}
+    ${daglijstenBlok(dagen, pl, vogels)}
+    ${zoekBlok(gezien)}
     ${nieuw.length ? `<section><h2 class="pf-h">Laatst nieuw voor jou</h2><div class="pf-strip">${nieuw.map(([n, e]) => {
       const g = e.plek && GEB_KLAAR ? gebiedBijPlek(e.plek) : null; const l = link(n);
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
@@ -216,8 +335,18 @@ const Profiel = (() => {
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-pfgroep]');
     if (g) { st.open = st.open === g.dataset.pfgroep ? null : g.dataset.pfgroep; herteken(); return; }
+    const dg = e.target.closest('[data-pfdag]');
+    if (dg) { st.dagOpen = st.dagOpen === dg.dataset.pfdag ? null : dg.dataset.pfdag; herteken(); return; }
+    if (e.target.closest('[data-actie="pf-dagen"]')) { st.alleDagen = !st.alleDagen; herteken(); return; }
+    const kb = e.target.closest('[data-pfkaart]');
+    if (kb) { openKaart(kb.dataset.pfkaart); return; }
     if (e.target.closest('[data-actie="pf-groepen"]')) { st.alleGroepen = !st.alleGroepen; herteken(); return; }
     if (e.target.closest('[data-actie="pf-naam"]')) { st.naamBewerk = true; herteken(); const i = $('#pfnaam'); if (i) { i.focus(); i.select(); } }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id !== 'pfzoek') return;
+    st.q = e.target.value; const uit = $('#pfzoekuit'); if (!uit) return;
+    uit.innerHTML = zoekRijen(st.q); uit.hidden = !st.q.trim();
   });
   document.addEventListener('submit', e => {
     if (!e.target.matches('[data-pfnaam]')) return;

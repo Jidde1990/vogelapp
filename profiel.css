@@ -67,3 +67,19 @@
 /* vier knoppen in de menubalk */
 .tabs a{gap:5px;font-size:12.5px}
 .pf-meer{display:block;width:100%;text-align:center;border-top:1px solid #EEF0F6}
+.pf-getallen{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
+.pf-getallen .pf-getal{flex-direction:column;align-items:flex-start;gap:4px}
+.pf-getallen .pf-getal span{font-size:14px}
+.pf-getallen .pf-jaar{align-items:flex-end;text-align:right;padding-left:14px;border-left:1px solid #EEF0F6}
+.pf-jaar b{font-size:30px;color:var(--inkt)}
+.pf-jaar span{font-size:13px;color:var(--grijs);font-weight:600}
+.pf-sub{margin:-4px 0 10px;font-size:13px;color:var(--grijs)}
+.pf-dag .pf-tel{text-align:right;line-height:1.35}
+.pf-daglijst{display:flex;flex-direction:column;padding:0 0 10px;border-top:0!important;animation:vin .25s ease both}
+.pf-daglijst span{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}
+.pf-daglijst a{color:var(--inkt);font-weight:600}
+.pf-daglijst i{font-style:normal;color:var(--grijs);font-size:13px;white-space:nowrap}
+.pf-zoek{margin-bottom:10px}
+.pf-zoekuit[hidden]{display:none}
+.pf-kaartknop{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--inkt);border-radius:14px;padding:7px 12px}
+.pf-geen{margin:0;padding:12px 0;font-size:14px;color:var(--grijs)}
