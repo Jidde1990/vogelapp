@@ -108,9 +108,16 @@ const Profiel = (() => {
       <label class="veld pf-zoek">Zoek in jouw vogelsoorten<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
       <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q ? '' : ' hidden'}>${st.q ? zoekRijen(st.q) : ''}</div></section>`;
   }
+  const exportPlekken = () => { try { return JSON.parse(localStorage.getItem('vogelapp.exportplekken') || 'null'); } catch (e) { return null; } };
   function waarnemingen(n) {
     const uit = [];
     for (const [dag, l] of Object.entries(lijsten())) (l[n]?.tikken || []).forEach(t => uit.push({ dag, t: t.t, n: aantalVan(t), lat: t.lat, lon: t.lon }));
+    // Plekken uit je Waarneming-export erbij; een waarneming die je ook op een daglijst telde (zelfde dag, binnen ~300 m) niet dubbel
+    const ep = exportPlekken();
+    for (const [dag, tijd, lat, lon, pi, aantal] of ep?.soorten?.[n] || []) {
+      if (uit.some(x => x.dag === dag && x.lat != null && Math.abs(x.lat - lat) < 0.003 && Math.abs(x.lon - lon) < 0.005)) continue;
+      uit.push({ dag, t: new Date(`${dag}T${tijd || '12:00'}`).getTime(), tijd, n: aantal, lat, lon, plek: ep.plekken[pi] || '', wn: true });
+    }
     return uit.sort((a, b) => b.t - a.t);
   }
   function zoekRijen(q) {
@@ -120,7 +127,7 @@ const Profiel = (() => {
     if (!namen.length) return `<p class="pf-geen">Geen soort in jouw lijst gevonden met “${esc(q)}”.</p>`;
     return namen.map(n => {
       const w = waarnemingen(n), met = w.filter(x => x.lat != null).length;
-      const regel = w.length ? `${w.length}× geteld · laatst ${esc(datumKort(w[0].dag))}` : `Uit je Waarneming-lijst · eerst ${esc(datumKort(eerst[n].dag))}`;
+      const regel = w.length ? `${w.length}× gezien · laatst ${esc(datumKort(w[0].dag))}` : `Uit je Waarneming-lijst · eerst ${esc(datumKort(eerst[n].dag))}`;
       return `<button class="pf-gr" data-pfkaart="${esc(n)}"><span class="pf-rij">${img(n, 'pf-d')}<span class="pf-t"><b>${esc(n)}</b><span>${regel}</span></span><span class="pf-kaartknop">${met ? 'Kaart' : 'Bekijk'}</span></span></button>`;
     }).join('');
   }
@@ -151,7 +158,7 @@ const Profiel = (() => {
     if (!punten.length) {
       if (kaart) { kaart.remove(); kaart = null; }
       const e = gegevens().eerst[n];
-      doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Die lijst bewaart geen plek. Tel je hem op een daglijst, dan zie je hem hier op de kaart.`}</p>`;
+      doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Laad je Waarneming-lijst opnieuw in (bij Instellingen), dan komen ook de plekken op de kaart.`}</p>`;
       return;
     }
     try { await Promise.all([laadMapLibre(), laadBasis()]); } catch (e) { doel.innerHTML = '<p class="sk-fout">De kaart kon niet laden. Controleer je internet.</p>'; return; }
@@ -181,8 +188,9 @@ const Profiel = (() => {
         const f = kaart.queryRenderedFeatures(e.point, { layers: ['mijn'] })[0];
         if (!f) { kj.hidden = true; return; }
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
-        const tijd = new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
-        kj.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))} · ${esc(tijd)}</span><b>${g ? esc(g.naam) : 'Buiten een vogelgebied'}</b><span>${p.n} gezien</span></div>`;
+        const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+        const plek = g ? g.naam : p.wn && p.plek ? p.plek : 'Buiten een vogelgebied';
+        kj.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span></div>`;
         kj.hidden = false;
       });
       if (punten.length === 1) kaart.once('idle', () => kaart.fire('click', { point: kaart.project([punten[0].lon, punten[0].lat]) }));

@@ -520,6 +520,7 @@ function importeerExport(tekst) {
   const [kop, ...rijen] = leesCsv(tekst.replace(/^\uFEFF/, ''));
   const k = n => kop.indexOf(n);
   const iNaam = k('species name'), iWet = k('scientific name'), iGroep = k('species group'), iDatum = k('date');
+  const iTijd = k('time'), iAantal = k('number'), iPlek = k('location'), iLat = k('lat'), iLng = k('lng');
   if (iNaam < 0 || iWet < 0) throw new Error('Dit lijkt geen export van Waarneming.nl.');
   // Onze namen opzoeken: via wetenschappelijke naam, anders via de naam zonder hoofdletters.
   const opWet = {};
@@ -527,6 +528,8 @@ function importeerExport(tekst) {
   Object.assign(opWet, D.vasteNamen?.namen || {});
   const opNaam = {}; for (const n of Object.keys(D.alle)) opNaam[n.toLowerCase()] = n;
   const soorten = {};
+  // Plekken uit de export (Jidde 15 dec): per soort [datum, tijd, lat, lon, plek-nummer, aantal]; blijven op de telefoon
+  const plekken = {}, plekNamen = [], plekNr = {};
   for (const r of rijen) {
     if (iGroep >= 0 && r[iGroep] !== 'Vogels') continue;
     const wet = (r[iWet] || '').split(' ').slice(0, 2).join(' ');
@@ -534,8 +537,15 @@ function importeerExport(tekst) {
     const naam = opWet[wet] || opNaam[ruw.toLowerCase()] || ruw.charAt(0) + ruw.slice(1).toLowerCase();
     const datum = r[iDatum] || '';
     if (!soorten[naam] || datum < soorten[naam]) soorten[naam] = datum;
+    const lat = parseFloat(r[iLat]), lon = parseFloat(r[iLng]);
+    if (iLat >= 0 && iLng >= 0 && isFinite(lat) && isFinite(lon) && /^\d{4}-\d\d-\d\d$/.test(datum)) {
+      const pn = (r[iPlek] || '').trim(); if (!(pn in plekNr)) { plekNr[pn] = plekNamen.length; plekNamen.push(pn); }
+      (plekken[naam] = plekken[naam] || []).push([datum, (r[iTijd] || '').slice(0, 5), +lat.toFixed(5), +lon.toFixed(5), plekNr[pn], Math.max(1, parseInt(r[iAantal], 10) || 1)]);
+    }
   }
   localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ ingeladen: vandaagStr(), soorten }));
+  try { localStorage.setItem('vogelapp.exportplekken', JSON.stringify({ plekken: plekNamen, soorten: plekken })); }
+  catch (e) { localStorage.removeItem('vogelapp.exportplekken'); } // te groot voor de telefoon: lijst werkt dan zonder plekken
   return Object.keys(soorten).length;
 }
 

@@ -151,7 +151,7 @@ const Account = (() => {
     } catch (e) { melden('Verwijderen lukte niet. Probeer het later opnieuw.', true); }
   }
   function download() {
-    const blob = new Blob([JSON.stringify({ naam: localStorage.getItem(NM) || '', daglijsten: lees(DL, {}), levenslijst: lees(LL, null) }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ naam: localStorage.getItem(NM) || '', daglijsten: lees(DL, {}), levenslijst: lees(LL, null), waarnemingPlekken: lees('vogelapp.exportplekken', null) }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `vogelapp-gegevens-${vandaagStr()}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
