@@ -13790,8 +13790,8 @@
     "tekst": "Rond 1975 was de veldleeuwerik een van de talrijkste broedvogels van Nederland, met een half miljoen paar of meer. Nu zijn het er nog 34.000 tot 44.000 (2018-2020), vooral door de intensieve landbouw."
    },
    {
-    "titel": "Een nest midden in het veld",
-    "tekst": "De veldleeuwerik broedt gewoon op de grond, midden in open terrein zoals akkers, heide en duinen. Hij kan meerdere keren per jaar jongen krijgen en eet insecten en zaden."
+    "titel": "Meerdere nesten per zomer",
+    "tekst": "Een veldleeuwerikpaar kan in één zomer meerdere keren eieren leggen, soms wel drie of vier keer. Moderne landbouw maakt dat vaak lastiger."
    }
   ],
   "kenmerken": {
@@ -13917,6 +13917,11 @@
     "titel": "Ooit overal te horen",
     "tekst": "Rond 1975 was de veldleeuwerik een van de talrijkste broedvogels van Nederland, met een half miljoen paar of meer. Nu zijn het er nog 34.000 tot 44.000 (2018-2020), vooral door de intensieve landbouw.",
     "lijst": "Zat rond 1975 bijna overal, nu is het overgrote deel verdwenen."
+   },
+   {
+    "titel": "Meerdere nesten per zomer",
+    "tekst": "Een veldleeuwerikpaar kan in één zomer meerdere keren eieren leggen, soms wel drie of vier keer. Moderne landbouw maakt dat vaak lastiger.",
+    "lijst": "Een paar kan in één zomer meerdere keren jongen krijgen."
    },
    {
     "titel": "Een nest midden in het veld",
@@ -17596,6 +17601,11 @@
     "titel": "Verstoppertje in de struiken",
     "tekst": "De tuinfluiter zit het liefst verstopt in dichte struiken en bomen. Je hoort hem daardoor veel vaker dan dat je hem ziet.",
     "lijst": "Vaker gehoord dan gezien."
+   },
+   {
+    "titel": "Winter ten zuiden van de Sahara",
+    "tekst": "De tuinfluiter brengt de winter door in Afrika, ten zuiden van de Sahara.",
+    "lijst": "Hij overwintert in Afrika, ten zuiden van de Sahara."
    }
   ],
   "zo_reist": {
