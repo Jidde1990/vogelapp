@@ -21,7 +21,9 @@ const { chromium } = require('playwright-core');
     await p.click(sel + ' + .zk-x'); await p.waitForTimeout(300);
     if (await p.inputValue(sel)) f.push(`${adres}: kruisje maakt het veld niet leeg`);
     if (await p.evaluate(s => !document.querySelector(s).parentElement.querySelector('.zk-x').hidden, sel)) f.push(`${adres}: kruisje blijft staan bij leeg veld`);
+    await p.focus(sel); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
+    if (await p.evaluate(s => document.activeElement === document.querySelector(s), sel)) f.push(`${adres}: Enter sluit het toetsenbord niet`);
   }
-  UIT('Elk zoekveld heeft een wis-kruisje (I24)', f);
+  UIT('Elk zoekveld heeft een wis-kruisje, Enter sluit toetsenbord (I24)', f);
   await b.close();
 })();
