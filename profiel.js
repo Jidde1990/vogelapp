@@ -183,7 +183,10 @@ const Profiel = (() => {
     const alle = !n, w = alle ? alleWaarnemingen() : waarnemingen(n), punten = w.filter(x => x.lat != null);
     if (!laag) {
       laag = document.createElement('div'); laag.className = 'sk-groot pf-groot'; laag.hidden = true;
-      laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${KRUIS}</button><div class="sk-gkop"></div><div class="sk-gkaartje" hidden></div>`;
+      laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${KRUIS}</button><div class="sk-gkop"></div>
+        <div class="pf-kzoek" hidden><input type="search" placeholder="Zoek een soort op de kaart" autocomplete="off" aria-label="Zoek een soort op de kaart"><div class="pf-ksug"></div></div>
+        <div class="pf-kleg" hidden><span><i></i>Waarneming</span><span><i class="oranje"></i>Eerste keer gezien</span></div>
+        <div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
       laag.querySelector('.sk-dicht').onclick = () => history.back();
       addEventListener('popstate', () => { if (!laag.hidden) sluitKaart(); });
@@ -199,6 +202,12 @@ const Profiel = (() => {
       doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Laad je Waarneming-lijst opnieuw in (bij Instellingen), dan komen ook de plekken op de kaart.`}</p>`;
       return;
     }
+    // Eerste keer gezien (Jidde 15 dec): de vroegste stip per soort in oranje, als dat ook echt je eerste waarneming ooit was
+    const E = gegevens().eerst, vroegst = {};
+    punten.forEach((p, i) => { const sn = p.soort || n; if (vroegst[sn] === undefined || p.t < punten[vroegst[sn]].t) vroegst[sn] = i; });
+    Object.entries(vroegst).forEach(([sn, i]) => { if (E[sn] && punten[i].dag === E[sn].dag) punten[i].eerste = true; });
+    const zoek = laag.querySelector('.pf-kzoek'); zoek.hidden = !alle; zoek.querySelector('input').value = ''; zoek.querySelector('.pf-ksug').innerHTML = '';
+    laag.querySelector('.pf-kleg').hidden = !punten.some(p => p.eerste);
     try { await Promise.all([laadMapLibre(), laadBasis()]); } catch (e) { doel.innerHTML = '<p class="sk-fout">De kaart kon niet laden. Controleer je internet.</p>'; return; }
     if (laag.hidden) return;
     if (kaart) { kaart.remove(); kaart = null; } doel.innerHTML = '';
@@ -206,17 +215,18 @@ const Profiel = (() => {
     kaart = new maplibregl.Map({ container: doel,
       style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: basis },
       attributionControl: { compact: true }, bounds: [[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]],
-      fitBoundsOptions: { padding: { top: 90, bottom: 140, left: 40, right: 40 }, maxZoom: 13 }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+      fitBoundsOptions: { padding: { top: alle ? 150 : 90, bottom: 140, left: 40, right: 40 }, maxZoom: 13 }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
     kaart.touchZoomRotate.disableRotation();
     typeof herstelTegels === 'function' && herstelTegels(kaart);
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     kaart.on('load', () => {
       // Waarnemingen dicht bij elkaar samen in één bolletje met het aantal; tik = inzoomen
+      function verzameling(idx) { return { type: 'FeatureCollection', features: idx.map(i => ({ type: 'Feature', properties: { i, e: punten[i].eerste ? 1 : 0 }, geometry: { type: 'Point', coordinates: [punten[i].lon, punten[i].lat] } })) }; }
       kaart.addSource('mijn', { type: 'geojson', cluster: false, // PROEF Jidde 15 dec: alle puntjes los, niet samengevoegd
-         data: { type: 'FeatureCollection', features: punten.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
+         data: verzameling(punten.map((p, i) => i)) });
       kaart.addLayer({ id: 'groep', type: 'circle', source: 'mijn', filter: ['has', 'point_count'], paint: { 'circle-radius': ['step', ['get', 'point_count'], 13, 5, 16, 20, 20], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
       kaart.addLayer({ id: 'groep-n', type: 'symbol', source: 'mijn', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
-      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3, 10, 4, 14, 5.5], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
+      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], layout: { 'circle-sort-key': ['get', 'e'] }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['+', 3, ['get', 'e']], 10, ['+', 4, ['get', 'e']], 14, ['+', 5.5, ['get', 'e']]], 'circle-color': ['case', ['==', ['get', 'e'], 1], '#F28C47', '#5466E8'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
       kaart.on('click', 'groep', async e => {
         const f = e.features[0]; const z = await kaart.getSource('mijn').getClusterExpansionZoom(f.properties.cluster_id);
         kaart.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
@@ -229,9 +239,33 @@ const Profiel = (() => {
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
         const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
         const pb = plaatsBij(p), plek = g ? g.naam : p.wn && p.plek ? p.plek : pb ? pb.charAt(0).toUpperCase() + pb.slice(1) : 'Buiten een vogelgebied';
-        kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span></div>`;
+        kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span>${p.eerste ? '<span class="pf-keerste">Eerste keer gezien</span>' : ''}</div>`;
         kj.hidden = false;
       });
+      // Zoeken op de kaart (Jidde 15 dec): alleen de stipjes van de gekozen soort
+      if (alle) {
+        const inp = zoek.querySelector('input'), sug = zoek.querySelector('.pf-ksug'), kop = laag.querySelector('.sk-gkop span');
+        const soorten = [...new Set(punten.map(p => p.soort))].sort((a, b) => a.localeCompare(b, 'nl'));
+        let tm = null;
+        const toon = (q, exact) => {
+          q = q.trim().toLowerCase(); kj.hidden = true;
+          const idx = punten.map((p, i) => i).filter(i => !q || (exact ? punten[i].soort.toLowerCase() === q : punten[i].soort.toLowerCase().includes(q)));
+          kaart.getSource('mijn').setData(verzameling(idx));
+          const ns = new Set(idx.map(i => punten[i].soort)).size;
+          kop.textContent = !q ? `Jouw ${punten.length} waarnemingen` : idx.length ? `${idx.length} waarneming${idx.length === 1 ? '' : 'en'}${ns > 1 ? ` van ${ns} soorten` : ''}` : 'Geen waarnemingen gevonden';
+          const pp = (q ? idx : []).map(i => punten[i]);
+          if (pp.length) { const xs = pp.map(p => p.lon), ys = pp.map(p => p.lat);
+            kaart.fitBounds([[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]], { padding: { top: 150, bottom: 140, left: 40, right: 40 }, maxZoom: 12, duration: 600 }); }
+        };
+        inp.oninput = () => {
+          const q = inp.value.trim().toLowerCase();
+          const m = q ? soorten.filter(x => x.toLowerCase().includes(q)).sort((a, b) => (a.toLowerCase().startsWith(q) ? 0 : 1) - (b.toLowerCase().startsWith(q) ? 0 : 1)).slice(0, 5) : [];
+          sug.innerHTML = m.length === 1 && m[0].toLowerCase() === q ? '' : m.map(x => `<button type="button" data-ks="${esc(x)}">${img(x, 'pf-ksf')}${esc(x)}</button>`).join('');
+          clearTimeout(tm); tm = setTimeout(() => toon(inp.value), 250);
+        };
+        sug.onclick = e => { const b = e.target.closest('[data-ks]'); if (!b) return; inp.value = b.dataset.ks; sug.innerHTML = ''; inp.blur(); clearTimeout(tm); toon(b.dataset.ks, true); };
+        inp.onkeydown = e => { if (e.key === 'Enter') { sug.innerHTML = ''; inp.blur(); } };
+      }
       if (punten.length === 1) kaart.once('idle', () => kaart.fire('click', { point: kaart.project([punten[0].lon, punten[0].lat]) }));
     });
   }
