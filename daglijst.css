@@ -113,6 +113,10 @@
 @media (prefers-reduced-motion:reduce){.dl-blad,.dl-groot,.dl-paneel,.dl-achter{animation:none}}
 
 /* Deel je daglijst (ontwerp B3, Jidde 14 dec) */
+.dl-paneelknoppen{display:flex;gap:8px;margin:12px 12px 8px}
+.dl-paneelknoppen .dl-deelknop{flex:1;width:auto;margin:0}
+.dl-afrondknop{flex:none;min-height:46px;padding:0 18px;border:1.5px solid var(--lijn);border-radius:14px;background:#fff;color:var(--inkt);font:700 15px var(--font)}
+.dl-afgerond{margin:12px 12px 0;padding:10px 12px;border-radius:12px;background:#E6F4EA;color:#1D6B3A;font-size:13px;font-weight:600;line-height:1.4}
 .dl-deelknop{display:block;width:calc(100% - 24px);margin:12px 12px 8px;min-height:46px;border:none;border-radius:14px;background:var(--blauw,#5466E8);color:#fff;font:700 15px var(--font)}
 .dl-deel{gap:12px;overscroll-behavior:contain}
 .dl-dnaam{display:flex;flex-direction:column;gap:6px;font:600 13px var(--font);color:var(--grijs)}
