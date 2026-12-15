@@ -3,7 +3,7 @@
 // (vogelapp.levenslijst: soort + eerste datum). Later komt dit ook uit je account (account.js).
 const Profiel = (() => {
   const NAAM = 'vogelapp.naam';
-  const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '', exact: false };
+  const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '', exact: false, balkGetoond: false };
   let GRP = null, GRP_BEZIG = false, GEB_KLAAR = false, PL = null, PL_BEZIG = false;
   // Buiten een vogelgebied: de dichtstbijzijnde plaats (ontdek/plaatsen.json: [naam, lon, lat, inwoners]); verder dan 3 km = "bij <plaats>" (Jidde 15 dec)
   function plaatsBij(p) {
@@ -72,6 +72,17 @@ const Profiel = (() => {
     }
     return GRP.volgorde.map(g => rij[g]).filter(r => r && r.alle.length >= 3 && r.gezien > 0)
       .sort((a, b) => b.gezien / b.alle.length - a.gezien / a.alle.length || b.gezien - a.gezien);
+  }
+
+  // Eén groep: balk + uitklapbare lijst met alle soorten, gezien (met datum) of nog niet (Jidde 15 dec).
+  // Openen en sluiten gebeurt ter plekke, zonder de pagina opnieuw op te bouwen.
+  function groepRij(r, i, gezien, eerst) {
+    const open = st.open === r.n;
+    const wel = r.alle.filter(n => gezien.has(n)).sort((a, b) => a.localeCompare(b, 'nl'));
+    const niet = r.alle.filter(n => !gezien.has(n)).sort((a, b) => (D.alle[b]?.kans ?? 0) - (D.alle[a]?.kans ?? 0) || a.localeCompare(b, 'nl'));
+    const soort = (n, ja) => { const l = link(n); return `<${l ? `a href="${l}"` : 'span'} class="pf-gs${ja ? ' ja' : ''}">${img(n, 'pf-gsf')}<b>${esc(n)}</b><span>${ja ? `<i class="pf-vink" aria-hidden="true"></i>${eerst[n]?.dag ? esc(datumKort(eerst[n].dag)) : 'gezien'}` : 'nog niet'}</span></${l ? 'a' : 'span'}>`; };
+    return `<div class="pf-groep${i >= 6 ? ' pf-extra' : ''}"><button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
+      <div class="pf-glijst${open ? ' open' : ''}"><div><div class="pf-gin">${wel.map(n => soort(n, true)).join('')}${niet.length ? `<p class="pf-gkop">${wel.length ? 'Nog niet gezien' : 'Nog geen enkele gezien'}</p>${niet.map(n => soort(n, false)).join('')}` : '<p class="pf-gkop">Je hebt ze allemaal gezien!</p>'}</div></div></div></div>`;
   }
 
   const datumLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
@@ -338,11 +349,7 @@ const Profiel = (() => {
       const g = e.plek && GEB_KLAAR ? gebiedBijPlek(e.plek) : null; const l = link(n);
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
     }).join('')}</div></section>` : ''}
-    ${grp.length ? `<section><h2 class="pf-h">Jouw lijst vs. vogels per groep</h2><div class="pf-kaart pf-rijen">${(st.alleGroepen ? grp : grp.slice(0, 6)).map(r => {
-      const open = st.open === r.n; const mist = r.alle.filter(n => !gezien.has(n)).sort((a, b) => (D.alle[b]?.kans ?? 0) - (D.alle[a]?.kans ?? 0));
-      return `<button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
-        ${open ? `<div class="pf-mist">${mist.length ? `Nog niet gezien: ${mist.slice(0, 8).map(n => link(n) ? `<a href="${link(n)}">${esc(n)}</a>` : esc(n)).join(', ')}${mist.length > 8 ? ` en nog ${mist.length - 8}` : ''}` : 'Je hebt ze allemaal gezien!'}</div>` : ''}`;
-    }).join('')}${grp.length > 6 ? `<button class="pf-link pf-meer" data-actie="pf-groepen">${st.alleGroepen ? 'Minder groepen' : `Alle ${grp.length} groepen`}</button>` : ''}</div><p class="bron">Telt de vogels die je in Nederland ieder jaar kunt zien. Tik op een groep om te zien welke je nog mist.</p></section>` : ''}
+    ${grp.length ? `<section><h2 class="pf-h">Jouw lijst vs. vogels per groep</h2><div class="pf-kaart pf-rijen pf-groepen${st.alleGroepen ? ' alle' : ''}${st.balkGetoond ? '' : ' pf-balk-in'}">${grp.map((r, i) => groepRij(r, i, gezien, eerst)).join('')}${grp.length > 6 ? `<button class="pf-link pf-meer" data-actie="pf-groepen" data-n="${grp.length}">${st.alleGroepen ? 'Minder groepen' : `Alle ${grp.length} groepen`}</button>` : ''}</div><p class="bron">Telt de vogels die je in Nederland ieder jaar kunt zien. Tik op een groep om de hele lijst te zien.</p></section>` : ''}
     ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}
     ${instellingen(naam)}`;
   }
@@ -365,6 +372,7 @@ const Profiel = (() => {
   let telStart = null, heldIn = true;
   const telNu = x => { if (telStart == null) return x; const t = Math.min(1, (performance.now() - telStart) / TEL_DUUR); return Math.round(x * (1 - Math.pow(1 - t, 4))); };
   function na() {
+    if (document.querySelector('.pf-groepen')) setTimeout(() => { st.balkGetoond = true; }, 700);
     if (telStart != null || sessionStorage.getItem('vogelapp.pfTel') || matchMedia('(prefers-reduced-motion: reduce)').matches) { heldIn = false; return; }
     if (!document.querySelector('.pf-held [data-tel]')) return;
     sessionStorage.setItem('vogelapp.pfTel', '1');
@@ -378,7 +386,11 @@ const Profiel = (() => {
   }
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-pfgroep]');
-    if (g) { st.open = st.open === g.dataset.pfgroep ? null : g.dataset.pfgroep; herteken(); return; }
+    if (g) {
+      const naar = st.open === g.dataset.pfgroep ? null : g.dataset.pfgroep; st.open = naar;
+      document.querySelectorAll('[data-pfgroep]').forEach(k => { const ja = k.dataset.pfgroep === naar; k.setAttribute('aria-expanded', ja); k.nextElementSibling.classList.toggle('open', ja); });
+      return;
+    }
     const dg = e.target.closest('[data-pfdag]');
     if (dg) { st.dagOpen = st.dagOpen === dg.dataset.pfdag ? null : dg.dataset.pfdag; herteken(); return; }
     if (e.target.closest('[data-actie="pf-dagen"]')) { st.alleDagen = !st.alleDagen; herteken(); return; }
@@ -392,7 +404,8 @@ const Profiel = (() => {
     }
     const kb = e.target.closest('[data-pfkaart]');
     if (kb) { openKaart(kb.dataset.pfkaart || null, st.q.trim() ? { q: st.q, exact: st.exact } : null); return; }
-    if (e.target.closest('[data-actie="pf-groepen"]')) { st.alleGroepen = !st.alleGroepen; herteken(); return; }
+    const gk = e.target.closest('[data-actie="pf-groepen"]');
+    if (gk) { st.alleGroepen = !st.alleGroepen; gk.parentElement.classList.toggle('alle', st.alleGroepen); gk.textContent = st.alleGroepen ? 'Minder groepen' : `Alle ${gk.dataset.n} groepen`; return; }
     if (e.target.closest('[data-actie="pf-naam"]')) { st.naamBewerk = true; herteken(); const i = $('#pfnaam'); if (i) { i.focus(); i.select(); } }
   });
   // Toetsenbord dicht zodra je gaat scrollen of ergens anders tikt (Jidde 15 dec); Enter sluit het ook
