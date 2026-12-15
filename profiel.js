@@ -395,6 +395,12 @@ const Profiel = (() => {
     if (e.target.closest('[data-actie="pf-groepen"]')) { st.alleGroepen = !st.alleGroepen; herteken(); return; }
     if (e.target.closest('[data-actie="pf-naam"]')) { st.naamBewerk = true; herteken(); const i = $('#pfnaam'); if (i) { i.focus(); i.select(); } }
   });
+  // Toetsenbord dicht zodra je gaat scrollen of ergens anders tikt (Jidde 15 dec); Enter sluit het ook
+  document.addEventListener('touchstart', e => {
+    const a = document.activeElement; if (!a || !a.matches('#pfzoek, .pf-kzoek input')) return;
+    if (!e.target.closest('.pf-zoekwrap, .pf-kzoek')) a.blur();
+  }, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pfzoek') e.target.blur(); });
   document.addEventListener('input', e => {
     if (e.target.id !== 'pfzoek') return;
     st.q = e.target.value; st.exact = false; const uit = $('#pfzoekuit'); if (!uit) return;
