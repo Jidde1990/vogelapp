@@ -4,6 +4,10 @@
 const Profiel = (() => {
   const NAAM = 'vogelapp.naam';
   const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '', exact: false, balkGetoond: false };
+  // Snelheid (Jidde 15 dec, een jaar aan daglijsten): opgeslagen lijsten één keer inlezen en per soort indexeren,
+  // pas opnieuw als er echt iets veranderd is. Voorheen las elke soort de hele opslag opnieuw (1,1 s bij 160 dagen).
+  const C = { ruw: null, dl: {}, idx: null, eruw: null, ep: null, gsleutel: null, g: null };
+  function leesDL() { const ruw = localStorage.getItem('vogelapp.daglijsten') || ''; if (ruw !== C.ruw) { C.ruw = ruw; C.dl = lijsten(); C.idx = null; C.g = null; AW = null; } return C.dl; }
   let GRP = null, GRP_BEZIG = false, ZZ = null, ZZ_BEZIG = false, GEB_KLAAR = false, PL = null, PL_BEZIG = false;
   // Buiten een vogelgebied: de dichtstbijzijnde plaats (ontdek/plaatsen.json: [naam, lon, lat, inwoners]); verder dan 3 km = "bij <plaats>" (Jidde 15 dec)
   function plaatsBij(p) {
@@ -29,7 +33,12 @@ const Profiel = (() => {
 
   // ---------- alles op een rij ----------
   function gegevens() {
-    const dl = lijsten(), ll = levenslijst().soorten || {};
+    const sleutel = (localStorage.getItem('vogelapp.levenslijst') || '').length + '|' + GEB_KLAAR + '|' + !!PL;
+    leesDL(); if (C.g && C.gsleutel === sleutel) return C.g;
+    C.gsleutel = sleutel; return (C.g = gegevensNieuw());
+  }
+  function gegevensNieuw() {
+    const dl = leesDL(), ll = levenslijst().soorten || {};
     const eerst = {};   // soort -> { dag, plek? }
     for (const [n, dag] of Object.entries(ll)) if (dag) eerst[n] = { dag: dag.slice(0, 10), bron: 'waarneming' };
     const dagen = [];   // { dag, soorten, vogels, gebied }
@@ -99,7 +108,7 @@ const Profiel = (() => {
   // Soorten dit jaar: alles wat je dit jaar op een daglijst telde, plus alles uit je Waarneming-export met een datum in dit jaar
   function soortenDitJaar(jaar) {
     const set = new Set();
-    for (const [dag, l] of Object.entries(lijsten())) if (dag.startsWith(jaar)) Object.keys(l).forEach(n => { if ((l[n].tikken || []).length) set.add(n); });
+    for (const [dag, l] of Object.entries(leesDL())) if (dag.startsWith(jaar)) Object.keys(l).forEach(n => { if ((l[n].tikken || []).length) set.add(n); });
     for (const [n, d] of Object.entries(levenslijst().soorten || {})) if ((d || '').startsWith(jaar)) set.add(n);
     // ook Waarneming-soorten die je eerder al zag maar dit jaar opnieuw (alle datums uit de export)
     for (const [n, rij] of Object.entries(exportPlekken()?.soorten || {})) if (rij.some(w => w[0].startsWith(jaar))) set.add(n);
@@ -113,7 +122,7 @@ const Profiel = (() => {
     if (window.Daglijst?.afgerondOp) return !!Daglijst.afgerondOp(dag);
     let af = {}; try { af = JSON.parse(localStorage.getItem('vogelapp.afgerond') || '{}'); } catch (e) {}
     const op = af[dag]; if (!op) return false;
-    return !Object.values(lijsten()[dag] || {}).some(r => (r.tikken || []).some(t => t.t > op));
+    return !Object.values(leesDL()[dag] || {}).some(r => (r.tikken || []).some(t => t.t > op));
   }
   // Afgeronde daglijsten (vandaag loopt nog): datum, plek, aantallen. Tik = welke soorten.
   function daglijstenBlok(dagen, pl, vogels) {
@@ -121,7 +130,7 @@ const Profiel = (() => {
     if (!af.length) return `<section><h2 class="pf-h">Jouw daglijsten</h2><div class="pf-kaart pf-leegdag">
       <p>${dagen.length ? 'Je daglijst van vandaag komt hier te staan zodra je hem afrondt of de dag voorbij is.' : 'Je hebt nog geen daglijst opgeslagen. Tel je vogels op een daglijst, dan zie je hier per dag waar je was en wat je zag.'}</p>
       ${dagen.length ? '' : '<a class="knop-donker" href="#/daglijst">Begin een daglijst</a>'}</div></section>`;
-    const dl = lijsten(); const toon = st.alleDagen ? af : af.slice(0, 5);
+    const dl = leesDL(); const toon = st.alleDagen ? af : af.slice(0, 5);
     return `<section><h2 class="pf-h">Jouw daglijsten</h2>
       <p class="pf-sub">${fmt(dagen.length)} dag${dagen.length === 1 ? '' : 'en'} op pad · ${fmt(vogels)} vogels geteld${pl.length ? ` · ${pl.length} vogelgebied${pl.length === 1 ? '' : 'en'}` : ''}</p>
       <div class="pf-kaart pf-rijen">${toon.map(d => {
@@ -134,10 +143,10 @@ const Profiel = (() => {
   }
 
   // "Waar zag ik hem ook alweer?" Zoeken in je eigen soorten, kaartje met je eigen waarnemingen.
-  const exportPlekken = () => { try { return JSON.parse(localStorage.getItem('vogelapp.exportplekken') || 'null'); } catch (e) { return null; } };
+  const exportPlekken = () => { const ruw = localStorage.getItem('vogelapp.exportplekken') || ''; if (ruw !== C.eruw) { C.eruw = ruw; try { C.ep = JSON.parse(ruw || 'null'); } catch (e) { C.ep = null; } C.idx = null; AW = null; } return C.ep; };
   function waarnemingen(n) {
-    const uit = [];
-    for (const [dag, l] of Object.entries(lijsten())) (l[n]?.tikken || []).forEach(t => uit.push({ dag, t: t.t, n: aantalVan(t), lat: t.lat, lon: t.lon }));
+    const d = leesDL(); if (!C.idx) { C.idx = {}; for (const [dag, l] of Object.entries(d)) for (const [sn, rr] of Object.entries(l)) (rr.tikken || []).forEach(t => (C.idx[sn] ||= []).push({ dag, t: t.t, n: aantalVan(t), lat: t.lat, lon: t.lon })); }
+    const uit = (C.idx[n] || []).map(x => ({ ...x }));
     // Plekken uit je Waarneming-export erbij; een waarneming die je ook op een daglijst telde (zelfde dag, binnen ~300 m) niet dubbel
     const ep = exportPlekken();
     for (const [dag, tijd, lat, lon, pi, aantal] of ep?.soorten?.[n] || []) {
@@ -150,7 +159,7 @@ const Profiel = (() => {
   function alleWaarnemingen() {
     if (AW) return AW;
     const namen = new Set(Object.keys(exportPlekken()?.soorten || {}));
-    for (const l of Object.values(lijsten())) Object.keys(l).forEach(n => namen.add(n));
+    for (const l of Object.values(leesDL())) Object.keys(l).forEach(n => namen.add(n));
     const uit = []; namen.forEach(n => waarnemingen(n).forEach(w => { w.soort = n; uit.push(w); }));
     return (AW = uit.sort((a, b) => b.t - a.t));
   }
@@ -311,7 +320,7 @@ const Profiel = (() => {
   // ---------- scherm ----------
   function scherm() {
     if (!D.alle || !D.soortenlijst) return '<section class="pf-kop"><div class="streep"></div><h1>Jij</h1></section>'; // data nog niet binnen
-    laadExtra(); AW = null;
+    laadExtra();
     const naam = leesNaam();
     const { eerst, dagen } = gegevens();
     const gezien = new Set(Object.keys(eerst).filter(n => D.alle[n] || D.soortenlijst?.soorten?.[n]));
