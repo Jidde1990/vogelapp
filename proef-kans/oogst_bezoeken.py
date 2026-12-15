@@ -48,7 +48,7 @@ uit = json.load(open(uit_pad)) if uit_pad.exists() else {}
 taken = [(g, y) for g in ids if g not in uit for y in range(2016, 2026)]
 acc = {}
 fout = set()
-with cf.ThreadPoolExecutor(4) as ex:
+with cf.ThreadPoolExecutor(3) as ex:
     for gid, y, vis, sp in ex.map(lambda t: jaar(*t), taken):
         if vis is None: fout.add(gid); continue
         a = acc.setdefault(gid, [set(), {}])

@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        include: [{"maand": 9, "naam": "9-2-0", "ids": "n3,n19,n56,n90,n107,n122,n162,x5,x17,u6,u18,u30,u42,u54,n38c,n118a"}, {"maand": 9, "naam": "9-2-1", "ids": "n6,n27,n73,n94,n111,n128,n88,x8,x20,u9,u21,u33,u45,n88a,n95b,n87a"}, {"maand": 9, "naam": "9-2-2", "ids": "n10,n34,n76,n101,n114,n137,n131,x11,x24,u12,u24,u36,u48,n57c,n73a"}, {"maand": 9, "naam": "9-2-3", "ids": "n13,n38,n79,n104,n119,n140,x2,x14,u3,u15,u27,u39,u51,n57f,n92a"}, {"maand": 7, "naam": "7-x", "ids": "n9,u35,u47"}]
+        include: [{"maand": 1, "naam": "1-mis", "ids": "n118"}, {"maand": 3, "naam": "3-mis", "ids": "u47,n38b"}, {"maand": 4, "naam": "4-mis", "ids": "n57,u34,u35,u44,u47,u50,n57d,n57f,n38b,n73a,n97a"}, {"maand": 5, "naam": "5-mis", "ids": "n57,x12,u16,u28,u35,u37,u43,u44,u47,u53,n57a,n38b,n38c"}, {"maand": 12, "naam": "12-mis", "ids": "u5,u35,u44,u47,n57f,n38b"}]
     steps:
       - uses: actions/checkout@v4
       - run: python proef-kans/oogst_bezoeken.py ${{ matrix.maand }} ${{ matrix.ids }} r-${{ matrix.naam }}.json
@@ -31,12 +31,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: art
-      - uses: actions/download-artifact@v4
-        with:
-          path: art
-          pattern: b-*
-          run-id: 49377754962
-          github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           for t in 1 2 3 4 5 6; do git pull -q origin claude/project-thread-w0m9bh && break; sleep 30; done
           mkdir -p proef-kans/alles
