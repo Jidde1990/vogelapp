@@ -163,7 +163,7 @@ const Profiel = (() => {
   function alleKaartBlok(gezien) {
     if (!gezien.size) return '';
     const heeftKaart = alleWaarnemingen().some(binnenNL), m = miniKaart();
-    return `<section><h2 class="pf-h">Al je waarnemingen</h2>
+    return `<section><h2 class="pf-h">Al je waarnemingen op de kaart</h2>
       <div class="pf-zoekwrap"><label class="veld pf-zoek">Zoek naar een vogel<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
       <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q.trim() && !st.exact ? '' : ' hidden'}>${st.q.trim() && !st.exact ? zoekRijen(st.q) : ''}</div></div>
       ${heeftKaart ? `<button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de grote kaart"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="pfstippen" fill="#5466E8" stroke="#fff" stroke-width="2">${m.stippen}</g></svg>
