@@ -3,7 +3,7 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const TESTS = ['start.js', 'terug.js', 'klik.js', 'controle.js', 'tegels.js', 'regels.js', 'schermen.js'];
+const TESTS = ['start.js', 'terug.js', 'klik.js', 'controle.js', 'tegels.js', 'regels.js', 'snelheid.js', 'schermen.js'];
 const res = [];
 for (const t of TESTS) {
   let out = '';
