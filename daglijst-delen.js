@@ -334,13 +334,13 @@ window.DaglijstDelen = (() => {
         if (xy.length > 1) { c.beginPath(); c.arc(b.x, b.y, 14, 0, Math.PI * 2); c.fillStyle = BLAUW; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff'; c.stroke(); }
       }
     }
-    // alle waarnemingen als kleine oranje stipjes (Jidde 15 dec); gevoelige soorten nooit
+    // alle waarnemingen als kleine lichtblauwe stipjes (Jidde 15 dec; oranje blijft alleen voor nieuw); gevoelige soorten nooit
     if (kaart) {
       const gezet = [];
       for (const [n, r] of Object.entries(g.dag)) { if (g.gev.has(n)) continue;
         for (const t of r.tikken) { if (t.lat == null) continue; const p = kaart.project([t.lon, t.lat]);
           if (p.x < -10 || p.x > W + 10 || p.y < venster.top - 10 || p.y > venster.onder + 10 || gezet.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 4)) continue;
-          gezet.push(p); bol(c, p.x, p.y, 8.5, '#fff'); bol(c, p.x, p.y, 6, ORANJE); } }
+          gezet.push(p); bol(c, p.x, p.y, 8.5, '#fff'); bol(c, p.x, p.y, 6, '#8C9BF2'); } }
     }
     const stippen = [];
     kaartjes.forEach((n, i) => {
