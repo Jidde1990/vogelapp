@@ -14335,17 +14335,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd. Grootte: RSPB.",
   "feitjes": [
    {
+    "titel": "Twee staartveren minder",
+    "tekst": "De meeste zangvogels hebben twaalf staartveren, maar de Cetti's zanger heeft er maar tien."
+   },
+   {
     "titel": "Luid, maar onzichtbaar",
     "tekst": "Een Cetti's zanger hoor je bijna altijd eerder dan je hem ziet: het mannetje knalt zijn lied ineens luid uit de struiken. Zelf blijft hij meestal verstopt in het dichte groen."
    },
    {
     "titel": "Pas sinds 1973 hier",
     "tekst": "In 1973 broedde de Cetti's zanger voor het eerst met zekerheid in Nederland. Strenge winters zetten hem steeds even terug, maar nu zijn er 5.300 tot 6.300 paar (2023)."
-   },
-   {
-    "titel": "Blijft het hele jaar",
-    "tekst": "De Cetti's zanger trekt niet weg: hij blijft het hele jaar in zijn territorium in riet en dicht struikgewas bij water. Je kunt hem dus ook in de winter tegenkomen.",
-    "info": true
    }
   ],
   "kenmerken": {
@@ -14441,6 +14440,11 @@
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Kleine karekiet: michael_martinez64 (CC0); Winterkoning: Martin M (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Twee staartveren minder",
+    "tekst": "De meeste zangvogels hebben twaalf staartveren, maar de Cetti's zanger heeft er maar tien.",
+    "lijst": "Hij heeft maar tien staartveren, waar de meeste zangvogels er twaalf hebben."
+   },
    {
     "titel": "Luid, maar onzichtbaar",
     "tekst": "Een Cetti's zanger hoor je bijna altijd eerder dan je hem ziet: het mannetje knalt zijn lied ineens luid uit de struiken. Zelf blijft hij meestal verstopt in het dichte groen.",
@@ -36143,13 +36147,12 @@
     "tekst": "De matkop hakt zelf een nestholte uit in zacht, dood hout, vaak van een berk, els of vlier. Zo heeft hij geen bestaand gat nodig."
    },
    {
-    "titel": "Een lichte streep op de vleugel",
-    "tekst": "De matkop lijkt sterk op de glanskop. Een goed verschil is de lichte baan op zijn vleugel, die de glanskop niet heeft."
+    "titel": "Te herkennen aan zijn roep",
+    "tekst": "De matkop lijkt zo sterk op de glanskop dat je ze het best uit elkaar houdt aan hun roep. De matkop roept een rekkend, zoemend \"tsi-tsi-dèèh dèèh\"."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden zo'n 7.500 tot 12.000 paar matkoppen (2018-2020). Het worden er wel steeds minder: er broeden er fors minder dan een paar decennia geleden.",
-    "info": true
+    "titel": "Een lichte streep op de vleugel",
+    "tekst": "De matkop lijkt sterk op de glanskop. Een goed verschil is de lichte baan op zijn vleugel, die de glanskop niet heeft."
    }
   ],
   "kenmerken": {
@@ -36251,9 +36254,19 @@
     "lijst": "Hakt zelf zijn nestholte uit in zacht, dood hout."
    },
    {
+    "titel": "Te herkennen aan zijn roep",
+    "tekst": "De matkop lijkt zo sterk op de glanskop dat je ze het best uit elkaar houdt aan hun roep. De matkop roept een rekkend, zoemend \"tsi-tsi-dèèh dèèh\".",
+    "lijst": "Je herkent hem het best aan zijn rekkende 'dèèh dèèh'-roep."
+   },
+   {
     "titel": "Een lichte streep op de vleugel",
     "tekst": "De matkop lijkt sterk op de glanskop. Een goed verschil is de lichte baan op zijn vleugel, die de glanskop niet heeft.",
     "lijst": "Lijkt op de glanskop, maar heeft een lichte baan op de vleugel."
+   },
+   {
+    "titel": "Thuis in jong, nat bos",
+    "tekst": "De matkop houdt van jong, vochtig loofbos. Hij blijft het hele jaar in zijn eigen gebied.",
+    "lijst": "Hij leeft het hele jaar in jong, vochtig loofbos."
    }
   ]
  },
@@ -36736,9 +36749,8 @@
     "tekst": "Het mannetje smelleken is blauwgrijs van boven, met een oranjebruine, gestreepte borst. Vrouwtjes en jonge vogels zijn bruin van boven."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In de winter zijn er in Nederland maar 200 tot 300 smellekens (2012/13-2014/15).",
-    "info": true
+    "titel": "Boven akkers en kwelders",
+    "tekst": "In de winter heb je de meeste kans op een smelleken boven open akkers en kwelders, vooral in de buurt van de kust."
    }
   ],
   "kenmerken": {
@@ -36844,6 +36856,11 @@
     "titel": "Blauwgrijs mannetje, bruin vrouwtje",
     "tekst": "Het mannetje smelleken is blauwgrijs van boven, met een oranjebruine, gestreepte borst. Vrouwtjes en jonge vogels zijn bruin van boven.",
     "lijst": "Mannetje blauwgrijs met oranjebruine borst; vrouwtje bruin."
+   },
+   {
+    "titel": "Boven akkers en kwelders",
+    "tekst": "In de winter heb je de meeste kans op een smelleken boven open akkers en kwelders, vooral in de buurt van de kust.",
+    "lijst": "In de winter jaagt hij vooral boven open akkers en kwelders bij de kust."
    }
   ],
   "zo_reist": {
@@ -36885,13 +36902,12 @@
     "tekst": "De poten van een parelduiker zitten zo ver naar achteren dat hij op het land nauwelijks kan lopen. Zijn nest ligt daarom altijd vlak aan het water."
    },
    {
-    "titel": "Een witte vlek achteraan",
-    "tekst": "Een parelduiker op het water herken je vaak aan een witte vlek achter op zijn flank. Zijn snavel is recht, niet iets opgewipt zoals bij de roodkeelduiker."
+    "titel": "Een nest pal aan het water",
+    "tekst": "De parelduiker bouwt zijn nest direct aan de waterkant. Op het land kan hij nauwelijks lopen, dus een nest verder weg zou hij lastig kunnen bereiken."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De parelduiker is bij ons een schaarse wintergast: 's winters zijn er 50 tot 150 (2012/13-2014/15). Je ziet hem vooral langs de Noordzeekust.",
-    "info": true
+    "titel": "Een witte vlek achteraan",
+    "tekst": "Een parelduiker op het water herken je vaak aan een witte vlek achter op zijn flank. Zijn snavel is recht, niet iets opgewipt zoals bij de roodkeelduiker."
    }
   ],
   "kenmerken": {
@@ -37000,6 +37016,11 @@
     "lijst": "Kan amper lopen: nest altijd vlak aan het water."
    },
    {
+    "titel": "Een nest pal aan het water",
+    "tekst": "De parelduiker bouwt zijn nest direct aan de waterkant. Op het land kan hij nauwelijks lopen, dus een nest verder weg zou hij lastig kunnen bereiken.",
+    "lijst": "Hij bouwt zijn nest pal aan het water."
+   },
+   {
     "titel": "Een witte vlek achteraan",
     "tekst": "Een parelduiker op het water herken je vaak aan een witte vlek achter op zijn flank. Zijn snavel is recht, niet iets opgewipt zoals bij de roodkeelduiker.",
     "lijst": "Witte vlek achter op de flank en een rechte snavel."
@@ -37040,17 +37061,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Een alk van 41",
+    "tekst": "Een alk wordt meestal een jaar of dertien. Maar op het Britse eiland Bardsey werd een geringde alk teruggezien toen hij 41 jaar oud was."
+   },
+   {
     "titel": "Eén ei, twee ouders",
     "tekst": "Een alkenpaar legt maar één ei per jaar. Vader en moeder broeden het om de beurt uit."
    },
    {
     "titel": "Dikke stompe snavel",
     "tekst": "Een alk lijkt op een zeekoet, maar heeft een veel dikkere, hoge en stompe zwarte snavel. Daar herken je hem het snelst aan."
-   },
-   {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De alk broedt niet in Nederland, maar is hier van oktober tot en met april. In de winter zijn er 26.800 tot 140.000 voor onze kust (2016/17-2020/21).",
-    "info": true
    }
   ],
   "kenmerken": {
@@ -37140,6 +37160,11 @@
   "_groep": "Zeevogels",
   "lijkt_op_credits": "Zeekoet: Diego González Dopico (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Een alk van 41",
+    "tekst": "Een alk wordt meestal een jaar of dertien. Maar op het Britse eiland Bardsey werd een geringde alk teruggezien toen hij 41 jaar oud was.",
+    "lijst": "Meestal wordt een alk zo'n 13 jaar, maar er is er een van 41 bekend."
+   },
    {
     "titel": "Eén ei, twee ouders",
     "tekst": "Een alkenpaar legt maar één ei per jaar. Vader en moeder broeden het om de beurt uit.",
@@ -38498,8 +38523,8 @@
     "tekst": "Rond 1975 broedden er nog zo'n 1.200 paar grauwe gorzen in Nederland. In 2025 waren het er nog maar 2 à 3: de soort is hier als broedvogel bijna uitgestorven."
    },
    {
-    "titel": "Een nest tussen de gewassen",
-    "tekst": "De grauwe gors is een grote, gedrongen gors, onopvallend bruin met strepen. Hij bouwt zijn nest op of vlak boven de grond, tussen de gewassen of in de berm."
+    "titel": "Te weinig zaden en insecten",
+    "tekst": "De grauwe gors verdween uit Nederland doordat de landbouw veranderde. Op het moderne boerenland vindt hij te weinig zaden en insecten."
    }
   ],
   "kenmerken": {
@@ -38590,6 +38615,11 @@
     "titel": "Bijna verdwenen uit Nederland",
     "tekst": "Rond 1975 broedden er nog zo'n 1.200 paar grauwe gorzen in Nederland. In 2025 waren het er nog maar 2 à 3: de soort is hier als broedvogel bijna uitgestorven.",
     "lijst": "Van 1.200 paar rond 1975 naar 2 à 3 paar in 2025."
+   },
+   {
+    "titel": "Te weinig zaden en insecten",
+    "tekst": "De grauwe gors verdween uit Nederland doordat de landbouw veranderde. Op het moderne boerenland vindt hij te weinig zaden en insecten.",
+    "lijst": "Op modern boerenland vindt hij te weinig zaden en insecten."
    },
    {
     "titel": "Een nest tussen de gewassen",
@@ -45805,6 +45835,11 @@
     "titel": "Een oog met eyeliner",
     "tekst": "Rond zijn oog heeft de papegaaiduiker een rood met zwarte tekening. Het lijkt net of hij eyeliner op heeft.",
     "lijst": "Heeft een tekening rond het oog die op eyeliner lijkt."
+   },
+   {
+    "titel": "Steeds moeilijker genoeg vis",
+    "tekst": "Het gaat slecht met de papegaaiduiker. Door klimaatverandering en overbevissing vindt hij op veel plekken minder vis.",
+    "lijst": "Klimaatverandering en overbevissing maken zijn vis schaarser."
    }
   ]
  },
@@ -54904,6 +54939,10 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids, met Sovon-aantallen), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Een vaste dansvloer",
+    "tekst": "In het voorjaar komen korhoenhanen samen op een vaste baltsplaats om indruk te maken. Ze maken daar koerende en blazende geluiden."
+   },
+   {
     "titel": "Een zwarte haan met een witte onderstaart",
     "tekst": "Het mannetje korhoen is zwart met een rood plekje boven het oog. Bij de balts zet hij zijn gekrulde staart op, zodat de witte veren eronder te zien zijn."
    },
@@ -55049,6 +55088,11 @@
   "_groep": "Overige vogels",
   "lijkt_op_credits": "Fazant: Darren Obbard (CC BY); Patrijs: Вячеслав Юсупов (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Een vaste dansvloer",
+    "tekst": "In het voorjaar komen korhoenhanen samen op een vaste baltsplaats om indruk te maken. Ze maken daar koerende en blazende geluiden.",
+    "lijst": "In het voorjaar balten de hanen samen op een vaste plek."
+   },
    {
     "titel": "Een zwarte haan met een witte onderstaart",
     "tekst": "Het mannetje korhoen is zwart met een rood plekje boven het oog. Bij de balts zet hij zijn gekrulde staart op, zodat de witte veren eronder te zien zijn.",
@@ -55235,5 +55279,150 @@
    "tekst": "Trekt overdag in groepen, vaak hoog. Vogels uit West-Europa overwinteren vooral in West-Afrika, vogels uit Oost-Europa in zuidelijk Afrika.",
    "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
   }
+ },
+ "waterspreeuw": {
+  "slug": "waterspreeuw",
+  "naam": "Waterspreeuw",
+  "hero": {
+   "foto": "fotos/4f2ddc0c8e70807f255bcac7d9375de5.jpg",
+   "pos": "50% 45%",
+   "door": "Scarlet Rifles",
+   "lic": "CC0"
+  },
+  "status": "Jaarvogel",
+  "status_extra": "zeer zeldzaam, broedt soms in Zuid-Limburg; in de winter een enkele uit Noord-Europa",
+  "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids, met Sovon-aantallen), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
+  "feitjes": [
+   {
+    "titel": "Een zangvogel die onder water jaagt",
+    "tekst": "De waterspreeuw duikt het water in en beweegt zich onder water voort, op zoek naar larven van waterinsecten en kleine kreeftjes."
+   },
+   {
+    "titel": "Een witte slab bij snel water",
+    "tekst": "De waterspreeuw is donker met een witte keel en borst. Je vindt hem bijna altijd bij snel stromend water."
+   },
+   {
+    "titel": "Zo vaak in Nederland",
+    "tekst": "Waterspreeuwen broeden maar af en toe in Nederland, vooral in Zuid-Limburg: 3 tot 4 paar in 2020. In de winter komen er soms waterspreeuwen uit Noord-Europa.",
+    "info": true
+   }
+  ],
+  "kenmerken": {
+   "ratio": "1000/825",
+   "foto": "fotos/5b9a07957682235e935b02caeb404596.jpg",
+   "alt": "Waterspreeuw met kenmerken aangewezen",
+   "svg": "<svg data-pijl=\"3\" viewBox=\"0 0 600 495\" preserveAspectRatio=\"none\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\" aria-hidden=\"true\"> <g stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M204.9 206.2 L232.6 207.1\"/><path d=\"M270.0 320.2 L270.0 307.5\"/><path d=\"M133.8 122.1 L244.6 123.5\"/><path d=\"M480.0 280.4 L480.0 291.4\"/></g> <g stroke=\"#F28C47\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M204.9 206.2 L232.6 207.1\"/><path d=\"M270.0 320.2 L270.0 307.5\"/><path d=\"M133.8 122.1 L244.6 123.5\"/><path d=\"M480.0 280.4 L480.0 291.4\"/></g> <g fill=\"#F28C47\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><polygon points=\"246.1,207.5 232.8,199.5 232.3,214.7\"/><polygon points=\"270.0,294.0 262.4,307.5 277.6,307.5\"/><polygon points=\"258.1,123.7 244.7,115.9 244.5,131.1\"/><polygon points=\"480.0,304.9 487.6,291.4 472.4,291.4\"/></g> </svg>",
+   "labels": [
+    {
+     "x": 2.0,
+     "y": 38.4,
+     "tekst": "witte keel en borst"
+    },
+    {
+     "x": 2.0,
+     "y": 64.7,
+     "tekst": "roodbruine band onder de borst"
+    },
+    {
+     "x": 2.0,
+     "y": 21.4,
+     "tekst": "bruine kop"
+    },
+    {
+     "x": 76.1,
+     "y": 50.1,
+     "tekst": "korte staart"
+    }
+   ],
+   "credit": "ikelman · CC BY · labels toegevoegd"
+  },
+  "grootte": "18 cm.",
+  "kleden": [
+   {
+    "label": "Volwassen",
+    "season": "Hele jaar",
+    "tip": "Donker en gedrongen, met een helderwitte keel en borst. Noordelijke vogels hebben een zwarte buik zonder roodbruin.",
+    "img": "fotos/374ae620d1cac23ba610b0b1450ad290.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/374ae620d1cac23ba610b0b1450ad290.jpg",
+      "cap": "Op een steen bij het water.",
+      "by": "R Clarke",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/869e9867db08f07fc8dc1f06fa61ed03.jpg",
+      "cap": "Aan de waterkant.",
+      "by": "Cosimo Costanzia di Costigliole",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/54bc32bf50fcf5333fd096718272f1cf.jpg",
+      "cap": "Zwartbuik-waterspreeuw in de winter.",
+      "by": "Лариса Артемьева",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Jong",
+    "season": "Voorjaar en zomer",
+    "tip": "Grijzer en geschubd, met een vuilwitte borst.",
+    "img": "fotos/b5931e99ac938b1d6846d56dd968798c.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/b5931e99ac938b1d6846d56dd968798c.jpg",
+      "cap": "Jong aan de oever.",
+      "by": "Wolfgang Thomas",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/0a6b0b86ad6fff1bbb3d2f50ae2d326e.jpg",
+      "cap": "Op een tak.",
+      "by": "Полина Полежанкина",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/ba6f13e37168498e61a69bd26e5e82a9.jpg",
+      "cap": "Op een steen in de beek.",
+      "by": "Марат Адиев",
+      "lic": "CC BY"
+     }
+    ]
+   }
+  ],
+  "lijkt_op": [
+   {
+    "foto": "fotos/1759a538d1fbc249e5a76c3248d8b289.jpg",
+    "pos": "50% 40%",
+    "naam": "Beflijster",
+    "kop": "Ook donker met een witte borst",
+    "tekst": "Groter en slanker, met een witte halve maan op de borst."
+   },
+   {
+    "foto": "fotos/3b820367a6221bc014ebaf8bd3e50e10.jpg",
+    "pos": "50% 40%",
+    "naam": "Winterkoning",
+    "kop": "Ook klein en rond met een korte staart",
+    "tekst": "Veel kleiner en helemaal bruin, zonder witte borst."
+   }
+  ],
+  "zo_vind_je": "Zeer zeldzaam. Leeft langs snelstromende, heldere beken met stenen. In de winter kan hij ook langs stilstaand water opduiken. Hij duikt en zwemt onder water op zoek naar larven.",
+  "_groep": "Overige vogels",
+  "lijkt_op_credits": "Beflijster: William Stephens (CC BY); Winterkoning: Martin M (CC BY)",
+  "feitjes_pool": [
+   {
+    "titel": "Een zangvogel die onder water jaagt",
+    "tekst": "De waterspreeuw duikt het water in en beweegt zich onder water voort, op zoek naar larven van waterinsecten en kleine kreeftjes.",
+    "lijst": "Deze zangvogel jaagt onder water op insectenlarven."
+   },
+   {
+    "titel": "Een witte slab bij snel water",
+    "tekst": "De waterspreeuw is donker met een witte keel en borst. Je vindt hem bijna altijd bij snel stromend water.",
+    "lijst": "Donker met een witte borst, bijna altijd bij snel stromend water."
+   }
+  ]
  }
 }
