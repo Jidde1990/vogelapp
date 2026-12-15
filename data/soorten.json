@@ -1342,12 +1342,12 @@
     "tekst": "In een grot in Hongarije zagen onderzoekers in strenge winters koolmezen winterslapende dwergvleermuizen doden en opeten. Toen er zonnebloempitten en vet bij de grot lagen, gebeurde dat bijna niet meer."
    },
    {
-    "titel": "Een vroege zanger",
-    "tekst": "Hij is een van de eerste zangers van het jaar. Vaak hoor je hem in januari al: twee heldere tonen, steeds herhaald."
+    "titel": "Doen alsof hij met velen is",
+    "tekst": "Een koolmees kent meerdere liedjes en wisselt ze steeds af. Onderzoekers denken dat hij zo klinkt als een hele groep mannetjes, zodat andere koolmezen wegblijven."
    },
    {
-    "titel": "Zingt hoger in de stad",
-    "tekst": "Leidse onderzoekers ontdekten in 2003 dat koolmezen hoger zingen in lawaaiige straten. Zo komen ze boven het verkeer uit."
+    "titel": "Een vroege zanger",
+    "tekst": "Hij is een van de eerste zangers van het jaar. Vaak hoor je hem in januari al: twee heldere tonen, steeds herhaald."
    }
   ],
   "kenmerken": {
@@ -1506,6 +1506,11 @@
     "titel": "Een mees die vleermuizen eet",
     "tekst": "In een grot in Hongarije zagen onderzoekers in strenge winters koolmezen winterslapende dwergvleermuizen doden en opeten. Toen er zonnebloempitten en vet bij de grot lagen, gebeurde dat bijna niet meer.",
     "lijst": "In Hongarije eten koolmezen soms winterslapende vleermuizen."
+   },
+   {
+    "titel": "Doen alsof hij met velen is",
+    "tekst": "Een koolmees kent meerdere liedjes en wisselt ze steeds af. Onderzoekers denken dat hij zo klinkt als een hele groep mannetjes, zodat andere koolmezen wegblijven.",
+    "lijst": "Met veel verschillende liedjes klinkt hij als een hele groep."
    },
    {
     "titel": "Een vroege zanger",
@@ -1770,16 +1775,16 @@
   "bronnen": "Nagezocht bij Sovon, BTO (Garden BirdWatch), Lancaster University en een studie in Proceedings B, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Een snavel die laat zien hoe gezond hij is",
+    "tekst": "De felle oranje kleur van een merelsnavel zegt iets over de gezondheid van het mannetje. Moet zijn afweer hard werken, dan wordt zijn snavel binnen een paar weken doffer."
+   },
+   {
     "titel": "Een Noor in je tuin",
     "tekst": "In de winter komen er merels uit Scandinavië bij. De merel in je tuin kan dus zomaar een Noor of Zweed zijn."
    },
    {
     "titel": "Van bos naar stad",
     "tekst": "Tot rond 1800 was de merel een schuwe bosvogel. In de loop van de 19e eeuw ging hij ook in steden wonen."
-   },
-   {
-    "titel": "Witte merels",
-    "tekst": "Bij geen andere tuinvogel zie je zo vaak witte veren. Ruim 40% van alle meldingen van vogels met wit in Britse tuinen gaat over merels."
    }
   ],
   "kenmerken": {
@@ -1927,6 +1932,11 @@
    "tekst": "Onze eigen merels blijven meestal hier. In de herfst komen er merels uit Noorwegen, Zweden en Finland bij. In het voorjaar vliegen die weer terug."
   },
   "feitjes_pool": [
+   {
+    "titel": "Een snavel die laat zien hoe gezond hij is",
+    "tekst": "De felle oranje kleur van een merelsnavel zegt iets over de gezondheid van het mannetje. Moet zijn afweer hard werken, dan wordt zijn snavel binnen een paar weken doffer.",
+    "lijst": "Wordt een merelman ziek, dan verbleekt zijn oranje snavel."
+   },
    {
     "titel": "Een Noor in je tuin",
     "tekst": "In de winter komen er merels uit Scandinavië bij. De merel in je tuin kan dus zomaar een Noor of Zweed zijn.",
@@ -5375,8 +5385,8 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
-    "titel": "Ziet het muizenspoor",
-    "tekst": "Muizen markeren hun paadjes met plas, en die plas weerkaatst ultraviolet licht. Torenvalken kunnen dat zien. Zo weten ze van bovenaf waar veel muizen zitten."
+    "titel": "Toch geen muizenspoor in UV",
+    "tekst": "Lang dachten onderzoekers dat torenvalken de plassporen van muizen in ultraviolet licht konden zien. Nieuwer onderzoek laat zien dat de ogen van roofvogels daar te weinig ultraviolet licht voor doorlaten."
    },
    {
     "titel": "Stilhangen boven de berm",
@@ -5524,9 +5534,9 @@
   "lijkt_op_credits": "Sperwer: Paul Lewis (CC BY); Boomvalk: egorbirder (CC BY)",
   "feitjes_pool": [
    {
-    "titel": "Ziet het muizenspoor",
-    "tekst": "Muizen markeren hun paadjes met plas, en die plas weerkaatst ultraviolet licht. Torenvalken kunnen dat zien. Zo weten ze van bovenaf waar veel muizen zitten.",
-    "lijst": "Ziet de plassporen van muizen in ultraviolet licht."
+    "titel": "Toch geen muizenspoor in UV",
+    "tekst": "Lang dachten onderzoekers dat torenvalken de plassporen van muizen in ultraviolet licht konden zien. Nieuwer onderzoek laat zien dat de ogen van roofvogels daar te weinig ultraviolet licht voor doorlaten.",
+    "lijst": "Muizenplas zien in UV-licht? Volgens nieuwer onderzoek een fabeltje."
    },
    {
     "titel": "Stilhangen boven de berm",
@@ -8509,6 +8519,11 @@
     "lijst": "Alleen het mannetje heeft een zwart petje; dat van het vrouwtje is roestbruin."
    },
    {
+    "titel": "Elk jaar wat eerder terug",
+    "tekst": "Zwartkoppen komen steeds vroeger terug uit hun wintergebied. Waar de eerste vroeger rond half april kwamen, hoor je ze nu vaak al in maart.",
+    "lijst": "Hij komt steeds vroeger terug: nu vaak al in maart."
+   },
+   {
     "titel": "Van insecten naar bessen",
     "tekst": "In de broedtijd eet de zwartkop vooral insecten. In de herfst en winter stapt hij grotendeels over op bessen en vruchten.",
     "lijst": "Zomer insecten, herfst en winter vooral bessen."
@@ -10713,8 +10728,8 @@
     "tekst": "In het voorjaar maakt het mannetje wulp een baltsvlucht. Hij zingt daarbij een aanzwellend gejodel van fluittonen dat overgaat in trillers."
    },
    {
-    "titel": "'s Winters veel drukker",
-    "tekst": "In de zomer broeden er maar 3.300 tot 4.100 paar wulpen in Nederland. In de winter zitten er 140.000 tot 170.000."
+    "titel": "De oudste wulp van Europa",
+    "tekst": "In 2020 broedde er in Overijssel een wulp van ruim 32 jaar. Hij was in 1988 als kuiken geringd en is voor zover bekend de oudste wulp van Europa."
    }
   ],
   "kenmerken": {
@@ -10840,6 +10855,11 @@
     "titel": "Jodelen in de lucht",
     "tekst": "In het voorjaar maakt het mannetje wulp een baltsvlucht. Hij zingt daarbij een aanzwellend gejodel van fluittonen dat overgaat in trillers.",
     "lijst": "Jodelt in het voorjaar tijdens zijn baltsvlucht."
+   },
+   {
+    "titel": "De oudste wulp van Europa",
+    "tekst": "In 2020 broedde er in Overijssel een wulp van ruim 32 jaar. Hij was in 1988 als kuiken geringd en is voor zover bekend de oudste wulp van Europa.",
+    "lijst": "In Overijssel broedde een wulp van ruim 32 jaar oud."
    },
    {
     "titel": "'s Winters veel drukker",
@@ -17807,8 +17827,8 @@
     "tekst": "De geelgors zingt een rijtje korte tonen met een lange toon aan het eind: dzi-dzi-dzi-dzi-dzèèè. In Engeland onthouden ze dat als 'a little bit of bread and no cheese', en het doet ook denken aan het begin van Beethovens Vijfde."
    },
    {
-    "titel": "Een roodbruine stuit",
-    "tekst": "De geelgors heeft een roodbruine stuit. Vliegt hij weg, dan zie je ook witte randen aan zijn staart."
+    "titel": "Eieren met kriebelschrift",
+    "tekst": "Op de eieren van de geelgors staan fijne, kriskras getekende lijntjes, alsof iemand erop heeft geschreven. In Engeland heette hij daarom vroeger 'scribble lark': krabbelleeuwerik."
    }
   ],
   "kenmerken": {
@@ -17960,6 +17980,11 @@
     "titel": "Brood zonder kaas",
     "tekst": "De geelgors zingt een rijtje korte tonen met een lange toon aan het eind: dzi-dzi-dzi-dzi-dzèèè. In Engeland onthouden ze dat als 'a little bit of bread and no cheese', en het doet ook denken aan het begin van Beethovens Vijfde.",
     "lijst": "Zijn lied klinkt als het begin van Beethovens Vijfde."
+   },
+   {
+    "titel": "Eieren met kriebelschrift",
+    "tekst": "Op de eieren van de geelgors staan fijne, kriskras getekende lijntjes, alsof iemand erop heeft geschreven. In Engeland heette hij daarom vroeger 'scribble lark': krabbelleeuwerik.",
+    "lijst": "Zijn eieren lijken beschreven: vroeger heette hij 'krabbelleeuwerik'."
    },
    {
     "titel": "Een roodbruine stuit",
@@ -23111,12 +23136,12 @@
     "tekst": "Van oorsprong broedt de zwarte roodstaart in rotsige bergen. In Londen vond hij na de Tweede Wereldoorlog nieuwe 'rotsen' in de puinhopen van gebombardeerde gebouwen, en kreeg hij de bijnaam 'bomb-site bird'."
    },
    {
-    "titel": "Thuis op het industrieterrein",
-    "tekst": "Van oorsprong is de zwarte roodstaart een bergvogel, maar nu broedt hij vooral in steden en op industrieterreinen. Een gat in een muur is voor hem net zo goed als een rotsspleet."
+    "titel": "Een lied met knarsende kiezels",
+    "tekst": "In het lied van de zwarte roodstaart zit een knarsend geluid. Het klinkt alsof er kiezelsteentjes over elkaar schuren."
    },
    {
-    "titel": "Grijszwart met een rode staart",
-    "tekst": "Het mannetje zwarte roodstaart is grijszwart, met een roestrode staart. Daaraan dankt hij zijn naam."
+    "titel": "Thuis op het industrieterrein",
+    "tekst": "Van oorsprong is de zwarte roodstaart een bergvogel, maar nu broedt hij vooral in steden en op industrieterreinen. Een gat in een muur is voor hem net zo goed als een rotsspleet."
    }
   ],
   "kenmerken": {
@@ -23234,6 +23259,11 @@
     "lijst": "Broedde in Londen na de oorlog in bomkraters: de 'bomb-site bird'."
    },
    {
+    "titel": "Een lied met knarsende kiezels",
+    "tekst": "In het lied van de zwarte roodstaart zit een knarsend geluid. Het klinkt alsof er kiezelsteentjes over elkaar schuren.",
+    "lijst": "Zijn lied knarst als schurende kiezelsteentjes."
+   },
+   {
     "titel": "Thuis op het industrieterrein",
     "tekst": "Van oorsprong is de zwarte roodstaart een bergvogel, maar nu broedt hij vooral in steden en op industrieterreinen. Een gat in een muur is voor hem net zo goed als een rotsspleet.",
     "lijst": "Een bergvogel die nu in steden en op industrieterreinen broedt."
@@ -23242,6 +23272,11 @@
     "titel": "Grijszwart met een rode staart",
     "tekst": "Het mannetje zwarte roodstaart is grijszwart, met een roestrode staart. Daaraan dankt hij zijn naam.",
     "lijst": "Grijszwart met een roestrode staart."
+   },
+   {
+    "titel": "Twee of drie keer jongen",
+    "tekst": "De zwarte roodstaart brengt meestal twee keer per jaar jongen groot, soms zelfs drie keer. De eieren komen na ongeveer twee weken uit.",
+    "lijst": "Meestal twee nesten per jaar, soms drie."
    }
   ],
   "zo_reist": {
@@ -23791,8 +23826,8 @@
     "tekst": "Kepen zijn net zo groot als vinken en zitten 's winters vaak tussen groepen vinken. Je herkent ze aan de oranje borst met witte buik, en bij het opvliegen aan de witte stuit."
    },
    {
-    "titel": "Een zwarte kop in de zomer",
-    "tekst": "In de zomer heeft het mannetje keep een zwarte kop en een felle oranje borst boven een witte buik."
+    "titel": "Wintergast uit het hoge noorden",
+    "tekst": "De kepen die je 's winters ziet, broeden in Noorwegen, Zweden, Finland en Rusland. In het voorjaar vliegen ze daar weer naartoe."
    }
   ],
   "kenmerken": {
@@ -23918,6 +23953,11 @@
     "titel": "Een vink met een witte stuit",
     "tekst": "Kepen zijn net zo groot als vinken en zitten 's winters vaak tussen groepen vinken. Je herkent ze aan de oranje borst met witte buik, en bij het opvliegen aan de witte stuit.",
     "lijst": "Zit 's winters tussen de vinken; let op oranje borst en witte stuit."
+   },
+   {
+    "titel": "Wintergast uit het hoge noorden",
+    "tekst": "De kepen die je 's winters ziet, broeden in Noorwegen, Zweden, Finland en Rusland. In het voorjaar vliegen ze daar weer naartoe.",
+    "lijst": "Broedt in Scandinavië en Rusland, overwintert ook hier."
    },
    {
     "titel": "Een zwarte kop in de zomer",
@@ -24306,6 +24346,11 @@
     "titel": "Een extra lange staart",
     "tekst": "De grote gele kwikstaart heeft een grijze rug, gele onderkant en een opvallend lange, dunne staart.",
     "lijst": "Grijze rug, heel lange staart."
+   },
+   {
+    "titel": "Twee nesten per jaar",
+    "tekst": "De grote gele kwikstaart legt vaak twee keer per jaar eieren, meestal vier tot zes per keer. Na ongeveer twee weken broeden komen ze uit.",
+    "lijst": "Vaak twee legsels per jaar van vier tot zes eieren."
    }
   ]
  },
@@ -30851,12 +30896,12 @@
     "tekst": "In zijn zang verwerkt de bosrietzanger de geluiden van allerlei andere vogels. Daar zitten ook Afrikaanse soorten tussen, die hij leert in zijn overwinteringsgebied."
    },
    {
-    "titel": "Bijna een kopie van de kleine karekiet",
-    "tekst": "De bosrietzanger lijkt sterk op de kleine karekiet. Van dichtbij is hij iets olijfkleuriger en heeft hij vaak lichtere poten."
+    "titel": "Overwinteren in Zuidoost-Afrika",
+    "tekst": "De bosrietzanger brengt de winter door in het zuidoosten van Afrika. Pas half mei is hij weer terug."
    },
    {
-    "titel": "Eén nest per zomer",
-    "tekst": "De bosrietzanger heeft maar één nest per seizoen, met meestal vier of vijf eieren. Na twaalf tot veertien dagen broeden komen de jongen uit."
+    "titel": "Bijna een kopie van de kleine karekiet",
+    "tekst": "De bosrietzanger lijkt sterk op de kleine karekiet. Van dichtbij is hij iets olijfkleuriger en heeft hij vaak lichtere poten."
    }
   ],
   "kenmerken": {
@@ -30942,6 +30987,11 @@
     "titel": "Zingt met een Afrikaans accent",
     "tekst": "In zijn zang verwerkt de bosrietzanger de geluiden van allerlei andere vogels. Daar zitten ook Afrikaanse soorten tussen, die hij leert in zijn overwinteringsgebied.",
     "lijst": "Imiteert ook Afrikaanse vogels die hij in de winter hoorde."
+   },
+   {
+    "titel": "Overwinteren in Zuidoost-Afrika",
+    "tekst": "De bosrietzanger brengt de winter door in het zuidoosten van Afrika. Pas half mei is hij weer terug.",
+    "lijst": "Overwintert in Zuidoost-Afrika, terug pas half mei."
    },
    {
     "titel": "Bijna een kopie van de kleine karekiet",
