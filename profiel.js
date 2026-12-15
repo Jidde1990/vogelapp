@@ -216,7 +216,7 @@ const Profiel = (() => {
          data: { type: 'FeatureCollection', features: punten.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
       kaart.addLayer({ id: 'groep', type: 'circle', source: 'mijn', filter: ['has', 'point_count'], paint: { 'circle-radius': ['step', ['get', 'point_count'], 13, 5, 16, 20, 20], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
       kaart.addLayer({ id: 'groep-n', type: 'symbol', source: 'mijn', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
-      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 4.5, 10, 6, 14, 8], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+      kaart.addLayer({ id: 'mijn', type: 'circle', source: 'mijn', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3, 10, 4, 14, 5.5], 'circle-color': '#5466E8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
       kaart.on('click', 'groep', async e => {
         const f = e.features[0]; const z = await kaart.getSource('mijn').getClusterExpansionZoom(f.properties.cluster_id);
         kaart.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
@@ -224,7 +224,7 @@ const Profiel = (() => {
       ['mijn', 'groep'].forEach(l => { kaart.on('mouseenter', l, () => { kaart.getCanvas().style.cursor = 'pointer'; }); kaart.on('mouseleave', l, () => { kaart.getCanvas().style.cursor = ''; }); });
       kaart.on('click', e => {
         if (kaart.queryRenderedFeatures(e.point, { layers: ['groep'] }).length) { kj.hidden = true; return; }
-        const f = kaart.queryRenderedFeatures(e.point, { layers: ['mijn'] })[0];
+        const f = kaart.queryRenderedFeatures([[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]], { layers: ['mijn'] })[0]; // ruim tikvak: stipjes zijn klein
         if (!f) { kj.hidden = true; return; }
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
         const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
