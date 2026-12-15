@@ -1,0 +1,1 @@
+supabase-js 2.119.2 (UMD, MIT). Alleen geladen als lib/account-config.js gevuld is.

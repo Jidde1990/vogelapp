@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken, #/jij
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -520,6 +520,7 @@ function importeerExport(tekst) {
   const [kop, ...rijen] = leesCsv(tekst.replace(/^\uFEFF/, ''));
   const k = n => kop.indexOf(n);
   const iNaam = k('species name'), iWet = k('scientific name'), iGroep = k('species group'), iDatum = k('date');
+  const iTijd = k('time'), iAantal = k('number'), iPlek = k('location'), iLat = k('lat'), iLng = k('lng'), iLand = k('country');
   if (iNaam < 0 || iWet < 0) throw new Error('Dit lijkt geen export van Waarneming.nl.');
   // Onze namen opzoeken: via wetenschappelijke naam, anders via de naam zonder hoofdletters.
   const opWet = {};
@@ -527,15 +528,25 @@ function importeerExport(tekst) {
   Object.assign(opWet, D.vasteNamen?.namen || {});
   const opNaam = {}; for (const n of Object.keys(D.alle)) opNaam[n.toLowerCase()] = n;
   const soorten = {};
+  // Plekken uit de export (Jidde 15 dec): per soort [datum, tijd, lat, lon, plek-nummer, aantal]; blijven op de telefoon
+  const plekken = {}, plekNamen = [], plekNr = {};
   for (const r of rijen) {
     if (iGroep >= 0 && r[iGroep] !== 'Vogels') continue;
+    if (iLand >= 0 && r[iLand] && !/^(nederland|netherlands|nl)$/i.test(r[iLand].trim())) continue; // alleen Nederland
     const wet = (r[iWet] || '').split(' ').slice(0, 2).join(' ');
     const ruw = (r[iNaam] || '').replace(/ ssp .*$/, '');
     const naam = opWet[wet] || opNaam[ruw.toLowerCase()] || ruw.charAt(0) + ruw.slice(1).toLowerCase();
     const datum = r[iDatum] || '';
     if (!soorten[naam] || datum < soorten[naam]) soorten[naam] = datum;
+    const lat = parseFloat(r[iLat]), lon = parseFloat(r[iLng]);
+    if (iLat >= 0 && iLng >= 0 && isFinite(lat) && isFinite(lon) && /^\d{4}-\d\d-\d\d$/.test(datum)) {
+      const pn = (r[iPlek] || '').trim(); if (!(pn in plekNr)) { plekNr[pn] = plekNamen.length; plekNamen.push(pn); }
+      (plekken[naam] = plekken[naam] || []).push([datum, (r[iTijd] || '').slice(0, 5), +lat.toFixed(5), +lon.toFixed(5), plekNr[pn], Math.max(1, parseInt(r[iAantal], 10) || 1)]);
+    }
   }
   localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ ingeladen: vandaagStr(), soorten }));
+  try { localStorage.setItem('vogelapp.exportplekken', JSON.stringify({ plekken: plekNamen, soorten: plekken })); }
+  catch (e) { localStorage.removeItem('vogelapp.exportplekken'); } // te groot voor de telefoon: lijst werkt dan zonder plekken
   return Object.keys(soorten).length;
 }
 
@@ -543,6 +554,7 @@ function importeerExport(tekst) {
 function eersteMelder(naam) {
   const s = D.alle[naam];
   if (!s || (s.kans ?? 0) >= 5 || s.laatst === vandaagStr()) return;
+  try { const l = JSON.parse(localStorage.getItem('vogelapp.eerste') || '[]'); l.push({ dag: vandaagStr(), naam }); localStorage.setItem('vogelapp.eerste', JSON.stringify(l)); } catch (e) {} // telt mee op Jij
   const el = $('#beloning');
   el.innerHTML = `<div class="beloning-kaart">
     <div class="beloning-foto">${s.foto ? `<img src="${s.foto}" alt="${esc(naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}<span class="label-oranje">JIJ BENT DE EERSTE</span></div>
@@ -578,8 +590,9 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
+  if (naam === 'jij') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();

@@ -1,0 +1,22 @@
+name: Accounts wakker houden
+# Gratis Supabase zet de database stil na een week zonder gebruik (besluit Jidde 15 dec: gratis blijven).
+# Elke dag één klein verzoek met de publieke sleutel (zelfde als in de app); er komen geen gegevens mee terug.
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wakker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Database aanspreken
+        run: |
+          URL=$(grep -o "url: *'[^']*'" lib/account-config.js | sed "s/url: *'\(.*\)'/\1/")
+          KEY=$(grep -o "sleutel: *'[^']*'" lib/account-config.js | sed "s/sleutel: *'\(.*\)'/\1/")
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Account staat nog uit, niets te doen."; exit 0; fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "$URL/rest/v1/profielen?select=id&limit=1")
+          echo "Antwoord database: $code"
+          [ "$code" = "200" ]
