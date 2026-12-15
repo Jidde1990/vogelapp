@@ -1,10 +1,10 @@
-// I24 (Jidde 15 dec): het kleine en het grote soortkaartje tonen dezelfde gebieden.
+// I26 (Jidde 15 dec): het kleine en het grote soortkaartje tonen dezelfde gebieden.
 // Klein: groene stippen = rijen in de Top 5, nooit meer dan 5. Groot (elke 12e soort): evenveel gebieden als het kleine kaartje.
 const fs = require('fs'), path = require('path');
 const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const UIT = (naam, fouten) => console.log('RESULT ' + JSON.stringify({ naam, fouten }));
-const NAAM = 'Klein en groot soortkaartje: dezelfde top 5 (I24)';
+const NAAM = 'Klein en groot soortkaartje: dezelfde top 5 (I26)';
 const { chromium } = require('playwright-core');
 (async () => {
   const d = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data/soorten.json'), 'utf8'));
