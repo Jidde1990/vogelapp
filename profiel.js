@@ -224,6 +224,7 @@ const Profiel = (() => {
     // Kopblok (Jidde 15 dec 12:50): totaal in Nederland, daarvan dit jaar, en hoeveel dit jaar nieuw op je lijst kwamen
     const jaar = vandaagStr().slice(0, 4);
     const nieuwJaar = Object.values(eerst).filter(e => (e.dag || '').startsWith(jaar)).length;
+    const recentNieuw = Object.entries(eerst).filter(([n]) => fotoVan(n)).sort((x, y) => y[1].dag.localeCompare(x[1].dag)).slice(0, 4);
     const ditJaar = soortenDitJaar(jaar);
     const vogels = dagen.reduce((s, d) => s + d.vogels, 0);
     const pl = plekken(dagen);
@@ -231,14 +232,17 @@ const Profiel = (() => {
     const grp = perGroep(gezien);
 
     return kop + account + `
-    <section class="pf-kaart pf-lijst">
-      <div class="pf-getal"><b>${fmt(totaal)}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
-      <p class="pf-zin">Daarvan heb je er dit jaar <b>${fmt(ditJaar)}</b> gezien.</p>
-      <p class="pf-zin">Dit jaar heb je <b>${fmt(nieuwJaar)}</b> nieuwe vogelsoort${nieuwJaar === 1 ? '' : 'en'} toegevoegd aan je lijst.</p>
+    <section class="pf-held">
+      <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(totaal)}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
+      ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
+      <div class="pf-held-tegels">
+        <div><b data-tel="${ditJaar}">${fmt(ditJaar)}</b><span>daarvan dit jaar gezien</span></div>
+        <div><b data-tel="${nieuwJaar}">${fmt(nieuwJaar)}</b><span>nieuw op je lijst in ${jaar}</span></div>
+      </div>
     </section>
     ${daglijstenBlok(dagen, pl, vogels)}
     ${zoekBlok(gezien)}
-    ${nieuw.length ? `<section><h2 class="pf-h">Laatst nieuw voor jou</h2><div class="pf-strip">${nieuw.map(([n, e]) => {
+    ${nieuw.length ? `<section><h2 class="pf-h">Jouw recente nieuwe vogelsoorten</h2><div class="pf-strip">${nieuw.map(([n, e]) => {
       const g = e.plek && GEB_KLAAR ? gebiedBijPlek(e.plek) : null; const l = link(n);
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
     }).join('')}</div></section>` : ''}
@@ -263,7 +267,19 @@ const Profiel = (() => {
     </div><p class="bron">${typeof Account !== 'undefined' && Account.ingelogd() ? 'Je lijst staat veilig in je account en op deze telefoon.' : 'Alles blijft op deze telefoon.'} Je naam staat ook op de afbeelding als je een daglijst deelt.</p></section>`;
   }
 
-  function na() {}
+  // Getallen bovenaan tellen één keer per bezoek rustig op (subtiel, niet bij "minder beweging")
+  function na() {
+    if (sessionStorage.getItem('vogelapp.pfTel') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = [...document.querySelectorAll('.pf-held [data-tel]')]; if (!els.length) return;
+    sessionStorage.setItem('vogelapp.pfTel', '1');
+    const start = performance.now(), duur = 900;
+    const stap = nu => {
+      const t = Math.min(1, (nu - start) / duur), e = 1 - Math.pow(1 - t, 3);
+      els.forEach(el => { el.textContent = fmt(Math.round(+el.dataset.tel * e)); });
+      if (t < 1) requestAnimationFrame(stap);
+    };
+    requestAnimationFrame(stap);
+  }
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-pfgroep]');
     if (g) { st.open = st.open === g.dataset.pfgroep ? null : g.dataset.pfgroep; herteken(); return; }
