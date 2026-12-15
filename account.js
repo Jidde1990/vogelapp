@@ -5,7 +5,7 @@
 const Account = (() => {
   const C = window.VOGELAPP_ACCOUNT || {};
   const AAN = !!(C.url && C.sleutel);
-  const META = 'vogelapp.sync', DL = 'vogelapp.daglijsten', LL = 'vogelapp.levenslijst', NM = 'vogelapp.naam';
+  const META = 'vogelapp.sync', AF = 'vogelapp.afgerond', DL = 'vogelapp.daglijsten', LL = 'vogelapp.levenslijst', NM = 'vogelapp.naam';
   const S = { sb: null, gebruiker: null, stap: 'mail', mail: '', melding: '', fout: false, bezig: false, laden: null, verwijder: false, wacht: null, nogEens: false };
   const leeg = () => ({ blok: () => '', instellingen: () => '', ingelogd: () => false, bewaarNaam: () => {}, aan: false });
   if (!AAN) return leeg();
@@ -16,11 +16,13 @@ const Account = (() => {
   const schrijf = (k, v) => { try { v == null ? weg.call(localStorage, k) : zet.call(localStorage, k, typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} };
   const meta = () => lees(META, null) || { dag: {}, profiel: '', pull: null, uid: null };
   const bewaarMeta = m => schrijf(META, m);
-  function hash(v) { const s = JSON.stringify(v ?? null); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0); }
+  // Vaste sleutelvolgorde: de database (jsonb) kan sleutels anders ordenen, dat mag geen 'verschil' geven
+  const vast = v => Array.isArray(v) ? v.map(vast) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, vast(v[k])])) : v;
+  function hash(v) { const s = JSON.stringify(vast(v ?? null)); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0); }
   const profielNu = () => ({ naam: (localStorage.getItem(NM) || '').trim(), levenslijst: lees(LL, null) });
 
   // Elke wijziging aan daglijsten, Waarneming-lijst of naam: even wachten en dan bijwerken (ook als je offline was).
-  const WATCH = new Set([DL, LL, NM]);
+  const WATCH = new Set([DL, LL, NM, AF]);
   Storage.prototype.setItem = function (k, v) { zet.call(this, k, v); if (this === localStorage && WATCH.has(k)) straks(); };
   Storage.prototype.removeItem = function (k) { weg.call(this, k); if (this === localStorage && WATCH.has(k)) straks(); };
   function straks() { clearTimeout(S.wacht); S.wacht = setTimeout(sync, 1500); }
@@ -63,6 +65,10 @@ const Account = (() => {
     return { ingeladen: [a.ingeladen, b.ingeladen].filter(Boolean).sort().pop(), soorten };
   }
 
+  // Handmatig afgeronde dag (daglijst-thread 15 dec): gaat als _afgerond mee in het dagobject, hier weer apart in vogelapp.afgerond
+  const metAf = (data, af, dag) => af[dag] ? { ...data, _afgerond: af[dag] } : data;
+  const zonderAf = data => { if (!data || !('_afgerond' in data)) return [data, null]; const { _afgerond, ...rest } = data; return [rest, _afgerond]; };
+
   async function sync() {
     if (!S.sb || !S.gebruiker) return;
     if (S.bezig) { S.nogEens = true; return; }
@@ -72,22 +78,23 @@ const Account = (() => {
       const m = meta(); const eerste = m.uid !== uid;
       if (eerste) { m.dag = {}; m.profiel = ''; m.pull = null; }
       let veranderd = false;
-      const dl = lees(DL, {});
+      const dl = lees(DL, {}), af = lees(AF, {});
 
       // 1. ophalen wat nieuwer is dan de vorige keer
       let q = sb.from('daglijsten').select('dag,data,bijgewerkt').eq('gebruiker', uid).order('bijgewerkt');
       if (m.pull) q = q.gt('bijgewerkt', m.pull);
       const { data: rijen, error: f1 } = await q; if (f1) throw f1;
       for (const r of rijen || []) {
-        const hier = dl[r.dag], hierOngewijzigd = hier !== undefined && hash(hier) === m.dag[r.dag];
+        const hier = dl[r.dag], hierOngewijzigd = hier !== undefined && hash(metAf(hier, af, r.dag)) === m.dag[r.dag];
         const leegOpServer = !r.data || !Object.keys(r.data).length;
-        if (hier === undefined || hierOngewijzigd) { if (leegOpServer) delete dl[r.dag]; else dl[r.dag] = r.data; }
-        else dl[r.dag] = unie(hier, r.data); // op allebei gewijzigd: niets kwijtraken
+        const [serverDag, serverAf] = zonderAf(r.data);
+        if (hier === undefined || hierOngewijzigd) { if (leegOpServer) { delete dl[r.dag]; delete af[r.dag]; } else { dl[r.dag] = serverDag; if (serverAf) af[r.dag] = serverAf; else delete af[r.dag]; } }
+        else { dl[r.dag] = unie(hier, serverDag); if (serverAf && !(af[r.dag] >= serverAf)) af[r.dag] = serverAf; } // op allebei gewijzigd: niets kwijtraken
         m.dag[r.dag] = hash(leegOpServer ? undefined : r.data);
         if (leegOpServer && dl[r.dag] === undefined) delete m.dag[r.dag];
         m.pull = r.bijgewerkt; veranderd = true;
       }
-      if (veranderd) schrijf(DL, dl);
+      if (veranderd) { schrijf(DL, dl); schrijf(AF, Object.keys(af).length ? af : null); }
 
       const { data: prof, error: f2 } = await sb.from('profielen').select('naam,levenslijst,bijgewerkt').eq('id', uid).maybeSingle(); if (f2) throw f2;
       let p = profielNu();
@@ -103,8 +110,8 @@ const Account = (() => {
       }
 
       // 2. versturen wat hier anders is
-      const nu = lees(DL, {}); const op = [];
-      for (const [dag, data] of Object.entries(nu)) if (hash(data) !== m.dag[dag]) op.push({ gebruiker: uid, dag, data });
+      const nu = lees(DL, {}), afNu = lees(AF, {}); const op = [];
+      for (const [dag, d] of Object.entries(nu)) { const data = metAf(d, afNu, dag); if (hash(data) !== m.dag[dag]) op.push({ gebruiker: uid, dag, data }); }
       if (op.length) { const { error } = await sb.from('daglijsten').upsert(op, { onConflict: 'gebruiker,dag' }); if (error) throw error; op.forEach(r => m.dag[r.dag] = hash(r.data)); }
       // Dag leeggemaakt op de telefoon: lege rij versturen, zodat je andere telefoons hem ook weghalen.
       const verdwenen = Object.keys(m.dag).filter(d => !(d in nu));
@@ -151,7 +158,7 @@ const Account = (() => {
     } catch (e) { melden('Verwijderen lukte niet. Probeer het later opnieuw.', true); }
   }
   function download() {
-    const blob = new Blob([JSON.stringify({ naam: localStorage.getItem(NM) || '', daglijsten: lees(DL, {}), levenslijst: lees(LL, null), waarnemingPlekken: lees('vogelapp.exportplekken', null) }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ naam: localStorage.getItem(NM) || '', daglijsten: lees(DL, {}), levenslijst: lees(LL, null), afgerond: lees(AF, null), waarnemingPlekken: lees('vogelapp.exportplekken', null) }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `vogelapp-gegevens-${vandaagStr()}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }

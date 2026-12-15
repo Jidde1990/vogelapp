@@ -85,11 +85,19 @@ const Profiel = (() => {
   }
   const dagNaam = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', year: iso.slice(0, 4) === vandaagStr().slice(0, 4) ? undefined : 'numeric' }).replace(/\./g, '');
 
+  // Afgerond = dag voorbij, of met de knop "Daglijst afronden" en daarna geen nieuwe tik (regel uit daglijst.js, 15 dec)
+  function afgerondDag(dag) {
+    if (dag < vandaagStr()) return true;
+    if (window.Daglijst?.afgerondOp) return !!Daglijst.afgerondOp(dag);
+    let af = {}; try { af = JSON.parse(localStorage.getItem('vogelapp.afgerond') || '{}'); } catch (e) {}
+    const op = af[dag]; if (!op) return false;
+    return !Object.values(lijsten()[dag] || {}).some(r => (r.tikken || []).some(t => t.t > op));
+  }
   // Afgeronde daglijsten (vandaag loopt nog): datum, plek, aantallen. Tik = welke soorten.
   function daglijstenBlok(dagen, pl, vogels) {
-    const af = dagen.filter(d => d.dag !== vandaagStr()).reverse();
+    const af = dagen.filter(d => afgerondDag(d.dag)).reverse();
     if (!af.length) return `<section><h2 class="pf-h">Jouw daglijsten</h2><div class="pf-kaart pf-leegdag">
-      <p>${dagen.length ? 'Je daglijst van vandaag komt hier te staan zodra de dag voorbij is.' : 'Je hebt nog geen daglijst opgeslagen. Tel je vogels op een daglijst, dan zie je hier per dag waar je was en wat je zag.'}</p>
+      <p>${dagen.length ? 'Je daglijst van vandaag komt hier te staan zodra je hem afrondt of de dag voorbij is.' : 'Je hebt nog geen daglijst opgeslagen. Tel je vogels op een daglijst, dan zie je hier per dag waar je was en wat je zag.'}</p>
       ${dagen.length ? '' : '<a class="knop-donker" href="#/daglijst">Begin een daglijst</a>'}</div></section>`;
     const dl = lijsten(); const toon = st.alleDagen ? af : af.slice(0, 5);
     return `<section><h2 class="pf-h">Jouw daglijsten</h2>
