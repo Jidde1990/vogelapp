@@ -1338,16 +1338,16 @@
   "bronnen": "Nagezocht bij Vroege Vogels, Discover Wildlife, Nature (2003), Universiteit Leiden, The Conversation en BTO, in onze eigen woorden. Kenmerken en grootte: RSPB en Vogelbescherming.",
   "feitjes": [
    {
+    "titel": "Een mees die vleermuizen eet",
+    "tekst": "In een grot in Hongarije zagen onderzoekers in strenge winters koolmezen winterslapende dwergvleermuizen doden en opeten. Toen er zonnebloempitten en vet bij de grot lagen, gebeurde dat bijna niet meer."
+   },
+   {
     "titel": "Een vroege zanger",
     "tekst": "Hij is een van de eerste zangers van het jaar. Vaak hoor je hem in januari al: twee heldere tonen, steeds herhaald."
    },
    {
     "titel": "Zingt hoger in de stad",
     "tekst": "Leidse onderzoekers ontdekten in 2003 dat koolmezen hoger zingen in lawaaiige straten. Zo komen ze boven het verkeer uit."
-   },
-   {
-    "titel": "Melkflessen openen",
-    "tekst": "In 1921 leerden mezen in Engeland de doppen van melkflessen open te pikken. Het trucje verspreidde zich snel. Onderzoekers denken dat ze het van elkaar afkeken."
    }
   ],
   "kenmerken": {
@@ -1502,6 +1502,11 @@
   "lijkt_op_credits": "Pimpelmees: Paolo Zucca (CC BY); Zwarte mees: Андрей Агафонов (CC0)",
   "zo_vind_je": "In het bos en langs de bosranden. Hoor je “tie-tuu, tie-tuu”? Dan is hij dichtbij.",
   "feitjes_pool": [
+   {
+    "titel": "Een mees die vleermuizen eet",
+    "tekst": "In een grot in Hongarije zagen onderzoekers in strenge winters koolmezen winterslapende dwergvleermuizen doden en opeten. Toen er zonnebloempitten en vet bij de grot lagen, gebeurde dat bijna niet meer.",
+    "lijst": "In Hongarije eten koolmezen soms winterslapende vleermuizen."
+   },
    {
     "titel": "Een vroege zanger",
     "tekst": "Hij is een van de eerste zangers van het jaar. Vaak hoor je hem in januari al: twee heldere tonen, steeds herhaald.",
@@ -4111,7 +4116,7 @@
    },
    {
     "titel": "Van zeldzaamheid tot gewoon",
-    "tekst": "In 1978 broedde hij voor het eerst in Nederland, in de Oostvaardersplassen. Nu broeden er zo'n 300 paar, en zie je hem vooral in de winter op veel plekken in weilanden en langs sloten."
+    "tekst": "In 1978 broedde hij voor het eerst in Nederland, in de Oostvaardersplassen. In 2025 broedden er 570 tot 630 paar, en in de winter zie je hem op veel plekken."
    },
    {
     "titel": "Een reiger op muizenjacht",
@@ -4239,7 +4244,7 @@
    },
    {
     "titel": "Van zeldzaamheid tot gewoon",
-    "tekst": "In 1978 broedde hij voor het eerst in Nederland, in de Oostvaardersplassen. Nu broeden er zo'n 300 paar, en zie je hem vooral in de winter op veel plekken in weilanden en langs sloten.",
+    "tekst": "In 1978 broedde hij voor het eerst in Nederland, in de Oostvaardersplassen. In 2025 broedden er 570 tot 630 paar, en in de winter zie je hem op veel plekken.",
     "lijst": "Broedde pas in 1978 voor het eerst in NL. Nu zie je hem in veel weilanden."
    },
    {
@@ -4249,8 +4254,8 @@
    },
    {
     "titel": "Een zwarte snavel in de broedtijd",
-    "tekst": "Meestal heeft de grote zilverreiger een gele snavel. In de broedtijd wordt die zwart en kleuren de poten kort rood.",
-    "lijst": "In de broedtijd zwarte snavel en even rode poten."
+    "tekst": "Meestal heeft de grote zilverreiger een gele snavel. In de broedtijd wordt die zwart, met alleen nog wat geel aan de basis.",
+    "lijst": "In de broedtijd wordt zijn gele snavel zwart."
    },
    {
     "titel": "Gele snavel, zwarte poten",
@@ -4259,8 +4264,8 @@
    },
    {
     "titel": "Wadend op jacht",
-    "tekst": "De grote zilverreiger jaagt actiever dan de blauwe reiger: hij waadt door ondiep water op zoek naar vis.",
-    "lijst": "Jaagt actiever dan de blauwe reiger, wadend door ondiep water."
+    "tekst": "De grote zilverreiger jaagt op dezelfde manier als de blauwe reiger. Hij waadt door ondiep water en zoekt daar naar vis.",
+    "lijst": "Jaagt net als de blauwe reiger: wadend door ondiep water."
    }
   ]
  },
@@ -4805,6 +4810,21 @@
     "titel": "Een rode broek",
     "tekst": "De grote bonte specht is zwart-wit met een knalrode onderstaart, zijn 'rode broek'. Het mannetje heeft ook een rode vlek op zijn achterhoofd en jongen hebben een rood petje.",
     "lijst": "Rood onder de staart; mannetje rood achterhoofd, jong rood petje."
+   },
+   {
+    "titel": "Jongen met een rood petje",
+    "tekst": "Een jonge grote bonte specht heeft een helemaal rode kruin, als een petje. Bij volwassen mannetjes zit het rood alleen achter op de kop.",
+    "lijst": "Jonge spechten hebben een rood petje."
+   },
+   {
+    "titel": "Elk jaar een nieuw huis",
+    "tekst": "Grote bonte spechten hakken elk jaar een nieuwe nestholte uit in een boom. Daarin leggen ze hun eieren.",
+    "lijst": "Hakt elk jaar een nieuw nestgat."
+   },
+   {
+    "titel": "Golvend van boom naar boom",
+    "tekst": "Een grote bonte specht vliegt niet recht, maar op en neer in golven. Daaraan herken je hem al in de vlucht.",
+    "lijst": "Vliegt in duidelijke golven."
    }
   ]
  },
@@ -4962,6 +4982,11 @@
     "titel": "Honderdduizend in de herfst",
     "tekst": "In de herfst trekken er zo'n 120.000 tot 145.000 krakeenden door Nederland. Veel blijven hier de hele winter: dan zitten er zo'n 100.000.",
     "lijst": "In de herfst trekken hier ruim 100.000 krakeenden door."
+   },
+   {
+    "titel": "Grijs van heel fijne streepjes",
+    "tekst": "Van een afstand ziet het mannetje krakeend er gewoon grijs uit. Van dichtbij zie je dat dat grijs bestaat uit heel fijne streepjes en spikkels.",
+    "lijst": "Van dichtbij is zijn grijs een fijn patroon van streepjes."
    },
    {
     "titel": "Een zwart achtereind",
@@ -5130,6 +5155,11 @@
     "titel": "Wie heeft de grootste knobbel",
     "tekst": "Op de snavel van de knobbelzwaan zit een zwarte knobbel. Bij het mannetje is die knobbel groter dan bij het vrouwtje.",
     "lijst": "Het mannetje heeft een grotere knobbel dan het vrouwtje."
+   },
+   {
+    "titel": "Moeder broedt, vader waakt",
+    "tekst": "Bij knobbelzwanen broedt het vrouwtje de eieren uit. Het mannetje houdt intussen de wacht en verjaagt indringers.",
+    "lijst": "Het vrouwtje broedt, het mannetje houdt de wacht."
    },
    {
     "titel": "Sissen bij het nest",
@@ -7160,9 +7190,19 @@
     "lijst": "Zingt elk stukje van zijn lied twee of drie keer."
    },
    {
+    "titel": "Kleiner dan de grote lijster",
+    "tekst": "De grote lijster lijkt op de zanglijster, maar is groter en heeft grotere, rondere vlekken. Bij de zanglijster zijn de vlekjes kleiner en puntiger.",
+    "lijst": "Kleiner dan de grote lijster, met puntiger vlekjes."
+   },
+   {
     "titel": "Pijlpuntjes op de borst",
     "tekst": "De zanglijster heeft een lichte borst vol donkere vlekjes in de vorm van pijlpuntjes. Zijn rug is egaal bruin.",
     "lijst": "Lichte borst vol donkere pijlpuntjes."
+   },
+   {
+    "titel": "Een scherp tsip",
+    "tekst": "Behalve zijn bekende lied laat de zanglijster een kort, scherp roepje horen: tsip.",
+    "lijst": "Zijn roep is een kort, scherp tsip."
    }
   ],
   "zo_reist": {
@@ -8904,8 +8944,8 @@
     "tekst": "In de broedtijd heeft het mannetje rietgors een zwarte kop met een witte halsband. In de winter verdwijnt het zwart grotendeels, en lijkt hij op het vrouwtje met haar gestreepte kop."
    },
    {
-    "titel": "Witte randjes bij het wegvliegen",
-    "tekst": "Vliegt een rietgors weg, kijk dan naar zijn staart. De donkere staart heeft opvallende witte zijkanten."
+    "titel": "Een paar metalen noten",
+    "tekst": "Het lied van de rietgors is kort en simpel: meestal maar een paar metaalachtige noten. Je hoort het vanaf eind februari tot in de zomer."
    }
   ],
   "kenmerken": {
@@ -9049,9 +9089,19 @@
     "lijst": "Het mannetje heeft alleen in de zomer een zwarte kop."
    },
    {
+    "titel": "Een paar metalen noten",
+    "tekst": "Het lied van de rietgors is kort en simpel: meestal maar een paar metaalachtige noten. Je hoort het vanaf eind februari tot in de zomer.",
+    "lijst": "Zijn lied: maar een paar metaalachtige noten."
+   },
+   {
     "titel": "Witte randjes bij het wegvliegen",
     "tekst": "Vliegt een rietgors weg, kijk dan naar zijn staart. De donkere staart heeft opvallende witte zijkanten.",
     "lijst": "Bij wegvliegen: donkere staart met witte randen."
+   },
+   {
+    "titel": "Een nest in een graspol",
+    "tekst": "Het vrouwtje bouwt het nest, laag in een graspol of tussen plantenstengels. Ze legt meestal vier of vijf eieren.",
+    "lijst": "Nest laag in een graspol, vier of vijf eieren."
    }
   ]
  },
@@ -11346,8 +11396,8 @@
    },
    {
     "titel": "Een tunnel in de oever",
-    "tekst": "De ijsvogel bouwt geen nest in een boom. Hij graaft een tunnel van minstens een halve meter diep in een steile oever.",
-    "lijst": "Graaft een tunnel van een halve meter in een steile oever."
+    "tekst": "De ijsvogel bouwt geen nest in een boom. Hij graaft een tunnel in een steile oever, vaak langer dan een halve meter.",
+    "lijst": "Graaft een tunnel van vaak meer dan een halve meter in een steile oever."
    }
   ]
  },
@@ -11373,8 +11423,8 @@
     "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes."
    },
    {
-    "titel": "Roodbruine wangen in de zomer",
-    "tekst": "In de zomer heeft de dodaars roodbruine wangen en keel en een lichte vlek bij de basis van zijn snavel."
+    "titel": "Een donzig achterwerk",
+    "tekst": "De dodaars zet de veren op zijn achterkant vaak op. Daardoor ziet hij er van achteren uit als een rond, donzig bolletje."
    }
   ],
   "kenmerken": {
@@ -11500,6 +11550,11 @@
     "titel": "Een drijvend nest",
     "tekst": "De dodaars bouwt een drijvend vlot van waterplanten, vastgemaakt aan planten in het water. Hij eet vooral insecten en hun larven, maar ook slakjes, kikkervisjes en kleine visjes.",
     "lijst": "Broedt op een drijvend vlot van waterplanten."
+   },
+   {
+    "titel": "Een donzig achterwerk",
+    "tekst": "De dodaars zet de veren op zijn achterkant vaak op. Daardoor ziet hij er van achteren uit als een rond, donzig bolletje.",
+    "lijst": "Van achteren een rond, donzig bolletje op het water."
    },
    {
     "titel": "Roodbruine wangen in de zomer",
@@ -12056,12 +12111,12 @@
     "tekst": "In de jaren zestig ging de holenduif hard achteruit door gif op zaaizaad. Sinds dat gif verdween, is hij sterk teruggekomen en nu een talrijke broedvogel."
    },
    {
-    "titel": "Een duif in een hol",
-    "tekst": "De holenduif doet zijn naam eer aan: hij broedt in een holte. Hij gebruikt holle bomen en nestkasten, en soms zelfs een konijnenhol."
+    "titel": "Soms in een konijnenhol",
+    "tekst": "De holenduif broedt in holtes, vooral in oude bomen. Soms legt hij zijn eieren zelfs in een konijnenhol."
    },
    {
-    "titel": "Twee zwarte streepjes",
-    "tekst": "De holenduif is kleiner dan een houtduif en heeft een groenglanzende vlek in zijn nek. In de vlucht zie je twee korte zwarte strepen op zijn grijze vleugel."
+    "titel": "Een duif in een hol",
+    "tekst": "De holenduif doet zijn naam eer aan: hij broedt in een holte. Hij gebruikt holle bomen en nestkasten, en soms zelfs een konijnenhol."
    }
   ],
   "kenmerken": {
@@ -12164,6 +12219,11 @@
     "lijst": "Ging hard achteruit door zaaigif, maar is sterk teruggekomen."
    },
    {
+    "titel": "Soms in een konijnenhol",
+    "tekst": "De holenduif broedt in holtes, vooral in oude bomen. Soms legt hij zijn eieren zelfs in een konijnenhol.",
+    "lijst": "Broedt in boomholtes, en soms in een konijnenhol."
+   },
+   {
     "titel": "Een duif in een hol",
     "tekst": "De holenduif doet zijn naam eer aan: hij broedt in een holte. Hij gebruikt holle bomen en nestkasten, en soms zelfs een konijnenhol.",
     "lijst": "Broedt in een holle boom of soms zelfs in een konijnenhol."
@@ -12172,6 +12232,11 @@
     "titel": "Twee zwarte streepjes",
     "tekst": "De holenduif is kleiner dan een houtduif en heeft een groenglanzende vlek in zijn nek. In de vlucht zie je twee korte zwarte strepen op zijn grijze vleugel.",
     "lijst": "Twee zwarte streepjes op de vleugel."
+   },
+   {
+    "titel": "Een groene glans in de nek",
+    "tekst": "De holenduif is blauwgrijs met een groenglanzende vlek in zijn nek. Hij is kleiner dan de houtduif.",
+    "lijst": "Blauwgrijs, groene glans in de nek, kleiner dan een houtduif."
    }
   ]
  },
@@ -12318,6 +12383,11 @@
     "titel": "Maar een paar maanden hier",
     "tekst": "De gierzwaluw is maar kort bij ons. Hij komt eind april of begin mei aan, brengt één nest jongen groot en vertrekt in juli of augustus weer naar Afrika.",
     "lijst": "Is maar kort hier: van eind april tot de zomer."
+   },
+   {
+    "titel": "Sikkels en een licht keeltje",
+    "tekst": "De gierzwaluw is helemaal donker, op een licht keelvlekje na dat je moeilijk ziet. Zijn lange vleugels hebben de vorm van een sikkel.",
+    "lijst": "Donker, met sikkelvormige vleugels."
    }
   ],
   "zo_reist": {
@@ -15394,6 +15464,11 @@
     "titel": "Samen in de slaapboom",
     "tekst": "Buiten de broedtijd slapen halsbandparkieten samen in grote groepen in bomen. Op zo'n slaapplaats kunnen er honderden zitten.",
     "lijst": "Slaapt 's winters met honderden samen in bomen."
+   },
+   {
+    "titel": "Je hoort hem al van ver",
+    "tekst": "De halsbandparkiet is een luidruchtige vogel: hij krijst hard en vaak. In de vlucht zie je spitse vleugels en een lange staart.",
+    "lijst": "Luid krijsend, met spitse vleugels en een lange staart."
    }
   ]
  },
@@ -15411,16 +15486,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Een zanger die anderen nadoet",
+    "tekst": "Het lied van de blauwborst is heel gevarieerd. Er zitten veel imitaties van andere vogels in."
+   },
+   {
     "titel": "Een comeback in het riet",
     "tekst": "Vroeger verdween de blauwborst op veel plekken, omdat moerassen werden drooggelegd. Sinds de jaren zeventig gaat het juist spectaculair goed, dankzij nieuwe natuur zoals de Oostvaardersplassen, de Biesbosch en het Lauwersmeer: nu zijn er 13.000 tot 17.000 paar."
    },
    {
     "titel": "Een witte of een rode ster",
     "tekst": "Midden in de blauwe keel van het mannetje zit een vlek: de 'ster'. Bij onze blauwborsten is die wit, bij de Scandinavische vorm roodoranje."
-   },
-   {
-    "titel": "Een verstopt nest op de grond",
-    "tekst": "De blauwborst broedt in dichte, lage begroeiing bij water, met hier en daar wat open plekken. Zijn nest ligt goed verstopt op de grond, tussen gras en struikjes."
    }
   ],
   "kenmerken": {
@@ -15565,6 +15640,11 @@
   "lijkt_op_credits": "Roodborst: Jidde Hoogkamer (); Zwarte roodstaart: Dario Taraborelli (CC0); Nachtegaal: amantedarmanin (CC BY)",
   "feitjes_pool": [
    {
+    "titel": "Een zanger die anderen nadoet",
+    "tekst": "Het lied van de blauwborst is heel gevarieerd. Er zitten veel imitaties van andere vogels in.",
+    "lijst": "Zijn lied zit vol nagedane andere vogels."
+   },
+   {
     "titel": "Een comeback in het riet",
     "tekst": "Vroeger verdween de blauwborst op veel plekken, omdat moerassen werden drooggelegd. Sinds de jaren zeventig gaat het juist spectaculair goed, dankzij nieuwe natuur zoals de Oostvaardersplassen, de Biesbosch en het Lauwersmeer: nu zijn er 13.000 tot 17.000 paar.",
     "lijst": "Sinds de jaren zeventig gaat het spectaculair goed met hem."
@@ -15575,9 +15655,24 @@
     "lijst": "Witte ster in de blauwe keel; Scandinavische vogels hebben een rode."
    },
    {
+    "titel": "Op weg naar Spanje en Afrika",
+    "tekst": "Tussen eind juli en september vertrekken onze blauwborsten naar Zuidwest-Europa en West-Afrika. Vanaf maart komen ze terug.",
+    "lijst": "Overwintert in Zuidwest-Europa en West-Afrika; terug vanaf maart."
+   },
+   {
+    "titel": "Roestbruin aan de staart",
+    "tekst": "Duikt een blauwborst weg in de struiken, dan zie je roestbruine vlakken aan de basis van zijn staart.",
+    "lijst": "Wegduikend laat hij roestbruine vlakken aan zijn staart zien."
+   },
+   {
     "titel": "Een verstopt nest op de grond",
     "tekst": "De blauwborst broedt in dichte, lage begroeiing bij water, met hier en daar wat open plekken. Zijn nest ligt goed verstopt op de grond, tussen gras en struikjes.",
     "lijst": "Nest verstopt op de grond, in lage begroeiing bij water."
+   },
+   {
+    "titel": "Een vrouwtje zonder blauw",
+    "tekst": "Het vrouwtje blauwborst heeft geen blauwe borst. Je herkent haar aan de lichte streep boven haar oog.",
+    "lijst": "Vrouwtje: geen blauw, wel een lichte wenkbrauwstreep."
    }
   ],
   "zo_reist": {
@@ -15619,12 +15714,12 @@
     "tekst": "Er zijn drie soorten kemphaanmannetjes: vechters met een bonte kraag, 'satellieten' met een witte kraag die meeliften, en kleine mannetjes die eruitzien als een vrouwtje. Die laatste sluipen naar binnen terwijl de anderen vechten; het verschil zit in hun genen."
    },
    {
-    "titel": "Bijna verdwenen als broedvogel",
-    "tekst": "Rond 1950 broedden er in Nederland nog minstens 6.000 kemphaanvrouwtjes. Nu zijn er nog maar 10 tot 30 paar (2018-2020), door verdroging en de moderne landbouw."
+    "titel": "Geen kraag hetzelfde",
+    "tekst": "In het voorjaar krijgt het mannetje kemphaan een grote kraag van veren. Kleur en tekening verschillen sterk van mannetje tot mannetje."
    },
    {
-    "titel": "Moeder doet alles alleen",
-    "tekst": "Terwijl de mannetjes op hun baltsplaats imponeren, broedt het vrouwtje in haar eentje. Ze legt haar eieren in een kuiltje, goed verstopt in laag gras, soms vlak bij andere vrouwtjes."
+    "titel": "Bijna verdwenen als broedvogel",
+    "tekst": "Rond 1950 broedden er in Nederland nog minstens 6.000 kemphaanvrouwtjes. Nu zijn er nog maar 10 tot 30 paar (2018-2020), door verdroging en de moderne landbouw."
    }
   ],
   "kenmerken": {
@@ -15771,6 +15866,11 @@
     "lijst": "Sommige mannetjes vermommen zich als vrouwtje."
    },
    {
+    "titel": "Geen kraag hetzelfde",
+    "tekst": "In het voorjaar krijgt het mannetje kemphaan een grote kraag van veren. Kleur en tekening verschillen sterk van mannetje tot mannetje.",
+    "lijst": "Elk mannetje heeft in het voorjaar zijn eigen kleur kraag."
+   },
+   {
     "titel": "Bijna verdwenen als broedvogel",
     "tekst": "Rond 1950 broedden er in Nederland nog minstens 6.000 kemphaanvrouwtjes. Nu zijn er nog maar 10 tot 30 paar (2018-2020), door verdroging en de moderne landbouw.",
     "lijst": "Van 6.000 broedende vrouwtjes naar nog geen 30 paar."
@@ -15784,6 +15884,11 @@
     "titel": "Witte vlekken naast de staart",
     "tekst": "Vliegt een kemphaan op, dan zie je aan weerszijden van zijn staart een witte vlek. Zijn vleugelstreep is maar zwak.",
     "lijst": "Vlucht: witte vlekken naast staart."
+   },
+   {
+    "titel": "Een kleiner, bruin vrouwtje",
+    "tekst": "Het vrouwtje kemphaan is kleiner dan het mannetje en heeft geen kraag. Ze is bruin, met een fijn patroon.",
+    "lijst": "Vrouwtje: kleiner, bruin en zonder kraag."
    }
   ],
   "zo_reist": {
@@ -16209,8 +16314,8 @@
     "tekst": "In Nederland broeden hooguit 5 tot 15 paar pijlstaarten (2018-2020). In de winter zitten er juist 22.800 tot 29.000 (2016-2021)."
    },
    {
-    "titel": "Een staart als een pijl",
-    "tekst": "De pijlstaart dankt zijn naam aan zijn lange, spitse staart. Het mannetje heeft een donkerbruine kop en een lichte, witte hals."
+    "titel": "Kopje-onder in ondiep water",
+    "tekst": "De pijlstaart zoekt zijn eten door te grondelen: hij steekt zijn kop en hals onder water, met zijn achterlijf omhoog. Zo vindt hij zaden en waterplantjes op de bodem van ondiep water."
    }
   ],
   "kenmerken": {
@@ -16336,6 +16441,11 @@
     "titel": "Wintergast, bijna nooit broedvogel",
     "tekst": "In Nederland broeden hooguit 5 tot 15 paar pijlstaarten (2018-2020). In de winter zitten er juist 22.800 tot 29.000 (2016-2021).",
     "lijst": "Broedt hier bijna nooit, maar 's winters zijn er duizenden."
+   },
+   {
+    "titel": "Kopje-onder in ondiep water",
+    "tekst": "De pijlstaart zoekt zijn eten door te grondelen: hij steekt zijn kop en hals onder water, met zijn achterlijf omhoog. Zo vindt hij zaden en waterplantjes op de bodem van ondiep water.",
+    "lijst": "Kop en hals onder water, achterlijf omhoog: zo eet hij."
    },
    {
     "titel": "Een staart als een pijl",
@@ -17252,6 +17362,11 @@
     "titel": "Scheerend over het water weg",
     "tekst": "Schrik je een oeverloper op, dan vliegt hij laag over het water weg met stijve, trillende vleugelslagen. Aan die vlucht herken je hem al van ver.",
     "lijst": "Vliegt laag over het water weg met stijve, trillende vleugelslagen."
+   },
+   {
+    "titel": "Samen op vier eieren",
+    "tekst": "Een oeverloper legt meestal vier eieren, goed verstopt op de grond. Mannetje en vrouwtje broeden ze samen uit, in zo'n drie weken.",
+    "lijst": "Vier eieren, en vader en moeder broeden samen."
    },
    {
     "titel": "Die-die-die bij het opvliegen",
@@ -19234,6 +19349,11 @@
     "titel": "Een vurige kop",
     "tekst": "Het mannetje vuurgoudhaan heeft een diep oranje streep midden op zijn kruin. Met de witte wenkbrauw en zwarte oogstreep ziet zijn kop er vurig uit.",
     "lijst": "Man: diep oranje kruinstreep."
+   },
+   {
+    "titel": "Bij het vrouwtje geel",
+    "tekst": "Alleen het mannetje vuurgoudhaan heeft een oranje streep op zijn kruin. Bij het vrouwtje is die streep geel.",
+    "lijst": "Het vrouwtje heeft een gele kruinstreep."
    }
   ],
   "zo_reist": {
@@ -19402,6 +19522,11 @@
     "titel": "Een lichte wenkbrauw en een kuifje",
     "tekst": "De boomleeuwerik heeft een opvallende lichte streep boven zijn oog. Op zijn kop zit een klein kuifje, dat je niet altijd ziet.",
     "lijst": "Lichte wenkbrauwstreep en klein kuifje."
+   },
+   {
+    "titel": "Vaak twee keer per jaar jongen",
+    "tekst": "Het vrouwtje boomleeuwerik legt drie tot vijf eieren en broedt ze alleen uit, in ongeveer twee weken. Vaak volgt er daarna nog een tweede legsel.",
+    "lijst": "Drie tot vijf eieren, en vaak nog een tweede legsel."
    }
   ],
   "zo_reist": {
@@ -23499,8 +23624,8 @@
     "tekst": "Goudvinken zitten graag verscholen in de dekking, dus meestal hoor je ze eerst: een zacht, fluitend roepje. Volg dat geluid en je ziet misschien de roze borst van het mannetje."
    },
    {
-    "titel": "Roze borst, zwart petje, witte stuit",
-    "tekst": "Het mannetje goudvink heeft een felle roodroze borst en een zwarte kap. Als hij wegvliegt, flitst zijn witte stuit op."
+    "titel": "Ook het vrouwtje draagt een zwart petje",
+    "tekst": "Niet alleen het mannetje, ook het vrouwtje goudvink heeft een zwart petje. Haar borst is alleen veel doffer grijs, zonder het felle roze."
    }
   ],
   "kenmerken": {
@@ -23626,6 +23751,16 @@
     "titel": "Eerst horen, dan zien",
     "tekst": "Goudvinken zitten graag verscholen in de dekking, dus meestal hoor je ze eerst: een zacht, fluitend roepje. Volg dat geluid en je ziet misschien de roze borst van het mannetje.",
     "lijst": "Je hoort hem meestal eerst: een zacht fluitend roepje uit de struiken."
+   },
+   {
+    "titel": "Ook het vrouwtje draagt een zwart petje",
+    "tekst": "Niet alleen het mannetje, ook het vrouwtje goudvink heeft een zwart petje. Haar borst is alleen veel doffer grijs, zonder het felle roze.",
+    "lijst": "Ook het vrouwtje heeft een zwart petje."
+   },
+   {
+    "titel": "Een jonge goudvink zonder petje",
+    "tekst": "Een jonge goudvink lijkt op het vrouwtje, maar mist het zwarte petje. Zijn kop is bruinig.",
+    "lijst": "Jonge goudvinken hebben nog geen zwart petje."
    },
    {
     "titel": "Roze borst, zwart petje, witte stuit",
@@ -23980,6 +24115,11 @@
     "titel": "Roodbruin in de lente",
     "tekst": "In zijn zomerkleed is het mannetje rosse grutto warm roodbruin. In de winter is de rosse grutto veel valer.",
     "lijst": "Zomer: roodbruin."
+   },
+   {
+    "titel": "Wachten op een rustige zandplaat",
+    "tekst": "Bij hoogwater rusten rosse grutto's in groepen, vaak op een rustige zandplaat.",
+    "lijst": "Bij hoogwater rusten ze in groepen."
    }
   ],
   "zo_reist": {
@@ -24191,8 +24331,8 @@
     "tekst": "De grote stern herken je aan zijn lange zwarte snavel met een geel puntje. Verder is hij heel wit, met een zwarte kap."
    },
    {
-    "titel": "Eén of twee eieren",
-    "tekst": "De grote stern broedt in kolonies aan de kust. Een paar legt meestal maar één of twee eieren."
+    "titel": "Een rommelige kuif",
+    "tekst": "In de zomer draagt de grote stern een zwarte kap. Achter op zijn kop steken de veren uit als een rommelig kuifje."
    }
   ],
   "kenmerken": {
@@ -24312,6 +24452,11 @@
     "titel": "Een gele stip op de snavel",
     "tekst": "De grote stern herken je aan zijn lange zwarte snavel met een geel puntje. Verder is hij heel wit, met een zwarte kap.",
     "lijst": "Zwarte snavel met een geel puntje en een zwarte kap."
+   },
+   {
+    "titel": "Een rommelige kuif",
+    "tekst": "In de zomer draagt de grote stern een zwarte kap. Achter op zijn kop steken de veren uit als een rommelig kuifje.",
+    "lijst": "Zwarte kap met een rommelig kuifje."
    },
    {
     "titel": "Eén of twee eieren",
@@ -25717,12 +25862,12 @@
     "tekst": "Bij de huismus zie je meteen wie het mannetje is, maar bij de ringmus lijken man en vrouw precies op elkaar. Ze broeden graag met een paar stelletjes vlak bij elkaar."
    },
    {
-    "titel": "Een holenbroeder in kleine kolonies",
-    "tekst": "Ringmussen broeden in gaten en holtes: in oude bomen, in schuren en graag in nestkasten. Vaak doen ze dat met een paar paartjes vlak bij elkaar."
+    "titel": "Kleiner, met een witte halsband",
+    "tekst": "De ringmus is iets kleiner dan de huismus. Om zijn nek loopt een smalle, lichte halsband."
    },
    {
-    "titel": "Een stip op de wang",
-    "tekst": "De ringmus heeft een roodbruine kruin en witte wangen met een donkere vlek erop. Daaraan onderscheid je hem het makkelijkst van de huismus."
+    "titel": "Een holenbroeder in kleine kolonies",
+    "tekst": "Ringmussen broeden in gaten en holtes: in oude bomen, in schuren en graag in nestkasten. Vaak doen ze dat met een paar paartjes vlak bij elkaar."
    }
   ],
   "kenmerken": {
@@ -25830,6 +25975,11 @@
     "titel": "Mannetje en vrouwtje in hetzelfde pak",
     "tekst": "Bij de huismus zie je meteen wie het mannetje is, maar bij de ringmus lijken man en vrouw precies op elkaar. Ze broeden graag met een paar stelletjes vlak bij elkaar.",
     "lijst": "Man en vrouw zien er precies hetzelfde uit."
+   },
+   {
+    "titel": "Kleiner, met een witte halsband",
+    "tekst": "De ringmus is iets kleiner dan de huismus. Om zijn nek loopt een smalle, lichte halsband.",
+    "lijst": "Kleiner dan een huismus, met een lichte halsband."
    },
    {
     "titel": "Een holenbroeder in kleine kolonies",
@@ -27734,8 +27884,8 @@
     "tekst": "De 'oren' op de kop van de ransuil zijn helemaal geen oren, maar pluimpjes van veren. Bij gevaar zet hij ze rechtop."
    },
    {
-    "titel": "Samen in één boom",
-    "tekst": "In de winter zoeken ransuilen elkaar op. Ze slapen overdag samen in dezelfde boom of struik, soms met tien of meer tegelijk. Ze zitten dan stil tegen de stam, perfect gecamoufleerd."
+    "titel": "Een tweedehands nest",
+    "tekst": "De ransuil broedt meestal in een oud nest van een kraai of ekster. Hij leent dus een nest van een andere vogel."
    }
   ],
   "kenmerken": {
@@ -27835,9 +27985,24 @@
     "lijst": "Zijn 'oren' zijn veren; bij gevaar zet hij ze rechtop."
    },
    {
+    "titel": "Een tweedehands nest",
+    "tekst": "De ransuil broedt meestal in een oud nest van een kraai of ekster. Hij leent dus een nest van een andere vogel.",
+    "lijst": "Broedt in een oud nest van een kraai of ekster."
+   },
+   {
     "titel": "Samen in één boom",
     "tekst": "In de winter zoeken ransuilen elkaar op. Ze slapen overdag samen in dezelfde boom of struik, soms met tien of meer tegelijk. Ze zitten dan stil tegen de stam, perfect gecamoufleerd.",
     "lijst": "Overdag slapen ze in de winter soms met meer dan tien in één boom."
+   },
+   {
+    "titel": "Felle oranje ogen",
+    "tekst": "De ransuil kijkt je aan met felle oranje ogen. Samen met de lange oorpluimen herken je hem daaraan.",
+    "lijst": "Herken hem aan felle oranje ogen en oorpluimen."
+   },
+   {
+    "titel": "Lang en dun bij gevaar",
+    "tekst": "Voelt een ransuil zich bedreigd, dan drukt hij zijn veren plat tegen zijn lijf. Hij ziet er dan opeens lang en dun uit.",
+    "lijst": "Bij gevaar maakt hij zich lang en dun."
    }
   ]
  },
@@ -29021,12 +29186,12 @@
     "tekst": "Het bekende 'oehoe' van de bosuil komt vaak van twee vogels tegelijk. Het mannetje roept 'hoe-hoe-hoeee', en het vrouwtje antwoordt met een scherp 'ke-wiek'."
    },
    {
-    "titel": "Onzichtbaar tegen de boomstam",
-    "tekst": "Overdag zit de bosuil vaak dicht tegen een boomstam aangedrukt. Met zijn gevlekte bruine of grijze veren valt hij dan bijna weg tegen de schors."
+    "titel": "Uit het nest voordat ze kunnen vliegen",
+    "tekst": "Jonge bosuilen verlaten het nest al voordat ze kunnen vliegen. Ze klauteren dan rond in de bomen bij het nest."
    },
    {
-    "titel": "Al vroeg op de eieren",
-    "tekst": "De bosuil begint al vroeg in het jaar met broeden. Meestal liggen de eieren al in maart in de boomholte."
+    "titel": "Onzichtbaar tegen de boomstam",
+    "tekst": "Overdag zit de bosuil vaak dicht tegen een boomstam aangedrukt. Met zijn gevlekte bruine of grijze veren valt hij dan bijna weg tegen de schors."
    }
   ],
   "kenmerken": {
@@ -29135,6 +29300,11 @@
     "lijst": "Het mannetje roept 'hoe', het vrouwtje antwoordt 'ke-wiek'."
    },
    {
+    "titel": "Uit het nest voordat ze kunnen vliegen",
+    "tekst": "Jonge bosuilen verlaten het nest al voordat ze kunnen vliegen. Ze klauteren dan rond in de bomen bij het nest.",
+    "lijst": "Jongen klauteren uit het nest voor ze kunnen vliegen."
+   },
+   {
     "titel": "Onzichtbaar tegen de boomstam",
     "tekst": "Overdag zit de bosuil vaak dicht tegen een boomstam aangedrukt. Met zijn gevlekte bruine of grijze veren valt hij dan bijna weg tegen de schors.",
     "lijst": "Overdag zit hij tegen een stam, bijna onzichtbaar tegen de schors."
@@ -29143,6 +29313,16 @@
     "titel": "Al vroeg op de eieren",
     "tekst": "De bosuil begint al vroeg in het jaar met broeden. Meestal liggen de eieren al in maart in de boomholte.",
     "lijst": "Broedt al vroeg: meestal in maart al eieren."
+   },
+   {
+    "titel": "Zwarte ogen, geen oorpluimen",
+    "tekst": "De bosuil heeft een grote ronde kop met donkere, bijna zwarte ogen. Oorpluimen heeft hij niet.",
+    "lijst": "Ronde kop, zwarte ogen, geen oorpluimen."
+   },
+   {
+    "titel": "Grijs of roodbruin",
+    "tekst": "Bosuilen zijn er in verschillende kleuren: de een is grijs, de ander roodbruin. Allemaal hebben ze witte vlekken op de schouders.",
+    "lijst": "Er zijn grijze en roodbruine bosuilen."
    }
   ]
  },
@@ -29168,8 +29348,8 @@
     "tekst": "In de winter herken je de roodkeelduiker aan zijn dunne, licht opgewipte snavel. Alleen in de zomer heeft hij de rode keel waar hij naar heet."
    },
    {
-    "titel": "De kleinste duiker",
-    "tekst": "De roodkeelduiker is de kleinste soort uit de familie van de duikers."
+    "titel": "Alleen aan land om te broeden",
+    "tekst": "Op het land is de roodkeelduiker onhandig, en hij komt er alleen om te broeden. Zijn nest ligt vlak aan de waterkant."
    }
   ],
   "kenmerken": {
@@ -29289,6 +29469,11 @@
     "titel": "Een duiker met een wipsnavel",
     "tekst": "In de winter herken je de roodkeelduiker aan zijn dunne, licht opgewipte snavel. Alleen in de zomer heeft hij de rode keel waar hij naar heet.",
     "lijst": "Herken hem aan zijn dunne, licht opgewipte snavel."
+   },
+   {
+    "titel": "Alleen aan land om te broeden",
+    "tekst": "Op het land is de roodkeelduiker onhandig, en hij komt er alleen om te broeden. Zijn nest ligt vlak aan de waterkant.",
+    "lijst": "Komt alleen aan land om te broeden."
    },
    {
     "titel": "De kleinste duiker",
@@ -29651,8 +29836,8 @@
     "tekst": "Bij de zwarte ruiter doet het mannetje het meeste werk: hij broedt en brengt de jongen grotendeels alleen groot. Het vrouwtje vertrekt soms al voordat de eieren uitkomen."
    },
    {
-    "titel": "Een witte wig op de rug",
-    "tekst": "Vliegt een zwarte ruiter weg, dan zie je een witte wig op zijn rug. Die heeft hij in elk kleed."
+    "titel": "Grijs in de winter, en geen witte vleugelband",
+    "tekst": "In de winter is de zwarte ruiter grijs van boven en licht van onder, en lijkt hij op een tureluur. In de vlucht mist hij de witte band op de vleugel die de tureluur wel heeft."
    }
   ],
   "kenmerken": {
@@ -29773,6 +29958,11 @@
     "titel": "Vader voedt de kuikens op",
     "tekst": "Bij de zwarte ruiter doet het mannetje het meeste werk: hij broedt en brengt de jongen grotendeels alleen groot. Het vrouwtje vertrekt soms al voordat de eieren uitkomen.",
     "lijst": "Het mannetje brengt de jongen groot; het vrouwtje vertrekt soms al eerder."
+   },
+   {
+    "titel": "Grijs in de winter, en geen witte vleugelband",
+    "tekst": "In de winter is de zwarte ruiter grijs van boven en licht van onder, en lijkt hij op een tureluur. In de vlucht mist hij de witte band op de vleugel die de tureluur wel heeft.",
+    "lijst": "In de winter grijs, zonder witte band op de vleugel."
    },
    {
     "titel": "Een witte wig op de rug",
@@ -29979,9 +30169,8 @@
     "tekst": "Het mannetje wielewaal is knalgeel met zwarte vleugels, en toch zie je hem zelden. Hij zit verstopt hoog in de boomkruinen, en meestal hoor je alleen zijn fluitende zang."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden zo'n 1.700 tot 3.100 paar wielewalen (2018-2020). Sinds 1990 is de soort afgenomen, maar de laatste twaalf jaar gaat het weer iets beter.",
-    "info": true
+    "titel": "Duu-del-jo uit de boomtop",
+    "tekst": "De wielewaal fluit heldere, vloeiende tonen. Je kunt zijn lied onthouden als 'duudeljo'."
    }
   ],
   "kenmerken": {
@@ -30101,6 +30290,16 @@
     "titel": "Knalgeel en toch onzichtbaar",
     "tekst": "Het mannetje wielewaal is knalgeel met zwarte vleugels, en toch zie je hem zelden. Hij zit verstopt hoog in de boomkruinen, en meestal hoor je alleen zijn fluitende zang.",
     "lijst": "Knalgeel en toch zelden te zien; meestal hoor je alleen zijn gefluit."
+   },
+   {
+    "titel": "Duu-del-jo uit de boomtop",
+    "tekst": "De wielewaal fluit heldere, vloeiende tonen. Je kunt zijn lied onthouden als 'duudeljo'.",
+    "lijst": "Hoog in de bomen klinkt een helder 'duudeljo'."
+   },
+   {
+    "titel": "Een groen vrouwtje",
+    "tekst": "Het vrouwtje wielewaal is veel minder fel dan het gele mannetje. Ze is groenig van boven en vuilwit van onderen, met fijne streepjes.",
+    "lijst": "Vrouwtje: groenig boven, vuilwit en fijn gestreept onder."
    }
   ],
   "zo_reist": {
@@ -30936,8 +31135,8 @@
     "tekst": "De wespendief heeft stijve, schubachtige veertjes op zijn kop. Die beschermen hem tegen steken als hij een wespennest uitgraaft."
    },
    {
-    "titel": "Een klein kopje, een lange staart",
-    "tekst": "De wespendief lijkt op een buizerd, maar heeft een smal, vooruitstekend kopje en een langere staart."
+    "titel": "Vleugels plat, niet in een V",
+    "tekst": "Een cirkelende buizerd houdt zijn vleugels in een lichte V. De wespendief doet dat niet: hij houdt ze plat of iets naar beneden gebogen."
    }
   ],
   "kenmerken": {
@@ -31014,6 +31213,11 @@
     "titel": "Een pantser tegen steken",
     "tekst": "De wespendief heeft stijve, schubachtige veertjes op zijn kop. Die beschermen hem tegen steken als hij een wespennest uitgraaft.",
     "lijst": "Schubachtige veertjes op zijn kop beschermen hem tegen wespensteken."
+   },
+   {
+    "titel": "Vleugels plat, niet in een V",
+    "tekst": "Een cirkelende buizerd houdt zijn vleugels in een lichte V. De wespendief doet dat niet: hij houdt ze plat of iets naar beneden gebogen.",
+    "lijst": "Houdt zijn vleugels plat, niet in een V."
    },
    {
     "titel": "Een klein kopje, een lange staart",
@@ -33209,6 +33413,11 @@
     "titel": "Lichte randjes op de vleugel",
     "tekst": "De vleugelveren van de beflijster hebben lichte randen. Daardoor zie je op zijn zwarte vleugel een lichter vlak.",
     "lijst": "Lichter vlak op de vleugel."
+   },
+   {
+    "titel": "Een vrouwtje met een vagere bef",
+    "tekst": "Bij het vrouwtje beflijster is de witte bef minder duidelijk dan bij het mannetje. Het mannetje is ook zwarter.",
+    "lijst": "Het vrouwtje heeft een minder duidelijke bef."
    }
   ],
   "zo_reist": {
@@ -34325,8 +34534,8 @@
     "tekst": "De velduil is ook overdag actief, en daardoor makkelijker te zien dan de meeste uilen. Let op zijn felgele ogen en zijn heel korte oorpluimpjes."
    },
    {
-    "titel": "Gele ogen, kleine oortjes",
-    "tekst": "De velduil heeft felgele ogen. Zijn oorpluimpjes zijn zo kort dat je ze bijna niet ziet."
+    "titel": "Een uil met een nest op de grond",
+    "tekst": "De velduil broedt niet in een boom, maar op de grond tussen lage begroeiing."
    }
   ],
   "kenmerken": {
@@ -34419,9 +34628,24 @@
     "lijst": "Ook overdag actief; felgele ogen en heel korte oorpluimpjes."
    },
    {
+    "titel": "Een uil met een nest op de grond",
+    "tekst": "De velduil broedt niet in een boom, maar op de grond tussen lage begroeiing.",
+    "lijst": "Broedt op de grond, tussen lage planten."
+   },
+   {
+    "titel": "Een donkere vlek op de pols",
+    "tekst": "Vliegt een velduil over, kijk dan naar de onderkant van zijn vleugels. Die is licht, met een donkere vlek bij de pols.",
+    "lijst": "Lichte ondervleugel met een donkere polsvlek."
+   },
+   {
     "titel": "Gele ogen, kleine oortjes",
     "tekst": "De velduil heeft felgele ogen. Zijn oorpluimpjes zijn zo kort dat je ze bijna niet ziet.",
     "lijst": "Gele ogen, bijna geen oorpluimen."
+   },
+   {
+    "titel": "Laag op de uitkijk",
+    "tekst": "Een velduil zit vaak laag: op de grond of op een paaltje. Met zijn schutkleur valt hij daar weinig op.",
+    "lijst": "Zit vaak laag, op de grond of een paaltje."
    }
   ]
  },
