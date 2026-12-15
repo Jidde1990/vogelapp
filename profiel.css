@@ -107,3 +107,17 @@
 .pf-held-tegels span{font-size:13px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.86)}
 .pf-allekaart{border:0;padding:0;cursor:pointer;margin-bottom:22px}
 .pf-gk-soort{display:block;font-size:15px;margin-bottom:2px}
+/* Grote kaart: zoeken en legenda (Jidde 15 dec) */
+.pf-kzoek{position:absolute;top:calc(74px + env(safe-area-inset-top));left:14px;right:14px;z-index:2}
+.pf-kzoek input{width:100%;box-sizing:border-box;height:44px;border-radius:22px;border:0;padding:0 18px;font:inherit;font-size:15px;color:var(--inkt);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);-webkit-appearance:none;appearance:none}
+.pf-kzoek input:focus{outline:2px solid var(--blauw)}
+.pf-ksug{display:flex;flex-direction:column;margin-top:6px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.pf-ksug:empty{display:none}
+.pf-ksug button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;color:var(--inkt);text-align:left;border-top:1px solid #EEF0F6}
+.pf-ksug button:first-child{border-top:0}
+.pf-ksf{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.pf-kleg{position:absolute;left:12px;bottom:calc(36px + env(safe-area-inset-bottom));z-index:2;display:flex;gap:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:7px 11px;font-size:11px;font-weight:600;color:#565B7A;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pf-kleg span{display:flex;align-items:center;gap:5px}
+.pf-kleg i{width:8px;height:8px;border-radius:50%;background:#5466E8;box-shadow:0 0 0 1px #fff}
+.pf-kleg i.oranje{background:#F28C47}
+.pf-keerste{color:#C2621F!important;font-weight:700}
