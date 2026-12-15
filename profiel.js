@@ -173,9 +173,9 @@ const Profiel = (() => {
     const g = $('#pfstippen'); if (!g) return;
     const m = miniKaart();
     if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { g.innerHTML = m.stippen; return; }
-    // Soort gekozen (Jidde 15 dec): stipjes ploppen één voor één op met een zachte ring eromheen
-    const d = i => Math.min(i * 45, 700);
-    g.innerHTML = m.pl.map((x, i) => { const cx = KX(x.lon).toFixed(1), cy = KY(x.lat).toFixed(1);
+        // Eén voor één, oudste waarneming eerst; alles samen nooit langer dan 1 seconde (Jidde 15 dec): laatste start uiterlijk na 500 ms, plop + ring 500 ms
+    const pl = [...m.pl].sort((a, b) => a.t - b.t), stap = pl.length > 1 ? Math.min(160, 500 / (pl.length - 1)) : 0, d = i => Math.round(i * stap);
+    g.innerHTML = pl.map((x, i) => { const cx = KX(x.lon).toFixed(1), cy = KY(x.lat).toFixed(1);
       return `<circle class="pf-ring" cx="${cx}" cy="${cy}" r="6" style="animation-delay:${d(i)}ms"/><circle class="pf-pop" cx="${cx}" cy="${cy}" r="6" style="animation-delay:${d(i)}ms"/>`; }).join('');
   }
   function zoekRijen(q) {
