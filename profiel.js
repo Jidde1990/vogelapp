@@ -122,6 +122,25 @@ const Profiel = (() => {
     }
     return uit.sort((a, b) => b.t - a.t);
   }
+  function alleWaarnemingen() {
+    const namen = new Set(Object.keys(exportPlekken()?.soorten || {}));
+    for (const l of Object.values(lijsten())) Object.keys(l).forEach(n => namen.add(n));
+    const uit = []; namen.forEach(n => waarnemingen(n).forEach(w => { w.soort = n; uit.push(w); }));
+    return uit.sort((a, b) => b.t - a.t);
+  }
+  // Kaartje met al je waarnemingen (Jidde 15 dec): zelfde ondergrond als de soortkaart, één blauwe stip per plek; tik = grote kaart
+  const HB = [3.36, 50.917706, 7.2, 53.580433], KW = 714, KH = 809;
+  const my = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+  const KX = lo => (lo - HB[0]) / (HB[2] - HB[0]) * KW, KY = la => (my(HB[3]) - my(la)) / (my(HB[3]) - my(HB[1])) * KH;
+  function alleKaartBlok() {
+    const w = alleWaarnemingen().filter(x => x.lat != null && x.lon >= HB[0] && x.lon <= HB[2] && x.lat >= HB[1] && x.lat <= HB[3]);
+    if (!w.length) return '';
+    const plekken = new Map(); w.forEach(x => { const k = `${(x.lon * 50 | 0)},${(x.lat * 50 | 0)}`; if (!plekken.has(k)) plekken.set(k, x); });
+    const soorten = new Set(w.map(x => x.soort)).size;
+    return `<section><h2 class="pf-h">Al je waarnemingen</h2><p class="pf-sub">${fmt(w.length)} waarneming${w.length === 1 ? '' : 'en'} van ${fmt(soorten)} soort${soorten === 1 ? '' : 'en'} op ${fmt(plekken.size)} plek${plekken.size === 1 ? '' : 'ken'}</p>
+      <button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de kaart met al je waarnemingen"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#5466E8" stroke="#fff" stroke-width="2">${[...plekken.values()].map(x => `<circle cx="${KX(x.lon).toFixed(1)}" cy="${KY(x.lat).toFixed(1)}" r="6"/>`).join('')}</g></svg>
+      <span class="sk-groter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>Inzoomen</span></button></section>`;
+  }
   function zoekRijen(q) {
     q = q.trim().toLowerCase(); if (!q) return '';
     const { eerst } = gegevens();
@@ -144,7 +163,7 @@ const Profiel = (() => {
   const laadBasis = () => basis ? Promise.resolve(basis) : fetch('soortkaart-basis.json').then(r => r.json()).then(b => (basis = b));
   const KRUIS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   async function openKaart(n) {
-    const w = waarnemingen(n), punten = w.filter(x => x.lat != null);
+    const alle = !n, w = alle ? alleWaarnemingen() : waarnemingen(n), punten = w.filter(x => x.lat != null);
     if (!laag) {
       laag = document.createElement('div'); laag.className = 'sk-groot pf-groot'; laag.hidden = true;
       laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${KRUIS}</button><div class="sk-gkop"></div><div class="sk-gkaartje" hidden></div>`;
@@ -152,7 +171,7 @@ const Profiel = (() => {
       laag.querySelector('.sk-dicht').onclick = () => history.back();
       addEventListener('popstate', () => { if (!laag.hidden) sluitKaart(); });
     }
-    laag.querySelector('.sk-gkop').innerHTML = `<b>${esc(n)}</b><span>${punten.length ? `${punten.length === 1 ? 'Jouw waarneming' : `Jouw ${punten.length} waarnemingen`}` : 'Nog geen plek bekend'}</span>`;
+    laag.querySelector('.sk-gkop').innerHTML = `<b>${alle ? 'Al je waarnemingen' : esc(n)}</b><span>${punten.length ? `${punten.length === 1 ? 'Jouw waarneming' : `Jouw ${punten.length} waarnemingen`}` : 'Nog geen plek bekend'}</span>`;
     const kj = laag.querySelector('.sk-gkaartje'); kj.hidden = true;
     laag.hidden = false; requestAnimationFrame(() => laag.classList.add('open'));
     document.documentElement.classList.add('sk-vast'); history.pushState({ pfKaart: 1 }, '', location.href);
@@ -192,7 +211,7 @@ const Profiel = (() => {
         const p = punten[f.properties.i], g = GEB_KLAAR ? gebiedBijPlek(p) : null;
         const tijd = p.wn ? p.tijd : new Date(p.t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
         const plek = g ? g.naam : p.wn && p.plek ? p.plek : 'Buiten een vogelgebied';
-        kj.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span></div>`;
+        kj.innerHTML = `<div class="sk-gk-tekst">${alle ? `<b class="pf-gk-soort">${esc(p.soort)}</b>` : ''}<span class="sk-gk-datum">${esc(datumLang(p.dag))} ${esc(p.dag.slice(0, 4))}${tijd ? ' · ' + esc(tijd) : ''}</span><b>${esc(plek)}</b><span>${p.n} gezien${p.wn ? ' · uit je Waarneming-lijst' : ''}</span></div>`;
         kj.hidden = false;
       });
       if (punten.length === 1) kaart.once('idle', () => kaart.fire('click', { point: kaart.project([punten[0].lon, punten[0].lat]) }));
@@ -242,6 +261,7 @@ const Profiel = (() => {
     </section>
     ${daglijstenBlok(dagen, pl, vogels)}
     ${zoekBlok(gezien)}
+    ${alleKaartBlok()}
     ${nieuw.length ? `<section><h2 class="pf-h">Jouw recente nieuwe vogelsoorten</h2><div class="pf-strip">${nieuw.map(([n, e]) => {
       const g = e.plek && GEB_KLAAR ? gebiedBijPlek(e.plek) : null; const l = link(n);
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
@@ -287,7 +307,7 @@ const Profiel = (() => {
     if (dg) { st.dagOpen = st.dagOpen === dg.dataset.pfdag ? null : dg.dataset.pfdag; herteken(); return; }
     if (e.target.closest('[data-actie="pf-dagen"]')) { st.alleDagen = !st.alleDagen; herteken(); return; }
     const kb = e.target.closest('[data-pfkaart]');
-    if (kb) { openKaart(kb.dataset.pfkaart); return; }
+    if (kb) { openKaart(kb.dataset.pfkaart || null); return; }
     if (e.target.closest('[data-actie="pf-groepen"]')) { st.alleGroepen = !st.alleGroepen; herteken(); return; }
     if (e.target.closest('[data-actie="pf-naam"]')) { st.naamBewerk = true; herteken(); const i = $('#pfnaam'); if (i) { i.focus(); i.select(); } }
   });
