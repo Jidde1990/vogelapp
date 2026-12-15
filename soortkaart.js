@@ -116,8 +116,6 @@ const Soortkaart = (() => {
     setTimeout(() => { if (!laag.classList.contains('open')) laag.hidden = true; }, 250);
   }
 
-  const rondom = lijst => { const xs = lijst.map(x => x.g.punt[0]), ys = lijst.map(x => x.g.punt[1]);
-    return [[Math.min(...xs) - 0.1, Math.min(...ys) - 0.1], [Math.max(...xs) + 0.1, Math.max(...ys) + 0.1]]; };
 
   function teken(h, p, gid) {
     const doel = laag.querySelector('.sk-gkaart');
@@ -127,13 +125,13 @@ const Soortkaart = (() => {
     kaart = new maplibregl.Map({
       container: doel, style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: basis },
       attributionControl: { compact: true },
-      bounds: g0 ? bboxVan(g0.g) : rondom(h.lijst), fitBoundsOptions: { padding: g0 ? { top: 80, bottom: 130, left: 30, right: 30 } : { top: 80, bottom: 90, left: 30, right: 30 }, maxZoom: 11 },
+      bounds: g0 ? bboxVan(g0.g) : [[3.35, 50.75], [7.22, 53.55]], fitBoundsOptions: { padding: g0 ? { top: 80, bottom: 130, left: 30, right: 30 } : { top: 80, bottom: 90, left: 30, right: 30 }, maxZoom: 11 },
       dragRotate: false, pitchWithRotate: false, touchPitch: false
     });
     kaart.touchZoomRotate.disableRotation();
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     const gebieden = { type: 'FeatureCollection', features: [] }, stippen = { type: 'FeatureCollection', features: [] }, meld = { type: 'FeatureCollection', features: [] };
-    h.lijst.forEach(x => {
+    h.lijst.slice(0, 5).forEach(x => { // alleen de top 5, net als het kleine kaartje (Jidde 15 dec)
       const f = x.n / h.max, nr = h.lijst.indexOf(x) + 1;
       const eig = { id: x.g.id, naam: x.g.naam, label: nr <= 5 ? nr + '. ' + x.g.naam : x.g.naam, top: nr <= 5 ? 1 : 0, n: x.n, r: straal(f), k: kleur(f) };
       stippen.features.push({ type: 'Feature', properties: eig, geometry: { type: 'Point', coordinates: x.g.punt } });
@@ -142,7 +140,7 @@ const Soortkaart = (() => {
     const alle = p && p.punten ? p.punten : Object.values((p && p.gebieden) || {}).flat(); // oud formaat: alleen top 5 gebieden
     alle.forEach(([x, y, d]) => meld.features.push({ type: 'Feature', properties: { d }, geometry: { type: 'Point', coordinates: [x, y] } }));
     const metMeld = meld.features.length > 0;
-    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Vogelgebied, groter = vaker gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>${p && p.vanaf ? `Waarnemingen sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste)` : 'Waarnemingen in de laatste 30 dagen'}</span>` : ''}`;
+    laag.querySelector('.sk-gleg').innerHTML = `<span><i class="sk-lgeb"></i>Top 5 gebieden, meest gezien</span>${metMeld ? `<span><i class="sk-lmeld"></i>${p && p.vanaf ? `Waarnemingen sinds ${esc(dag(p.vanaf.slice(5)))} (de nieuwste)` : 'Waarnemingen in de laatste 30 dagen'}</span>` : ''}`;
     kaart.on('load', () => {
       kaart.addSource('plaatsen', { type: 'geojson', data: { type: 'FeatureCollection', features: plaatsen.map(q => ({ type: 'Feature', properties: { n: q[0], i: q[3] }, geometry: { type: 'Point', coordinates: [q[1], q[2]] } })) } });
       // plaatsnamen klein en grijs, ónder de stippen en gebiedsnamen; steden eerst, dorpen pas verder ingezoomd (zoals op de beginpagina)
@@ -184,7 +182,7 @@ const Soortkaart = (() => {
 
   // Tik op een oranje stip: datum, en het gebied als de melding in een gebied van de app ligt
   function toonMelding(h, datum, [x, y]) {
-    const inGeb = h.lijst.find(z => (z.g.vorm || []).some(r => binnenRing(x, y, r)));
+    const inGeb = h.lijst.slice(0, 5).find(z => (z.g.vorm || []).some(r => binnenRing(x, y, r)));
     if (inGeb) return toonKaartje(h, inGeb.g.id, datum);
     const el = laag.querySelector('.sk-gkaartje');
     el.innerHTML = `<div class="sk-gk-tekst"><span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span><b>Buiten de vogelgebieden van de app</b><span>Meldingen zijn afgerond op ongeveer 100 meter.</span></div>`;
