@@ -359,9 +359,9 @@ const Profiel = (() => {
     </div><p class="bron">${typeof Account !== 'undefined' && Account.ingelogd() ? 'Je lijst staat veilig in je account en op deze telefoon.' : 'Alles blijft op deze telefoon.'} Je naam staat ook op de afbeelding als je een daglijst deelt.</p></section>`;
   }
 
-  // Getallen bovenaan tellen één keer per bezoek rustig op (Jidde 15 dec: soepeler en langer). Het scherm kan tijdens het
+  // Getallen bovenaan tellen één keer per bezoek rustig op (Jidde 15 dec: soepel, 1,4 s). Het scherm kan tijdens het
   // tellen opnieuw getekend worden (groepen, gebieden, plaatsen komen binnen): daarom rekent scherm() de tussenstand zelf uit.
-  const TEL_DUUR = 2200;
+  const TEL_DUUR = 1400;
   let telStart = null, heldIn = true;
   const telNu = x => { if (telStart == null) return x; const t = Math.min(1, (performance.now() - telStart) / TEL_DUUR); return Math.round(x * (1 - Math.pow(1 - t, 4))); };
   function na() {
