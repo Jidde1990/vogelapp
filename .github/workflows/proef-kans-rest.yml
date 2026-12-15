@@ -9,12 +9,12 @@ permissions:
 jobs:
   oogst:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
-        include: [{"maand": 1, "naam": "1-mis", "ids": "n118"}, {"maand": 3, "naam": "3-mis", "ids": "u47,n38b"}, {"maand": 4, "naam": "4-mis", "ids": "n57,u34,u35,u44,u47,u50,n57d,n57f,n38b,n73a,n97a"}, {"maand": 5, "naam": "5-mis", "ids": "n57,x12,u16,u28,u35,u37,u43,u44,u47,u53,n57a,n38b,n38c"}, {"maand": 12, "naam": "12-mis", "ids": "u5,u35,u44,u47,n57f,n38b"}]
+        include: [{"maand": 3, "naam": "3-n38b", "ids": "n38b"}, {"maand": 12, "naam": "12-u35", "ids": "u35"}, {"maand": 12, "naam": "12-u44", "ids": "u44"}, {"maand": 12, "naam": "12-u47", "ids": "u47"}]
     steps:
       - uses: actions/checkout@v4
       - run: python proef-kans/oogst_bezoeken.py ${{ matrix.maand }} ${{ matrix.ids }} r-${{ matrix.naam }}.json
