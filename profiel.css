@@ -148,3 +148,13 @@
 .pf-gsf{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .pf-vink{width:14px;height:14px;border-radius:50%;background:#2E7D4F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat}
 .pf-gkop{margin:10px 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--lichtgrijs)}
+/* Daglijsten per maand (Jidde 15 dec) */
+.pf-alledagen{border-top:1px solid #EEF0F6}
+.pf-alledagen:not(.open){border-top:0}
+.pf-maand+.pf-maand{border-top:1px solid #EEF0F6}
+.pf-maand .pf-t span{font-size:12.5px}
+.pf-pijl{width:18px;height:18px;fill:none;stroke:var(--grijs);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease;flex:none}
+[aria-expanded="true"] .pf-pijl{transform:rotate(180deg)}
+.pf-maanddagen{padding:0 0 6px 12px;border-left:2px solid #EEF0F6;margin:0 0 8px 4px}
+.pf-maanddagen .pf-dagblok+.pf-dagblok{border-top:1px solid #EEF0F6}
+.pf-dagblok .pf-daglijst{animation:none}

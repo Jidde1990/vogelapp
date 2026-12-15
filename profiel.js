@@ -3,7 +3,7 @@
 // (vogelapp.levenslijst: soort + eerste datum). Later komt dit ook uit je account (account.js).
 const Profiel = (() => {
   const NAAM = 'vogelapp.naam';
-  const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, q: '', exact: false, balkGetoond: false };
+  const st = { open: null, naamBewerk: false, alleGroepen: false, alleDagen: false, dagOpen: null, maandOpen: new Set(), q: '', exact: false, balkGetoond: false };
   // Snelheid (Jidde 15 dec, een jaar aan daglijsten): opgeslagen lijsten één keer inlezen en per soort indexeren,
   // pas opnieuw als er echt iets veranderd is. Voorheen las elke soort de hele opslag opnieuw (1,1 s bij 160 dagen).
   const C = { ruw: null, dl: {}, idx: null, eruw: null, ep: null, gsleutel: null, g: null };
@@ -130,16 +130,31 @@ const Profiel = (() => {
     if (!af.length) return `<section><h2 class="pf-h">Jouw daglijsten</h2><div class="pf-kaart pf-leegdag">
       <p>${dagen.length ? 'Je daglijst van vandaag komt hier te staan zodra je hem afrondt of de dag voorbij is.' : 'Je hebt nog geen daglijst opgeslagen. Tel je vogels op een daglijst, dan zie je hier per dag waar je was en wat je zag.'}</p>
       ${dagen.length ? '' : '<a class="knop-donker" href="#/daglijst">Begin een daglijst</a>'}</div></section>`;
-    const dl = leesDL(); const toon = st.alleDagen ? af : af.slice(0, 5);
+    // Een jaar vogelen (Jidde 15 dec): bovenaan de 5 nieuwste; "Alle daglijsten" toont ze per maand, elke maand tik je open.
+    // Alles gaat ter plekke open en dicht, zonder de pagina opnieuw op te bouwen; de soorten van een dag pas bij openen.
+    const perMaand = [];
+    af.forEach(d => { const m = d.dag.slice(0, 7); let r = perMaand.at(-1); if (!r || r.m !== m) perMaand.push(r = { m, dagen: [] }); r.dagen.push(d); });
+    const maandNaam = m => { const t = new Date(m + '-15T12:00').toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
     return `<section><h2 class="pf-h">Jouw daglijsten</h2>
       <p class="pf-sub">${fmt(dagen.length)} dag${dagen.length === 1 ? '' : 'en'} op pad · ${fmt(vogels)} vogels geteld${pl.length ? ` · ${pl.length} vogelgebied${pl.length === 1 ? '' : 'en'}` : ''}</p>
-      <div class="pf-kaart pf-rijen">${toon.map(d => {
-        const open = st.dagOpen === d.dag;
-        const soorten = open ? Object.entries(dl[d.dag]).filter(([, r]) => (r.tikken || []).length)
-          .sort((a, b) => a[1].eerste - b[1].eerste).map(([n, r]) => [n, r.tikken.reduce((x, t) => x + aantalVan(t), 0)]) : [];
-        return `<button class="pf-gr pf-dag" data-pfdag="${d.dag}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : d.plaats ? esc(d.plaats.charAt(0).toUpperCase() + d.plaats.slice(1)) : 'Geen plek bewaard'}</span></span><span class="pf-tel">${d.soorten} <small>soort${d.soorten === 1 ? "" : "en"}</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
-          ${open ? `<div class="pf-daglijst">${soorten.map(([n, a]) => `<span><a ${link(n) ? `href="${link(n)}"` : ''}>${esc(n)}</a><i>${a} gezien</i></span>`).join('')}</div>` : ''}`;
-      }).join('')}${af.length > 5 ? `<button class="pf-link pf-meer" data-actie="pf-dagen">${st.alleDagen ? 'Minder daglijsten' : `Alle ${af.length} daglijsten`}</button>` : ''}</div></section>`;
+      <div class="pf-kaart pf-rijen">${af.slice(0, 5).map(d => dagRij(d, 'n')).join('')}
+      ${af.length > 5 ? `<button class="pf-link pf-meer" data-actie="pf-dagen" data-n="${af.length}">${st.alleDagen ? 'Minder daglijsten' : `Alle ${af.length} daglijsten`}</button>
+      <div class="pf-glijst pf-alledagen${st.alleDagen ? ' open' : ''}"><div><div class="pf-maanden">${perMaand.map(r => {
+        const soorten = new Set(r.dagen.flatMap(d => d.namen)).size, open = st.maandOpen.has(r.m);
+        return `<div class="pf-maand"><button class="pf-gr" data-pfmaand="${r.m}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(maandNaam(r.m))}</b><span>${r.dagen.length} dag${r.dagen.length === 1 ? '' : 'en'} · ${soorten} soort${soorten === 1 ? '' : 'en'}</span></span><svg class="pf-pijl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+          <div class="pf-glijst${open ? ' open' : ''}"><div><div class="pf-maanddagen">${open ? r.dagen.map(d => dagRij(d, 'm')).join('') : ''}</div></div></div></div>`;
+      }).join('')}</div></div></div>` : ''}</div></section>`;
+  }
+  // Eén daglijst: regel + (bij openen) de soorten op volgorde van zien met aantal
+  function dagRij(d, waar) {
+    const open = st.dagOpen === d.dag + waar;
+    return `<div class="pf-dagblok"><button class="pf-gr pf-dag" data-pfdag="${d.dag}" data-pfin="${waar}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : d.plaats ? esc(d.plaats.charAt(0).toUpperCase() + d.plaats.slice(1)) : 'Geen plek bewaard'}</span></span><span class="pf-tel">${d.soorten} <small>soort${d.soorten === 1 ? '' : 'en'}</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
+      <div class="pf-glijst${open ? ' open' : ''}"><div>${open ? dagSoorten(d.dag) : ''}</div></div></div>`;
+  }
+  function dagSoorten(dag) {
+    const l = leesDL()[dag] || {};
+    const soorten = Object.entries(l).filter(([, r]) => (r.tikken || []).length).sort((a, b) => a[1].eerste - b[1].eerste).map(([n, r]) => [n, r.tikken.reduce((x, t) => x + aantalVan(t), 0)]);
+    return `<div class="pf-daglijst">${soorten.map(([n, a]) => `<span><a ${link(n) ? `href="${link(n)}"` : ''}>${esc(n)}</a><i>${a} gezien</i></span>`).join('')}</div>`;
   }
 
   // "Waar zag ik hem ook alweer?" Zoeken in je eigen soorten, kaartje met je eigen waarnemingen.
@@ -403,8 +418,22 @@ const Profiel = (() => {
       return;
     }
     const dg = e.target.closest('[data-pfdag]');
-    if (dg) { st.dagOpen = st.dagOpen === dg.dataset.pfdag ? null : dg.dataset.pfdag; herteken(); return; }
-    if (e.target.closest('[data-actie="pf-dagen"]')) { st.alleDagen = !st.alleDagen; herteken(); return; }
+    if (dg) {
+      const sleutel = dg.dataset.pfdag + dg.dataset.pfin, naar = st.dagOpen === sleutel ? null : sleutel; st.dagOpen = naar;
+      document.querySelectorAll('[data-pfdag]').forEach(k => { const ja = k.dataset.pfdag + k.dataset.pfin === naar, w = k.nextElementSibling;
+        if (ja && !w.firstElementChild.innerHTML) w.firstElementChild.innerHTML = dagSoorten(k.dataset.pfdag);
+        k.setAttribute('aria-expanded', ja); w.classList.toggle('open', ja); });
+      return;
+    }
+    const mk = e.target.closest('[data-pfmaand]');
+    if (mk) {
+      const m = mk.dataset.pfmaand, ja = !st.maandOpen.has(m); ja ? st.maandOpen.add(m) : st.maandOpen.delete(m);
+      const w = mk.nextElementSibling, binnen = w.querySelector('.pf-maanddagen');
+      if (ja && !binnen.innerHTML) { const { dagen } = gegevens(); binnen.innerHTML = dagen.filter(d => d.dag.startsWith(m) && afgerondDag(d.dag)).reverse().map(d => dagRij(d, 'm')).join(''); }
+      mk.setAttribute('aria-expanded', ja); w.classList.toggle('open', ja); return;
+    }
+    const dk = e.target.closest('[data-actie="pf-dagen"]');
+    if (dk) { st.alleDagen = !st.alleDagen; dk.nextElementSibling.classList.toggle('open', st.alleDagen); dk.textContent = st.alleDagen ? 'Minder daglijsten' : `Alle ${dk.dataset.n} daglijsten`; return; }
     // zoekresultaten liggen over het kaartje heen; tik ernaast = dicht
     if (!e.target.closest('.pf-zoekwrap')) { const u = $('#pfzoekuit'); if (u && !u.hidden) u.hidden = true; }
     const kies = e.target.closest('[data-pfkies]');
