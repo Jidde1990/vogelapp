@@ -165,13 +165,12 @@ const Profiel = (() => {
     return `<section><h2 class="pf-h">Al je waarnemingen</h2>
       <label class="veld pf-zoek">Zoek naar een vogel<input id="pfzoek" type="search" placeholder="Typ een naam, bijv. “ijsvogel”" autocomplete="off" value="${esc(st.q)}"></label>
       <div class="pf-kaart pf-rijen pf-zoekuit" id="pfzoekuit"${st.q.trim() && !st.exact ? '' : ' hidden'}>${st.q.trim() && !st.exact ? zoekRijen(st.q) : ''}</div>
-      ${heeftKaart ? `<p class="pf-sub pf-kaartsub" id="pfkaartsub">${m.sub}</p>
-      <button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de grote kaart"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="pfstippen" fill="#5466E8" stroke="#fff" stroke-width="2">${m.stippen}</g></svg>
+      ${heeftKaart ? `<button class="sk-kaart pf-allekaart" data-pfkaart="" aria-label="Open de grote kaart"><svg class="sk-dots" viewBox="0 0 ${KW} ${KH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="pfstippen" fill="#5466E8" stroke="#fff" stroke-width="2">${m.stippen}</g></svg>
       <span class="sk-groter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>Inzoomen</span></button>` : ''}</section>`;
   }
   function werkMiniBij() {
-    const g = $('#pfstippen'), sub = $('#pfkaartsub'); if (!g) return;
-    const m = miniKaart(); g.innerHTML = m.stippen; sub.textContent = m.sub;
+    const g = $('#pfstippen'); if (!g) return;
+    g.innerHTML = miniKaart().stippen;
   }
   function zoekRijen(q) {
     q = q.trim().toLowerCase(); if (!q) return '';
