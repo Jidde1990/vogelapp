@@ -80,7 +80,7 @@ const Profiel = (() => {
     const open = st.open === r.n;
     const wel = r.alle.filter(n => gezien.has(n)).sort((a, b) => a.localeCompare(b, 'nl'));
     const niet = r.alle.filter(n => !gezien.has(n)).sort((a, b) => (D.alle[b]?.kans ?? 0) - (D.alle[a]?.kans ?? 0) || a.localeCompare(b, 'nl'));
-    const soort = (n, ja) => { const l = link(n); return `<${l ? `a href="${l}"` : 'span'} class="pf-gs${ja ? ' ja' : ''}">${img(n, 'pf-gsf')}<b>${esc(n)}</b><span>${ja ? `<i class="pf-vink" aria-hidden="true"></i>${eerst[n]?.dag ? esc(datumKort(eerst[n].dag)) : 'gezien'}` : 'nog niet'}</span></${l ? 'a' : 'span'}>`; };
+    const soort = (n, ja) => { const l = link(n); return `<${l ? `a href="${l}"` : 'span'} class="pf-gs${ja ? ' ja' : ''}"><b>${esc(n)}</b><span>${ja ? `<i class="pf-vink" aria-hidden="true"></i>${(k => k ? `${k}× gezien` : 'gezien')(waarnemingen(n).length)}` : 'nog niet'}</span></${l ? 'a' : 'span'}>`; };
     return `<div class="pf-groep${i >= 6 ? ' pf-extra' : ''}"><button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
       <div class="pf-glijst${open ? ' open' : ''}"><div><div class="pf-gin">${wel.map(n => soort(n, true)).join('')}${niet.length ? `<p class="pf-gkop">${wel.length ? 'Nog niet gezien' : 'Nog geen enkele gezien'}</p>${niet.map(n => soort(n, false)).join('')}` : '<p class="pf-gkop">Je hebt ze allemaal gezien!</p>'}</div></div></div></div>`;
   }
