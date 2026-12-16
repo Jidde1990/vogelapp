@@ -1,8 +1,11 @@
 # Controle van Kim
 
-14-12-2026, 22:48:33 · https://jidde1990.github.io/vogelapp
+16-12-2026, 02:02:55 · https://jidde1990.github.io/vogelapp
 
-**1 van 14 controles rood.**
+**Alles groen (19 controles).**
+
+## 🟢 Bijzondere meldingen liggen echt in het gebied (I21)
+
 
 ## 🟢 Start, menu en gebiedslijst (N4, N5, I3, I4)
 
@@ -37,11 +40,23 @@
 ## 🟢 Geen pagina schuift zijwaarts (I16)
 
 
+## 🟢 Terug laat niets van de vorige stap openstaan (N6)
+
+
+## 🟢 Foto's laden ook als het netwerk even hapert (I18)
+
+
+## 🟢 Soorten zonder pagina blijven zichtbaar met tijdelijke pagina (I19)
+
+
+## 🟢 Geen teksten die twijfel over de data uitstralen (I20)
+
+
 ## 🟢 Bijzondere vogels hier is echt bijzonder (I8)
 
 
 ## 🟢 Daglijst en gebiedslijst: zelfde soortregel (O8)
 
 
-## 🔴 Schermen vergeleken met goedgekeurde versie
-- daglijst: 8.2% anders dan goedgekeurd
+## 🟢 Schermen vergeleken met goedgekeurde versie
+
