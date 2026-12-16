@@ -1,105 +1,33 @@
-"""Per vogelsoort: in welke vogelgebieden hij de laatste 30 dagen het vaakst is gezien (elke nacht, GitHub Actions).
+"""Per vogelsoort: waar hij de laatste 30 dagen is gezien (elke nacht, GitHub Actions).
 
 Wens Jidde (13 dec 2026): op elke soortpagina een kaart met de gebieden waar de soort recent het vaakst is gezien.
-Bron: Observation.org (Waarneming.nl) via GBIF, CC BY-NC 4.0. Per gebied één telling per soort binnen de echte
-gebiedsvorm (GBIF-parameter geometry). Weigert GBIF de vorm (bijv. een ring die zichzelf raakt door een 'snede' voor een gat), dan halen we de
-meldingen in het omringende kader op en tellen we zelf alleen de punten binnen de vorm (even-oneven-regel).
-Nooit gevoelige soorten of ontsnapte exoten.
-Wens Jidde (13/14 dec): ook de meldingen zelf zien, overal in Nederland (ook buiten de gebieden). Daarom per soort alle
-meldingen van de laatste 30 dagen als punt (afgerond op 3 decimalen, ~100 m) met datum: data/soort-punten/<soortpagina>.json.
-Bij heel algemene soorten alleen de nieuwste PUNTEN_MAX meldingen (dag voor dag terug vanaf vandaag).
+Wens Jidde (13/14 dec): ook de meldingen zelf zien, overal in Nederland (ook buiten de gebieden).
+Bron: Observation.org (Waarneming.nl) via GBIF, CC BY-NC 4.0. Nooit gevoelige soorten of ontsnapte exoten.
+
+Werkwijze (16 dec, sneller en eerlijker dan tellen per gebiedsvorm bij GBIF):
+- per soort ALLE meldingen van de laatste 30 dagen in Nederland ophalen (per dag als het er veel zijn: diep bladeren is traag);
+- zelf tellen per vogelgebied: punt binnen de vorm (even-oneven-regel), of binnen STRAAL_KM van het punt bij gebieden zonder vorm;
+- meldingen buiten alle gebieden groeperen in hokken van ~2 km: drukke plekken buiten de gebieden (veld 'buiten'),
+  met de dichtstbijzijnde plaatsnaam, zodat de top 5 kan laten zien dat een soort vooral bij bijv. Zeewolde zit (Jidde 16 dec);
+- punten (afgerond op 3 decimalen, ~100 m) met datum naar data/soort-punten/<soortpagina>.json, max PUNTEN_MAX nieuwste.
 Uitvoer: data/soort-gebieden.json en data/soort-punten/
 Gebruik: python scripts/soort_gebieden.py
 """
-import json, sys, time, datetime, urllib.request, urllib.parse, urllib.error
+import json, sys, math, datetime
+from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ververs_data import API, haal, lees, schrijf, alle_records, DATA, OBS_ORG, VOGELS
+from ververs_data import haal, lees, schrijf, alle_records, DATA, OBS_ORG
 from meldingen_gebieden import ontcijfer
 from nu_bijzonder import EXOOT
 
 DAGEN = 30
 PER_SOORT = 20
-PUNTEN_MAX = 3000     # per soort; daarboven alleen de nieuwste meldingen (merel, wilde eend: tienduizenden per maand)
-PAUZE = 1.5  # GBIF rekent vormen zwaar: rustig aan, anders 429
-
-
-def oppervlak(r):
-    return sum(r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1] for i in range(len(r))) / 2
-
-
-def dp(pts, tol):
-    """Douglas-Peucker: minder punten, zelfde vorm (anders wordt het adres voor GBIF te lang)."""
-    if len(pts) < 4:
-        return pts
-    houd = [False] * len(pts); houd[0] = houd[-1] = True
-    stapel = [(0, len(pts) - 1)]
-    while stapel:
-        a, b = stapel.pop(); (ax, ay), (bx, by) = pts[a], pts[b]
-        lengte = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5 or 1e-12
-        md, mi = 0, -1
-        for i in range(a + 1, b):
-            d = abs((bx - ax) * (ay - pts[i][1]) - (ax - pts[i][0]) * (by - ay)) / lengte
-            if d > md:
-                md, mi = d, i
-        if md > tol:
-            houd[mi] = True; stapel += [(a, mi), (mi, b)]
-    return [p for p, h in zip(pts, houd) if h]
-
-
-def dp_ring(r, tol):
-    """Gesloten ring: splitsen bij het punt het verst van het begin, anders valt alles weg."""
-    q = r[:-1] if len(r) > 1 and r[0] == r[-1] else list(r)
-    if len(q) < 4:
-        return q
-    m = max(range(len(q)), key=lambda i: (q[i][0] - q[0][0]) ** 2 + (q[i][1] - q[0][1]) ** 2)
-    return dp(q[:m + 1], tol) + dp(q[m:] + [q[0]], tol)[1:-1]
-
-
-def vereenvoudig(ringen, maxpunten=220):
-    tol, uit = 0, ringen
-    while sum(len(r) for r in uit) > maxpunten:
-        tol = tol * 1.5 if tol else 0.0005
-        uit = [q for q in (dp_ring(r, tol) for r in ringen) if len(q) >= 3]
-    return uit
-
-
-def wkt(ringen):
-    delen = []
-    for r in ringen:
-        q = list(r)
-        if len(q) > 1 and q[0] == q[-1]:
-            q.pop()
-        if len(q) < 3:
-            continue
-        if oppervlak(q) < 0:  # GBIF wil tegen de klok in
-            q.reverse()
-        q.append(q[0])
-        delen.append('((' + ','.join(f'{x} {y}' for x, y in q) + '))')
-    return 'MULTIPOLYGON(' + ','.join(delen) + ')'
-
-
-def facet(vorm, van, tot):
-    params = dict(datasetKey=OBS_ORG, taxonKey=VOGELS, occurrenceStatus='PRESENT', eventDate=f'{van},{tot}',
-                  limit=0, facet='speciesKey', facetLimit=1000, geometry=vorm)
-    url = f'{API}/occurrence/search?' + urllib.parse.urlencode(params, safe=',')
-    wacht = 5
-    for _ in range(8):
-        time.sleep(PAUZE)
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'vogelapp-data/1.0'})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                j = json.load(r)
-            return {c['name']: c['count'] for c in (j.get('facets') or [{}])[0].get('counts', [])}
-        except urllib.error.HTTPError as fout:
-            if fout.code == 400:
-                return None  # vorm niet geldig
-            print(f'  opnieuw ({fout.code})', file=sys.stderr)
-        except Exception as fout:
-            print(f'  opnieuw ({fout})', file=sys.stderr)
-        time.sleep(wacht)
-        wacht = min(wacht * 2, 120)
-    raise RuntimeError('GBIF gaf geen antwoord')
+PUNTEN_MAX = 3000     # per soort in het puntenbestand; daarboven alleen de nieuwste (tellen gebeurt over alle meldingen)
+PER_DAG_VANAF = 2500  # meer meldingen dan dit in 30 dagen: per dag ophalen
+STRAAL_KM = 1.5       # gebieden zonder vorm (alleen een punt): meldingen binnen deze afstand tellen mee
+HOK = (0.03, 0.018)   # hokken voor plekken buiten de gebieden, ~2 x 2 km
+BUITEN_MAX = 5
 
 
 def binnen(x, y, ringen):
@@ -115,39 +43,83 @@ def binnen(x, y, ringen):
     return c
 
 
-def zelf_tellen(ringen, van, tot):
-    """Meldingen in het kader ophalen, per dag (diep bladeren is bij GBIF erg traag), en zelf tellen binnen de vorm."""
-    pts = [p for r in ringen for p in r]
-    w, o = min(p[0] for p in pts), max(p[0] for p in pts)
-    z, n = min(p[1] for p in pts), max(p[1] for p in pts)
-    telling, dag = {}, van
-    while dag <= tot:
-        for rec in alle_records(datasetKey=OBS_ORG, taxonKey=VOGELS, occurrenceStatus='PRESENT', eventDate=dag.isoformat(),
-                                decimalLatitude=f'{z:.4f},{n:.4f}', decimalLongitude=f'{w:.4f},{o:.4f}'):
-            k, x, y = rec.get('speciesKey'), rec.get('decimalLongitude'), rec.get('decimalLatitude')
-            if k is not None and x is not None and binnen(x, y, ringen):
-                telling[str(k)] = telling.get(str(k), 0) + 1
-        dag += datetime.timedelta(days=1)
-    return telling
+def km(x1, y1, x2, y2):
+    return math.hypot((x1 - x2) * 111.32 * math.cos(math.radians(52.2)), (y1 - y2) * 110.57)
 
 
 def punt(rec):
-    return [round(rec['decimalLongitude'], 3), round(rec['decimalLatitude'], 3), (rec.get('eventDate') or '')[5:10]]
+    # vierde veld: plaats volgens Waarneming ('Zeewolde - Eemmeerdijk' -> 'Zeewolde'), alleen om plekken te benoemen
+    plaats = (rec.get('locality') or '').split(' - ')[0].strip()
+    return [round(rec['decimalLongitude'], 3), round(rec['decimalLatitude'], 3), (rec.get('eventDate') or '')[5:10], plaats]
 
 
-def punten_nl(sleutel, van, tot):
-    """Alle meldingen van één soort in Nederland in de periode; bij heel veel alleen de nieuwste PUNTEN_MAX.
-    Geeft (punten, totaal, vanaf): vanaf = eerste dag die meetelt als we moesten afkappen, anders None."""
+def meldingen(sleutel, van, tot):
+    """Alle meldingen van één soort in Nederland in de periode, nieuwste dagen eerst als we per dag gaan."""
     basis = dict(datasetKey=OBS_ORG, taxonKey=sleutel, occurrenceStatus='PRESENT', country='NL', hasCoordinate='true')
     totaal = haal('occurrence/search', limit=0, eventDate=f'{van},{tot}', **basis).get('count', 0)
     goed = lambda r: r.get('decimalLongitude') is not None and r.get('decimalLatitude') is not None
-    if totaal <= PUNTEN_MAX:
-        return [punt(r) for r in alle_records(eventDate=f'{van},{tot}', **basis) if goed(r)], totaal, None
+    if not totaal:
+        return [], 0
+    if totaal <= PER_DAG_VANAF:
+        return [punt(r) for r in alle_records(eventDate=f'{van},{tot}', **basis) if goed(r)], totaal
     uit, dag = [], tot
-    while dag >= van and len(uit) < PUNTEN_MAX:  # dag voor dag terug, nieuwste eerst
+    while dag >= van:
         uit += [punt(r) for r in alle_records(eventDate=dag.isoformat(), **basis) if goed(r)]
         dag -= datetime.timedelta(days=1)
-    return uit, totaal, (dag + datetime.timedelta(days=1)).isoformat()
+    return uit, totaal
+
+
+def gebieden_klaar(od):
+    """Vormen (met kader) of punt per gebied; open water telt niet mee (geen echte plek om heen te gaan)."""
+    uit = []
+    for g in od.get('gebieden', []):
+        if g.get('openwater'):
+            continue
+        ringen = g.get('ringen') or []
+        ringen = [ringen] if isinstance(ringen, str) else ringen
+        ringen = [ontcijfer(r) for r in ringen if r]
+        if ringen:
+            pts = [p for r in ringen for p in r]
+            kader = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+            uit.append({'id': g['id'], 'ringen': ringen, 'kader': kader})
+        elif g.get('punt'):
+            x, y = g['punt']
+            d = STRAAL_KM / 111.32 / math.cos(math.radians(52.2)) * 1.01
+            uit.append({'id': g['id'], 'punt': (x, y), 'kader': (x - d, y - d / 1.6, x + d, y + d / 1.6)})
+    return uit
+
+
+def in_gebied(x, y, g):
+    a, b, c, d = g['kader']
+    if not (a <= x <= c and b <= y <= d):
+        return False
+    return binnen(x, y, g['ringen']) if 'ringen' in g else km(x, y, *g['punt']) <= STRAAL_KM
+
+
+def dichtste_plaats(x, y, plaatsen):
+    # terugval als Waarneming geen plaats geeft; grotere plaatsen iets voortrekken
+    beste = min(plaatsen, key=lambda p: km(x, y, p[1], p[2]) - (2 if p[3] >= 10000 else 0))
+    return beste[0]
+
+
+def plekken_buiten(los, plaatsen):
+    """Drukke plekken buiten alle gebieden: hokken van ~2 x 2 km; steeds het drukste hok plus de 8 hokken eromheen
+    (blok van ~6 x 6 km) vormen één plek. De stip staat midden in het drukste hok. Zo is een plek nooit groter dan
+    het blok, en kan de controle (I27) precies nagaan welke waarnemingen erbij horen."""
+    hokken = {}
+    for p in los:
+        hokken.setdefault((int(p[0] // HOK[0]), int(p[1] // HOK[1])), []).append(p)
+    uit = []
+    while hokken and len(uit) < BUITEN_MAX:
+        (i, j), _ = max(hokken.items(), key=lambda kv: len(kv[1]))
+        ps = [q for di in (-1, 0, 1) for dj in (-1, 0, 1) for q in hokken.pop((i + di, j + dj), [])]
+        if len(ps) < 2:
+            break
+        namen = Counter(q[3] for q in ps if len(q) > 3 and q[3])
+        cx, cy = (i + 0.5) * HOK[0], (j + 0.5) * HOK[1]
+        naam = namen.most_common(1)[0][0] if namen else (dichtste_plaats(cx, cy, plaatsen) if plaatsen else '')
+        uit.append([round(cx, 4), round(cy, 4), len(ps), naam])
+    return uit
 
 
 def main():
@@ -157,65 +129,65 @@ def main():
     namen = lees(DATA / 'soortnamen.json', {}).get('namen', {})
     gevoelig = set(lees(DATA / 'gevoelig.json', {}).get('soorten', []))
     exoot = EXOOT | set(lees(DATA / 'exoten.json', {}).get('soorten', []))
-    per_soort, mislukt, per_ring = {}, [], []
-    sleutels = {}  # naam -> GBIF-soortsleutel; per_ring: gebieden die we zelf binnen de vorm geteld hebben
-    for g in od.get('gebieden', []):
-        ringen = g.get('ringen') or []
-        if isinstance(ringen, str):
-            ringen = [ringen]
-        ringen = [ontcijfer(r) for r in ringen if r]
-        if not ringen or g.get('openwater'):
-            continue
-        try:
-            telling = facet(wkt(vereenvoudig(ringen)), van, tot)
-            if telling is None:  # vorm geweigerd: zelf tellen binnen de echte vorm
-                per_ring.append(g['id'])
-                telling = zelf_tellen(ringen, van, tot)
-        except RuntimeError as fout:
-            print(f'{g["id"]}: {fout}', file=sys.stderr)
-            mislukt.append(g['id'])
-            continue
-        for sleutel, n in (telling or {}).items():
-            naam = namen.get(str(sleutel))
-            if not naam or naam in gevoelig or naam in exoot:
-                continue
-            per_soort.setdefault(naam, []).append([g['id'], n])
-            sleutels[naam] = str(sleutel)
-    if len(mislukt) > len(od.get('gebieden', [])) // 4:
-        sys.exit(f'Te veel gebieden mislukt ({len(mislukt)}): oude bestand blijft staan')
-    uit = {naam: sorted(lijst, key=lambda x: -x[1])[:PER_SOORT] for naam, lijst in sorted(per_soort.items())}
-    schrijf(DATA / 'soort-gebieden.json', {
-        'bijgewerkt': tot.isoformat(), 'van': van.isoformat(), 'tot': tot.isoformat(), 'dagen': DAGEN,
-        'bron': 'Observation.org via GBIF, CC BY-NC 4.0',
-        'uitleg': 'Per soort de vogelgebieden (id uit ontdek/data.json) met het aantal meldingen binnen het gebied, meeste eerst.',
-        'zelf_geteld': per_ring, 'mislukt': mislukt, 'soorten': uit})
-    print(f'{len(uit)} soorten, {len(mislukt)} gebieden mislukt, {len(per_ring)} zelf geteld')
-
-    # Losse meldingen in heel Nederland, één bestand per soortpagina
     pagina = {n: v.get('pagina') for n, v in lees(DATA / 'soortenlijst.json', {}).get('soorten', {}).items()}
+    plaatsen = [p for p in lees(DATA.parent / 'ontdek' / 'plaatsen.json', []) if p[3] >= 1000]
+    sleutel_van = {}
+    for k, n in namen.items():
+        sleutel_van.setdefault(n, k)
+    gebieden = gebieden_klaar(od)
+
+    soorten, buiten_alles, mislukt = {}, {}, []
     map_ = DATA / 'soort-punten'
     map_.mkdir(exist_ok=True)
     gemaakt = set()
-    for naam in uit:
-        slug = pagina.get(naam)
-        if not slug:
+    for naam, slug in sorted(pagina.items()):
+        if not slug or naam in gevoelig or naam in exoot or naam not in sleutel_van:
             continue
         try:
-            pts, totaal, vanaf = punten_nl(sleutels[naam], van, tot)
+            pts, totaal = meldingen(sleutel_van[naam], van, tot)
         except RuntimeError as fout:
             print(f'{naam}: {fout}', file=sys.stderr)
+            mislukt.append(naam)
             if (map_ / f'{slug}.json').exists():
                 gemaakt.add(f'{slug}.json')  # oude bestand laten staan
             continue
-        uniek = sorted({tuple(p) for p in pts}, key=lambda p: p[2], reverse=True)  # zelfde plek en dag maar één keer
-        if uniek:
-            (map_ / f'{slug}.json').write_text(json.dumps({'van': van.isoformat(), 'tot': tot.isoformat(), 'totaal': totaal,
-                'vanaf': vanaf, 'punten': [list(p) for p in uniek]}, separators=(',', ':')), 'utf-8')
-            gemaakt.add(f'{slug}.json')
+        if not pts:
+            continue
+        telling, los = {}, []
+        for q in pts:
+            raak = [g['id'] for g in gebieden if in_gebied(q[0], q[1], g)]
+            for gid in raak:
+                telling[gid] = telling.get(gid, 0) + 1
+            if not raak:
+                los.append(q)
+        if telling:
+            soorten[naam] = sorted(([gid, n] for gid, n in telling.items()), key=lambda t: -t[1])[:PER_SOORT]
+        buiten = plekken_buiten(los, plaatsen)
+        if buiten:
+            buiten_alles[naam] = buiten
+        uniek = sorted({tuple(p[:3]) for p in pts}, key=lambda p: p[2], reverse=True)  # zelfde plek en dag maar één keer
+        vanaf = None
+        if len(uniek) > PUNTEN_MAX:
+            vanaf_md = uniek[PUNTEN_MAX - 1][2]
+            uniek = uniek[:PUNTEN_MAX]
+            vanaf = f'{tot.year if vanaf_md <= tot.strftime("%m-%d") else tot.year - 1}-{vanaf_md}'
+        (map_ / f'{slug}.json').write_text(json.dumps({'van': van.isoformat(), 'tot': tot.isoformat(), 'totaal': totaal,
+            'vanaf': vanaf, 'punten': [list(p) for p in uniek]}, separators=(',', ':')), 'utf-8')
+        gemaakt.add(f'{slug}.json')
+    if len(mislukt) > 40:
+        sys.exit(f'Te veel soorten mislukt ({len(mislukt)}): oude bestanden blijven staan')
     for oud in map_.glob('*.json'):  # soorten die niet meer gezien zijn
         if oud.name not in gemaakt:
             oud.unlink()
-    print(f'{len(gemaakt)} soorten met losse meldingen')
+    schrijf(DATA / 'soort-gebieden.json', {
+        'bijgewerkt': tot.isoformat(), 'van': van.isoformat(), 'tot': tot.isoformat(), 'dagen': DAGEN,
+        'bron': 'Observation.org via GBIF, CC BY-NC 4.0',
+        'uitleg': ('soorten: per soort de vogelgebieden (id uit ontdek/data.json) met het aantal meldingen binnen het gebied '
+                   f'(gebied zonder vorm: binnen {STRAAL_KM} km), meeste eerst. buiten: drukste plekken buiten alle gebieden '
+                   '[lengte, breedte, aantal, dichtstbijzijnde plaats].'),
+        'mislukt': mislukt, 'soorten': dict(sorted(soorten.items())), 'buiten': dict(sorted(buiten_alles.items()))})
+    print(f'{len(soorten)} soorten met gebieden, {len(buiten_alles)} met plekken buiten gebieden, '
+          f'{len(gemaakt)} puntenbestanden, {len(mislukt)} mislukt')
 
 
 if __name__ == '__main__':
