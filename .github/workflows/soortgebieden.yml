@@ -1,0 +1,30 @@
+name: Waar is elke soort nu gezien
+# Eigen workflow (16 dec): deze stap duurt lang; in data.yml liep de hele nachtrun daardoor na 90 minuten vast
+# en werd niets opgeslagen (ook de meldingen per gebied niet). Hier met ruimere tijd en een eigen opslaan-stap,
+# na de nachtelijke live-ronde (03:17) zodat er geen data-commit tussen het live zetten komt.
+on:
+  schedule:
+    - cron: "40 3 * * *"   # elke nacht 04:40 Nederlandse wintertijd
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: soortgebieden-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  soortgebieden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Waar is elke soort nu gezien (per gebied, 30 dagen)
+        run: python scripts/soort_gebieden.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "vogelapp-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Soortgebieden bijgewerkt $(date +%F)" && git pull --rebase && git push)

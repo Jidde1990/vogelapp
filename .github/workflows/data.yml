@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       wat:
-        description: "meldingen, bijzonder, gebieden, soortgebieden of kansen"
+        description: "meldingen, bijzonder, gebieden of kansen (soortgebieden: workflow soortgebieden.yml)"
         default: meldingen
 permissions:
   contents: write
@@ -28,9 +28,6 @@ jobs:
       - name: Bijzondere vogels per gebied
         if: github.event_name == 'schedule' && github.event.schedule == '15 2 * * *' || inputs.wat == 'meldingen' || inputs.wat == 'gebieden'
         run: python scripts/meldingen_gebieden.py
-      - name: Waar is elke soort nu gezien (per gebied, 30 dagen)
-        if: github.event_name == 'schedule' && github.event.schedule == '15 2 * * *' || inputs.wat == 'meldingen' || inputs.wat == 'soortgebieden'
-        run: python scripts/soort_gebieden.py
       - name: Kansen uitrekenen
         if: github.event_name == 'schedule' && github.event.schedule == '0 3 1 2 *' || inputs.wat == 'kansen'
         run: python scripts/ververs_data.py kansen
