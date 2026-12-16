@@ -1,0 +1,40 @@
+/* Herken op geluid (geluid.js) */
+.gl{padding:14px 16px 40px;max-width:560px;margin:0 auto}
+.gl-kop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.gl-kop h1{margin:0;font-size:22px;color:var(--inkt);flex:1}
+.gl-proef{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:var(--blauwlicht);color:var(--blauwdonker)}
+.gl-sono{position:relative;height:230px;border-radius:18px;overflow:hidden;background:#161A3A}
+.gl-sono canvas{display:block;width:100%;height:100%}
+.gl-tijd{position:absolute;top:10px;left:12px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+#gl-midden{margin:14px 0 6px}
+.gl-knop{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:none;border-radius:27px;background:var(--blauw);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.gl-knop:disabled{opacity:.6}
+.gl-knop.aan{background:#fff;color:var(--inkt);box-shadow:0 2px 10px rgba(22,26,58,.08)}
+.gl-stip{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+.gl-knop.aan .gl-stip{background:#E5484D;animation:gl-puls 1.4s ease-in-out infinite}
+@keyframes gl-puls{50%{opacity:.35}}
+.gl-dl{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.gl-dl b{color:var(--inkt)}
+.gl-dl p{margin:0;font-size:14px;color:var(--tekst);line-height:1.45}
+.gl-dl .gl-knop{margin-top:4px}
+.gl-dl small{font-size:12px;color:var(--grijs);font-variant-numeric:tabular-nums}
+.gl-balk{height:8px;border-radius:4px;background:#ECEDF3;overflow:hidden}
+.gl-balk i{display:block;height:100%;background:var(--blauw);transition:width .3s}
+.gl-fout{margin:8px 0;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8A1F23;font-size:14px;line-height:1.4}
+.gl-uitleg{margin:6px 2px 14px;font-size:13px;color:var(--grijs);line-height:1.45}
+.gl-lijst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gl-rij{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 8px 8px 8px;transition:background .3s,opacity .3s}
+.gl-rij.nu{background:var(--blauwlicht)}
+.gl-rij.mis{opacity:.55}
+.gl-link{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.gl-foto{width:56px;height:56px;border-radius:12px;flex:none}
+.gl-nm{display:flex;flex-direction:column;min-width:0}
+.gl-nm b{font-size:16px;font-weight:600;color:var(--inkt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-nm small{font-size:13px;color:var(--grijs)}
+.gl-nm small.z{color:var(--blauwdonker);font-weight:600}
+.gl-nm em{font-style:normal;color:var(--grijs);font-weight:400}
+.gl-plus{width:44px;height:44px;border-radius:50%;border:none;background:var(--blauwlicht);color:var(--blauwdonker);font:inherit;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.gl-leeg{padding:18px;text-align:center;color:var(--grijs);font-size:14px;background:#fff;border-radius:16px}
+.gl-bron{margin:18px 2px 0;font-size:11.5px;color:var(--lichtgrijs);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.gl-knop.aan .gl-stip{animation:none}.gl-rij,.gl-balk i{transition:none}}
+.gl-rij.nu .gl-plus{background:#fff}

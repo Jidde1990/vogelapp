@@ -115,7 +115,7 @@ const Herken = (() => {
       </div>
       <div class="hk-kaartjes">
         ${['Op geluid|Hoor je hem zingen? Laat de app meeluisteren en zien welke vogel het is.|<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4"/>', 'Op foto|Maak een foto of kies er een, de app zoekt welke vogel het is.|<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'].map(t => { const [k, u, ic] = t.split('|'); return `
-        <div class="hk-kaartje"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><h3>${k}</h3><p>${u}</p><span class="hk-label">In ontwikkeling</span></div>`; }).join('')}
+        ${k === 'Op geluid' ? '<button class="hk-kaartje open" data-hk="geluid">' : '<div class="hk-kaartje">'}<span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><h3>${k}</h3><p>${u}</p><span class="hk-label${k === 'Op geluid' ? ' proef' : ''}">${k === 'Op geluid' ? 'Proefversie' : 'In ontwikkeling'}</span>${k === 'Op geluid' ? '</button>' : '</div>'}`; }).join('')}
       </div></div>`;
   }
 
@@ -214,11 +214,13 @@ const Herken = (() => {
   function scherm() {
     document.body.classList.toggle('hk-bezig', st.fase !== 'start');
     if (!st.data) { laad(); return '<div class="hk"><p class="hk-sub">Even laden…</p></div>'; }
+    if (st.fase === 'geluid') return Geluid.scherm();
     if (st.fase === 'uitslag') return uitslag();
     if (st.fase === 'vraag') { const h = vraag(); if (h) return h; volgende(true); return scherm(); }
     return start();
   }
   function na() { // na het tekenen: de grootte-schuif koppelen
+    if (st.fase === 'geluid') { Geluid.na(); return; }
     const r = document.getElementById('hk-schuif'); if (!r) return;
     const els = [...document.querySelectorAll('#hk-gsil i')];
     const upd = () => {
@@ -244,7 +246,8 @@ const Herken = (() => {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
-    if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; st.fase = 'vraag'; herteken(); }
+    if (a === 'geluid') { st.fase = 'geluid'; herteken(); }
+    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; st.fase = 'vraag'; herteken(); }
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn' && b.dataset.k === 'j' && !huidigePlek()) zoekPlek(); b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
     else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'volgende') volgende();
@@ -258,5 +261,6 @@ const Herken = (() => {
 
   // Alleen voor de controle (tests/herken.js): rangorde van soorten bij een set antwoorden.
   const proef = A => { const oud = st.A; st.A = A; const r = rang().map(x => x.s.n); st.A = oud; return r; };
-  return { scherm, na, laad, proef };
+  const naarStart = () => { st.fase = 'start'; if (location.hash.startsWith('#/herken')) herteken(); };
+  return { scherm, na, laad, proef, naarStart };
 })();

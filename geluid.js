@@ -1,0 +1,223 @@
+// Herken op geluid (ontwerp akkoord Jidde 16 dec 2026, voorbeeld claude/geluid/preview/).
+// - Doorlopend geluidsdiagram; herkende vogels verschijnen als balkje met naam op het moment dat ze te horen zijn.
+// - Lijst groeit tijdens het luisteren: foto (oranje bolletje = nieuw voor jou), naam, zeker / waarschijnlijk / misschien.
+//   Plus = tellen in de daglijst (zelfde menu als elders), tik op naam of foto = soortpagina. Opnames worden niet bewaard.
+// - Herkenning: Perch 2.0 (Google, Apache 2.0) in lib/geluid-worker.js. Regels uit de test van 13 dec (claude/geluid/):
+//   tonen vanaf kans 0,2; een soort die deze maand in minder dan 1% van de lijsten staat pas vanaf 0,6;
+//   zeker = ooit 0,8 of minstens 2 keer duidelijk (0,5) gehoord met 4 s ertussen; waarschijnlijk = ooit 0,4; anders misschien.
+// - Model en rekenmotor (~85 MB) eenmalig downloaden en bewaren in IndexedDB (de service worker ruimt die niet op).
+'use strict';
+
+const Geluid = (() => {
+  const WASM = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm';
+  const VENSTER = 160000, SR = 32000, ZICHT = 7; // 5 s per berekening, 32 kHz; diagram toont de laatste 7 s
+  const st = { knoop: null, info: null, klaar: false, bezig: null, voortgang: 0, fout: '', aan: false, w: null, ctx: null, stroom: null,
+    ring: new Float32Array(VENSTER), schrijf: 0, gevuld: 0, t0: 0, rekent: false, laatsteRun: 0, soorten: new Map(), volgorde: [], slot: null, raf: 0 };
+  const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const nu = () => (performance.now() - st.t0) / 1000;
+
+  // ---------- bewaren (IndexedDB) ----------
+  const db = () => new Promise((ok, nee) => { const r = indexedDB.open('vogelapp-geluid', 1); r.onupgradeneeded = () => r.result.createObjectStore('bestanden'); r.onsuccess = () => ok(r.result); r.onerror = () => nee(r.error); });
+  const lees = k => db().then(d => new Promise(ok => { const q = d.transaction('bestanden').objectStore('bestanden').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }));
+  const zet = (k, v) => db().then(d => new Promise((ok, nee) => { const t = d.transaction('bestanden', 'readwrite'); t.objectStore('bestanden').put(v, k); t.oncomplete = ok; t.onerror = () => nee(t.error); }));
+
+  async function info() {
+    if (!st.info) st.info = await fetch('data/geluid.json').then(r => r.json());
+    return st.info;
+  }
+  async function haal(url, deel, totaal) {
+    const r = await fetch(url); if (!r.ok) throw new Error('download ' + r.status);
+    const n = +r.headers.get('Content-Length') || 0, rd = r.body.getReader(), stukken = []; let k = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; stukken.push(value); k += value.length; st.voortgang = (deel + (n ? k / n : 0) * totaal); toonVoortgang(); }
+    const b = new Uint8Array(k); let o = 0; for (const s of stukken) { b.set(s, o); o += s.length; }
+    return b.buffer;
+  }
+  // Model + rekenmotor uit IndexedDB, of (na een tik op Downloaden) van internet.
+  async function laad(download) {
+    if (st.klaar) return true;
+    if (st.bezig) return st.bezig;
+    st.bezig = (async () => {
+      const I = await info();
+      let model = await lees('model'), wasm = await lees('wasm');
+      if (model && (await lees('modelurl')) !== I.model) model = null;
+      if (wasm && (await lees('wasmurl')) !== WASM) wasm = null;
+      if (!model || !wasm) {
+        if (!download) return false;
+        st.fout = ''; st.voortgang = 0; teken();
+        if (!wasm) { wasm = await haal(WASM, 0, 0.17); await zet('wasm', wasm); await zet('wasmurl', WASM); }
+        if (!model) { model = await haal(I.model, 0.17, 0.83); if (model.byteLength !== I.grootte) throw new Error('model niet heel binnen'); await zet('model', model); await zet('modelurl', I.model); }
+      }
+      st.w = new Worker('lib/geluid-worker.js', { type: 'module' });
+      st.w.onmessage = bericht;
+      await new Promise((ok, nee) => { st.wacht = { ok, nee }; st.w.postMessage({ type: 'start', model, wasm }); });
+      st.klaar = true; return true;
+    })().catch(e => { st.fout = 'Downloaden lukte niet. Controleer je internet en probeer het opnieuw.'; console.warn(e); return false; })
+      .finally(() => { st.bezig = null; teken(); });
+    return st.bezig;
+  }
+
+  // ---------- luisteren ----------
+  async function start() {
+    if (st.aan) return;
+    // Meteen bij de tik aanmaken: iPhones staan geluid alleen toe direct na een tik.
+    const ctx = st.ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    if (!(await laad(false))) { ctx.close(); teken(); return; }
+    try {
+      st.stroom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) { ctx.close(); st.fout = 'De app mag de microfoon niet gebruiken. Zet de microfoon aan voor deze website in de instellingen van je browser.'; teken(); return; }
+    st.fout = '';
+    await ctx.resume();
+    const bron = ctx.createMediaStreamSource(st.stroom);
+    const an = st.an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0.2; an.minDecibels = -95; an.maxDecibels = -25;
+    const proc = st.proc = ctx.createScriptProcessor(4096, 1, 1), stil = ctx.createGain(); stil.gain.value = 0;
+    const stap = ctx.sampleRate / SR; let fase = 0;
+    proc.onaudioprocess = e => { // naar 32 kHz (lineair) en in de ringbuffer
+      const x = e.inputBuffer.getChannelData(0);
+      for (; fase < x.length - 1; fase += stap) { const i = fase | 0, f = fase - i; st.ring[st.schrijf] = x[i] * (1 - f) + x[i + 1] * f; st.schrijf = (st.schrijf + 1) % VENSTER; st.gevuld++; }
+      fase -= x.length - 1;
+    };
+    bron.connect(an); bron.connect(proc); proc.connect(stil); stil.connect(ctx.destination);
+    st.soorten.clear(); st.volgorde = []; st.gevuld = 0; st.schrijf = 0; st.ring.fill(0); st.t0 = performance.now(); st.laatsteRun = 0; st.aan = true;
+    try { st.slot = await navigator.wakeLock?.request('screen'); } catch (e) { st.slot = null; }
+    teken(); lus();
+  }
+  function stop() {
+    if (!st.aan) return;
+    st.aan = false; cancelAnimationFrame(st.raf);
+    try { st.proc.onaudioprocess = null; st.stroom.getTracks().forEach(t => t.stop()); st.ctx.close(); } catch (e) {}
+    try { st.slot && st.slot.release(); } catch (e) {}
+    st.slot = null; teken();
+  }
+  function reken() {
+    if (!st.klaar || st.rekent || !st.aan) return;
+    const t = nu(); if (st.gevuld < SR * 2 || t - st.laatsteRun < 1) return;
+    const g = new Float32Array(VENSTER); const n = Math.min(st.gevuld, VENSTER), b = (st.schrijf - n + VENSTER) % VENSTER;
+    for (let i = 0; i < n; i++) g[VENSTER - n + i] = st.ring[(b + i) % VENSTER];
+    st.rekent = true; st.laatsteRun = t;
+    st.w.postMessage({ type: 'reken', geluid: g, eind: t }, [g.buffer]);
+  }
+  function bericht(e) {
+    const m = e.data;
+    if (m.type === 'klaar') { st.wacht && st.wacht.ok(); return; }
+    if (m.type === 'fout') { st.rekent = false; if (st.wacht && !st.klaar) st.wacht.nee(new Error(m.tekst)); console.warn('geluid:', m.tekst); return; }
+    if (m.type !== 'uitslag') return;
+    st.rekent = false; st.ms = m.ms; if (!st.aan) return;
+    const kans = (D.kansNL && D.kansNL.kans) || {}, namen = st.info.namen, te = m.eind;
+    for (let j = 0; j < m.p.length; j++) {
+      const p = m.p[j], naam = namen[j]; if (p < 0.2 || !naam) continue;
+      if ((kans[naam] || 0) < 1 && p < 0.6) continue; // onwaarschijnlijk hier en nu: alleen bij grote zekerheid
+      let s = st.soorten.get(naam);
+      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99 }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
+      s.max = Math.max(s.max, p);
+      if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
+      if (p >= 0.4) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
+    }
+    lijst();
+  }
+  const niveau = s => s.max >= 0.8 || s.hits.length >= 2 ? 3 : s.max >= 0.4 ? 2 : 1;
+  const WOORD = ['', 'misschien', 'waarschijnlijk', 'zeker'];
+
+  // ---------- tekenen ----------
+  let spec = null, laatsteT = 0;
+  function lus() {
+    if (!st.aan) return;
+    diagram(); reken();
+    const tijd = document.getElementById('gl-tijd'); if (tijd) { const s = Math.floor(nu()); tijd.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+    st.raf = requestAnimationFrame(lus);
+  }
+  function diagram() {
+    const cv = document.getElementById('gl-cv'); if (!cv) return;
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); spec = null; }
+    const t0 = nu() - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
+    const sh = Math.round((H - 8 - Math.max(1, rijen.length > 3 ? 3 : rijen.length) * 22) * dpr), pps = cv.width / ZICHT;
+    if (!spec || spec.height !== 128) { spec = document.createElement('canvas'); spec.width = cv.width; spec.height = 128; const g = spec.getContext('2d'); g.fillStyle = '#161A3A'; g.fillRect(0, 0, spec.width, 128); laatsteT = nu(); }
+    const t = nu(), dx = Math.round((t - laatsteT) * pps);
+    if (st.aan && st.an && dx > 0) {
+      laatsteT += dx / pps;
+      const g = spec.getContext('2d'); g.drawImage(spec, -dx, 0);
+      const f = new Uint8Array(st.an.frequencyBinCount); st.an.getByteFrequencyData(f);
+      const hz = st.ctx.sampleRate / 2 / f.length, kol = g.createImageData(1, 128), col = new Float32Array(128);
+      for (let y = 0; y < 128; y++) { const fr = 300 + (11000 - 300) * (127 - y) / 127; col[y] = f[Math.min(f.length - 1, Math.round(fr / hz))]; } // 300 Hz tot 11 kHz
+      // Schaal past zich aan het geluid aan: ruisvloer = mediaan, top = langzaam zakkend maximum. Zo is zang ook bij een zachte microfoon goed te zien.
+      const srt = Float32Array.from(col).sort(), med = srt[64], top = srt[127];
+      st.vloer = st.vloer == null ? med : st.vloer * 0.97 + med * 0.03; st.top = Math.max(top, (st.top || 0) * 0.995, st.vloer + 25);
+      for (let y = 0; y < 128; y++) {
+        const w = Math.min(1, Math.max(0, (col[y] - st.vloer - 6) / (st.top - st.vloer - 6))) ** 1.2;
+        kol.data[y * 4] = 22 + w * 211; kol.data[y * 4 + 1] = 26 + w * 210; kol.data[y * 4 + 2] = 58 + w * 195; kol.data[y * 4 + 3] = 255;
+      }
+      for (let x = spec.width - dx; x < spec.width; x++) g.putImageData(kol, x, 0);
+    }
+    const c = cv.getContext('2d'); c.fillStyle = '#161A3A'; c.fillRect(0, 0, cv.width, cv.height);
+    c.drawImage(spec, 0, 0, spec.width, 128, 0, 0, cv.width, sh);
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(cv.width - 2 * dpr, 0, 2 * dpr, sh);
+    c.font = `600 ${12 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'middle';
+    rijen.slice(0, 3).forEach((s, r) => {
+      const y = sh + (4 + r * 22) * dpr;
+      for (const [a, z] of s.segs) {
+        const L = Math.max(0, (a - (t - ZICHT)) * pps), R = Math.min(cv.width, (z - (t - ZICHT)) * pps); if (R <= 0) continue;
+        const bw = Math.max(R - L, c.measureText(s.naam).width + 16 * dpr); // naam altijd helemaal leesbaar
+        c.fillStyle = '#5466E8'; c.beginPath(); c.roundRect ? c.roundRect(L, y, bw, 18 * dpr, 9 * dpr) : c.rect(L, y, bw, 18 * dpr); c.fill();
+        c.fillStyle = '#fff'; c.fillText(s.naam, L + 8 * dpr, y + 9.5 * dpr);
+      }
+    });
+  }
+  function rij(naam) {
+    const s = st.soorten.get(naam), n = niveau(s), slug = soortSlug(naam), hoor = st.aan && nu() - s.laatst < 4, g = aantal(naam);
+    const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
+    return `<li class="gl-rij${hoor ? ' nu' : ''}${n === 1 ? ' mis' : ''}" data-naam="${esc2(naam)}">
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small></span></a>
+      <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
+  }
+  function lijst() {
+    const ul = document.getElementById('gl-lijst'); if (!ul) return;
+    if (!st.volgorde.length) { ul.innerHTML = `<li class="gl-leeg">${st.aan ? 'Aan het luisteren…' : 'Nog geen vogels gehoord'}</li>`; return; }
+    const html = st.volgorde.map(rij).join(''); if (ul.dataset.h === html) return; ul.dataset.h = html; ul.innerHTML = html;
+  }
+  function toonVoortgang() { const b = document.getElementById('gl-vg'); if (b) b.style.width = Math.round(st.voortgang * 100) + '%'; const t = document.getElementById('gl-vgt'); if (t) t.textContent = Math.round(st.voortgang * 100) + '%'; }
+  function teken() {
+    const k = st.knoop; if (!k) return;
+    const nodig = !st.klaar && !st.bezig;
+    k.querySelector('#gl-midden').innerHTML = st.bezig && !st.klaar && st.voortgang < 1 && (st.voortgang > 0 || st.bezigDl)
+      ? `<div class="gl-dl"><b>Geluidsherkenning downloaden</b><div class="gl-balk"><i id="gl-vg" style="width:${Math.round(st.voortgang * 100)}%"></i></div><small id="gl-vgt">${Math.round(st.voortgang * 100)}%</small></div>`
+      : nodig && st.geenModel
+        ? `<div class="gl-dl"><b>Eenmalig downloaden</b><p>Voor geluidsherkenning heeft de app een herkenningsmodel nodig van ongeveer 85&nbsp;MB. Doe dit liefst via wifi. Daarna werkt het ook zonder internet.</p><button class="gl-knop" data-gl="download">Downloaden</button></div>`
+        : `<button class="gl-knop${st.aan ? ' aan' : ''}" data-gl="${st.aan ? 'stop' : 'luister'}"${st.bezig ? ' disabled' : ''}><span class="gl-stip"></span>${st.aan ? 'Stop' : st.volgorde.length ? 'Opnieuw luisteren' : st.bezig ? 'Even laden…' : 'Luister'}</button>`;
+    k.querySelector('#gl-fout').textContent = st.fout; k.querySelector('#gl-fout').hidden = !st.fout;
+    lijst(); diagram();
+  }
+
+  // ---------- scherm ----------
+  function maakKnoop() {
+    const k = document.createElement('div'); k.className = 'gl';
+    k.innerHTML = `<div class="gl-kop"><button class="hk-rond" data-gl="terug" aria-label="Terug">${ICON.terug}</button><h1>Op geluid</h1><span class="gl-proef">Proefversie</span></div>
+      <div class="gl-sono"><canvas id="gl-cv"></canvas><span class="gl-tijd" id="gl-tijd">0:00</span></div>
+      <div id="gl-midden"></div>
+      <p class="gl-fout" id="gl-fout" hidden></p>
+      <p class="gl-uitleg">Houd je telefoon stil richting het geluid. Vogels verschijnen hieronder zodra ze te horen zijn. Laat het scherm aan.</p>
+      <ul class="gl-lijst" id="gl-lijst"></ul>
+      <p class="gl-bron">Herkenning met Perch van Google (Apache 2.0). Het geluid blijft op je telefoon en wordt niet bewaard.</p>`;
+    return k;
+  }
+  function scherm() { return '<div id="gl-plek"></div>'; }
+  function na() {
+    if (!st.knoop) st.knoop = maakKnoop();
+    const plek = document.getElementById('gl-plek'); if (plek) plek.replaceWith(st.knoop);
+    if (!st.klaar && !st.bezig) laad(false).then(ok => { st.geenModel = !ok; teken(); });
+    teken();
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-gl]'); if (!b) return;
+    const a = b.dataset.gl;
+    if (a === 'luister') start();
+    else if (a === 'stop') stop();
+    else if (a === 'download') { st.bezigDl = true; st.geenModel = false; laad(true).then(ok => { st.bezigDl = false; st.geenModel = !ok; teken(); }); }
+    else if (a === 'terug') { stop(); Herken.naarStart(); }
+  });
+  // Op een soortpagina blijft hij luisteren (terug = verder); elders in de app stopt hij.
+  window.addEventListener('hashchange', () => { if (!/^#\/(herken|soort)/.test(location.hash)) stop(); else if (location.hash.startsWith('#/herken')) setTimeout(lijst, 0); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+  return { scherm, na, stop, bezig: () => st.aan, rekentijd: () => st.ms };
+})();
