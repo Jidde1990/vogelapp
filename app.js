@@ -339,7 +339,9 @@ function kansTegel(p, vanGebied) {
   const nb = ((D.nuBijz && D.nuBijz.soorten) || []).find(x => x.naam === p.naam);
   if (nb) {
     const [, m, d] = (nb.laatst || '').split('-').map(Number);
-    return tegel('NU GEZIEN', `<span class="wnklik" data-waar="${esc(p.naam)}" role="button" tabindex="0">${nb.n}×</span>`, `${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)} · ` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}`);
+    // hele tegel tikbaar met een icoontje (Jidde 16 dec), plek op een eigen regel onder de datum
+    const ikoon = '<span class="tegel-tik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h11M8 12h11M8 17h11"/><circle cx="4" cy="7" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="4" cy="17" r="1.1"/></svg></span>';
+    return `<div class="tegel groen tegel-wn" data-waar="${esc(p.naam)}" role="button" tabindex="0" aria-label="Bekijk de ${nb.n} waarnemingen">${ikoon}<div class="tegel-kop">NU GEZIEN</div><div class="tegel-getal">${nb.n}×</div><div class="tegel-klein">${d ? `laatst ${d} ${MAANDEN[m - 1].slice(0, 3)}<br>` : ''}rond ${esc(nb.plek.replace(/ \(.*\)$/, ''))}</div></div>`;
   }
   // % van alle volledige eBird-lijsten in Nederland in deze maand (2016-2025; zonder maanddata: december)
   const knl = (D.kansNL && D.kansNL.kans || {})[p.naam];

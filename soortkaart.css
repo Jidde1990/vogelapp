@@ -67,3 +67,10 @@ html.sk-vast,html.sk-vast body{overflow:hidden}
 .sk-leggroen i{width:10px;height:10px;background:#548F49}
 .sk-legmeld i{flex:none}
 .sk-legmeld{font-size:11px}
+
+/* Tegel "Nu gezien": hele tegel tikbaar, icoontje rechtsboven (Jidde 16 dec) */
+.tegel-wn{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.tegel-wn:active{transform:scale(.97)}
+.tegel-tik{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(31,74,48,.15)}
+.tegel-tik svg{width:16px;height:16px;fill:none;stroke:var(--groentekst);stroke-width:2.2;stroke-linecap:round}
+.tegel-tik svg circle{fill:var(--groentekst);stroke:none}
