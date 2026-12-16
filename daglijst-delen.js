@@ -16,7 +16,7 @@ window.DaglijstDelen = (() => {
 
   // ---------- gegevens van vandaag ----------
   function gegevens() {
-    const dag = vandaagLijst();
+    const dag = lijsten()[S.datum || vandaagStr()] || {}; // ook een eerdere daglijst delen (Jidde 16 dec)
     const tikken = [];
     for (const [naam, r] of Object.entries(dag)) for (const t of r.tikken) tikken.push({ naam, ...t });
     tikken.sort((a, b) => a.t - b.t);
@@ -32,7 +32,7 @@ window.DaglijstDelen = (() => {
     let km = 0; for (const st of stukken) for (let i = 1; i < st.length; i++) km += afstand(st[i - 1], st[i]);
     const start = tikken.length ? tikken[0].t : Date.now(), eind = tikken.length ? tikken[tikken.length - 1].t : Date.now();
     const kijk = heeftKijklijst();
-    const nieuw = new Set(kijk ? zien.filter(n => !ooitGezien(n)) : []);
+    const nieuw = new Set(kijk && vandaagDag() ? zien.filter(n => !ooitGezien(n)) : []); // 'nieuw' alleen voor vandaag te bepalen
     const ooit = new Set(Object.keys(levenslijst().soorten || {}));
     for (const l of Object.values(lijsten())) for (const n of Object.keys(l)) ooit.add(n);
     const eerstePlek = tikken.find(t => t.lat != null);
@@ -71,11 +71,13 @@ window.DaglijstDelen = (() => {
       b = document.getElementById('dl-deel');
       document.getElementById('dl-deelachter').addEventListener('click', sluit);
       b.addEventListener('click', klik);
-      b.addEventListener('input', e => { if (e.target.id === 'dl-deelnaam') localStorage.setItem(NAAM, e.target.value.trim()); });
     }
     return { blad: b, achter: document.getElementById('dl-deelachter') };
   }
-  function open() {
+  // open(datum): zonder datum de daglijst van vandaag; met 'JJJJ-MM-DD' een eerdere daglijst (bijv. vanuit Jij)
+  const vandaagDag = () => !S.datum || S.datum === vandaagStr();
+  function open(datum) {
+    S.datum = typeof datum === 'string' ? datum : null;
     const g = gegevens();
     S.gekozen = S.gekozen.filter(n => g.dag[n]).slice(0, 3); // alleen wat je zelf aantikte
     const e = els(); e.achter.hidden = false; e.blad.hidden = false; zetVast(true);
@@ -103,9 +105,7 @@ window.DaglijstDelen = (() => {
   function sluit() { zetVast(false); const e = els(); e.achter.hidden = true; e.blad.hidden = true; if (S.url) { URL.revokeObjectURL(S.url); S.url = null; } }
   function kies() {
     const g = gegevens(); const e = els();
-    const naam = localStorage.getItem(NAAM) || '';
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
-      <label class="dl-dnaam">Je naam<input id="dl-deelnaam" type="text" maxlength="24" value="${esc(naam)}" placeholder="Bijv. Noor" autocomplete="given-name"></label>
       <div class="dl-dkop">Wat waren je meest bijzondere waarnemingen? <small>Kies er maximaal 3</small></div>
       <div class="dl-dkeuze">${(() => { const kz = keuze(g.zien); return opZeldzaamheid(g.zien).map(n => { const s = D.alle[n] || {}; const i = kz.alle.indexOf(n), eigen = kz.eigen.includes(n);
         return `<button class="dl-dsoort ${eigen ? 'aan' : i >= 0 ? 'voor' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${eigen}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join(''); })()}</div>
@@ -117,7 +117,7 @@ window.DaglijstDelen = (() => {
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Je afbeelding</b><small>Klaar om te delen.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
       <img class="dl-dbeeld" src="${S.url}" alt="Afbeelding van je daglijst">
       ${kanDelen ? '<button class="dl-opslaan" data-dd="deel">Delen</button>' : ''}
-      <a class="dl-dbewaar ${kanDelen ? '' : 'hoofd'}" href="${S.url}" download="daglijst-${vandaagStr()}.png">Afbeelding bewaren</a>
+      <a class="dl-dbewaar ${kanDelen ? '' : 'hoofd'}" href="${S.url}" download="daglijst-${S.datum || vandaagStr()}.png">Afbeelding bewaren</a>
       <button class="dl-dterug" data-dd="terug">Andere hoogtepunten kiezen</button>`;
   }
   function klik(ev) {
@@ -137,7 +137,7 @@ window.DaglijstDelen = (() => {
         .finally(() => { S.bezig = false; });
     }
     else if (a === 'deel' && S.blob) {
-      const f = new File([S.blob], `daglijst-${vandaagStr()}.png`, { type: 'image/png' });
+      const f = new File([S.blob], `daglijst-${S.datum || vandaagStr()}.png`, { type: 'image/png' });
       navigator.share({ files: [f] }).catch(() => {});
     }
   }
@@ -335,13 +335,22 @@ window.DaglijstDelen = (() => {
         if (xy.length > 1) { c.beginPath(); c.arc(b.x, b.y, 14, 0, Math.PI * 2); c.fillStyle = BLAUW; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff'; c.stroke(); }
       }
     }
-    // alle waarnemingen als kleine lichtblauwe stipjes (Jidde 15 dec; oranje blijft alleen voor nieuw); gevoelige soorten nooit
+    // alle waarnemingen op de kaart als rondje met een fotootje van de soort, op de plek van de tik (Jidde 16 dec, naar idee uit
+    // een andere app): mogen elkaar overlappen, zo zie je waar je welke soort zag. Geen foto: lichtblauw stipje. Gevoelige soorten nooit.
     if (kaart) {
-      const gezet = [];
+      const lijst = [];
       for (const [n, r] of Object.entries(g.dag)) { if (g.gev.has(n)) continue;
         for (const t of r.tikken) { if (t.lat == null) continue; const p = kaart.project([t.lon, t.lat]);
-          if (p.x < -10 || p.x > W + 10 || p.y < venster.top - 10 || p.y > venster.onder + 10 || gezet.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 4)) continue;
-          gezet.push(p); bol(c, p.x, p.y, 8.5, '#fff'); bol(c, p.x, p.y, 6, '#8C9BF2'); } }
+          if (p.x < -30 || p.x > W + 30 || p.y < venster.top - 30 || p.y > venster.onder + 30) continue;
+          lijst.push({ n, t: t.t, p }); } }
+      lijst.sort((a, b) => a.t - b.t); // later gezien ligt bovenop
+      const namen = [...new Set(lijst.map(x => x.n))];
+      const beeld = Object.fromEntries(await Promise.all(namen.map(async n => [n, D.alle[n] && D.alle[n].foto ? await laadBeeld(D.alle[n].foto) : null])));
+      const R = 25;
+      for (const { n, p } of lijst) {
+        schaduw(c, 6, 2, .22); bol(c, p.x, p.y, R + 4, '#fff'); geenSchaduw(c);
+        if (beeld[n]) fotoIn(c, beeld[n], p.x - R, p.y - R, 2 * R, 2 * R, R, (D.alle[n] || {}).pos); else bol(c, p.x, p.y, R, '#8C9BF2');
+      }
     }
     const stippen = [];
     kaartjes.forEach((n, i) => {
@@ -382,7 +391,7 @@ window.DaglijstDelen = (() => {
     ooitR.forEach((r, i) => { if (i === 0) { const nb = tekst(c, String(g.ooit), 156, py, `700 20px ${FONT}`, INKT); tekst(c, r.slice(String(g.ooit).length), 156 + nb, py, `500 20px ${FONT}`, GRIJS); } else tekst(c, r, 156, py, `500 20px ${FONT}`, GRIJS); py += 26; });
     if (g.kijk && g.nieuw.size) { bol(c, 162, py - 7, 6, ORANJE); tekst(c, `+${g.nieuw.size} nieuw vandaag`, 176, py, `600 20px ${FONT}`, '#B4561F'); }
     // tegels
-    const tegels = [[String(g.zien.length), 'vogelsoorten vandaag gezien', true], [String(g.vogels), 'vogels geteld'], [g.punten.length > 1 ? `${g.km.toFixed(1).replace('.', ',')} km` : '–', 'gelopen'], [g.eind > g.start ? duur(g.eind - g.start) : '–', 'op pad']];
+    const tegels = [[String(g.zien.length), vandaagDag() ? 'vogelsoorten vandaag gezien' : 'vogelsoorten gezien', true], [String(g.vogels), 'vogels geteld'], [g.punten.length > 1 ? `${g.km.toFixed(1).replace('.', ',')} km` : '–', 'gelopen'], [g.eind > g.start ? duur(g.eind - g.start) : '–', 'op pad']];
     tegels.forEach(([w, l, hl], i) => {
       const x = 448 + (i % 2) * 299, y = rijY + Math.floor(i / 2) * 103, tw = 289, th = 93;
       rond(c, x, y, tw, th, 22); c.fillStyle = hl ? BLAUW : '#fff'; c.fill();

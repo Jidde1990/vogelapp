@@ -50,8 +50,13 @@ const Daglijst = (() => {
     const q = UI.dq.trim().toLowerCase();
     if (q) {
       const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
-      return `<div class="lijstkop">ZOEKRESULTATEN</div>${hits.map(s => rij(s.naam, m)).join('') || '<div class="infokaart">Geen vogelsoort gevonden met die naam.</div>'}`;
+      // zachte animatie: alleen soorten die er bij deze letter nieuw bijkomen schuiven in, de rest blijft rustig staan (Jidde 16 dec)
+      const vorig = S.zoekVorig || new Set(); let k = 0;
+      const html = hits.map(s => { const r = rij(s.naam, m); return vorig.has(s.naam) ? r : r.replace('class="dlrij krij', `style="--i:${Math.min(k++, 8)}" class="dl-zin dlrij krij`); }).join('');
+      S.zoekVorig = new Set(hits.map(s => s.naam));
+      return `<div class="lijstkop">ZOEKRESULTATEN</div>${html || '<div class="infokaart">Geen vogelsoort gevonden met die naam.</div>'}`;
     }
+    S.zoekVorig = null;
     const { namen, plek } = verwachtHier();
     if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Gebruik je locatie, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
     const wissel = `<div class="dl-wissel" role="group" aria-label="Weergave"><button data-dl="weergave" data-w="kans" class="${S.weergave === 'kans' ? 'aan' : ''}">Grootste kans</button><button data-dl="weergave" data-w="groep" class="${S.weergave === 'groep' ? 'aan' : ''}">Per groep</button></div>`;
@@ -136,7 +141,7 @@ const Daglijst = (() => {
     ${dagregel}
     <label class="veld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
     <div class="dl-lijst">${lijstDeel(m)}</div>
-    ${zien.length ? `<a class="knop-oranje" href="#/doorsturen">Doorsturen naar Waarneming.nl</a>` : ''}
+    ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
     <div class="kaartje levens">
       <strong>Jouw soortenlijst</strong>
       <span>${(() => { const l = levenslijst(); const n = Object.keys(l.soorten || {}).length;
@@ -170,7 +175,8 @@ const Daglijst = (() => {
   function openBlad(naam) {
     const p = huidigePlek();
     const gps = p && Date.now() - p.t < 5 * 60000 ? { lat: p.lat, lon: p.lon, nauwkeurig: p.nauwkeurig } : null;
-    S.blad = { naam, n: 1, tijd: uur(Date.now()), tijdAuto: true, gps, lat: gps ? gps.lat : null, lon: gps ? gps.lon : null, handmatig: false, edit: null };
+    // tijd en plek horen bij het moment van de tik op +, niet bij Opslaan (Jidde 16 dec)
+    S.blad = { naam, n: 1, tPlus: Date.now(), tijd: uur(Date.now()), tijdAuto: true, gps, lat: gps ? gps.lat : null, lon: gps ? gps.lon : null, handmatig: false, edit: null };
     const e = els(); e.achter.hidden = false; e.blad.hidden = false;
     tekenBlad(); maakMini();
     vraagGps();
@@ -202,7 +208,7 @@ const Daglijst = (() => {
       ${eerder.length ? `<div class="dl-eerder">${eerder.map(({ t, i }) => { const k = b.edit === i; return `<div class="${k ? 'kies' : ''}"><span>${uur(t.t)}</span><span>${aantalVan(t)} gezien</span><button data-dl="pas" data-i="${i}" aria-label="Waarneming van ${uur(t.t)} ${k ? 'niet aanpassen' : 'aanpassen'}">${k ? 'Annuleer' : 'Aanpassen'}</button></div>`; }).join('')}</div>` : ''}
       <div class="dl-aantal"><span>${b.edit != null ? `Aantal om ${uur(tikkenVan(b.naam)[b.edit].t)}` : 'Aantal'}</span>
         <button class="dl-stap" data-dl="stap" data-s="-1" aria-label="Eén minder" ${b.n <= 1 ? 'disabled' : ''}>−</button><output>${b.n}</output><button class="dl-stap" data-dl="stap" data-s="1" aria-label="Eén meer">+</button></div>
-      <div class="dl-tijdrij ${auto ? 'stil' : ''}"><div class="dl-veldkop"><label for="dl-tijd">Tijd</label>${auto || b.edit != null ? '' : '<button class="dl-terug" data-dl="nu">Terug naar nu</button>'}</div><input id="dl-tijd" type="time" value="${auto ? uur(Date.now()) : b.tijd}"></div>`;
+      <div class="dl-tijdrij ${auto ? 'stil' : ''}"><div class="dl-veldkop"><label for="dl-tijd">Tijd</label>${auto || b.edit != null ? '' : '<button class="dl-terug" data-dl="nu">Terug naar nu</button>'}</div><input id="dl-tijd" type="time" value="${auto ? uur(b.tPlus) : b.tijd}"></div>`;
     const plekAnders = b.edit == null && b.gps && b.lat != null && !zelfdePlek(b, b.gps);
     e.plekkop.innerHTML = `<span class="dl-plekkop">Locatie</span>${plekAnders ? '<button class="dl-terug" data-dl="hier">Terug naar huidige locatie</button>' : ''}`;
     document.getElementById('dl-geenplek').hidden = b.lat != null;
@@ -213,7 +219,7 @@ const Daglijst = (() => {
   function opslaan() {
     const b = S.blad; const tv = (document.getElementById('dl-tijd') || {}).value || b.tijd;
     const oud = b.edit != null ? (vandaagLijst()[b.naam] || { tikken: [] }).tikken[b.edit] : null;
-    const t = b.tijdAuto && b.edit == null ? Date.now() : oud && tv === uur(oud.t) ? oud.t : tijdNaarT(tv); // tijd niet veranderd: precieze tijd houden
+    const t = b.tijdAuto && b.edit == null ? b.tPlus : oud && tv === uur(oud.t) ? oud.t : tijdNaarT(tv); // tijd niet veranderd: precieze tijd houden
     const l = lijsten(); const dag = l[vandaagStr()] ||= {};
     const r = dag[b.naam] ||= { eerste: t, tikken: [] };
     const zelfde = oud && oud.lat === b.lat && oud.lon === b.lon;
@@ -327,7 +333,7 @@ const Daglijst = (() => {
     else if (!b) return;
     else if (a === 'sluit') sluitBlad();
     else if (a === 'stap') { b.n = Math.max(1, b.n + +d.s); tekenBlad(); }
-    else if (a === 'nu') { b.tijd = uur(Date.now()); b.tijdAuto = true; tekenBlad(); }
+    else if (a === 'nu') { b.tPlus = Date.now(); b.tijd = uur(b.tPlus); b.tijdAuto = true; tekenBlad(); }
     else if (a === 'hier') { if (b.gps) { b.lat = b.gps.lat; b.lon = b.gps.lon; b.handmatig = false; } tekenBlad(); zetMini(); }
     else if (a === 'pas') {
       const i = +d.i;

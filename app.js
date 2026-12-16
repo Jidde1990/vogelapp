@@ -149,7 +149,7 @@ function bepaalPlek() {
     const p = { dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
     localStorage.setItem(PLEK, JSON.stringify(p)); localStorage.removeItem('vogelapp.geenplek');
     const l = lijsten(); const dag = l[vandaagStr()] || {};
-    Object.values(dag).forEach(r => r.tikken.forEach(t => { if (t.lat == null) { t.lat = p.lat; t.lon = p.lon; t.nauwkeurig = p.nauwkeurig; } }));
+    Object.values(dag).forEach(r => r.tikken.forEach(t => { if (t.lat == null && p.t - t.t < 10 * 60000) { t.lat = p.lat; t.lon = p.lon; t.nauwkeurig = p.nauwkeurig; } })); // alleen tikken van de laatste 10 minuten: ben je verder gegaan, dan klopt je nieuwe plek niet voor oudere tikken (Jidde 16 dec)
     bewaar(l);
     UI.plekBezig = false; laadGebieden().then(() => teken(false));
   }, () => { UI.plekBezig = false; UI.plekMelding = 'Plek bepalen lukte niet. Sta locatie toe voor deze site en probeer het opnieuw.'; localStorage.setItem('vogelapp.geenplek', '1'); teken(false); },
