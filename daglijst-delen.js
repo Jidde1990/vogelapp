@@ -273,10 +273,19 @@ window.DaglijstDelen = (() => {
           .map(([ax, ay]) => { const a = { x: ax, y: ay }; return { x: ax, y: ay, d: Math.hypot(ax - p.x, ay - p.y) + (overRoute(p, a) ? 1e4 : 0) + (Math.abs(ay - p.y) < Math.abs(ax - p.x) * 0.3 ? 400 : 0) }; })
           .sort((a, b) => a.d - b.d)[0]; };
       const opRoute = ([x, y], m = 50) => routePunten.some(p => p.x > x - m && p.x < x + KW + m && p.y > y - m && p.y < y + KH + m);
+      // alle waarnemingen (fotorondjes, straal ~29 px) blijven vrij: geen kaartje erover, liefst geen lijntje erdoor (Jidde 16 dec)
+      const vogelXY = []; if (kaart) for (const [n, r] of Object.entries(g.dag)) { if (g.gev.has(n)) continue; for (const t of r.tikken) if (t.lat != null) vogelXY.push(kaart.project([t.lon, t.lat])); }
+      const opVogel = ([x, y], m = 40) => vogelXY.some(p => p.x > x - m && p.x < x + KW + m && p.y > y - m && p.y < y + KH + m);
+      const doorVogel = (p, a) => vogelXY.some(v => { if (Math.hypot(v.x - p.x, v.y - p.y) < 40) return false; const dx = a.x - p.x, dy = a.y - p.y, l2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((v.x - p.x) * dx + (v.y - p.y) * dy) / l2)); return Math.hypot(p.x + dx * t - v.x, p.y + dy * t - v.y) < 27; });
+      const zijkant = ([x]) => Math.min(x - 40, W - 40 - KW - x); // 0 = tegen de zijkant van het beeld
       const losScore = (h, i) => { // score van één kaartje op zichzelf
-        const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + h[0] * 0.01 + (opRoute(h) ? 2e5 : 0);
+        const p = stipXY[i]; if (!p) return (h[1] - yMin) * 0.05 + zijkant(h) * 0.6 + (opRoute(h) ? 2e5 : 0) + (opVogel(h) ? 2e5 : 0);
         const a = anker(h, p), len = Math.hypot(a.x - p.x, a.y - p.y);
-        let sc = Math.abs(len - 150) + (len < 80 ? 3000 : 0) + (len > 380 ? (len - 380) * 20 : 0); // lijntje liefst ~150 px: duidelijk, niet te lang
+        let sc = Math.abs(len - 170) + (len < 80 ? 3000 : 0) + (len > 400 ? (len - 400) * 20 : 0); // lijntje liefst ~170 px: duidelijk, niet te lang
+        sc += zijkant(h) * 0.6; // kaartjes liefst richting de zijkanten, zodat route en vogels vrij blijven (Jidde 16 dec)
+        if (opVogel(h)) sc += 2e5;
+        if (doorVogel(p, a)) sc += 6e4;
         if (Math.abs(a.y - p.y) < Math.abs(a.x - p.x) * 0.3) sc += 3e4;
         if (overRoute(p, a)) sc += 5e4;
         if (door(p, a, h, 20)) sc += 1e5;
@@ -284,7 +293,7 @@ window.DaglijstDelen = (() => {
         return sc;
       };
       const alleOpt = kaartjes.map((_, i) => opties.map(h => ({ h, s: losScore(h, i) })).sort((a, b) => a.s - b.s));
-      const kand = alleOpt.map(l => l.slice(0, 100));
+      const kand = alleOpt.map(l => l.slice(0, 180));
       let slots = kaartjes.map((_, i) => kand[i][0].h), beste = Infinity;
       const overlap = (a, b) => a[0] < b[0] + KW + GAT && b[0] < a[0] + KW + GAT && a[1] < b[1] + KH + GAT && b[1] < a[1] + KH + GAT;
       const zoek = (i, gekozen, som) => {
@@ -312,7 +321,8 @@ window.DaglijstDelen = (() => {
       const problemen = [];
       const lijnen = slots.map((h, k) => stipXY[k] ? [stipXY[k], anker(h, stipXY[k])] : null);
       slots.forEach((h, k) => slots.forEach((o, j) => { if (j > k && overlap(h, o)) problemen.push(`kaartjes ${k + 1} en ${j + 1} overlappen`); }));
-      slots.forEach((h, k) => { if (opRoute(h, 30)) problemen.push(`kaartje ${k + 1} ligt te dicht op de route`); });
+      slots.forEach((h, k) => { if (opRoute(h, 30)) problemen.push(`kaartje ${k + 1} ligt te dicht op de route`); if (opVogel(h, 30)) problemen.push(`kaartje ${k + 1} ligt over een waarneming`); });
+      lijnen.forEach((l, k) => { if (l && doorVogel(l[0], l[1])) problemen.push(`lijntje ${k + 1} loopt over een waarneming`); });
       lijnen.forEach((l, k) => { if (!l) return;
         const len = Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
         if (len < 70) problemen.push(`lijntje ${k + 1} is te kort`);
