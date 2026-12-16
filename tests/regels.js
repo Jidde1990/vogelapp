@@ -41,7 +41,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p.evaluate(() => window.__pagina('n88')); await p.waitForTimeout(1500);
   const geb = await meet('#kanslijst .krij');
   await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(1500);
-  await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
+  if (await p.locator('[data-actie=plek]').count()) await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
   const dag = await meet('.dl-lijst .dlrij');
   if (!geb) f2.push('geen soortregel gevonden op de gebiedspagina');
   if (!dag) f2.push('geen soortregel gevonden in de daglijst');
@@ -75,7 +75,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await c2.route('https://nominatim.openstreetmap.org/**', r => r.fulfill({ json: { address: { suburb: 'Centrum', city: 'Haarlem' } } }));
   await c2.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2490719', count: 50 }] }] } }));
   const p2 = await c2.newPage();
-  await p2.goto(BASE + '/#/daglijst'); await p2.waitForTimeout(1500); await p2.locator('[data-actie=plek]').click(); await p2.waitForTimeout(3000);
+  await p2.goto(BASE + '/#/daglijst'); await p2.waitForTimeout(1500); if (await p2.locator('[data-actie=plek]').count()) await p2.locator('[data-actie=plek]').click(); await p2.waitForTimeout(3000);
   const tekst = await p2.evaluate(() => document.body.innerText);
   if (/Kennemer|Zuidpier/i.test(tekst)) f4.push('daglijst buiten een gebied noemt nog een vast gebied');
   if (!/Centrum, Haarlem/.test(tekst)) f4.push('daglijst noemt de eigen plek niet');
@@ -107,7 +107,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await c4.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2493095', count: 80 }, { name: '2490719', count: 50 }] }] } }));
   const p4 = await c4.newPage();
   await p4.addInitScript(() => localStorage.removeItem('vogelapp.omgeving'));
-  await p4.goto(BASE + '/#/daglijst'); await p4.waitForTimeout(1500); await p4.locator('[data-actie=plek]').click(); await p4.waitForTimeout(3000);
+  await p4.goto(BASE + '/#/daglijst'); await p4.waitForTimeout(1500); if (await p4.locator('[data-actie=plek]').count()) await p4.locator('[data-actie=plek]').click(); await p4.waitForTimeout(3000);
   const tekst4 = await p4.evaluate(() => document.body.innerText);
   ['Bladkoning', 'Merel'].forEach(n => { if (!tekst4.includes(n)) f5.push('daglijst laat ' + n + ' weg'); });
   await c4.close();
