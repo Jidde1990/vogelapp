@@ -89,7 +89,9 @@
 .dl-minikaart{position:relative;height:150px;border-radius:14px;overflow:hidden;background:#DDE6D0;cursor:pointer;user-select:none;-webkit-user-select:none}
 .dl-kaartvlak{position:absolute!important;inset:0}
 .dl-speld{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blauw);border:3px solid #fff;box-shadow:0 0 0 6px rgba(84,102,232,.22),0 2px 6px rgba(22,26,58,.3);pointer-events:none;z-index:2}
-.dl-geenplek{position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;font-weight:600;color:var(--grijs);background:#fff;border-radius:10px;padding:3px 8px}
+.dl-hierknop{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);min-height:42px;padding:0 18px;border:none;border-radius:21px;background:var(--blauw);color:#fff;font:700 14px var(--font);white-space:nowrap;box-shadow:0 4px 14px rgba(84,102,232,.35)}
+.dl-hierknop:disabled{opacity:.8}
+.dl-geenplek{max-width:calc(100% - 24px);position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;font-weight:600;color:var(--grijs);background:#fff;border-radius:10px;padding:3px 8px}
 .dl-aanpas{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);margin-top:-36px;min-height:40px;border-radius:20px;border:none;background:var(--inkt);color:#fff;font:700 14px var(--font);padding:0 18px;box-shadow:0 4px 14px rgba(22,26,58,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .dl-minikaart.toon .dl-aanpas,.dl-aanpas:focus-visible{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .dl-opslaan{min-height:52px;border-radius:26px;border:none;background:var(--blauw);color:#fff;font:800 16px var(--font)}
