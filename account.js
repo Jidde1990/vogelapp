@@ -159,7 +159,7 @@ const Account = (() => {
   }
   function download() {
     const blob = new Blob([JSON.stringify({ naam: localStorage.getItem(NM) || '', daglijsten: lees(DL, {}), levenslijst: lees(LL, null), afgerond: lees(AF, null), waarnemingPlekken: lees('vogelapp.exportplekken', null) }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `vogelapp-gegevens-${vandaagStr()}.json`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `roekoe-gegevens-${vandaagStr()}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
   function melden(t, fout = false) { S.melding = t; S.fout = fout; herteken(); }

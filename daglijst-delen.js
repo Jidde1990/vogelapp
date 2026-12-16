@@ -235,7 +235,7 @@ window.DaglijstDelen = (() => {
 
     // logo bovenin (valt in de story onder Instagram-knoppen; mag)
     schaduw(c, 14, 4, .15); rond(c, 40, 150, 186, 56, 28); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
-    const lw = tekst(c, 'vogelapp', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
+    const lw = tekst(c, 'roekoe', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
 
     // route en hoogtepunten op de kaart
     // Indeling van de kaartjes bij een bepaalde kaart; geeft ook een lijst met problemen terug (controle, Jidde 14 dec 19:30).
@@ -407,7 +407,7 @@ window.DaglijstDelen = (() => {
 
     // voetbalk
     rond(c, 24, 1560, W - 48, 110, 28); c.fillStyle = INKT; c.fill();
-    const vw = tekst(c, 'vogelapp', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); tekst(c, '.', 58 + vw, 1628, `800 42px ${FONT}`, ORANJE);
+    const vw = tekst(c, 'roekoe', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); tekst(c, '.', 58 + vw, 1628, `800 42px ${FONT}`, ORANJE);
     tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
     tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
 

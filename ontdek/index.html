@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vogelapp: waar kan je nu veel vogels zien?</title>
+<title>Roekoe: waar kan je nu veel vogels zien?</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#F3F4F8">
@@ -455,7 +455,7 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <body>
 <div class="laden" id="laden">Kaart laden…</div>
 <div id="kaart" aria-label="Kaart met vogelgebieden"></div>
-<div class="kop"><button class="rond" id="kaartterug" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="logo" id="naarhome" aria-label="Naar het startscherm" style="border:none;cursor:pointer;font-family:inherit">vogelapp<span>.</span></button><input class="zoek" id="zoek" type="search" placeholder="Zoek een plaats of gebied" autocomplete="off" aria-label="Zoek een plaats of gebied"></div>
+<div class="kop"><button class="rond" id="kaartterug" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="logo" id="naarhome" aria-label="Naar het startscherm" style="border:none;cursor:pointer;font-family:inherit">roekoe<span>.</span></button><input class="zoek" id="zoek" type="search" placeholder="Zoek een plaats of gebied" autocomplete="off" aria-label="Zoek een plaats of gebied"></div>
 <div class="res" id="res" role="listbox"></div>
 <button class="mijn" id="mijn" aria-label="Vogelgebieden om mij heen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <div class="rondom" id="rondom"><div class="rkop"><b id="rtitel"></b><button id="rdicht" aria-label="Sluiten">×</button></div><div class="rlijst" id="rlijst"></div></div>
@@ -1643,7 +1643,7 @@ function toonHome() {
   const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
-    <div class="hkop"><span class="logo">vogelapp<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
+    <div class="hkop"><span class="logo">roekoe<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
     <div><div class="hbalk"></div><h1 class="hh1">Waar kan je nu<br><span>veel vogels zien?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden op de kaart</h2><p class="huitleg">Vind nuttige informatie per gebied en zie waar deze maand de meeste verschillende vogelsoorten te zien zijn.</p>
