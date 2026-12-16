@@ -177,7 +177,7 @@ const Daglijst = (() => {
         <div id="dl-blad" class="dl-blad" role="dialog" aria-label="Waarneming invoeren" hidden>
           <div id="dl-boven"></div>
           <div class="dl-plek"><div class="dl-veldkop" id="dl-plekkop"></div>
-            <div class="dl-minikaart" id="dl-mini"><div class="dl-kaartvlak" id="dl-minivlak"></div><span class="dl-speld" aria-hidden="true"></span><span class="dl-geenplek" id="dl-geenplek" hidden>Plek nog onbekend</span><button class="dl-hierknop" id="dl-hierknop" data-dl="hiernu" hidden>Deze locatie toevoegen</button><button class="dl-aanpas" data-dl="groot" tabindex="-1">Aanpassen</button></div></div>
+            <div class="dl-minikaart" id="dl-mini"><div class="dl-kaartvlak" id="dl-minivlak"></div><span class="dl-speld" aria-hidden="true"></span><span class="dl-geenplek" id="dl-geenplek" hidden>Plek nog onbekend</span><button class="dl-hierknop" id="dl-hierknop" data-dl="hiernu" hidden>Huidige locatie toevoegen</button><button class="dl-aanpas" data-dl="groot" tabindex="-1">Aanpassen</button></div></div>
           <div id="dl-onder"></div>
         </div>
         <div id="dl-groot" class="dl-groot" role="dialog" aria-label="Plek op de kaart" hidden></div>`);
@@ -207,7 +207,7 @@ const Daglijst = (() => {
       tekenBlad();
     }, () => { localStorage.setItem('vogelapp.geenplek', '1'); if (S.blad) { S.blad.gpsMislukt = true; tekenBlad(); } }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 });
   }
-  function hierNu() { // knop "Deze locatie toevoegen": één keer de plek ophalen (vraagt zo nodig toestemming)
+  function hierNu() { // knop "Huidige locatie toevoegen": één keer de plek ophalen (vraagt zo nodig toestemming)
     const b = S.blad; if (!b || !('geolocation' in navigator)) return;
     b.hierBezig = true; b.hierMelding = ''; tekenBlad();
     navigator.geolocation.getCurrentPosition(pos => {
@@ -241,7 +241,7 @@ const Daglijst = (() => {
     // Geen automatische locatie (staat uit of lukte niet): blauwe knop om één keer je plek op te halen (Jidde 16 dec)
     const hk = document.getElementById('dl-hierknop');
     hk.hidden = !(b.lat == null && b.edit == null && (b.gpsMislukt || localStorage.getItem('vogelapp.geenplek')));
-    hk.disabled = !!b.hierBezig; hk.textContent = b.hierBezig ? 'Locatie ophalen…' : 'Deze locatie toevoegen';
+    hk.disabled = !!b.hierBezig; hk.textContent = b.hierBezig ? 'Locatie ophalen…' : 'Huidige locatie toevoegen';
     if (b.hierMelding) document.getElementById('dl-geenplek').textContent = b.hierMelding;
     e.onder.innerHTML = `<button class="dl-opslaan" data-dl="opslaan">${b.edit != null ? 'Aanpassing opslaan' : 'Opslaan'}</button>
       ${b.edit != null ? `<button class="dl-verwijder" data-dl="weg">Deze waarneming verwijderen</button>` : ''}`;
