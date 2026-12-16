@@ -130,9 +130,9 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 .gk .r1{margin-bottom:2px}
 .gk .gr{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.3;color:#2E3252}
 .gk .gr svg{width:15px;height:15px;flex:none;fill:none;stroke:#5466E8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.gk .gr strong{font-weight:700;color:#161A3A}
+.gk .gr strong{font-weight:400;color:#2E3252}
 .gk .nubest{font-weight:700;color:#1D6B3A;background:#DDF3E4;border-radius:8px;padding:1px 7px}
-.gk .nwt{font-weight:700;color:#161A3A;white-space:nowrap}.gk .nwt i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
+.gk .nwt{font-weight:400;color:#2E3252;white-space:nowrap}.gk .nwt i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin:0 8px 0 4px;vertical-align:1px}
 .gk .c{display:flex;gap:10px;font-size:12px;font-weight:700;color:#161A3A}
 .gk .c i,.vk .nwk i{display:inline-block;width:7px;height:7px;border-radius:4px;background:#F28C47;margin-right:4px;vertical-align:1px}
 .vk{flex:none;width:176px;background:#fff;border-radius:20px;overflow:hidden;scroll-snap-align:start;border:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column}
@@ -1404,7 +1404,7 @@ function kanslijst(g, gezien) {
     else if (KL.sort === 'kans') groepen = [{ n: '', s: rijen.sort((a, b) => rang(a) - rang(b)) }];
     else groepen = [{ n: '', s: rijen.sort((a, b) => (b.nieuw - a.nieuw) || (rang(a) - rang(b))) }];
     const rij = x => `<div class="krij" data-soort="${esc(x.naam)}" role="button" tabindex="0">${SoortRegel.binnen({ ...x, gezien: 0, waar: false }) /* aantal keer gezien weg op gebiedspagina (Jidde 11 dec 14:18) */}${PIJL}</div>`;
-    const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Niet in je kijklijst eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
+    const lab = { groep: 'Per groep, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst'), kans: metKans ? 'Grootste kans eerst' : 'Vaakst gezien eerst', nieuw: 'Niet in je waarnemingenlijst eerst, ' + (metKans ? 'grootste kans eerst' : 'vaakst gezien eerst') };
     // maximaal KL.max soorten, met 'Laad meer'
     let over = KL.max; const totaal = groepen.reduce((t, gr) => t + gr.s.length, 0);
     const perGroep = KL.sort === 'groep'; // per groep: groepen ingeklapt, tik op een groep klapt hem open (Jidde 11 dec)
@@ -1430,7 +1430,7 @@ function kanslijst(g, gezien) {
     doos.querySelector('#klabel').textContent = q ? lab[KL.sort] : `${g.ns || lijst.length} vogelsoorten ${new Date().getMonth() === 11 ? 'deze maand' : 'in december'}, ${lab[KL.sort].charAt(0).toLowerCase() + lab[KL.sort].slice(1)}`; // aantal hier i.p.v. blokje (Jidde 11 dec 14:03)
   };
   doos.innerHTML = `<div class="kzoek"><input id="kq" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(KL.q)}"></div>
-    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button><button data-ksort="nieuw">Niet in je kijklijst</button></div>
+    <div class="ksorteer"><button data-ksort="kans">${metKans ? 'Grootste kans' : 'Vaakst gezien'}</button><button data-ksort="groep">Per groep</button><button data-ksort="nieuw">Niet in je waarnemingenlijst</button></div>
     <p class="klabel" id="klabel"></p>${metKans ? '' : '<p class="kuitleg">De soorten staan op volgorde van hoe vaak ze hier in ' + Maand.welke() + ' gezien worden.</p>'}
     <div id="kres"></div>`;
   KL.max = 15; KL.open = new Set();
@@ -1639,7 +1639,7 @@ function toonHome() {
   const kmTxt = km => km == null ? '' : km < 1 ? 'hier' : km + ' km';
   const plekNaam = plek ? plaatsBij(plek) : '';
   const tijdTxt = t => !t ? '' : t.goed ? '<span class="nubest">Nu een goede tijd</span>' : t.nu ? '<span class="nubest">Nu de beste tijd</span>' : `<span>Beste tijd: <strong>${MAANDEN[t.top[0]]}</strong> en <strong>${MAANDEN[t.top[1]]}</strong></span>`;
-  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span>${g.hab ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-9 6-12M12 20c0-4 1.5-7 5-9"/></svg>${esc(g.hab)}</span>` : ''}<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c3-4 7-5 10-3l6-2-3 5c0 4-3 7-8 7H5l3-3c-2-1-3-2-4-4z"/><circle cx="15.5" cy="10" r=".6"/></svg><span>${g.ns} verschillende vogelsoorten${EIGEN() && g.nw < g.ns ? ` · <span class="nwt"><i></i>${g.nw}&nbsp;nieuw</span>` : ''}</span></span>${g.tijd ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${tijdTxt(g.tijd)}</span>` : ''}</span></button>`;
+  const gk = g => `<button class="gk" data-gebied="${g.id}"><span class="ft" style="${foto(g.vogel)}"></span><span class="tx"><span class="r1"><b>${esc(g.naam)}</b>${g.km == null ? '' : `<span class="km">${kmTxt(g.km)}</span>`}</span><span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c3-4 7-5 10-3l6-2-3 5c0 4-3 7-8 7H5l3-3c-2-1-3-2-4-4z"/><circle cx="15.5" cy="10" r=".6"/></svg><span>${g.ns} vogelsoorten</span></span>${EIGEN() && g.nw < g.ns ? `<span class="gr"><span class="nwt"><i></i>${g.nw} nieuwe vogelsoort${g.nw === 1 ? '' : 'en'} voor jou</span></span>` : ''}${g.tijd ? `<span class="gr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${tijdTxt(g.tijd)}</span>` : ''}</span></button>`;
   const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
@@ -1648,14 +1648,14 @@ function toonHome() {
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden op de kaart</h2><p class="huitleg">Vind nuttige informatie per gebied en zie waar deze maand de meeste verschillende vogelsoorten te zien zijn.</p>
       <button class="hkaart" id="hkaart" aria-label="Open de kaart met vogelgebieden">${hStippen()}<span class="open">Open de kaart${PIJL2}</span>
-        <span class="leg hleg"><b>${KV() === 'nw' ? 'Vogelsoorten die nieuw voor jou zijn, per gebied' : 'Hoeveelheid verschillende vogelsoorten per gebied'}</b><span class="hlegrij"><small>${NW_MIN}</small>${GROOTTE ? `<span class="nwmaat">${[3, 5, 7.5].map((d, i) => `<i style="width:${d * 2}px;height:${d * 2}px;background:${BEIDE ? NW_KLEUREN[i * 2] : STIP_EEN()}"></i>`).join('')}</span><small>${NW_MAX}+</small>` : `<span class="hlegbalk">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small>${NW_GRENS[3]}+</small>`}</span>${RING_AAN ? '<span class="hlegrij"><i class="goedring"></i><small>Nu een goede tijd</small></span>' : ''}</span></button></section>
+        <span class="leg hleg"><b>${GROOTTE ? (KV() === 'nw' ? 'Hoe groter de stip, hoe meer nieuwe vogelsoorten voor jou in dit gebied' : 'Hoe groter de stip, hoe meer vogelsoorten in dit gebied') : (KV() === 'nw' ? 'Hoe donkerder de stip, hoe meer nieuwe vogelsoorten voor jou in dit gebied' : 'Hoe donkerder de stip, hoe meer vogelsoorten in dit gebied')}</b><span class="hlegrij"><small>${NW_MIN}</small>${GROOTTE ? `<span class="nwmaat">${[3, 5, 7.5].map((d, i) => `<i style="width:${d * 2}px;height:${d * 2}px;background:${BEIDE ? NW_KLEUREN[i * 2] : STIP_EEN()}"></i>`).join('')}</span><small>${NW_MAX}+</small>` : `<span class="hlegbalk">${NW_KLEUREN.map(k => `<i style="background:${k}"></i>`).join('')}</span><small>${NW_GRENS[3]}+</small>`}</span>${RING_AAN ? '<span class="hlegrij"><i class="goedring"></i><small>Nu een goede tijd</small></span>' : ''}</span></button></section>
     ${maandBlok(plek, kandidaten, kmGebied, foto)}
     <section class="hsec"><h2 class="mu">Zeldzame vogels nu in Nederland</h2><p class="hsub">Zie hier hun recente waarnemingen.</p>
       <div class="hstrip">${S.bijzonder.map(b => `<div class="bk" data-soort="${esc(b.naam)}" role="button" tabindex="0"><div class="ft" style="background-image:url('${esc(b.foto)}');background-position:${esc(b.pos || '50% 50%')}"><span class="lab ${b.label === 'ZELDZAAM' ? 'z' : 's'}">${b.label}</span></div><div class="tx"><b>${esc(b.naam)}</b><p>${esc(b.uitleg)}</p><span class="bkf"><span class="wnklik" data-waar="${esc(b.naam)}" role="button" tabindex="0">${b.n}× gezien</span> · laatst ${esc(b.laatst)}</span>${b.plek ? `<span class="bkf bkp">${esc(b.plek)}</span>` : ''}</div></div>`).join('')}</div></section>
     <section class="hsec"><h2>Goede vogelgebieden voor jou</h2>
       <div class="htabs" role="tablist"><button class="${tab === 'dichtbij' ? 'aan' : ''}" data-tab="dichtbij" role="tab">Dichtstbij</button><button class="${tab === 'nieuw' ? 'aan' : ''}" data-tab="nieuw" role="tab">Meeste vogelsoorten</button></div>
       <div class="hgeb" id="hgeb">${lijst()}</div></section>
-    ${nieuwBij.length ? `<section class="hsec"><h2 class="mu">Vogelsoorten die nog niet in jouw kijklijst staan</h2><p class="hsub">Gesorteerd op afstand vanaf jouw locatie.</p>
+    ${nieuwBij.length ? `<section class="hsec"><h2 class="mu">Vogelsoorten die nog niet in jouw waarnemingenlijst staan</h2><p class="hsub">Gesorteerd op afstand vanaf jouw locatie.</p>
       <div class="hstrip">${nieuwBij.map(v => `<button class="vk" data-soort="${esc(v.naam)}" data-gid="${v.gid}"><span class="ft" style="${foto(v.naam)}">${heeftImport() ? STER : ''}</span><span class="tx"><b>${esc(v.naam)}</b>${v.status ? `<span class="w">${esc(v.status)}</span>` : ''}<span class="w">Dichtstbij: <span class="naamlink" data-gebied="${v.gid}" role="link" tabindex="0">${esc(kortNaam(v.gebied))}</span>, ${kmTxt(v.km)}</span></span></button>`).join('')}</div></section>` : ''}
   </div>`;
   const weg = () => { VANAF = 'home'; h.classList.add('weg'); };

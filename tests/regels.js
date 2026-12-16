@@ -207,7 +207,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const p13 = await c13.newPage();
   await p13.goto(BASE + '/ontdek/'); await p13.waitForTimeout(3500);
   const t13 = await p13.evaluate(() => document.getElementById('home').innerText);
-  const m13 = t13.match(/\d+\s*nieuw\b|nog niet in jouw kijklijst/i); if (m13) f13.push('zonder kijklijst staat er toch: "' + m13[0] + '"');
+  const m13 = t13.match(/\d+\s*nieuwe?\b|nog niet in jouw (kijk|waarnemingen)lijst/i); if (m13) f13.push('zonder kijklijst staat er toch: "' + m13[0] + '"');
   await p13.evaluate(() => localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ soorten: { Merel: '2020-01-01', Koolmees: '2020-01-01' } })));
   await p13.reload(); await p13.waitForTimeout(3500);
   const nw13 = await p13.evaluate(() => [...document.querySelectorAll('.gk .nwt')].map(e => e.getClientRects().length));
