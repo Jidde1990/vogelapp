@@ -114,6 +114,7 @@
 
 /* Deel je daglijst (ontwerp B3, Jidde 14 dec) */
 .dl-paneelknoppen{display:flex;gap:8px;margin:12px 12px 8px}
+.dl-paneelknoppen.dl-eind{margin:18px 0 6px}
 .dl-paneelknoppen .dl-deelknop{flex:1;width:auto;margin:0}
 .dl-afrondknop{flex:none;min-height:46px;padding:0 18px;border:1.5px solid var(--lijn);border-radius:14px;background:#fff;color:var(--inkt);font:700 15px var(--font)}
 .dl-afgerond{margin:12px 12px 0;padding:10px 12px;border-radius:12px;background:#E6F4EA;color:#1D6B3A;font-size:13px;font-weight:600;line-height:1.4}
@@ -143,3 +144,8 @@
 .dl-dagblok .dl-drn{color:#fff;margin:0;font-size:22px;font-weight:800}
 .dl-pijlrond{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
 .dl-dagblok .dl-pijl{stroke:#fff}
+
+/* zoekresultaten schuiven zacht in (Jidde 16 dec) */
+.dl-zin{animation:dl-zin .28s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 30ms)}
+@keyframes dl-zin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dl-zin{animation:none}}
