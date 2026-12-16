@@ -1,8 +1,8 @@
 # Controle van Kim
 
-16-12-2026, 02:02:55 · https://jidde1990.github.io/vogelapp
+16-12-2026, 17:01:31 · https://jidde1990.github.io/vogelapp
 
-**Alles groen (19 controles).**
+**1 van 26 controles rood.**
 
 ## 🟢 Bijzondere meldingen liggen echt in het gebied (I21)
 
@@ -16,8 +16,8 @@
 ## 🟢 Elke vogelnaam en foto klikbaar (N1)
 
 
-## 🟢 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
-
+## 🔴 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
+- papegaaiduiker: Zo herken je hem zonder foto
 
 ## 🟢 Elke klikbare tegel doet iets (N2)
 
@@ -52,10 +52,31 @@
 ## 🟢 Geen teksten die twijfel over de data uitstralen (I20)
 
 
+## 🟢 Nieuw alleen met kijklijst, netjes op één regel (I22)
+
+
 ## 🟢 Bijzondere vogels hier is echt bijzonder (I8)
 
 
 ## 🟢 Daglijst en gebiedslijst: zelfde soortregel (O8)
+
+
+## 🟢 App reageert vlot op schuif, tik en typen (S1)
+
+
+## 🟢 Herkenquiz vindt echte waarnemingen (H1)
+
+
+## 🟢 Elk zoekveld heeft een wis-kruisje, Enter sluit toetsenbord (I24)
+
+
+## 🟢 Menubalk overal op dezelfde plek en maat (I25)
+
+
+## 🟢 Zwak bereik: geen halve foto's, geen lege kaart (I23)
+
+
+## 🟢 Klein en groot soortkaartje: dezelfde top 5 (I26)
 
 
 ## 🟢 Schermen vergeleken met goedgekeurde versie
