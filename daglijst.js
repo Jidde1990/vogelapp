@@ -177,7 +177,7 @@ const Daglijst = (() => {
         <div id="dl-blad" class="dl-blad" role="dialog" aria-label="Waarneming invoeren" hidden>
           <div id="dl-boven"></div>
           <div class="dl-plek"><div class="dl-veldkop" id="dl-plekkop"></div>
-            <div class="dl-minikaart" id="dl-mini"><div class="dl-kaartvlak" id="dl-minivlak"></div><span class="dl-speld" aria-hidden="true"></span><span class="dl-geenplek" id="dl-geenplek" hidden>Plek nog onbekend</span><button class="dl-aanpas" data-dl="groot" tabindex="-1">Aanpassen</button></div></div>
+            <div class="dl-minikaart" id="dl-mini"><div class="dl-kaartvlak" id="dl-minivlak"></div><span class="dl-speld" aria-hidden="true"></span><span class="dl-geenplek" id="dl-geenplek" hidden>Plek nog onbekend</span><button class="dl-hierknop" id="dl-hierknop" data-dl="hiernu" hidden>Deze locatie toevoegen</button><button class="dl-aanpas" data-dl="groot" tabindex="-1">Aanpassen</button></div></div>
           <div id="dl-onder"></div>
         </div>
         <div id="dl-groot" class="dl-groot" role="dialog" aria-label="Plek op de kaart" hidden></div>`);
@@ -205,7 +205,18 @@ const Daglijst = (() => {
       S.blad.gps = g;
       if (!S.blad.handmatig && S.blad.edit == null) { S.blad.lat = g.lat; S.blad.lon = g.lon; zetMini(); }
       tekenBlad();
-    }, () => { localStorage.setItem('vogelapp.geenplek', '1'); }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 });
+    }, () => { localStorage.setItem('vogelapp.geenplek', '1'); if (S.blad) { S.blad.gpsMislukt = true; tekenBlad(); } }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 });
+  }
+  function hierNu() { // knop "Deze locatie toevoegen": één keer de plek ophalen (vraagt zo nodig toestemming)
+    const b = S.blad; if (!b || !('geolocation' in navigator)) return;
+    b.hierBezig = true; b.hierMelding = ''; tekenBlad();
+    navigator.geolocation.getCurrentPosition(pos => {
+      if (S.blad !== b) return;
+      const g = { lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
+      Object.assign(b, { gps: g, lat: g.lat, lon: g.lon, handmatig: false, hierBezig: false, gpsMislukt: false });
+      tekenBlad(); if (MINI) MINI.jumpTo({ center: [g.lon, g.lat], zoom: 15.5 }); else maakMini();
+    }, () => { if (S.blad !== b) return; b.hierBezig = false; b.hierMelding = 'Locatie staat uit. Zet hem aan bij de instellingen van je telefoon, of wijs de plek aan via Aanpassen.'; tekenBlad(); },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
   }
   function sluitBlad() {
     S.blad = null; const e = els(); e.achter.hidden = true; e.blad.hidden = true; sluitGroot(); if (MINI) { MINI.remove(); MINI = null; }
@@ -227,6 +238,11 @@ const Daglijst = (() => {
     const plekAnders = b.edit == null && b.gps && b.lat != null && !zelfdePlek(b, b.gps);
     e.plekkop.innerHTML = `<span class="dl-plekkop">Locatie</span>${plekAnders ? '<button class="dl-terug" data-dl="hier">Terug naar huidige locatie</button>' : ''}`;
     document.getElementById('dl-geenplek').hidden = b.lat != null;
+    // Geen automatische locatie (staat uit of lukte niet): blauwe knop om één keer je plek op te halen (Jidde 16 dec)
+    const hk = document.getElementById('dl-hierknop');
+    hk.hidden = !(b.lat == null && b.edit == null && (b.gpsMislukt || localStorage.getItem('vogelapp.geenplek')));
+    hk.disabled = !!b.hierBezig; hk.textContent = b.hierBezig ? 'Locatie ophalen…' : 'Deze locatie toevoegen';
+    if (b.hierMelding) document.getElementById('dl-geenplek').textContent = b.hierMelding;
     e.onder.innerHTML = `<button class="dl-opslaan" data-dl="opslaan">${b.edit != null ? 'Aanpassing opslaan' : 'Opslaan'}</button>
       ${b.edit != null ? `<button class="dl-verwijder" data-dl="weg">Deze waarneming verwijderen</button>` : ''}`;
   }
@@ -359,6 +375,7 @@ const Daglijst = (() => {
     else if (a === 'weg') verwijder();
     else if (a === 'opslaan') opslaan();
     else if (a === 'groot') openGroot();
+    else if (a === 'hiernu') hierNu();
     else if (a === 'zoom' && GROOT) { +d.z > 0 ? GROOT.zoomIn() : GROOT.zoomOut(); }
     else if (a === 'annuleer') sluitGroot();
     else if (a === 'hiergroot' && GROOT && b.gps) GROOT.easeTo({ center: [b.gps.lon, b.gps.lat], duration: 400 });
