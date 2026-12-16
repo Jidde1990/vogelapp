@@ -88,8 +88,8 @@ const Profiel = (() => {
   // Openen en sluiten gebeurt ter plekke, zonder de pagina opnieuw op te bouwen.
   function groepRij(r, i, gezien, eerst) {
     const open = st.open === r.n;
-    // Zeldzaamste bovenaan (gemiddelde landelijke kans over het jaar, data/zeldzaamheid.json); gezien en nog niet door elkaar (Jidde 15 dec)
-    const zz = n => ZZ?.[n] ?? D.alle[n]?.kans ?? 0;
+    // Zeldzaamste bovenaan: meldingen per jaar in heel Nederland (data/zeldzaamheid.json, niet je eigen plek); gezien en nog niet door elkaar (Jidde 15/16 dec)
+    const zz = n => ZZ?.[n] ?? 0;
     const lijst = [...r.alle].sort((a, b) => zz(a) - zz(b) || a.localeCompare(b, 'nl'));
     const soort = (n, ja) => { const l = link(n); return `<${l ? `a href="${l}"` : 'span'} class="pf-gs${ja ? ' ja' : ''}"><b>${esc(n)}</b><span>${ja ? `<i class="pf-vink" aria-hidden="true"></i>${(k => k ? `${k}× gezien` : 'gezien')(waarnemingen(n).length)}` : 'nog niet'}</span></${l ? 'a' : 'span'}>`; };
     return `<div class="pf-groep${i >= 6 ? ' pf-extra' : ''}"><button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
