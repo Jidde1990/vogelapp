@@ -88,8 +88,8 @@ const Profiel = (() => {
   // Openen en sluiten gebeurt ter plekke, zonder de pagina opnieuw op te bouwen.
   function groepRij(r, i, gezien, eerst) {
     const open = st.open === r.n;
-    // Zeldzaamste bovenaan (gemiddelde landelijke kans over het jaar, data/zeldzaamheid.json); gezien en nog niet door elkaar (Jidde 15 dec)
-    const zz = n => ZZ?.[n] ?? D.alle[n]?.kans ?? 0;
+    // Zeldzaamste bovenaan: meldingen per jaar in heel Nederland (data/zeldzaamheid.json, niet je eigen plek); gezien en nog niet door elkaar (Jidde 15/16 dec)
+    const zz = n => ZZ?.[n] ?? 0;
     const lijst = [...r.alle].sort((a, b) => zz(a) - zz(b) || a.localeCompare(b, 'nl'));
     const soort = (n, ja) => { const l = link(n); return `<${l ? `a href="${l}"` : 'span'} class="pf-gs${ja ? ' ja' : ''}"><b>${esc(n)}</b><span>${ja ? `<i class="pf-vink" aria-hidden="true"></i>${(k => k ? `${k}× gezien` : 'gezien')(waarnemingen(n).length)}` : 'nog niet'}</span></${l ? 'a' : 'span'}>`; };
     return `<div class="pf-groep${i >= 6 ? ' pf-extra' : ''}"><button class="pf-gr" data-pfgroep="${esc(r.n)}" aria-expanded="${open}"><span class="pf-rij">${GRP.icoon[r.n] ? `<img class="pf-ico" src="${GRP.icoon[r.n]}" alt="">` : ''}<span class="pf-t"><b>${esc(r.n)}</b><span class="pf-balk"><i style="width:${Math.round(r.gezien / r.alle.length * 100)}%"></i></span></span><span class="pf-tel">${r.gezien} <small>van ${r.alle.length}</small></span></span></button>
@@ -151,10 +151,17 @@ const Profiel = (() => {
     return `<div class="pf-dagblok"><button class="pf-gr pf-dag" data-pfdag="${d.dag}" data-pfin="${waar}" aria-expanded="${open}"><span class="pf-rij"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : d.plaats ? esc(d.plaats.charAt(0).toUpperCase() + d.plaats.slice(1)) : 'Geen plek bewaard'}</span></span><span class="pf-tel">${d.soorten} <small>soort${d.soorten === 1 ? '' : 'en'}</small><br><small>${fmt(d.vogels)} vogels</small></span></span></button>
       <div class="pf-glijst${open ? ' open' : ''}"><div>${open ? dagSoorten(d.dag) : ''}</div></div></div>`;
   }
+  // Elke opgeslagen daglijst later nog delen (Instagram, WhatsApp): zelfde keuzescherm en afbeelding als in de daglijst
+  function deelDag(d) {
+    if (window.DaglijstDelen) return DaglijstDelen.open(d);
+    const sc = document.createElement('script'); sc.src = 'daglijst-delen.js'; sc.onload = () => window.DaglijstDelen && DaglijstDelen.open(d); document.head.appendChild(sc);
+  }
   function dagSoorten(dag) {
     const l = leesDL()[dag] || {};
     const soorten = Object.entries(l).filter(([, r]) => (r.tikken || []).length).sort((a, b) => a[1].eerste - b[1].eerste).map(([n, r]) => [n, r.tikken.reduce((x, t) => x + aantalVan(t), 0)]);
-    return `<div class="pf-daglijst">${soorten.map(([n, a]) => `<span><a ${link(n) ? `href="${link(n)}"` : ''}>${esc(n)}</a><i>${a} gezien</i></span>`).join('')}</div>`;
+    // Opengeklapt: rustig paneel met deelknop bovenin en soorten in twee kolommen (Jidde 16 dec: minder tekst, duidelijke scheiding, later nog delen)
+    return `<div class="pf-daglijst"><button class="pf-deel" data-pfdeel="${dag}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Deel deze daglijst</button>
+      <div class="pf-dsoorten">${soorten.map(([n, a]) => `<a ${link(n) ? `href="${link(n)}"` : ''}><span>${esc(n)}</span><i>${a}</i></a>`).join('')}</div></div>`;
   }
 
   // "Waar zag ik hem ook alweer?" Zoeken in je eigen soorten, kaartje met je eigen waarnemingen.
@@ -432,6 +439,8 @@ const Profiel = (() => {
       if (ja && !binnen.innerHTML) { const { dagen } = gegevens(); binnen.innerHTML = dagen.filter(d => d.dag.startsWith(m) && afgerondDag(d.dag)).reverse().map(d => dagRij(d, 'm')).join(''); }
       mk.setAttribute('aria-expanded', ja); w.classList.toggle('open', ja); return;
     }
+    const deel = e.target.closest('[data-pfdeel]');
+    if (deel) { deelDag(deel.dataset.pfdeel); return; }
     const dk = e.target.closest('[data-actie="pf-dagen"]');
     if (dk) { st.alleDagen = !st.alleDagen; dk.nextElementSibling.classList.toggle('open', st.alleDagen); dk.textContent = st.alleDagen ? 'Minder daglijsten' : `Alle ${dk.dataset.n} daglijsten`; return; }
     // zoekresultaten liggen over het kaartje heen; tik ernaast = dicht

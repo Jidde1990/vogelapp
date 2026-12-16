@@ -33,7 +33,7 @@ jobs:
         run: python scripts/ververs_data.py kansen
       - name: Wanneer zie je hem (per maand, eens per jaar)
         if: github.event_name == 'schedule' && github.event.schedule == '0 3 1 2 *' || inputs.wat == 'kansen'
-        run: python scripts/maand_gezien.py
+        run: python scripts/maand_gezien.py && python scripts/zeldzaamheid.py
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "vogelapp-data"
