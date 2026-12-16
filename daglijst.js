@@ -82,7 +82,7 @@ const Daglijst = (() => {
     else if (!GEB) { laadGebieden().then(() => teken(false)); tekst = 'Gebied zoeken…'; }
     else if (g) tekst = `Je bent in ${esc(g.naam)}`;
     else { const o = omgeving(p); tekst = o ? `Je bent bij ${esc(o.naam || 'je plek')}` : 'Vogels rond je plek zoeken…'; }
-    return `<div class="dl-plekrij"><span>${tekst}</span>${p || UI.plekBezig ? `<button class="knop-wit-rand klein" data-actie="plek">Opnieuw bepalen</button>` : '<button class="dl-locknop" data-actie="plek">Gebruik je locatie</button>' /* opvallend als de plek niet vanzelf lukt (Jidde 14 dec) */}</div>
+    return `<div class="dl-plekrij"><span>${tekst}</span>${p || UI.plekBezig ? '' /* knop Opnieuw bepalen weg: de plek werkt zichzelf bij (Jidde 16 dec) */ : '<button class="dl-locknop" data-actie="plek">Gebruik je locatie</button>' /* opvallend als de plek niet vanzelf lukt (Jidde 14 dec) */}</div>
       ${UI.plekMelding ? `<span class="import-melding">${esc(UI.plekMelding)}</span>` : ''}`;
   }
 
@@ -99,8 +99,23 @@ const Daglijst = (() => {
     }, () => { UI.plekBezig = false; if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); },
     { enableHighAccuracy: true, maximumAge: 30000, timeout: 20000 });
   }
+  // Onderweg (bijv. Texel, met de auto naar het volgende gebied): zolang de daglijst open is volgt de app je plek;
+  // ben je meer dan 1 km verder, dan werkt "Je bent in …" en "Verwacht hier" zich vanzelf bij (Jidde 16 dec).
+  let volg = null;
+  function startVolgen() {
+    if (volg != null || !('geolocation' in navigator)) return;
+    volg = navigator.geolocation.watchPosition(pos => {
+      if (!location.hash.startsWith('#/daglijst')) return stopVolgen();
+      const n = { dag: vandaagStr(), t: Date.now(), lat: +pos.coords.latitude.toFixed(5), lon: +pos.coords.longitude.toFixed(5), nauwkeurig: Math.round(pos.coords.accuracy) };
+      const p = huidigePlek(), km = p ? Math.hypot((n.lat - p.lat) * 111, (n.lon - p.lon) * 68) : Infinity;
+      if (km < 1) { if (p) { p.t = n.t; localStorage.setItem(PLEK, JSON.stringify(p)); } return; }
+      localStorage.setItem(PLEK, JSON.stringify(n)); localStorage.removeItem('vogelapp.geenplek');
+      if (!S.blad && document.activeElement?.id !== 'dagzoek') laadGebieden().then(() => { if (location.hash.startsWith('#/daglijst') && !S.blad) teken(false); });
+    }, () => {}, { enableHighAccuracy: false, maximumAge: 60000, timeout: 30000 });
+  }
+  function stopVolgen() { if (volg != null) { navigator.geolocation.clearWatch(volg); volg = null; } }
   let binnen = false;
-  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/daglijst')) binnen = false; });
+  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/daglijst')) { binnen = false; stopVolgen(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoPlek(); });
 
   // Daglijst afronden (Jidde 15 dec): één lijst per dag. Afronden bewaart het tijdstip in vogelapp.afgerond {datum: ms}.
@@ -117,7 +132,7 @@ const Daglijst = (() => {
   function rondAf() { const a = afgerondLijst(); a[vandaagStr()] = Date.now(); localStorage.setItem(AF_KEY, JSON.stringify(a)); S.open = true; S.wis = false; teken(false); }
 
   function scherm() {
-    if (!binnen) { binnen = true; setTimeout(autoPlek, 0); }
+    if (!binnen) { binnen = true; setTimeout(() => { autoPlek(); startVolgen(); }, 0); }
     groepen();
     const dag = vandaagLijst(); const m = telling(dag);
     const zien = volgordeVanZien(dag);
