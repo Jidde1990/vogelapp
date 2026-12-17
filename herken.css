@@ -109,3 +109,11 @@ body.hk-bezig .tabs{display:none}
 @keyframes hk-pil{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .hk-sono b{animation:hk-pil .35s ease-out both}.hk-sono b:first-child{animation-delay:.35s}.hk-sono b:last-child{animation-delay:.6s}
 @media (prefers-reduced-motion:reduce){.hk-sono b{animation:none}}
+/* Start met luisteren: rustig ademende ring om de knop + indrukken (Jidde 17 dec) */
+.hk-knop.blauw{position:relative;transition:transform .15s ease}
+.hk-knop.blauw::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(108,124,240,.55);animation:hk-adem 2.4s ease-out infinite}
+@keyframes hk-adem{0%{box-shadow:0 0 0 0 rgba(108,124,240,.55)}70%,100%{box-shadow:0 0 0 12px rgba(108,124,240,0)}}
+.hk-knop.blauw svg{animation:hk-mic 2.4s ease-in-out infinite}
+@keyframes hk-mic{0%,100%{transform:none}15%{transform:scale(1.12)}30%{transform:none}}
+.hk-geluid:active .hk-knop.blauw{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.hk-knop.blauw::before,.hk-knop.blauw svg{animation:none}}
