@@ -38,3 +38,4 @@
 .gl-bron{margin:18px 2px 0;font-size:11.5px;color:var(--lichtgrijs);line-height:1.4}
 @media (prefers-reduced-motion:reduce){.gl-knop.aan .gl-stip{animation:none}.gl-rij,.gl-balk i{transition:none}}
 .gl-rij.nu .gl-plus{background:#fff}
+.gl-log{font-size:11px!important;color:var(--lichtgrijs)!important;line-height:1.4}

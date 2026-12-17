@@ -17,9 +17,18 @@ const Geluid = (() => {
   const nu = () => (performance.now() - st.t0) / 1000;
 
   // ---------- bewaren (IndexedDB) ----------
-  const db = () => new Promise((ok, nee) => { const r = indexedDB.open('vogelapp-geluid', 1); r.onupgradeneeded = () => r.result.createObjectStore('bestanden'); r.onsuccess = () => ok(r.result); r.onerror = () => nee(r.error); });
-  const lees = k => db().then(d => new Promise(ok => { const q = d.transaction('bestanden').objectStore('bestanden').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }));
-  const zet = (k, v) => db().then(d => new Promise((ok, nee) => { const t = d.transaction('bestanden', 'readwrite'); t.objectStore('bestanden').put(v, k); t.oncomplete = ok; t.onerror = () => nee(t.error); }));
+  // Bewaard als Blob (Safari bewaart grote Blobs als los bestand; een ArrayBuffer van 71 MB lukte daar niet betrouwbaar).
+  const db = () => new Promise((ok, nee) => { const r = indexedDB.open('vogelapp-geluid', 1); r.onupgradeneeded = () => r.result.createObjectStore('bestanden'); r.onsuccess = () => ok(r.result); r.onerror = () => nee(r.error); r.onblocked = () => nee(new Error('db geblokkeerd')); });
+  const lees = k => db().then(d => new Promise(ok => { const q = d.transaction('bestanden').objectStore('bestanden').get(k); q.onsuccess = () => ok(q.result ?? null); q.onerror = () => { log('lees ' + k + ': ' + q.error); ok(null); }; })).catch(e => { log('db ' + e); return null; });
+  const zet = (k, v) => db().then(d => new Promise((ok, nee) => { const t = d.transaction('bestanden', 'readwrite'); t.objectStore('bestanden').put(v, k); t.oncomplete = ok; t.onerror = t.onabort = () => nee(t.error || new Error('afgebroken')); }));
+  // Kort logboek in localStorage, zodat we bij een proef op de telefoon kunnen zien wat er misging (geen persoonsgegevens).
+  const log = t => { try { const l = JSON.parse(localStorage.getItem('vogelapp.geluidlog') || '[]'); l.push(new Date().toISOString().slice(5, 19) + ' ' + t); localStorage.setItem('vogelapp.geluidlog', JSON.stringify(l.slice(-20))); } catch (e) {} };
+  const alsBuffer = async v => !v ? null : v instanceof Blob ? v.arrayBuffer() : v;
+  async function bewaar(k, buf, url) {
+    await zet(k, new Blob([buf])); await zet(k + 'url', url);
+    const terug = await lees(k); // controleren of het echt bewaard is
+    if (!terug || (terug.size ?? terug.byteLength) !== buf.byteLength) throw new Error('bewaren ' + k + ' mislukt');
+  }
 
   async function info() {
     if (!st.info) st.info = await fetch('data/geluid.json').then(r => r.json());
@@ -38,20 +47,23 @@ const Geluid = (() => {
     if (st.bezig) return st.bezig;
     st.bezig = (async () => {
       const I = await info();
-      let model = await lees('model'), wasm = await lees('wasm');
-      if (model && (await lees('modelurl')) !== I.model) model = null;
-      if (wasm && (await lees('wasmurl')) !== WASM) wasm = null;
+      let model = (await lees('modelurl')) === I.model ? await alsBuffer(await lees('model')) : null;
+      let wasm = (await lees('wasmurl')) === WASM ? await alsBuffer(await lees('wasm')) : null;
+      if (model && model.byteLength !== I.grootte) { log('model te klein ' + model.byteLength); model = null; }
+      if (!download && (!model || !wasm)) log('niet gevonden: ' + (model ? '' : 'model ') + (wasm ? '' : 'wasm'));
       if (!model || !wasm) {
         if (!download) return false;
         st.fout = ''; st.voortgang = 0; teken();
-        if (!wasm) { wasm = await haal(WASM, 0, 0.17); await zet('wasm', wasm); await zet('wasmurl', WASM); }
-        if (!model) { model = await haal(I.model, 0.17, 0.83); if (model.byteLength !== I.grootte) throw new Error('model niet heel binnen'); await zet('model', model); await zet('modelurl', I.model); }
+        try { if (navigator.storage && navigator.storage.persist) log('persist ' + await navigator.storage.persist()); } catch (e) {}
+        if (!wasm) { wasm = await haal(WASM, 0, 0.17); await bewaar('wasm', wasm, WASM).catch(e => { log(e.message); st.nietBewaard = true; }); }
+        if (!model) { model = await haal(I.model, 0.17, 0.83); if (model.byteLength !== I.grootte) throw new Error('model niet heel binnen'); await bewaar('model', model, I.model).catch(e => { log(e.message); st.nietBewaard = true; }); }
+        log(st.nietBewaard ? 'niet bewaard' : 'bewaard');
       }
       st.w = new Worker('lib/geluid-worker.js', { type: 'module' });
       st.w.onmessage = bericht;
       await new Promise((ok, nee) => { st.wacht = { ok, nee }; st.w.postMessage({ type: 'start', model, wasm }); });
       st.klaar = true; return true;
-    })().catch(e => { st.fout = 'Downloaden lukte niet. Controleer je internet en probeer het opnieuw.'; console.warn(e); return false; })
+    })().catch(e => { log('fout ' + (e && e.message || e)); st.fout = /bewaren/.test(e && e.message) ? 'Het model kon niet op je telefoon bewaard worden. Er is misschien te weinig opslagruimte.' : 'Downloaden lukte niet. Controleer je internet en probeer het opnieuw.'; console.warn(e); return false; })
       .finally(() => { st.bezig = null; teken(); });
     return st.bezig;
   }
@@ -203,9 +215,10 @@ const Geluid = (() => {
     k.querySelector('#gl-midden').innerHTML = st.bezig && !st.klaar && st.voortgang < 1 && (st.voortgang > 0 || st.bezigDl)
       ? `<div class="gl-dl"><b>Geluidsherkenning downloaden</b><div class="gl-balk"><i id="gl-vg" style="width:${Math.round(st.voortgang * 100)}%"></i></div><small id="gl-vgt">${Math.round(st.voortgang * 100)}%</small></div>`
       : nodig && st.geenModel
-        ? `<div class="gl-dl"><b>Eenmalig downloaden</b><p>Voor geluidsherkenning heeft de app een herkenningsmodel nodig van ongeveer 85&nbsp;MB. Doe dit liefst via wifi. Daarna werkt het ook zonder internet.</p><button class="gl-knop" data-gl="download">Downloaden</button></div>`
+        ? `<div class="gl-dl"><b>Eenmalig downloaden</b><p>Voor geluidsherkenning heeft de app een herkenningsmodel nodig van ongeveer 85&nbsp;MB. Doe dit liefst via wifi. Daarna werkt het ook zonder internet.</p><button class="gl-knop" data-gl="download">Downloaden</button>${(() => { const l = JSON.parse(localStorage.getItem('vogelapp.geluidlog') || '[]'); return l.length ? `<small class="gl-log">Proefversie, wat er eerder gebeurde: ${l.slice(-4).map(esc2).join(' · ')}</small>` : ''; })()}</div>`
         : `<button class="gl-knop${st.aan ? ' aan' : ''}" data-gl="${st.aan ? 'stop' : 'luister'}"${st.bezig ? ' disabled' : ''}><span class="gl-stip"></span>${st.aan ? 'Stop' : st.volgorde.length ? 'Opnieuw luisteren' : st.bezig ? 'Even laden…' : 'Luister'}</button>`;
-    k.querySelector('#gl-fout').textContent = st.fout; k.querySelector('#gl-fout').hidden = !st.fout;
+    const f = st.fout || (st.nietBewaard ? 'Het model werkt nu, maar kon niet op je telefoon bewaard worden. Volgende keer moet je het opnieuw downloaden.' : '');
+    k.querySelector('#gl-fout').textContent = f; k.querySelector('#gl-fout').hidden = !f;
     lijst(); diagram();
   }
 
