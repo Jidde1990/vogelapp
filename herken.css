@@ -96,3 +96,7 @@ body.hk-bezig .tabs{display:none}
 .hk-foto>div{flex:1}
 .hk-foto h3{margin:0}
 .hk-foto .hk-label{margin:0;align-self:center}
+/* Beschrijf wat je zag: smalle rij zoals Op foto (Jidde 17 dec) */
+button.hk-beschrijf{width:100%;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:1;box-shadow:0 2px 10px rgba(22,26,58,.06)}
+.hk-beschrijf + .hk-foto{margin-top:10px}
+.hk-pijl svg{width:20px;height:20px;fill:none;stroke:var(--grijs);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}

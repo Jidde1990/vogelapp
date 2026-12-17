@@ -114,12 +114,7 @@ const Herken = (() => {
         <span class="hk-golf" aria-hidden="true">${[5, 9, 14, 8, 18, 26, 15, 9, 22, 30, 19, 11, 7, 16, 24, 13, 8, 5, 11, 20, 28, 17, 10, 6].map(h => `<i style="height:${h}px"></i>`).join('')}</span>
         <span class="hk-knop wit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Start met luisteren</span>
       </button>
-      <div class="hk-hoofd">
-        <h2>Beschrijf wat je zag</h2>
-        <p>Waar zat hij, hoe groot was hij, welke kleuren had hij. Na een paar tikken zie je welke vogels passen.</p>
-        ${silRij([26, 38, 48, 60, 80])}
-        <button class="hk-knop wit" data-hk="begin">Begin</button>
-      </div>
+      <button class="hk-kaartje hk-foto hk-beschrijf" data-hk="begin"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><div><h3>Beschrijf wat je zag</h3><p>Grootte, kleuren en plek: na een paar tikken zie je welke vogels passen.</p></div><span class="hk-pijl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <div class="hk-kaartje hk-foto"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Op foto</h3><p>Maak een foto of kies er een, de app zoekt welke vogel het is.</p></div><span class="hk-label">In ontwikkeling</span></div>
       </div></div>`;
   }
