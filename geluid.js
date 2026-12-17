@@ -189,8 +189,8 @@ const Geluid = (() => {
     rijen.forEach((s, r) => {
       const y = (30 + r * 22) * dpr;
       for (const [a, z] of s.segs) {
-        const L = Math.max(0, (a - t0) * pps), R = Math.min(cv.width, (z - t0) * pps); if (R <= 0) continue;
-        const bw = Math.max(R - L, c.measureText(s.naam).width + 16 * dpr); // naam altijd helemaal leesbaar
+        const L = (a - t0) * pps, R = (z - t0) * pps; // schuift mee met het diagram en verdwijnt links (Jidde 17 dec)
+        const bw = Math.max(R - L, c.measureText(s.naam).width + 16 * dpr); if (L + bw <= 0) continue;
         c.fillStyle = 'rgba(84,102,232,.92)'; c.beginPath(); c.roundRect ? c.roundRect(L, y, bw, 18 * dpr, 9 * dpr) : c.rect(L, y, bw, 18 * dpr); c.fill();
         c.fillStyle = '#fff'; c.fillText(s.naam, L + 8 * dpr, y + 9.5 * dpr);
       }
