@@ -105,3 +105,10 @@ body.hk-bezig .tabs{display:none}
 .hk-fototegel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,58,0) 35%,rgba(22,26,58,.85))}
 .hk-fototegel p{opacity:.85}
 .hk-fototegel .hk-label{position:absolute;top:10px;left:10px;z-index:1;margin:0;background:rgba(255,255,255,.92);color:var(--inkt)}
+/* Subtiel binnenkomen van het startscherm (17 dec) */
+@keyframes hk-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hk-pil{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.hk-geluid,.hk-duo>*{animation:hk-in .45s cubic-bezier(.2,.7,.2,1) both}
+.hk-duo>:first-child{animation-delay:.08s}.hk-duo>:last-child{animation-delay:.14s}
+.hk-sono b{animation:hk-pil .35s ease-out both}.hk-sono b:first-child{animation-delay:.35s}.hk-sono b:last-child{animation-delay:.6s}
+@media (prefers-reduced-motion:reduce){.hk-geluid,.hk-duo>*,.hk-sono b{animation:none}}
