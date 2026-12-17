@@ -221,9 +221,9 @@ const Geluid = (() => {
         kaders.push({ a, z, hb });
         const kL = (hb[2] - t0) * pps + sch, kR = (hb[3] - t0) * pps + sch; if (kR <= 0) continue;
         const y1 = hb[0] / BANDEN * cv.height - sch, y2 = hb[1] / BANDEN * cv.height - sch;
-        // scherpe lijn: 1,5 px, kleine afronding, pixel-strak
+        // scherpe lijn: 1,5 px, pixel-strak
         const r = v => Math.round(v) + 0.5;
-        c.strokeStyle = kl; c.lineWidth = 1.5 * dpr; c.beginPath(); c.roundRect ? c.roundRect(r(kL), r(y1), Math.round(kR - kL), Math.round(y2 - y1), 2 * dpr) : c.rect(r(kL), r(y1), Math.round(kR - kL), Math.round(y2 - y1)); c.stroke(); c.fillStyle = kl + '18'; c.fill();
+        c.strokeStyle = kl; c.lineWidth = 1.5 * dpr; c.beginPath(); c.rect(r(kL), r(y1), Math.round(kR - kL), Math.round(y2 - y1)); c.stroke(); // rechte hoeken: straalt nauwkeurigheid uit (Jidde 17 dec) c.fillStyle = kl + '18'; c.fill();
         let ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
         const tw = c.measureText(s.naam).width, tx = Math.max(kL, Math.min(4 * dpr, kR - tw)); // naam reist met het kader mee
         while (labels.some(l => Math.abs(l.ty - ty) < 14 * dpr && l.tx < tx + tw && l.tx + l.tw > tx)) ty -= 15 * dpr; // namen niet over elkaar
