@@ -50,7 +50,7 @@ const Geluid = (() => {
       let model = (await lees('modelurl')) === I.model ? await alsBuffer(await lees('model')) : null;
       let wasm = (await lees('wasmurl')) === WASM ? await alsBuffer(await lees('wasm')) : null;
       if (model && model.byteLength !== I.grootte) { log('model te klein ' + model.byteLength); model = null; }
-      if (!download && (!model || !wasm)) log('niet gevonden: ' + (model ? '' : 'model ') + (wasm ? '' : 'wasm'));
+      if (!download && (!model || !wasm)) { log('niet gevonden: ' + (model ? '' : 'model ') + (wasm ? '' : 'wasm')); localStorage.removeItem('vogelapp.geluidmodel'); }
       if (!model || !wasm) {
         if (!download) return false;
         st.fout = ''; st.voortgang = 0; teken();
@@ -59,9 +59,10 @@ const Geluid = (() => {
         if (!model) { model = await haal(I.model, 0.17, 0.83); if (model.byteLength !== I.grootte) throw new Error('model niet heel binnen'); await bewaar('model', model, I.model).catch(e => { log(e.message); st.nietBewaard = true; }); }
         log(st.nietBewaard ? 'niet bewaard' : 'bewaard');
       }
+      if (!st.nietBewaard) try { localStorage.setItem('vogelapp.geluidmodel', I.model + '|' + WASM); } catch (e) {}
       st.w = new Worker('lib/geluid-worker.js', { type: 'module' });
       st.w.onmessage = bericht;
-      await new Promise((ok, nee) => { st.wacht = { ok, nee }; st.w.postMessage({ type: 'start', model, wasm }); });
+      await new Promise((ok, nee) => { st.wacht = { ok, nee }; st.w.postMessage({ type: 'start', model, wasm }, [model, wasm]); });
       st.klaar = true; return true;
     })().catch(e => { log('fout ' + (e && e.message || e)); st.fout = /bewaren/.test(e && e.message) ? 'Het model kon niet op je telefoon bewaard worden. Er is misschien te weinig opslagruimte.' : 'Downloaden lukte niet. Controleer je internet en probeer het opnieuw.'; console.warn(e); return false; })
       .finally(() => { st.bezig = null; teken(); });
@@ -73,7 +74,13 @@ const Geluid = (() => {
     if (st.aan) return;
     // Meteen bij de tik aanmaken: iPhones staan geluid alleen toe direct na een tik.
     const ctx = st.ctx = st.ctxKlaar || new (window.AudioContext || window.webkitAudioContext)(); st.ctxKlaar = null; ctx.resume();
-    if (!(await laad(false))) { ctx.close(); st.geenModel = true; teken(); return; }
+    // Alleen snel kijken OF het model er is; laden gebeurt tegelijk met luisteren, zodat het diagram meteen loopt (Jidde 17 dec: pas na 3 s signaal)
+    if (!st.klaar) {
+      const I = await info();
+      const snel = localStorage.getItem('vogelapp.geluidmodel') === I.model + '|' + WASM; // zonder op IndexedDB te wachten
+      if (!snel && ((await lees('modelurl')) !== I.model || (await lees('wasmurl')) !== WASM)) { ctx.close(); st.geenModel = true; log('niet gevonden bij start'); teken(); return; }
+      laad(false).then(ok => { if (!ok && st.aan) { stop(); st.geenModel = true; teken(); } });
+    }
     try {
       st.stroom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch (e) { ctx.close(); st.fout = 'De app mag de microfoon niet gebruiken. Zet de microfoon aan voor deze website in de instellingen van je browser.'; teken(); return; }
@@ -90,8 +97,9 @@ const Geluid = (() => {
     };
     bron.connect(an); bron.connect(proc); proc.connect(stil); stil.connect(ctx.destination);
     st.soorten.clear(); st.volgorde = []; st.hist = []; st.gevuld = 0; st.schrijf = 0; st.ring.fill(0); st.t0 = performance.now(); st.laatsteRun = 0; st.aan = true;
-    try { st.slot = await navigator.wakeLock?.request('screen'); } catch (e) { st.slot = null; }
+    spec = null; st.vloer = null; st.top = null; // diagram opnieuw beginnen op de nieuwe klok (anders bleef het ~3 s leeg)
     teken(); lus();
+    try { st.slot = await navigator.wakeLock?.request('screen'); } catch (e) { st.slot = null; }
   }
   function stop() {
     if (!st.aan) return;
@@ -242,7 +250,7 @@ const Geluid = (() => {
   }
   function lijst() {
     const ul = document.getElementById('gl-lijst'); if (!ul) return;
-    if (!st.volgorde.length) { ul.innerHTML = `<li class="gl-leeg">${st.aan ? 'Aan het luisteren…' : 'Nog geen vogels gehoord'}</li>`; return; }
+    if (!st.volgorde.length) { ul.innerHTML = `<li class="gl-leeg">${st.aan ? (st.klaar ? 'Aan het luisteren…' : 'Herkenning wordt gestart…') : 'Nog geen vogels gehoord'}</li>`; return; }
     const html = st.volgorde.map(rij).join(''); if (ul.dataset.h === html) return; ul.dataset.h = html;
     const oud = [...ul.children].map(li => li.dataset.naam);
     if (oud.join('|') !== st.volgorde.join('|')) { ul.innerHTML = html; return; }
@@ -260,7 +268,7 @@ const Geluid = (() => {
       ? `<div class="gl-dl"><b>Geluidsherkenning downloaden</b><div class="gl-balk"><i id="gl-vg" style="width:${Math.round(st.voortgang * 100)}%"></i></div><small id="gl-vgt">${Math.round(st.voortgang * 100)}%</small></div>`
       : nodig && st.geenModel
         ? `<div class="gl-dl"><b>Eenmalig downloaden</b><p>Voor geluidsherkenning heeft de app een herkenningsmodel nodig van ongeveer 85&nbsp;MB. Doe dit liefst via wifi. Daarna werkt het ook zonder internet.</p><button class="gl-knop" data-gl="download">Downloaden</button>${(() => { const l = JSON.parse(localStorage.getItem('vogelapp.geluidlog') || '[]'); return l.length ? `<small class="gl-log">Proefversie, wat er eerder gebeurde: ${l.slice(-4).map(esc2).join(' · ')}</small>` : ''; })()}</div>`
-        : `<button class="gl-knop${st.aan ? ' aan' : ''}" data-gl="${st.aan ? 'stop' : 'luister'}"${st.bezig ? ' disabled' : ''}><span class="gl-stip"></span>${st.aan ? 'Stop' : st.volgorde.length ? 'Opnieuw luisteren' : st.bezig ? 'Even laden…' : 'Luister'}</button>`;
+        : `<button class="gl-knop${st.aan ? ' aan' : ''}" data-gl="${st.aan ? 'stop' : 'luister'}"${st.bezig && !st.aan ? ' disabled' : ''}><span class="gl-stip"></span>${st.aan ? 'Stop' : st.volgorde.length ? 'Opnieuw luisteren' : st.bezig ? 'Even laden…' : 'Luister'}</button>`;
     const f = st.fout || (st.nietBewaard ? 'Het model werkt nu, maar kon niet op je telefoon bewaard worden. Volgende keer moet je het opnieuw downloaden.' : '');
     k.querySelector('#gl-fout').textContent = f; k.querySelector('#gl-fout').hidden = !f;
     lijst(); diagram();
