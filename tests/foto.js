@@ -1,4 +1,4 @@
-// F1: Herken > Op foto: een gekozen foto opent het fotoscherm (zonder model: downloadkaart), terug gaat naar de Herken-start.
+// F2: Herken > Op foto: een gekozen foto opent het fotoscherm (zonder model: downloadkaart), terug gaat naar de Herken-start.
 // Het model zelf (~40 MB) wordt hier niet gedownload; de herkenning is lokaal getest (claude/foto/test/).
 // Testfoto: de merelfoto die de app zelf al gebruikt (Alex Press, CC BY).
 const BASE = (process.env.BASE || 'http://localhost:8766').replace(/\/$/, '');
@@ -21,5 +21,5 @@ const path = require('path');
     await p.click('[data-ft="terug"]'); await p.waitForTimeout(500);
     if (!(await p.$('.hk-fototegel'))) f.push('terug vanaf foto komt niet op de Herken-start');
   } catch (e) { f.push('test liep vast: ' + e.message); }
-  await b.close(); UIT('Herken op foto opent en terug werkt (F1)', f);
+  await b.close(); UIT('Herken op foto opent en terug werkt (F2)', f);
 })();
