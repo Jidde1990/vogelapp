@@ -165,7 +165,7 @@
    "groep": "Zangvogels",
    "status": "Jaarvogel",
    "status_extra": "in winter meer",
-   "foto": "fotos/41234752f69e9711c3248c33253b396a.jpg",
+   "foto": "fotos/bd04e0d3a1037f0406333088484ab1c9.jpg",
    "pos": "50% 40%",
    "door": "Jidde Hoogkamer",
    "lic": "",
@@ -419,6 +419,7 @@
    "pagina": "oeverpieper",
    "feitjes": [
     "Wintergast uit het noorden op pieren, kwelders en dijken.",
+    "Onze wintergasten komen uit Scandinavië; Britse blijven thuis.",
     "Groter en steviger dan een graspieper; olijfbruin met vuilwitte, gestreepte buik."
    ]
   },
@@ -1570,6 +1571,7 @@
    "feitjes": [
     "Zingt terwijl hij recht omhoog de lucht in stijgt.",
     "Zat rond 1975 bijna overal, nu is het overgrote deel verdwenen.",
+    "Een paar kan in één zomer meerdere keren jongen krijgen.",
     "Broedt op de grond, midden in open veld.",
     "Kan een kort kuifje opzetten.",
     "Vlucht: witte vleugelrand en staartzijden."
@@ -1785,7 +1787,8 @@
     "Zingt als een merel op dubbele snelheid.",
     "Nauwelijks kenmerken, maar een prachtige zang.",
     "Ondanks zijn naam vaker in bosranden dan in tuinen; overwintert ten zuiden van de Sahara.",
-    "Vaker gehoord dan gezien."
+    "Vaker gehoord dan gezien.",
+    "Hij overwintert in Afrika, ten zuiden van de Sahara."
    ]
   },
   "Bontbekplevier": {
@@ -2172,7 +2175,8 @@
    "pagina": "geoorde-fuut",
    "feitjes": [
     "Goudgele 'oortjes' achter een felrood oog.",
-    "Broedt in kolonies, op drijvende nestjes."
+    "Broedt in kolonies, op drijvende nestjes.",
+    "Ze broeden vaak samen met kokmeeuwen."
    ]
   },
   "Roek": {
@@ -2608,7 +2612,9 @@
    "lic": "CC BY",
    "pagina": "regenwulp",
    "feitjes": [
-    "Kleiner dan de wulp, kortere snavel, lichte kruinstreep en een trillerende roep."
+    "Kleiner dan de wulp, kortere snavel, lichte kruinstreep en een trillerende roep.",
+    "Op doortrek slapen ze samen op vaste slaapplaatsen.",
+    "Aan de kust krabbetjes en garnalen, landinwaarts insecten en wormen."
    ]
   },
   "Zwarte stern": {
@@ -2768,7 +2774,9 @@
    "pagina": "glanskop",
    "feitjes": [
     "Lijkt op de matkop, maar heeft een glanzend zwarte kap en een kleinere kinvlek.",
-    "Herken hem aan zijn explosieve roep 'pitsjuu'."
+    "Herken hem aan zijn explosieve roep 'pitsjuu'.",
+    "Blijft het hele jaar in hetzelfde stukje bos.",
+    "Hij verstopt zaadjes voor later."
    ]
   },
   "Wilde zwaan": {
@@ -3095,6 +3103,8 @@
    "pagina": "geelpootmeeuw",
    "feitjes": [
     "Zuid-Europese neef van de zilvermeeuw, steeds vaker bij ons.",
+    "Lang gezien als zilvermeeuw, pas deze eeuw een eigen soort.",
+    "Na de broedtijd zwerven ze noordwaarts: de meeste in augustus.",
     "Als een zilvermeeuw, maar met gele poten en iets donkerder grijs."
    ]
   },
@@ -3342,7 +3352,8 @@
    "pagina": "ruigpootbuizerd",
    "feitjes": [
     "Heeft bevederde poten en bidt vaker dan een gewone buizerd.",
-    "Witte staart met donkere eindband, zwarte polsvlekken."
+    "Witte staart met donkere eindband, zwarte polsvlekken.",
+    "Let op: lichte gewone buizerds lijken erop en bidden ook."
    ]
   },
   "Kleine rietgans": {
@@ -3489,7 +3500,8 @@
    "pagina": "frater",
    "feitjes": [
     "Lijkt op een kneu, maar het mannetje heeft een roze stuit.",
-    "In de winter een gelige snavel; in groepjes op kwelders en akkers."
+    "In de winter een gelige snavel; in groepjes op kwelders en akkers.",
+    "'s Winters eten ze zaadjes van zoutplanten op de kwelder."
    ]
   },
   "Pestvogel": {
@@ -3549,7 +3561,8 @@
    "pagina": "drieteenmeeuw",
    "feitjes": [
     "Zonder kliffen broedt hij op booreilanden en bruggen.",
-    "Vleugelpunten zwart, alsof ze in inkt zijn gedoopt."
+    "Vleugelpunten zwart, alsof ze in inkt zijn gedoopt.",
+    "Ze gaan hard achteruit, waarschijnlijk door te weinig vis."
    ]
   },
   "Dwerggans": {
@@ -3638,7 +3651,8 @@
    "pagina": "ijsgors",
    "feitjes": [
     "Zomermannetje met zwart masker, bij ons vooral bruin.",
-    "In de winter op kwelders, strandvlaktes en stoppelakkers."
+    "In de winter op kwelders, strandvlaktes en stoppelakkers.",
+    "Op trek hoor je vaak eerst zijn droge, rollende roep."
    ]
   },
   "Dwerggors": {
@@ -3799,7 +3813,8 @@
    "pagina": "kleine-jager",
    "feitjes": [
     "Jaagt sterns achterna tot ze hun visje laten vallen.",
-    "Bestaat in een donkere en een lichte vorm met witte buik."
+    "Bestaat in een donkere en een lichte vorm met witte buik.",
+    "In de broedtijd eet hij ook eieren en jonge vogels."
    ]
   },
   "Middelste jager": {
@@ -3827,6 +3842,7 @@
    "pagina": "grote-jager",
    "feitjes": [
     "Jaagt zelfs jan-van-genten hun vis af.",
+    "Hij doodt ook zelf vogels, zoals papegaaiduikers.",
     "Stevig en donker, met witte vlekken op de vleugels."
    ]
   },
@@ -3841,7 +3857,8 @@
    "pagina": "kleine-strandloper",
    "feitjes": [
     "In de herfst vooral jonge vogels, op weg van de toendra naar Afrika.",
-    "Kleiner dan een bonte strandloper; in de herfst twee lichte rugstrepen."
+    "Kleiner dan een bonte strandloper; in de herfst twee lichte rugstrepen.",
+    "Zoek hem tussen de bonte strandlopers: tweederde zo groot."
    ]
   },
   "Monniksparkiet": {
@@ -3896,7 +3913,8 @@
    "lic": "CC BY",
    "pagina": "amerikaanse-wintertaling",
    "feitjes": [
-    "Het mannetje heeft een staande in plaats van liggende witte streep."
+    "Het mannetje heeft een staande in plaats van liggende witte streep.",
+    "Vrijwel altijd een mannetje, tussen gewone wintertalingen."
    ]
   },
   "Blauwstaart": {
@@ -3953,7 +3971,8 @@
    "pagina": "grauwe-franjepoot",
    "feitjes": [
     "Het vrouwtje is het mooist, het mannetje zorgt voor eieren en jongen.",
-    "Zwemt rondjes op het water en pikt de beestjes op die bovenkomen."
+    "Zwemt rondjes op het water en pikt de beestjes op die bovenkomen.",
+    "Schotse vogels overwinteren in de Stille Oceaan."
    ]
   },
   "Grauwe pijlstormvogel": {
@@ -3967,6 +3986,7 @@
    "pagina": "grauwe-pijlstormvogel",
    "feitjes": [
     "Broedt op het zuidelijk halfrond, komt op de terugweg langs onze kust.",
+    "Pas in de jaren zeventig bleek hij hier geregeld langs te komen.",
     "Bijna helemaal donkerbruin, met een lichte baan onder de vleugels."
    ]
   },
@@ -4062,7 +4082,9 @@
    "door": "Neil Clark",
    "lic": "CC0",
    "pagina": "ringsnaveleend",
-   "feitjes": []
+   "feitjes": [
+    "Soms ontsnapt uit een collectie, maar wilde vogels halen Europa ook."
+   ]
   },
   "Zwartkeellijster": {
    "groep": "Zangvogels",
@@ -4307,7 +4329,8 @@
    "lic": "CC BY",
    "pagina": "ralreiger",
    "feitjes": [
-    "Bruin in zit, maar spierwit zodra hij opvliegt."
+    "Bruin in zit, maar spierwit zodra hij opvliegt.",
+    "Hij wordt hier de laatste jaren steeds vaker gezien."
    ]
   },
   "Roze spreeuw": {
@@ -4334,6 +4357,7 @@
    "lic": "CC BY",
    "pagina": "temmincks-strandloper",
    "feitjes": [
+    "Zoek hem bij ondiepe plasjes met kale randen, soms piepklein.",
     "Piepklein en egaal, met gelige pootjes en witte staartzijden."
    ]
   },
@@ -4536,6 +4560,7 @@
    "lic": "CC BY",
    "pagina": "grote-trap",
    "feitjes": [
+    "In Engeland en Duitsland worden ze weer uitgezet.",
     "Sterk achteruitgegaan, wereldwijd kwetsbaar."
    ]
   },
