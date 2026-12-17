@@ -111,7 +111,7 @@ const Herken = (() => {
         <span class="hk-proef">Proefversie</span>
         <h2>Luister mee</h2>
         <p>Zie live welke vogels er zingen.</p>
-        <span class="hk-sono" aria-hidden="true"><b style="left:9%">Koolmees</b><b style="left:57%">Merel</b></span>
+        <span class="hk-sono" aria-hidden="true"></span>
         <span class="hk-knop blauw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Start met luisteren</span>
       </button>
       <div class="hk-duo">
