@@ -22706,9 +22706,8 @@
     "tekst": "Geoorde futen broeden meestal in kolonies, op drijvende nestjes van waterplanten in ondiep water."
    },
    {
-    "titel": "Verzamelen in de Delta",
-    "tekst": "Na de zomer verzamelen zich soms duizenden geoorde futen in het Deltagebied, vooral op het Grevelingenmeer. Daar zie je ze dan in grote groepen bij elkaar.",
-    "info": true
+    "titel": "Buren van de kokmeeuw",
+    "tekst": "Geoorde futen broeden in Nederland vaak samen met kokmeeuwen, bijvoorbeeld op vennen in Drenthe en Brabant."
    }
   ],
   "kenmerken": {
@@ -22828,6 +22827,11 @@
     "titel": "Samen broeden in kolonies",
     "tekst": "Geoorde futen broeden meestal in kolonies, op drijvende nestjes van waterplanten in ondiep water.",
     "lijst": "Broedt in kolonies, op drijvende nestjes."
+   },
+   {
+    "titel": "Buren van de kokmeeuw",
+    "tekst": "Geoorde futen broeden in Nederland vaak samen met kokmeeuwen, bijvoorbeeld op vennen in Drenthe en Brabant.",
+    "lijst": "Ze broeden vaak samen met kokmeeuwen."
    }
   ],
   "zo_reist": {
@@ -27551,14 +27555,12 @@
     "tekst": "De regenwulp lijkt op een kleine wulp, maar met een kortere snavel en een lichte streep over zijn kruin. Vaak hoor je hem eerst: een luide triller van snel herhaalde fluittonen."
    },
    {
-    "titel": "Waar en wanneer",
-    "tekst": "De regenwulp is bij ons een doortrekker tussen zijn broedgebieden in het noorden en zijn winterverblijf in Afrika. In het voorjaar zie je hem vooral van half april tot half mei.",
-    "info": true
+    "titel": "Samen naar bed",
+    "tekst": "Op doortrek slapen regenwulpen niet los van elkaar, maar samen op vaste, gezamenlijke slaapplaatsen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De regenwulp komt in Nederland vooral langs op doortrek, met pieken in april en juli. Op het hoogtepunt zijn het er 2.200 tot 5.500 (2016/17-2020/21).",
-    "info": true
+    "titel": "Krabbetjes aan de kust",
+    "tekst": "Langs de kust eet de regenwulp onderweg vooral krabbetjes, garnalen en schelpdieren. In het binnenland zoekt hij insecten, wormen en slakken."
    }
   ],
   "kenmerken": {
@@ -27659,6 +27661,16 @@
     "titel": "Een kleine wulp met een streep",
     "tekst": "De regenwulp lijkt op een kleine wulp, maar met een kortere snavel en een lichte streep over zijn kruin. Vaak hoor je hem eerst: een luide triller van snel herhaalde fluittonen.",
     "lijst": "Kleiner dan de wulp, kortere snavel, lichte kruinstreep en een trillerende roep."
+   },
+   {
+    "titel": "Samen naar bed",
+    "tekst": "Op doortrek slapen regenwulpen niet los van elkaar, maar samen op vaste, gezamenlijke slaapplaatsen.",
+    "lijst": "Op doortrek slapen ze samen op vaste slaapplaatsen."
+   },
+   {
+    "titel": "Krabbetjes aan de kust",
+    "tekst": "Langs de kust eet de regenwulp onderweg vooral krabbetjes, garnalen en schelpdieren. In het binnenland zoekt hij insecten, wormen en slakken.",
+    "lijst": "Aan de kust krabbetjes en garnalen, landinwaarts insecten en wormen."
    }
   ],
   "zo_reist": {
@@ -28872,13 +28884,12 @@
     "tekst": "De oeverpieper broedt langs rotsige kusten, zoals in Scandinavië en Groot-Brittannië. Bij ons is hij een wintergast, die je op kwelders, pieren en tussen de basaltblokken van dijken vindt."
    },
    {
-    "titel": "Een stevige, donkere pieper",
-    "tekst": "De oeverpieper is een flinke, krachtig gebouwde pieper, groter dan een graspieper. Hij is van boven olijfbruin en van onderen vuilwit met donkere strepen."
+    "titel": "Scandinaviërs aan onze kust",
+    "tekst": "De oeverpiepers die bij ons overwinteren, komen uit Scandinavië. Hun Britse familieleden blijven juist het hele jaar thuis."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In de winter verblijven er zo'n 5.000 tot 10.000 oeverpiepers in Nederland (2012/13-2014/15). Broeden doet hij hier niet.",
-    "info": true
+    "titel": "Een stevige, donkere pieper",
+    "tekst": "De oeverpieper is een flinke, krachtig gebouwde pieper, groter dan een graspieper. Hij is van boven olijfbruin en van onderen vuilwit met donkere strepen."
    }
   ],
   "kenmerken": {
@@ -28964,6 +28975,11 @@
     "titel": "Een pieper van de rotskust",
     "tekst": "De oeverpieper broedt langs rotsige kusten, zoals in Scandinavië en Groot-Brittannië. Bij ons is hij een wintergast, die je op kwelders, pieren en tussen de basaltblokken van dijken vindt.",
     "lijst": "Wintergast uit het noorden op pieren, kwelders en dijken."
+   },
+   {
+    "titel": "Scandinaviërs aan onze kust",
+    "tekst": "De oeverpiepers die bij ons overwinteren, komen uit Scandinavië. Hun Britse familieleden blijven juist het hele jaar thuis.",
+    "lijst": "Onze wintergasten komen uit Scandinavië; Britse blijven thuis."
    },
    {
     "titel": "Een stevige, donkere pieper",
@@ -29668,9 +29684,8 @@
     "tekst": "De glanskop laat een explosieve roep horen die hij een paar keer snel herhaalt: 'pitsjuu'."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden zo'n 14.000 tot 17.000 paar glanskoppen (2018-2020).",
-    "info": true
+    "titel": "Een echte thuisblijver",
+    "tekst": "Een glanskop blijft het hele jaar in hetzelfde stukje bos. Jongen zwerven hooguit een paar kilometer uit, dus een glanskop ver van een broedplek is heel bijzonder."
    }
   ],
   "kenmerken": {
@@ -29782,6 +29797,16 @@
     "titel": "Een explosieve roep",
     "tekst": "De glanskop laat een explosieve roep horen die hij een paar keer snel herhaalt: 'pitsjuu'.",
     "lijst": "Herken hem aan zijn explosieve roep 'pitsjuu'."
+   },
+   {
+    "titel": "Een echte thuisblijver",
+    "tekst": "Een glanskop blijft het hele jaar in hetzelfde stukje bos. Jongen zwerven hooguit een paar kilometer uit, dus een glanskop ver van een broedplek is heel bijzonder.",
+    "lijst": "Blijft het hele jaar in hetzelfde stukje bos."
+   },
+   {
+    "titel": "Een voorraadje voor later",
+    "tekst": "De glanskop verstopt soms zaadjes, zodat hij er later nog van kan eten.",
+    "lijst": "Hij verstopt zaadjes voor later."
    }
   ]
  },
@@ -33013,13 +33038,12 @@
     "tekst": "De geelpootmeeuw is de zuidelijke tegenhanger van onze zilvermeeuw en broedt vooral rond de Middellandse Zee. Zijn broedgebied schuift op naar het noorden, en daarom zie je hem bij ons steeds vaker."
    },
    {
-    "titel": "Gele poten en een donkerder jas",
-    "tekst": "Een volwassen geelpootmeeuw lijkt op een zilvermeeuw, maar heeft gele poten en is een tint donkerder grijs van boven."
+    "titel": "Pas deze eeuw een eigen soort",
+    "tekst": "De geelpootmeeuw gold lang als ondersoort van de zilvermeeuw. Pas deze eeuw kreeg hij de status van aparte soort."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "Pas in 2011 broedde voor het eerst een zuiver paar geelpootmeeuwen in Nederland.",
-    "info": true
+    "titel": "Zomergasten uit het zuiden",
+    "tekst": "Na de broedtijd zwerven veel geelpootmeeuwen uit Zuid-Europa naar het noorden. Daarom zie je er bij ons de meeste in augustus."
    }
   ],
   "kenmerken": {
@@ -33119,6 +33143,16 @@
     "titel": "De zuiderling onder de meeuwen",
     "tekst": "De geelpootmeeuw is de zuidelijke tegenhanger van onze zilvermeeuw en broedt vooral rond de Middellandse Zee. Zijn broedgebied schuift op naar het noorden, en daarom zie je hem bij ons steeds vaker.",
     "lijst": "Zuid-Europese neef van de zilvermeeuw, steeds vaker bij ons."
+   },
+   {
+    "titel": "Pas deze eeuw een eigen soort",
+    "tekst": "De geelpootmeeuw gold lang als ondersoort van de zilvermeeuw. Pas deze eeuw kreeg hij de status van aparte soort.",
+    "lijst": "Lang gezien als zilvermeeuw, pas deze eeuw een eigen soort."
+   },
+   {
+    "titel": "Zomergasten uit het zuiden",
+    "tekst": "Na de broedtijd zwerven veel geelpootmeeuwen uit Zuid-Europa naar het noorden. Daarom zie je er bij ons de meeste in augustus.",
+    "lijst": "Na de broedtijd zwerven ze noordwaarts: de meeste in augustus."
    },
    {
     "titel": "Gele poten en een donkerder jas",
@@ -35657,9 +35691,8 @@
     "tekst": "Je herkent de ruigpootbuizerd aan zijn witte staart met een donkere band aan het eind. Van onderen heeft hij grote zwarte polsvlekken en vaak een donkere buik."
    },
    {
-    "titel": "Waar en wanneer",
-    "tekst": "Ruigpootbuizerds komen in de winter uit Scandinavië. Het aantal verschilt sterk per jaar: in sommige winters zijn er invasies en zie je ze op veel meer plekken in open land.",
-    "info": true
+    "titel": "Pas op voor lichte buizerds",
+    "tekst": "Veel vermeende ruigpootbuizerds blijken lichte gewone buizerds. Ook die hangen soms biddend in de lucht."
    }
   ],
   "kenmerken": {
@@ -35785,6 +35818,11 @@
     "titel": "Witte staart met een zwarte band",
     "tekst": "Je herkent de ruigpootbuizerd aan zijn witte staart met een donkere band aan het eind. Van onderen heeft hij grote zwarte polsvlekken en vaak een donkere buik.",
     "lijst": "Witte staart met donkere eindband, zwarte polsvlekken."
+   },
+   {
+    "titel": "Pas op voor lichte buizerds",
+    "tekst": "Veel vermeende ruigpootbuizerds blijken lichte gewone buizerds. Ook die hangen soms biddend in de lucht.",
+    "lijst": "Let op: lichte gewone buizerds lijken erop en bidden ook."
    }
   ],
   "zo_reist": {
@@ -37229,9 +37267,8 @@
     "tekst": "In de winter heeft de frater een gelige snavel, een handig kenmerk om hem van de kneu te onderscheiden. Fraters scharrelen in groepjes over kwelders en kale akkers."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De frater is een wintergast: 's winters verblijven er 1000 tot 4000 in Nederland (2012/13-2014/15). De meeste zitten langs de Fries-Groningse Waddenkust en op de Waddeneilanden.",
-    "info": true
+    "titel": "Zaadjes van de kwelder",
+    "tekst": "Fraters eten in de winter vooral kleine zaadjes van zoutplanten op kwelders en langs de vloedlijn."
    }
   ],
   "kenmerken": {
@@ -37322,6 +37359,11 @@
     "titel": "Een gele snavel in de winter",
     "tekst": "In de winter heeft de frater een gelige snavel, een handig kenmerk om hem van de kneu te onderscheiden. Fraters scharrelen in groepjes over kwelders en kale akkers.",
     "lijst": "In de winter een gelige snavel; in groepjes op kwelders en akkers."
+   },
+   {
+    "titel": "Zaadjes van de kwelder",
+    "tekst": "Fraters eten in de winter vooral kleine zaadjes van zoutplanten op kwelders en langs de vloedlijn.",
+    "lijst": "'s Winters eten ze zaadjes van zoutplanten op de kwelder."
    }
   ],
   "zo_reist": {
@@ -37857,9 +37899,8 @@
     "tekst": "Een volwassen drieteenmeeuw heeft zwarte vleugelpunten die eruitzien alsof ze in inkt zijn gedoopt. Ook zijn poten zijn donker."
    },
    {
-    "titel": "Zo zie je hem",
-    "tekst": "De drieteenmeeuw leeft buiten de broedtijd op open zee. Vanaf de kust zie je hem vooral in het najaar en de winter, na een periode van harde westenwind.",
-    "info": true
+    "titel": "Te weinig vis",
+    "tekst": "In Groot-Brittannië is het aantal drieteenmeeuwen de afgelopen decennia sterk gedaald. Een tekort aan voedsel, zoals zandspiering, speelt daarbij waarschijnlijk een grote rol."
    }
   ],
   "kenmerken": {
@@ -38000,6 +38041,11 @@
     "titel": "In inkt gedoopt",
     "tekst": "Een volwassen drieteenmeeuw heeft zwarte vleugelpunten die eruitzien alsof ze in inkt zijn gedoopt. Ook zijn poten zijn donker.",
     "lijst": "Vleugelpunten zwart, alsof ze in inkt zijn gedoopt."
+   },
+   {
+    "titel": "Te weinig vis",
+    "tekst": "In Groot-Brittannië is het aantal drieteenmeeuwen de afgelopen decennia sterk gedaald. Een tekort aan voedsel, zoals zandspiering, speelt daarbij waarschijnlijk een grote rol.",
+    "lijst": "Ze gaan hard achteruit, waarschijnlijk door te weinig vis."
    }
   ]
  },
@@ -38831,9 +38877,8 @@
     "tekst": "De ijsgors zoek je in de winter op kale plekken, zoals kwelders, strandvlaktes en stoppelakkers. Daar scharrelt hij laag over de grond."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De ijsgors is een schaarse wintergast: 's winters zijn er 100 tot 600 (2012/13-2014/15). Hij blijft dicht bij de kust en zoekt voedsel op kwelders en stoppelvelden.",
-    "info": true
+    "titel": "Je hoort hem eerder dan je hem ziet",
+    "tekst": "Op trek verraadt de ijsgors zich vaak door zijn roep: een droog, rollend geratel."
    }
   ],
   "kenmerken": {
@@ -38954,6 +38999,11 @@
     "titel": "Zoek hem op kale grond",
     "tekst": "De ijsgors zoek je in de winter op kale plekken, zoals kwelders, strandvlaktes en stoppelakkers. Daar scharrelt hij laag over de grond.",
     "lijst": "In de winter op kwelders, strandvlaktes en stoppelakkers."
+   },
+   {
+    "titel": "Je hoort hem eerder dan je hem ziet",
+    "tekst": "Op trek verraadt de ijsgors zich vaak door zijn roep: een droog, rollend geratel.",
+    "lijst": "Op trek hoor je vaak eerst zijn droge, rollende roep."
    }
   ]
  },
@@ -40545,9 +40595,8 @@
     "tekst": "Kleine jagers komen in een donkere en een lichte vorm voor: de donkere zijn bijna helemaal zwartbruin, de lichte hebben een witte buik."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De kleine jager broedt niet in Nederland, maar trekt langs de kust, vooral van half augustus tot begin oktober. Op het hoogtepunt zijn het er 2.000 tot 10.000 (2007/08-2011/12).",
-    "info": true
+    "titel": "Niet alleen een dief",
+    "tekst": "In de broedtijd zoekt de kleine jager ook zelf eten. Op zijn menu staan dan onder meer eieren en jonge vogels."
    }
   ],
   "kenmerken": {
@@ -40700,6 +40749,11 @@
     "titel": "Donker of licht",
     "tekst": "Kleine jagers komen in een donkere en een lichte vorm voor: de donkere zijn bijna helemaal zwartbruin, de lichte hebben een witte buik.",
     "lijst": "Bestaat in een donkere en een lichte vorm met witte buik."
+   },
+   {
+    "titel": "Niet alleen een dief",
+    "tekst": "In de broedtijd zoekt de kleine jager ook zelf eten. Op zijn menu staan dan onder meer eieren en jonge vogels.",
+    "lijst": "In de broedtijd eet hij ook eieren en jonge vogels."
    }
   ]
  },
@@ -40867,13 +40921,12 @@
     "tekst": "De grote jager jaagt andere zeevogels achterna tot ze hun vis laten vallen. Hij durft dat zelfs bij vogels zo groot als een jan-van-gent."
    },
    {
-    "titel": "Witte vlekken op de vleugels",
-    "tekst": "De grote jager is een stevige, donkere zeevogel. In de vlucht vallen de witte vlekken op zijn vleugels op."
+    "titel": "Ook een rover",
+    "tekst": "De grote jager steelt niet alleen vis van andere zeevogels. Hij vangt en doodt ook zelf vogels, zoals papegaaiduikers."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De grote jager broedt niet in Nederland, maar op noordelijke eilanden, zoals die van Schotland. Bij ons zie je hem langs de kust in klein aantal.",
-    "info": true
+    "titel": "Witte vlekken op de vleugels",
+    "tekst": "De grote jager is een stevige, donkere zeevogel. In de vlucht vallen de witte vlekken op zijn vleugels op."
    }
   ],
   "kenmerken": {
@@ -40988,6 +41041,11 @@
     "lijst": "Jaagt zelfs jan-van-genten hun vis af."
    },
    {
+    "titel": "Ook een rover",
+    "tekst": "De grote jager steelt niet alleen vis van andere zeevogels. Hij vangt en doodt ook zelf vogels, zoals papegaaiduikers.",
+    "lijst": "Hij doodt ook zelf vogels, zoals papegaaiduikers."
+   },
+   {
     "titel": "Witte vlekken op de vleugels",
     "tekst": "De grote jager is een stevige, donkere zeevogel. In de vlucht vallen de witte vlekken op zijn vleugels op.",
     "lijst": "Stevig en donker, met witte vlekken op de vleugels."
@@ -41016,9 +41074,8 @@
     "tekst": "De kleine strandloper is een stuk kleiner dan de bonte strandloper en heeft zwarte pootjes. In de herfst zie je twee lichte strepen over zijn rug."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De kleine strandloper broedt niet in Nederland. Hij trekt hier vooral van juli tot oktober in klein aantal door. In het voorjaar zie je hem veel minder.",
-    "info": true
+    "titel": "Tussen de bonte strandlopers",
+    "tekst": "Zoek de kleine strandloper tussen groepjes bonte strandlopers. Hij is maar ongeveer tweederde zo groot."
    }
   ],
   "kenmerken": {
@@ -41159,6 +41216,11 @@
     "titel": "Zwarte pootjes en twee rugstrepen",
     "tekst": "De kleine strandloper is een stuk kleiner dan de bonte strandloper en heeft zwarte pootjes. In de herfst zie je twee lichte strepen over zijn rug.",
     "lijst": "Kleiner dan een bonte strandloper; in de herfst twee lichte rugstrepen."
+   },
+   {
+    "titel": "Tussen de bonte strandlopers",
+    "tekst": "Zoek de kleine strandloper tussen groepjes bonte strandlopers. Hij is maar ongeveer tweederde zo groot.",
+    "lijst": "Zoek hem tussen de bonte strandlopers: tweederde zo groot."
    }
   ]
  },
@@ -41608,13 +41670,12 @@
     "tekst": "Het mannetje heeft een witte streep die rechtop staat, opzij van zijn borst. Onze eigen wintertaling heeft juist een liggende witte streep boven de flank."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De amerikaanse wintertaling komt uit Noord-Amerika. In West-Europa is hij een zeldzame maar jaarlijkse gast, vooral in de winter.",
-    "info": true
+    "titel": "Bijna altijd een mannetje",
+    "tekst": "Bijna elke Amerikaanse wintertaling die hier wordt vastgesteld is een mannetje. Je vindt hem meestal tussen een groep gewone wintertalingen."
    },
    {
-    "titel": "Zo herken je hem",
-    "tekst": "De amerikaanse wintertaling lijkt sterk op onze eigen wintertaling. Hij is dan ook nauw verwant.",
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De amerikaanse wintertaling komt uit Noord-Amerika. In West-Europa is hij een zeldzame maar jaarlijkse gast, vooral in de winter.",
     "info": true
    }
   ],
@@ -41707,6 +41768,11 @@
     "titel": "Een staande witte streep",
     "tekst": "Het mannetje heeft een witte streep die rechtop staat, opzij van zijn borst. Onze eigen wintertaling heeft juist een liggende witte streep boven de flank.",
     "lijst": "Het mannetje heeft een staande in plaats van liggende witte streep."
+   },
+   {
+    "titel": "Bijna altijd een mannetje",
+    "tekst": "Bijna elke Amerikaanse wintertaling die hier wordt vastgesteld is een mannetje. Je vindt hem meestal tussen een groep gewone wintertalingen.",
+    "lijst": "Vrijwel altijd een mannetje, tussen gewone wintertalingen."
    }
   ]
  },
@@ -42225,9 +42291,8 @@
     "tekst": "De grauwe franjepoot zoekt zijn eten zwemmend. Hij draait rondjes op ondiep water en pikt de beestjes op die daardoor naar boven komen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De grauwe franjepoot is in Nederland een zeldzame doortrekker: hooguit zo'n 100 per jaar. De meeste zie je van half augustus tot half september.",
-    "info": true
+    "titel": "Overwinteren in de Stille Oceaan",
+    "tekst": "Grauwe franjepoten overwinteren op tropische zeeën. Vogels uit het westen, zoals uit Schotland, vliegen daarvoor zelfs naar de Stille Oceaan."
    }
   ],
   "kenmerken": {
@@ -42345,6 +42410,11 @@
     "titel": "Altijd zwemmend op zoek naar eten",
     "tekst": "De grauwe franjepoot zoekt zijn eten zwemmend. Hij draait rondjes op ondiep water en pikt de beestjes op die daardoor naar boven komen.",
     "lijst": "Zwemt rondjes op het water en pikt de beestjes op die bovenkomen."
+   },
+   {
+    "titel": "Overwinteren in de Stille Oceaan",
+    "tekst": "Grauwe franjepoten overwinteren op tropische zeeën. Vogels uit het westen, zoals uit Schotland, vliegen daarvoor zelfs naar de Stille Oceaan.",
+    "lijst": "Schotse vogels overwinteren in de Stille Oceaan."
    }
   ]
  },
@@ -42366,13 +42436,12 @@
     "tekst": "De grauwe pijlstormvogel broedt op het zuidelijk halfrond. Daarna trekt hij naar het noorden van de Atlantische Oceaan, en op de terugweg komt hij langs onze kust."
    },
    {
-    "titel": "Donker met lichte banen",
-    "tekst": "De grauwe pijlstormvogel is bijna helemaal donkerbruin. Bij goed licht zie je een lichte baan onder zijn vleugels."
+    "titel": "Lang over het hoofd gezien",
+    "tekst": "Pas in de jaren zeventig ontdekten vogelaars dat de grauwe pijlstormvogel geregeld langs onze kust trekt. Daarvoor dacht men dat hij hier veel zeldzamer was."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "Langs de Nederlandse kust trekken jaarlijks 100 tot 500 grauwe pijlstormvogels door, vooral in de nazomer en herfst. Bij harde wind vanaf zee zie je er meer.",
-    "info": true
+    "titel": "Donker met lichte banen",
+    "tekst": "De grauwe pijlstormvogel is bijna helemaal donkerbruin. Bij goed licht zie je een lichte baan onder zijn vleugels."
    }
   ],
   "kenmerken": {
@@ -42470,6 +42539,11 @@
     "titel": "Een rondje Atlantische Oceaan",
     "tekst": "De grauwe pijlstormvogel broedt op het zuidelijk halfrond. Daarna trekt hij naar het noorden van de Atlantische Oceaan, en op de terugweg komt hij langs onze kust.",
     "lijst": "Broedt op het zuidelijk halfrond, komt op de terugweg langs onze kust."
+   },
+   {
+    "titel": "Lang over het hoofd gezien",
+    "tekst": "Pas in de jaren zeventig ontdekten vogelaars dat de grauwe pijlstormvogel geregeld langs onze kust trekt. Daarvoor dacht men dat hij hier veel zeldzamer was.",
+    "lijst": "Pas in de jaren zeventig bleek hij hier geregeld langs te komen."
    },
    {
     "titel": "Donker met lichte banen",
@@ -43445,6 +43519,10 @@
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Wild of ontsnapt?",
+    "tekst": "Niet elke ringsnaveleend in Europa komt helemaal uit Noord-Amerika: een deel is ontsnapt uit een vogelcollectie. Toch halen echte wilde ringsnaveleenden Europa ook."
+   },
+   {
     "titel": "Zo vaak in Nederland",
     "tekst": "De ringsnaveleend is een dwaalgast uit Noord-Amerika. In Nederland zijn het er hooguit een paar per winter.",
     "info": true
@@ -43575,7 +43653,13 @@
   "zo_vind_je": "Zeldzaam. Zit vaak tussen andere duikeenden op plassen en meren. Kijk naar de hoge, puntige kop en de witte ring op de snavel.",
   "_groep": "Watervogels",
   "lijkt_op_credits": "Kuifeend: Donald Davesne (CC BY); Tafeleend: SIA (CC BY)",
-  "feitjes_pool": []
+  "feitjes_pool": [
+   {
+    "titel": "Wild of ontsnapt?",
+    "tekst": "Niet elke ringsnaveleend in Europa komt helemaal uit Noord-Amerika: een deel is ontsnapt uit een vogelcollectie. Toch halen echte wilde ringsnaveleenden Europa ook.",
+    "lijst": "Soms ontsnapt uit een collectie, maar wilde vogels halen Europa ook."
+   }
+  ]
  },
  "zwartkeellijster": {
   "slug": "zwartkeellijster",
@@ -46217,13 +46301,12 @@
     "tekst": "Zittend is de ralreiger een klein, oranjebruin reigertje. Vliegt hij op, dan zie je ineens zijn helemaal witte vleugels en lijkt hij een totaal andere vogel."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De ralreiger is in Nederland een zeldzame gast. Hij broedt vooral in Zuid- en Oost-Europa, onder meer rond de Middellandse Zee en de Zwarte Zee.",
-    "info": true
+    "titel": "Steeds vaker te zien",
+    "tekst": "De ralreiger duikt de laatste jaren steeds vaker op in Nederland. Ook in Groot-Brittannië nemen de waarnemingen flink toe."
    },
    {
-    "titel": "Wat hij eet",
-    "tekst": "De ralreiger eet vooral insecten en hun larven. Daarnaast vangt hij kikkers en visjes tot zo'n 10 centimeter.",
+    "titel": "Zo vaak in Nederland",
+    "tekst": "De ralreiger is in Nederland een zeldzame gast. Hij broedt vooral in Zuid- en Oost-Europa, onder meer rond de Middellandse Zee en de Zwarte Zee.",
     "info": true
    }
   ],
@@ -46351,6 +46434,11 @@
     "titel": "Van bruin naar wit",
     "tekst": "Zittend is de ralreiger een klein, oranjebruin reigertje. Vliegt hij op, dan zie je ineens zijn helemaal witte vleugels en lijkt hij een totaal andere vogel.",
     "lijst": "Bruin in zit, maar spierwit zodra hij opvliegt."
+   },
+   {
+    "titel": "Steeds vaker te zien",
+    "tekst": "De ralreiger duikt de laatste jaren steeds vaker op in Nederland. Ook in Groot-Brittannië nemen de waarnemingen flink toe.",
+    "lijst": "Hij wordt hier de laatste jaren steeds vaker gezien."
    }
   ],
   "zo_reist": {
@@ -46540,17 +46628,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Ook bij piepkleine plasjes",
+    "tekst": "De temmincks strandloper zoek je bij ondiepe zoete plassen met kale, modderige randen. Soms zit hij zelfs bij een heel klein watertje."
+   },
+   {
     "titel": "Gele pootjes, witte staartzijden",
     "tekst": "De temmincks strandloper is een piepklein, egaal grijsbruin steltlopertje met gelige pootjes. Vliegt hij op, dan zie je witte zijkanten aan zijn staart."
    },
    {
     "titel": "Zo vaak in Nederland",
     "tekst": "De temmincks strandloper broedt niet in Nederland, maar trekt hier wel door: 100 tot 500 vogels per jaar. Je ziet hem vooral in mei en van juli tot in september.",
-    "info": true
-   },
-   {
-    "titel": "Waar hij broedt",
-    "tekst": "De temmincks strandloper broedt op de toendra in het hoge noorden van Europa, van Noord-Scandinavië tot in Rusland.",
     "info": true
    }
   ],
@@ -46654,6 +46741,11 @@
   "_groep": "Steltlopers",
   "lijkt_op_credits": "Kleine strandloper: Jan Ebr & Ivana Ebrová (CC BY); Bonte strandloper: Donald Davesne (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Ook bij piepkleine plasjes",
+    "tekst": "De temmincks strandloper zoek je bij ondiepe zoete plassen met kale, modderige randen. Soms zit hij zelfs bij een heel klein watertje.",
+    "lijst": "Zoek hem bij ondiepe plasjes met kale randen, soms piepklein."
+   },
    {
     "titel": "Gele pootjes, witte staartzijden",
     "tekst": "De temmincks strandloper is een piepklein, egaal grijsbruin steltlopertje met gelige pootjes. Vliegt hij op, dan zie je witte zijkanten aan zijn staart.",
@@ -48917,17 +49009,16 @@
   "bronnen": "Herkomst: BirdLife International (DataZone, verspreiding). Kenmerken: eBird/Merlin-soortbeschrijving (Cornell Lab) en wat op de foto te zien is, in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Een comeback met hulp",
+    "tekst": "Op een paar plekken in Europa, zoals in Engeland en Duitsland, worden grote trappen weer uitgezet. Zo hoopt men ze terug te krijgen waar ze verdwenen."
+   },
+   {
     "titel": "Kwetsbaar",
     "tekst": "De grote trap is in grote delen van zijn leefgebied sterk achteruitgegaan. Wereldwijd staat hij op de Rode Lijst als kwetsbaar."
    },
    {
     "titel": "Waar hij leeft",
     "tekst": "De grote trap heeft grote, open landschappen nodig, zoals uitgestrekte akkers en graslanden.",
-    "info": true
-   },
-   {
-    "titel": "'s Winters in groepen",
-    "tekst": "Buiten de broedtijd zoeken grote trappen elkaar op. Vooral in de winter leven ze in groepen op akkers en steppen.",
     "info": true
    }
   ],
@@ -49067,6 +49158,11 @@
   "_groep": "Overige vogels",
   "lijkt_op_credits": "Kleine trap: Лариса Артемьева (CC0); Kraanvogel: Donald Davesne (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Een comeback met hulp",
+    "tekst": "Op een paar plekken in Europa, zoals in Engeland en Duitsland, worden grote trappen weer uitgezet. Zo hoopt men ze terug te krijgen waar ze verdwenen.",
+    "lijst": "In Engeland en Duitsland worden ze weer uitgezet."
+   },
    {
     "titel": "Kwetsbaar",
     "tekst": "De grote trap is in grote delen van zijn leefgebied sterk achteruitgegaan. Wereldwijd staat hij op de Rode Lijst als kwetsbaar.",
