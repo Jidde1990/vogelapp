@@ -147,15 +147,9 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 @media (prefers-reduced-motion: reduce){#sframe{transition:none}}
 /* subtiele animaties */
 @keyframes opkomen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.pag.open .inhoud>*{animation:opkomen .45s cubic-bezier(.2,.8,.2,1) both}
-.pag.open .inhoud>*:nth-child(2){animation-delay:.05s}.pag.open .inhoud>*:nth-child(3){animation-delay:.1s}.pag.open .inhoud>*:nth-child(4){animation-delay:.15s}.pag.open .inhoud>*:nth-child(n+5){animation-delay:.2s}
-.pag.open .held .onder{animation:opkomen .5s cubic-bezier(.2,.8,.2,1) .08s both}
-#home .hw>*{animation:opkomen .5s cubic-bezier(.2,.8,.2,1) both}#home.stil .hw>*{animation:none}
-#home .hw>*:nth-child(2){animation-delay:.05s}#home .hw>*:nth-child(3){animation-delay:.1s}#home .hw>*:nth-child(4){animation-delay:.15s}#home .hw>*:nth-child(n+5){animation-delay:.2s}
-.hgeb.wissel>*{animation:opkomen .35s cubic-bezier(.2,.8,.2,1) both}.hgeb.wissel>*:nth-child(2){animation-delay:.04s}.hgeb.wissel>*:nth-child(3){animation-delay:.08s}.hgeb.wissel>*:nth-child(n+4){animation-delay:.12s}
 .vogel .ft,.vk,.bk,.gk,.hkaart,.rk,.kaartje[data-soort]{transition:transform .18s ease}
 .vogel:active .ft,.vk:active,.bk:active,.gk:active,.hkaart:active,.rk:active,.kaartje[data-soort]:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){.pag.open .inhoud>*,.pag.open .held .onder,#home .hw>*,.hgeb.wissel>*{animation:none}}
+@media (prefers-reduced-motion: reduce){.pag.open .inhoud>*,.pag.open .held .onder,.hgeb.wissel>*{animation:none}}
 
 .vel h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;padding-right:40px}
 .sub{font-size:13px;color:#565B7A;margin-top:2px}
