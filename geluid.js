@@ -60,15 +60,15 @@ const Geluid = (() => {
   async function start() {
     if (st.aan) return;
     // Meteen bij de tik aanmaken: iPhones staan geluid alleen toe direct na een tik.
-    const ctx = st.ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
-    if (!(await laad(false))) { ctx.close(); teken(); return; }
+    const ctx = st.ctx = st.ctxKlaar || new (window.AudioContext || window.webkitAudioContext)(); st.ctxKlaar = null; ctx.resume();
+    if (!(await laad(false))) { ctx.close(); st.geenModel = true; teken(); return; }
     try {
       st.stroom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch (e) { ctx.close(); st.fout = 'De app mag de microfoon niet gebruiken. Zet de microfoon aan voor deze website in de instellingen van je browser.'; teken(); return; }
     st.fout = '';
     await ctx.resume();
     const bron = ctx.createMediaStreamSource(st.stroom);
-    const an = st.an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0.2; an.minDecibels = -95; an.maxDecibels = -25;
+    const an = st.an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0;
     const proc = st.proc = ctx.createScriptProcessor(4096, 1, 1), stil = ctx.createGain(); stil.gain.value = 0;
     const stap = ctx.sampleRate / SR; let fase = 0;
     proc.onaudioprocess = e => { // naar 32 kHz (lineair) en in de ringbuffer
@@ -118,46 +118,68 @@ const Geluid = (() => {
   const WOORD = ['', 'misschien', 'waarschijnlijk', 'zeker'];
 
   // ---------- tekenen ----------
-  let spec = null, laatsteT = 0;
+  // Geluidsdiagram (sonogram) zo fijn als het scherm toelaat: elke beeldpixel-rij een eigen toonhoogte (300 Hz tot 11 kHz),
+  // FFT van 2048 punten zonder uitsmeren, decibels als kommagetal. Schaal past zich aan het geluid aan (ruisvloer = mediaan).
+  const FLO = 300, FHI = 11000;
+  let spec = null, laatsteT = 0, fbuf = null, rijBin = null;
   function lus() {
     if (!st.aan) return;
     diagram(); reken();
     const tijd = document.getElementById('gl-tijd'); if (tijd) { const s = Math.floor(nu()); tijd.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
     st.raf = requestAnimationFrame(lus);
   }
+  function kolom(H) {
+    const an = st.an, n = an.frequencyBinCount, hz = st.ctx.sampleRate / an.fftSize;
+    if (!fbuf || fbuf.length !== n) fbuf = new Float32Array(n);
+    an.getFloatFrequencyData(fbuf);
+    if (!rijBin || rijBin.length !== H + 1) { rijBin = new Float32Array(H + 1); for (let y = 0; y <= H; y++) rijBin[y] = (FHI - (FHI - FLO) * y / H) / hz; }
+    const col = new Float32Array(H);
+    for (let y = 0; y < H; y++) { // rij beslaat de bins tussen rijBin[y+1] en rijBin[y]: maximum, of tussen twee bins in vloeiend
+      const b0 = rijBin[y + 1], b1 = rijBin[y];
+      let v;
+      if (b1 - b0 >= 1) { v = -200; for (let i = Math.floor(b0); i <= Math.ceil(b1) && i < n; i++) if (fbuf[i] > v) v = fbuf[i]; }
+      else { const m = (b0 + b1) / 2, i = Math.floor(m), f = m - i; v = fbuf[i] * (1 - f) + fbuf[Math.min(n - 1, i + 1)] * f; }
+      col[y] = Number.isFinite(v) ? v : -200;
+    }
+    const srt = Float32Array.from(col).sort(), med = srt[H >> 1], top = srt[H - 1];
+    st.vloer = st.vloer == null ? med : st.vloer * 0.97 + med * 0.03;
+    st.top = Math.max(top, (st.top ?? top) - 0.08, st.vloer + 30);
+    const lo = st.vloer + 4, br = st.top - lo, px = new Uint8ClampedArray(H * 4);
+    for (let y = 0; y < H; y++) {
+      const w = Math.min(1, Math.max(0, (col[y] - lo) / br)) ** 1.15;
+      px[y * 4] = 22 + w * 233; px[y * 4 + 1] = 26 + w * 229; px[y * 4 + 2] = 58 + w * 197; px[y * 4 + 3] = 255;
+    }
+    return px;
+  }
   function diagram() {
     const cv = document.getElementById('gl-cv'); if (!cv) return;
     const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
-    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); spec = null; }
-    const t0 = nu() - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
-    const sh = Math.round((H - 8 - Math.max(1, rijen.length > 3 ? 3 : rijen.length) * 22) * dpr), pps = cv.width / ZICHT;
-    if (!spec || spec.height !== 128) { spec = document.createElement('canvas'); spec.width = cv.width; spec.height = 128; const g = spec.getContext('2d'); g.fillStyle = '#161A3A'; g.fillRect(0, 0, spec.width, 128); laatsteT = nu(); }
-    const t = nu(), dx = Math.round((t - laatsteT) * pps);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); spec = null; }
+    const pps = cv.width / ZICHT, t = nu();
+    if (!spec) { spec = document.createElement('canvas'); spec.width = cv.width; spec.height = cv.height; const g = spec.getContext('2d'); g.fillStyle = '#161A3A'; g.fillRect(0, 0, spec.width, spec.height); laatsteT = t; }
+    const dx = Math.round((t - laatsteT) * pps);
     if (st.aan && st.an && dx > 0) {
       laatsteT += dx / pps;
-      const g = spec.getContext('2d'); g.drawImage(spec, -dx, 0);
-      const f = new Uint8Array(st.an.frequencyBinCount); st.an.getByteFrequencyData(f);
-      const hz = st.ctx.sampleRate / 2 / f.length, kol = g.createImageData(1, 128), col = new Float32Array(128);
-      for (let y = 0; y < 128; y++) { const fr = 300 + (11000 - 300) * (127 - y) / 127; col[y] = f[Math.min(f.length - 1, Math.round(fr / hz))]; } // 300 Hz tot 11 kHz
-      // Schaal past zich aan het geluid aan: ruisvloer = mediaan, top = langzaam zakkend maximum. Zo is zang ook bij een zachte microfoon goed te zien.
-      const srt = Float32Array.from(col).sort(), med = srt[64], top = srt[127];
-      st.vloer = st.vloer == null ? med : st.vloer * 0.97 + med * 0.03; st.top = Math.max(top, (st.top || 0) * 0.995, st.vloer + 25);
-      for (let y = 0; y < 128; y++) {
-        const w = Math.min(1, Math.max(0, (col[y] - st.vloer - 6) / (st.top - st.vloer - 6))) ** 1.2;
-        kol.data[y * 4] = 22 + w * 211; kol.data[y * 4 + 1] = 26 + w * 210; kol.data[y * 4 + 2] = 58 + w * 195; kol.data[y * 4 + 3] = 255;
-      }
-      for (let x = spec.width - dx; x < spec.width; x++) g.putImageData(kol, x, 0);
+      const g = spec.getContext('2d'), w = Math.min(dx, spec.width); g.drawImage(spec, -w, 0);
+      const img = g.createImageData(w, spec.height), px = kolom(spec.height);
+      for (let y = 0; y < spec.height; y++) for (let x = 0; x < w; x++) img.data.set(px.subarray(y * 4, y * 4 + 4), (y * w + x) * 4);
+      g.putImageData(img, spec.width - w, 0);
     }
-    const c = cv.getContext('2d'); c.fillStyle = '#161A3A'; c.fillRect(0, 0, cv.width, cv.height);
-    c.drawImage(spec, 0, 0, spec.width, 128, 0, 0, cv.width, sh);
-    c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(cv.width - 2 * dpr, 0, 2 * dpr, sh);
-    c.font = `600 ${12 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'middle';
-    rijen.slice(0, 3).forEach((s, r) => {
-      const y = sh + (4 + r * 22) * dpr;
+    const c = cv.getContext('2d'); c.drawImage(spec, 0, 0);
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(cv.width - 2 * dpr, 0, 2 * dpr, cv.height);
+    // toonhoogte-streepjes (kHz) rechts, klein
+    c.font = `500 ${10 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,255,255,.45)'; c.textAlign = 'right';
+    for (const k of [2, 4, 6, 8, 10]) { const y = (FHI - k * 1000) / (FHI - FLO) * cv.height; c.fillText(k + ' kHz', cv.width - 6 * dpr, y); }
+    c.textAlign = 'left';
+    // herkende vogels: balkje met naam bovenin, op het moment dat ze te horen zijn
+    const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0)).slice(0, 4);
+    c.font = `600 ${12 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+    rijen.forEach((s, r) => {
+      const y = (30 + r * 22) * dpr;
       for (const [a, z] of s.segs) {
-        const L = Math.max(0, (a - (t - ZICHT)) * pps), R = Math.min(cv.width, (z - (t - ZICHT)) * pps); if (R <= 0) continue;
+        const L = Math.max(0, (a - t0) * pps), R = Math.min(cv.width, (z - t0) * pps); if (R <= 0) continue;
         const bw = Math.max(R - L, c.measureText(s.naam).width + 16 * dpr); // naam altijd helemaal leesbaar
-        c.fillStyle = '#5466E8'; c.beginPath(); c.roundRect ? c.roundRect(L, y, bw, 18 * dpr, 9 * dpr) : c.rect(L, y, bw, 18 * dpr); c.fill();
+        c.fillStyle = 'rgba(84,102,232,.92)'; c.beginPath(); c.roundRect ? c.roundRect(L, y, bw, 18 * dpr, 9 * dpr) : c.rect(L, y, bw, 18 * dpr); c.fill();
         c.fillStyle = '#fff'; c.fillText(s.naam, L + 8 * dpr, y + 9.5 * dpr);
       }
     });
@@ -212,12 +234,14 @@ const Geluid = (() => {
     const a = b.dataset.gl;
     if (a === 'luister') start();
     else if (a === 'stop') stop();
-    else if (a === 'download') { st.bezigDl = true; st.geenModel = false; laad(true).then(ok => { st.bezigDl = false; st.geenModel = !ok; teken(); }); }
+    else if (a === 'download') { // AudioContext nu al maken (tik), zodat hij na het downloaden meteen kan luisteren
+      st.ctxKlaar = new (window.AudioContext || window.webkitAudioContext)(); st.ctxKlaar.resume();
+      st.bezigDl = true; st.geenModel = false; laad(true).then(ok => { st.bezigDl = false; st.geenModel = !ok; teken(); if (ok) start(); else { st.ctxKlaar.close(); st.ctxKlaar = null; } }); }
     else if (a === 'terug') { stop(); Herken.naarStart(); }
   });
   // Op een soortpagina blijft hij luisteren (terug = verder); elders in de app stopt hij.
   window.addEventListener('hashchange', () => { if (!/^#\/(herken|soort)/.test(location.hash)) stop(); else if (location.hash.startsWith('#/herken')) setTimeout(lijst, 0); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-  return { scherm, na, stop, bezig: () => st.aan, rekentijd: () => st.ms };
+  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms };
 })();

@@ -3,7 +3,7 @@
 .gl-kop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .gl-kop h1{margin:0;font-size:22px;color:var(--inkt);flex:1}
 .gl-proef{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:var(--blauwlicht);color:var(--blauwdonker)}
-.gl-sono{position:relative;height:230px;border-radius:18px;overflow:hidden;background:#161A3A}
+.gl-sono{position:relative;height:280px;border-radius:18px;overflow:hidden;background:#161A3A}
 .gl-sono canvas{display:block;width:100%;height:100%}
 .gl-tijd{position:absolute;top:10px;left:12px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 #gl-midden{margin:14px 0 6px}

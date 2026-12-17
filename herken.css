@@ -83,6 +83,16 @@
 .hk-rij .hk-past{margin-left:auto;flex:none}
 body.hk-bezig .tabs{display:none}
 @media (prefers-reduced-motion:reduce){.hk *{transition:none!important}}
-/* Op geluid is te openen (proefversie, 16 dec) */
-button.hk-kaartje{border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:1;box-shadow:0 2px 10px rgba(22,26,58,.06)}
-.hk-label.proef{background:var(--blauwlicht);color:var(--blauwdonker)}
+/* Luister mee: grote tegel bovenaan (Jidde 17 dec) */
+.hk-geluid{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;margin:0 0 12px;padding:20px 20px 18px;border:none;border-radius:22px;background:var(--blauw);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.hk-geluid h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.hk-geluid p{margin:0;color:#E4E7FD;font-size:14px;line-height:1.45;max-width:92%}
+.hk-proef{position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:rgba(255,255,255,.2);color:#fff}
+.hk-golf{display:flex;align-items:center;gap:4px;height:34px;margin:10px 0 4px}
+.hk-golf i{display:block;width:4px;border-radius:2px;background:rgba(255,255,255,.75)}
+.hk-geluid .hk-knop{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--blauwdonker)}
+.hk-geluid .hk-knop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hk-foto{flex-direction:row;align-items:center;min-height:0;margin-top:12px;gap:12px}
+.hk-foto>div{flex:1}
+.hk-foto h3{margin:0}
+.hk-foto .hk-label{margin:0;align-self:center}

@@ -107,15 +107,20 @@ const Herken = (() => {
     return `<div class="hk">
       <h1 class="hk-titel">Welke vogel <b>zie je?</b></h1>
       <p class="hk-sub">Kies hoe je hem wilt herkennen.</p>
+      <button class="hk-geluid" data-hk="geluid">
+        <span class="hk-proef">Proefversie</span>
+        <h2>Luister mee</h2>
+        <p>Hoor je een vogel? Tik hier en de app luistert meteen mee en laat zien welke vogels zingen.</p>
+        <span class="hk-golf" aria-hidden="true">${[5, 9, 14, 8, 18, 26, 15, 9, 22, 30, 19, 11, 7, 16, 24, 13, 8, 5, 11, 20, 28, 17, 10, 6].map(h => `<i style="height:${h}px"></i>`).join('')}</span>
+        <span class="hk-knop wit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Start met luisteren</span>
+      </button>
       <div class="hk-hoofd">
         <h2>Beschrijf wat je zag</h2>
         <p>Waar zat hij, hoe groot was hij, welke kleuren had hij. Na een paar tikken zie je welke vogels passen.</p>
         ${silRij([26, 38, 48, 60, 80])}
         <button class="hk-knop wit" data-hk="begin">Begin</button>
       </div>
-      <div class="hk-kaartjes">
-        ${['Op geluid|Hoor je hem zingen? Laat de app meeluisteren en zien welke vogel het is.|<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4"/>', 'Op foto|Maak een foto of kies er een, de app zoekt welke vogel het is.|<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'].map(t => { const [k, u, ic] = t.split('|'); return `
-        ${k === 'Op geluid' ? '<button class="hk-kaartje open" data-hk="geluid">' : '<div class="hk-kaartje">'}<span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><h3>${k}</h3><p>${u}</p><span class="hk-label${k === 'Op geluid' ? ' proef' : ''}">${k === 'Op geluid' ? 'Proefversie' : 'In ontwikkeling'}</span>${k === 'Op geluid' ? '</button>' : '</div>'}`; }).join('')}
+      <div class="hk-kaartje hk-foto"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Op foto</h3><p>Maak een foto of kies er een, de app zoekt welke vogel het is.</p></div><span class="hk-label">In ontwikkeling</span></div>
       </div></div>`;
   }
 
@@ -246,7 +251,7 @@ const Herken = (() => {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
-    if (a === 'geluid') { st.fase = 'geluid'; herteken(); }
+    if (a === 'geluid') { st.fase = 'geluid'; herteken(); Geluid.luister(); } // meteen luisteren (Jidde 17 dec)
     else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; st.fase = 'vraag'; herteken(); }
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn' && b.dataset.k === 'j' && !huidigePlek()) zoekPlek(); b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
     else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
