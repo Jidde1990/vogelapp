@@ -15,6 +15,12 @@ const dagNummer = () => Math.floor(Date.now() / 864e5);
 const tijd = ms => new Date(ms).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 const datumKort = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }).replace('.', '') : '';
 const woord = p => p >= 50 ? 'grote kans' : p >= 20 ? 'goede kans' : p >= 5 ? 'met wat geluk' : 'bijzonder';
+// "Blauwe kiekendief: Naam (CC BY); Zilvermeeuw: Naam ()" -> { 'Blauwe kiekendief': 'Naam · CC BY', ... } (fotobron achter ©, Jidde 16 dec)
+function fotoBronnen(t) {
+  const uit = {}; String(t || '').split(/;\s*/).forEach(d => { const i = d.indexOf(':'); if (i < 1) return;
+    const m = d.slice(i + 1).trim().match(/^(.*?)\s*(?:\(([^)]*)\))?$/); uit[d.slice(0, i).trim()] = m[2] ? `${m[1]} · ${m[2]}` : m[1]; });
+  return uit;
+}
 const ICON = {
   plek: '<svg class="plek-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   pijl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -404,7 +410,7 @@ function schermSoort(slug, vanGebied, naamHint) {
     </div>
     <div class="soort-body">
       <div class="duo">
-        <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
+        ${(binnen => p.zo_reist ? `<button class="tegel donker tegel-naar" data-naar="s-reis" aria-label="Status ${esc(p.status)}: bekijk hoe hij reist">${binnen}<span class="tegel-pijl" aria-hidden="true">${ICON.pijl}</span></button>` : `<div class="tegel donker">${binnen}</div>`)(`<div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}`)}
         ${kansTegel(p, vanGebied)}
       </div>
       <section><h3>Zo herken je hem</h3>
@@ -422,9 +428,8 @@ function schermSoort(slug, vanGebied, naamHint) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}
+          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
             <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
-        ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
         <div class="streep"></div>
@@ -434,7 +439,7 @@ function schermSoort(slug, vanGebied, naamHint) {
       <div class="feitjes">${feitjesNu(p).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <section class="sk" data-soortkaart="${esc(p.naam)}" data-slug="${esc(slug)}"><h3>Waar is de ${esc(kleineLetter(p.naam))} veel gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
       <section class="mg" data-maandgrafiek="${esc(p.naam)}" hidden><h3>Wanneer zie je de ${esc(kleineLetter(p.naam))}?</h3><p class="mg-tekst">Zo vaak is hij per maand gezien in Nederland. Tik op een maand voor het aantal.</p><div class="mg-kaart"></div><p class="mg-bron"></p></section>
-      ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
+      ${p.zo_reist ? `<section id="s-reis"><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
           <p>${esc(p.zo_reist.tekst)}</p></div></section>` : ''}
@@ -576,6 +581,9 @@ function waarVan(naam) {
   return { naam, totaal: m ? m.gezien : null, cellen: m ? m.cellen || [] : [], dagen: 30, gevoelig: gev.has(naam) };
 }
 document.addEventListener('click', e => {
+  const cr = e.target.closest('a .credit'); if (cr) { e.preventDefault(); e.stopPropagation(); cr.focus(); return; }
+  const nr = e.target.closest('[data-naar]'); if (nr) { const doel = document.getElementById(nr.dataset.naar); if (doel) { const y = doel.getBoundingClientRect().top + scrollY - 80; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } return; }
+
   const w = e.target.closest && e.target.closest('[data-waar]'); if (!w) return;
   e.preventDefault(); e.stopPropagation(); Waarnemingen.toon(waarVan(w.dataset.waar));
 }, true);

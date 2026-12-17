@@ -287,3 +287,11 @@ body.op-soort .scherm{padding-bottom:110px}
 .tijdelijk-kaart h3{margin:0 0 6px}
 .tijdelijk-kaart p{margin:0;line-height:1.5}
 .tijdelijk-status{margin-top:10px!important;color:#6b6f66;font-size:14px}
+
+/* Statustegel klikbaar (Jidde 16 dec): klein pijltje in de hoek, tik = naar Zo reist hij */
+button.tegel{font:inherit;text-align:left;border:none;cursor:pointer;width:100%;color:inherit}
+.tegel-naar{position:relative}
+.tegel-pijl{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:11px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.tegel-pijl svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
+.tegel-naar:active{transform:scale(.98)}
+.strip-kaart .credit span{right:0;top:30px;white-space:normal;width:max-content;max-width:164px;line-height:1.35}
