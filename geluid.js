@@ -168,13 +168,15 @@ const Geluid = (() => {
     st.hist.push({ t: nu(), band }); while (st.hist.length && st.hist[0].t < nu() - ZICHT - 8) st.hist.shift();
     return px;
   }
-  function hoogte(a, z) { // banden waar in [a, z] het meeste geluid zat (boven de 1,5 kHz-ruis als dat kan)
+  function hoogte(a, z, bezet = []) { // banden waar in [a, z] het meeste geluid zat (boven de 1,2 kHz-ruis als dat kan), buiten al bezette banden
     const fr = st.hist.filter(h => h.t >= a && h.t <= z); if (fr.length < 3) return null;
     const gem = new Float32Array(BANDEN); for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += h.band[i] / fr.length;
     const laag = Math.floor(BANDEN * (FHI - 1200) / (FHI - FLO)); // onder ~1,2 kHz zit vooral wind en verkeer
-    let top = 0; for (let i = 1; i < laag; i++) if (gem[i] > gem[top]) top = i;
-    if (gem[top] < 0.05) return null;
-    let o = top, u = top; while (o > 0 && gem[o - 1] >= gem[top] * 0.45) o--; while (u < BANDEN - 1 && gem[u + 1] >= gem[top] * 0.45) u++;
+    const vrij = i => !bezet.some(([o, u]) => i >= Math.floor(o) && i < Math.ceil(u));
+    const hoogst = Math.max(...gem.slice(0, laag));
+    let top = -1; for (let i = 0; i < laag; i++) if (vrij(i) && (top < 0 || gem[i] > gem[top])) top = i;
+    if (top < 0 || gem[top] < 0.05 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
+    let o = top, u = top; while (o > 0 && vrij(o - 1) && gem[o - 1] >= gem[top] * 0.45) o--; while (u < BANDEN - 1 && vrij(u + 1) && gem[u + 1] >= gem[top] * 0.45) u++;
     return [Math.max(0, o - 0.6), Math.min(BANDEN, u + 1.6)];
   }
   function diagram() {
@@ -201,17 +203,25 @@ const Geluid = (() => {
     // Het model weet alleen WANNEER (stukje van een paar seconden), niet welke streepjes; de hoogte is daarom een benadering.
     const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
     c.font = `700 ${11 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'alphabetic';
+    // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat. Is er geen tweede
+    // duidelijk geluid, dan delen ze het kader en staan de namen onder elkaar.
+    const kaders = [], labels = [];
     for (const s of rijen) {
-      const kl = '#8E9BFF'; // één kleur voor alle vogels (Jidde 17 dec: verschillende kleuren te ingewikkeld)
+      if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam); // oranje = nieuwe vogelsoort voor jou (Jidde 17 dec), anders lichtblauw
+      const kl = s.nieuw ? '#F28C47' : '#8E9BFF';
       for (const g of s.segs) {
         const [a, z] = g, L = (a - t0) * pps, R = (z - t0) * pps; if (R <= 0) continue; // schuift mee en verdwijnt links
-        const hb = g[2] && g[3] >= z ? g[2] : (g[2] = hoogte(a, z), g[3] = z, g[2]);
+        const tegelijk = kaders.filter(k => k.a < z && k.z > a);
+        let hb = hoogte(a, z, tegelijk.map(k => k.hb)), gedeeld = false;
+        if (!hb && tegelijk.length) { hb = tegelijk[0].hb; gedeeld = true; }
         if (!hb) continue;
+        kaders.push({ a, z, hb });
         const y1 = hb[0] / BANDEN * cv.height, y2 = hb[1] / BANDEN * cv.height;
-        c.strokeStyle = kl; c.lineWidth = 2 * dpr; c.beginPath(); c.roundRect ? c.roundRect(L, y1, R - L, y2 - y1, 6 * dpr) : c.rect(L, y1, R - L, y2 - y1); c.stroke();
-        c.fillStyle = kl + '22'; c.fill();
-        const ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
-        const tw = c.measureText(s.naam).width, tx = Math.max(L, Math.min(4 * dpr, R - tw)); // naam reist met het kader mee en verdwijnt met het kader
+        if (!gedeeld) { c.strokeStyle = kl; c.lineWidth = 2 * dpr; c.beginPath(); c.roundRect ? c.roundRect(L, y1, R - L, y2 - y1, 6 * dpr) : c.rect(L, y1, R - L, y2 - y1); c.stroke(); c.fillStyle = kl + '22'; c.fill(); }
+        let ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
+        const tw = c.measureText(s.naam).width, tx = Math.max(L, Math.min(4 * dpr, R - tw)); // naam reist met het kader mee
+        while (labels.some(l => Math.abs(l.ty - ty) < 14 * dpr && l.tx < tx + tw && l.tx + l.tw > tx)) ty -= 15 * dpr; // namen niet over elkaar
+        labels.push({ tx, ty, tw });
         c.fillStyle = 'rgba(22,26,58,.75)'; c.fillRect(tx - 2 * dpr, ty - 11 * dpr, tw + 4 * dpr, 14 * dpr);
         c.fillStyle = kl; c.fillText(s.naam, tx, ty);
       }
