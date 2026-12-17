@@ -88,23 +88,30 @@ const Geluid = (() => {
     await ctx.resume();
     const bron = ctx.createMediaStreamSource(st.stroom);
     const an = st.an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0;
-    const proc = st.proc = ctx.createScriptProcessor(4096, 1, 1), stil = ctx.createGain(); stil.gain.value = 0;
-    const stap = ctx.sampleRate / SR; let fase = 0;
-    proc.onaudioprocess = e => { // naar 32 kHz (lineair) en in de ringbuffer
-      const x = e.inputBuffer.getChannelData(0);
-      for (; fase < x.length - 1; fase += stap) { const i = fase | 0, f = fase - i; st.ring[st.schrijf] = x[i] * (1 - f) + x[i + 1] * f; st.schrijf = (st.schrijf + 1) % VENSTER; st.gevuld++; }
-      fase -= x.length - 1;
+    const stap = ctx.sampleRate / SR; let fase = 0, vorig = 0;
+    const voeg = x => { // naar 32 kHz (lineair) en in de ringbuffer; 'vorig' = laatste sample van het vorige blok
+      for (; fase < x.length; fase += stap) { const i = Math.floor(fase), f = fase - i, a = i < 0 ? vorig : x[i], b = i + 1 < x.length ? x[i + 1] : x[i]; st.ring[st.schrijf] = a * (1 - f) + b * f; st.schrijf = (st.schrijf + 1) % VENSTER; st.gevuld++; }
+      fase -= x.length; vorig = x[x.length - 1];
     };
-    bron.connect(an); bron.connect(proc); proc.connect(stil); stil.connect(ctx.destination);
+    const stil = ctx.createGain(); stil.gain.value = 0; bron.connect(an);
+    let proc = null;
+    try { // AudioWorklet: geluid wordt op de audio-thread opgevangen en valt niet weg als de pagina druk is
+      await ctx.audioWorklet.addModule('lib/geluid-opname.js');
+      proc = new AudioWorkletNode(ctx, 'opname'); proc.port.onmessage = e => voeg(e.data);
+    } catch (e) { // oudere browsers
+      log('geen worklet: ' + (e && e.message || e));
+      proc = ctx.createScriptProcessor(4096, 1, 1); proc.onaudioprocess = e => voeg(e.inputBuffer.getChannelData(0));
+    }
+    st.proc = proc; bron.connect(proc); proc.connect(stil); stil.connect(ctx.destination);
     st.soorten.clear(); st.volgorde = []; st.hist = []; st.gevuld = 0; st.schrijf = 0; st.ring.fill(0); st.t0 = performance.now(); st.laatsteRun = 0; st.aan = true;
-    spec = null; st.vloer = null; st.top = null; // diagram opnieuw beginnen op de nieuwe klok (anders bleef het ~3 s leeg)
+    spec = null; st.vloer = null; st.top = null; st.indeling = null; // diagram opnieuw beginnen op de nieuwe klok (anders bleef het ~3 s leeg)
     teken(); lus();
     try { st.slot = await navigator.wakeLock?.request('screen'); } catch (e) { st.slot = null; }
   }
   function stop() {
     if (!st.aan) return;
     st.aan = false; cancelAnimationFrame(st.raf);
-    try { st.proc.onaudioprocess = null; st.stroom.getTracks().forEach(t => t.stop()); st.ctx.close(); } catch (e) {}
+    try { if (st.proc.port) st.proc.port.onmessage = null; else st.proc.onaudioprocess = null; st.proc.disconnect(); st.stroom.getTracks().forEach(t => t.stop()); st.ctx.close(); } catch (e) {}
     try { st.slot && st.slot.release(); } catch (e) {}
     st.slot = null; teken();
   }
@@ -190,6 +197,22 @@ const Geluid = (() => {
     let i0 = e.findIndex(x => x >= em * 0.4), i1 = e.length - 1 - [...e].reverse().findIndex(x => x >= em * 0.4);
     return [Math.max(0, o - 0.25), Math.min(BANDEN, u + 1.25), fr[i0].t - 0.05, fr[i1].t + 0.05];
   }
+  // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat; anders een eigen kader, net verschoven.
+  function indeling(t0, rijen) {
+    const dpr = devicePixelRatio || 1, kaders = [];
+    for (const s of rijen) {
+      if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam);
+      const kl = s.nieuw ? '#F28C47' : '#E02A2A'; // rood zoals het opname-icoon (Jidde 17 dec); oranje = nieuwe soort voor jou
+      for (const [a, z] of s.segs) {
+        if (z < t0 - 1) continue;
+        const tegelijk = kaders.filter(k => k.a < z && k.z > a);
+        let hb = hoogte(a, z, tegelijk.map(k => k.hb)), sch = 0;
+        if (!hb && tegelijk.length) { hb = tegelijk[0].hb; sch = 4 * dpr * tegelijk.filter(k => k.hb === hb).length; }
+        if (hb) kaders.push({ s, kl, a, z, hb, sch });
+      }
+    }
+    return kaders;
+  }
   function diagram() {
     const cv = document.getElementById('gl-cv'); if (!cv) return;
     const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
@@ -216,29 +239,19 @@ const Geluid = (() => {
     c.font = `700 ${11 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'alphabetic';
     // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat. Is er geen tweede
     // duidelijk geluid, dan delen ze het kader en staan de namen onder elkaar.
-    const kaders = [], labels = [];
-    for (const s of rijen) {
-      if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam); // oranje = nieuwe vogelsoort voor jou (Jidde 17 dec), anders lichtblauw
-      const kl = s.nieuw ? '#F28C47' : '#E02A2A'; // rood zoals het opname-icoon (Jidde 17 dec); oranje = nieuwe soort voor jou
-      for (const g of s.segs) {
-        const [a, z] = g, L = (a - t0) * pps, R = (z - t0) * pps; if (R <= 0) continue; // schuift mee en verdwijnt links
-        const tegelijk = kaders.filter(k => k.a < z && k.z > a);
-        let hb = hoogte(a, z, tegelijk.map(k => k.hb)), sch = 0;
-        if (!hb && tegelijk.length) { hb = tegelijk[0].hb; sch = 4 * dpr * tegelijk.filter(k => k.hb === hb).length; } // zelfde plek: eigen kader, net verschoven (Jidde 17 dec)
-        if (!hb) continue;
-        kaders.push({ a, z, hb });
-        const kL = (hb[2] - t0) * pps + sch, kR = (hb[3] - t0) * pps + sch; if (kR <= 0) continue;
-        const y1 = hb[0] / BANDEN * cv.height - sch, y2 = hb[1] / BANDEN * cv.height - sch;
-        // scherpe lijn: 1,5 px, pixel-strak
-        const r = v => Math.round(v) + 0.5;
-        c.strokeStyle = kl; c.lineWidth = 1.5 * dpr; c.beginPath(); c.rect(r(kL), r(y1), Math.round(kR - kL), Math.round(y2 - y1)); c.stroke(); // rechte hoeken: straalt nauwkeurigheid uit (Jidde 17 dec) c.fillStyle = kl + '18'; c.fill();
-        let ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
-        const tw = c.measureText(s.naam).width, tx = Math.max(kL, Math.min(4 * dpr, kR - tw)); // naam reist met het kader mee
-        while (labels.some(l => Math.abs(l.ty - ty) < 14 * dpr && l.tx < tx + tw && l.tx + l.tw > tx)) ty -= 15 * dpr; // namen niet over elkaar
-        labels.push({ tx, ty, tw });
-        c.fillStyle = 'rgba(22,26,58,.75)'; c.fillRect(tx - 2 * dpr, ty - 11 * dpr, tw + 4 * dpr, 14 * dpr);
-        c.fillStyle = kl; c.fillText(s.naam, tx, ty);
-      }
+    // De indeling (welke banden, welke tijd) kost rekenwerk: maximaal 4x per seconde opnieuw, tekenen gebeurt uit de cache.
+    if (!st.indeling || t - st.indelingT > 0.25) { st.indelingT = t; st.indeling = indeling(t0, rijen); }
+    const r = v => Math.round(v) + 0.5, labels = [];
+    for (const k of st.indeling) {
+      const { s, kl, hb, sch } = k, kL = (hb[2] - t0) * pps + sch, kR = (hb[3] - t0) * pps + sch; if (kR <= 0) continue; // schuift mee en verdwijnt links
+      const y1 = hb[0] / BANDEN * cv.height - sch, y2 = hb[1] / BANDEN * cv.height - sch;
+      c.strokeStyle = kl; c.lineWidth = 1.5 * dpr; c.beginPath(); c.rect(r(kL), r(y1), Math.round(kR - kL), Math.round(y2 - y1)); c.stroke(); c.fillStyle = kl + '18'; c.fill(); // rechte hoeken (Jidde 17 dec)
+      let ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
+      const tw = c.measureText(s.naam).width, tx = Math.max(kL, Math.min(4 * dpr, kR - tw)); // naam reist met het kader mee
+      while (labels.some(l => Math.abs(l.ty - ty) < 14 * dpr && l.tx < tx + tw && l.tx + l.tw > tx)) ty -= 15 * dpr; // namen niet over elkaar
+      labels.push({ tx, ty, tw });
+      c.fillStyle = 'rgba(22,26,58,.75)'; c.fillRect(tx - 2 * dpr, ty - 11 * dpr, tw + 4 * dpr, 14 * dpr);
+      c.fillStyle = kl; c.fillText(s.naam, tx, ty);
     }
   }
   function rij(naam) {
@@ -308,5 +321,5 @@ const Geluid = (() => {
   window.addEventListener('hashchange', () => { if (!/^#\/(herken|soort)/.test(location.hash)) stop(); else if (location.hash.startsWith('#/herken')) setTimeout(lijst, 0); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms };
+  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms, stand: () => ({ gevuld: st.gevuld, t: nu(), worklet: !!(st.proc && st.proc.port) }) };
 })();
