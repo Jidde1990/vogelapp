@@ -1,0 +1,15 @@
+/* Herken op foto (foto.js); lijst en knoppen komen uit geluid.css */
+.ft-beeld{position:relative;border-radius:18px;overflow:hidden;background:#161A3A;min-height:120px}
+.ft-beeld:empty{display:none}
+.ft-beeld img{display:block;width:100%;max-height:62vh;object-fit:contain;cursor:crosshair}
+.ft-punt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(22,26,58,.45);pointer-events:none}
+.ft-tip{margin:8px 2px 0;font-size:13px;color:var(--grijs)}
+.ft #ft-midden{margin:14px 0 6px}
+.ft #ft-onder{margin-top:14px}
+.ft label.gl-knop{cursor:pointer}
+.ft label.gl-knop.ft-licht{background:#fff;color:var(--inkt);box-shadow:0 2px 10px rgba(22,26,58,.08)}
+.ft-melding{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--blauwlicht);color:var(--blauwdonker);font-size:14px;line-height:1.4}
+.ft-sec{margin:16px 2px 8px;font-size:14px;font-weight:600;color:var(--grijs)}
+.ft-eerste{padding:10px}
+.ft-eerste .gl-foto{width:68px;height:68px}
+.ft-eerste .gl-nm b{font-size:18px}

@@ -116,7 +116,7 @@ const Herken = (() => {
       </button>
       <div class="hk-duo">
         <button class="hk-tegel2 hk-beschrijf" data-hk="begin">${silRij([11, 16, 20, 25, 33])}<h3>Beschrijf wat je zag</h3><p>Grootte, kleur en plek</p></button>
-        <div class="hk-tegel2 hk-fototegel">${(() => { const h = (Object.values(D.soorten).find(x => x.naam === 'IJsvogel') || {}).hero; return h ? `<img src="${h.foto}" alt="" style="object-position:${h.pos}">` : ''; })()}<span class="hk-label">In ontwikkeling</span><h3>Op foto</h3><p>Maak of kies een foto</p></div>
+        <label class="hk-tegel2 hk-fototegel"><input type="file" accept="image/*" data-ft="kies" hidden>${(() => { const h = (Object.values(D.soorten).find(x => x.naam === 'IJsvogel') || {}).hero; return h ? `<img src="${h.foto}" alt="" style="object-position:${h.pos}">` : ''; })()}<span class="hk-label">Proefversie</span><h3>Op foto</h3><p>Maak of kies een foto</p></label>
       </div>
       </div></div>`;
   }
@@ -217,12 +217,14 @@ const Herken = (() => {
     document.body.classList.toggle('hk-bezig', st.fase !== 'start');
     if (!st.data) { laad(); return '<div class="hk"><p class="hk-sub">Even laden…</p></div>'; }
     if (st.fase === 'geluid') return Geluid.scherm();
+    if (st.fase === 'foto') return Foto.scherm();
     if (st.fase === 'uitslag') return uitslag();
     if (st.fase === 'vraag') { const h = vraag(); if (h) return h; volgende(true); return scherm(); }
     return start();
   }
   function na() { // na het tekenen: de grootte-schuif koppelen
     if (st.fase === 'geluid') { Geluid.na(); return; }
+    if (st.fase === 'foto') { Foto.na(); return; }
     const r = document.getElementById('hk-schuif'); if (!r) return;
     const els = [...document.querySelectorAll('#hk-gsil i')];
     const upd = () => {
@@ -264,5 +266,6 @@ const Herken = (() => {
   // Alleen voor de controle (tests/herken.js): rangorde van soorten bij een set antwoorden.
   const proef = A => { const oud = st.A; st.A = A; const r = rang().map(x => x.s.n); st.A = oud; return r; };
   const naarStart = () => { st.fase = 'start'; if (location.hash.startsWith('#/herken')) herteken(); };
-  return { scherm, na, laad, proef, naarStart };
+  const naarFoto = () => { st.fase = 'foto'; if (location.hash.startsWith('#/herken')) herteken(); };
+  return { scherm, na, laad, proef, naarStart, naarFoto };
 })();
