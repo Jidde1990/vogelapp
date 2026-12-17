@@ -134,6 +134,7 @@ const Geluid = (() => {
       const p = m.p[j], naam = namen[j]; if (p < 0.2 || !naam) continue;
       if ((kans[naam] || 0) < 1 && p < 0.6) continue; // onwaarschijnlijk hier en nu: alleen bij grote zekerheid
       let s = st.soorten.get(naam);
+      if (!s && p < 0.4) continue; // 'misschien' tonen we niet: een vogel komt pas in de lijst vanaf 'waarschijnlijk' (Jidde 17 dec)
       if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99, zien: te }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
       s.max = Math.max(s.max, p);
       if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
