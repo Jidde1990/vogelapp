@@ -134,11 +134,13 @@ const Geluid = (() => {
       const p = m.p[j], naam = namen[j]; if (p < 0.2 || !naam) continue;
       if ((kans[naam] || 0) < 1 && p < 0.6) continue; // onwaarschijnlijk hier en nu: alleen bij grote zekerheid
       let s = st.soorten.get(naam);
-      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99 }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
+      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99, zien: te }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
       s.max = Math.max(s.max, p);
       if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
-      if (p >= 0.25) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
+      if (p >= 0.25) { s.laatst = te; s.zien = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
     }
+    // Meest recent gehoorde vogel bovenaan (Jidde 17 dec); gelijk = volgorde blijft
+    st.volgorde.sort((a, b) => st.soorten.get(b).zien - st.soorten.get(a).zien);
     lijst();
   }
   const niveau = s => s.max >= 0.8 || s.hits.length >= 2 ? 3 : s.max >= 0.4 ? 2 : 1;
@@ -266,7 +268,13 @@ const Geluid = (() => {
     if (!st.volgorde.length) { ul.innerHTML = `<li class="gl-leeg">${st.aan ? (st.klaar ? 'Aan het luisteren…' : 'Herkenning wordt gestart…') : 'Nog geen vogels gehoord'}</li>`; return; }
     const html = st.volgorde.map(rij).join(''); if (ul.dataset.h === html) return; ul.dataset.h = html;
     const oud = [...ul.children].map(li => li.dataset.naam);
-    if (oud.join('|') !== st.volgorde.join('|')) { ul.innerHTML = html; return; }
+    if (oud.join('|') !== st.volgorde.join('|')) { // andere volgorde: rijen schuiven zacht naar hun nieuwe plek
+      const voor = new Map([...ul.children].map(li => [li.dataset.naam, li.getBoundingClientRect().top]));
+      ul.innerHTML = html;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) [...ul.children].forEach(li => { const y = voor.get(li.dataset.naam); if (y == null) return;
+        const d = y - li.getBoundingClientRect().top; if (!d) return;
+        li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); });
+      return; }
     // zelfde vogels: alleen de rijen bijwerken, zodat het balkje vloeiend meegroeit
     const t = document.createElement('ul'); t.innerHTML = html;
     [...t.children].forEach((nieuw, i) => { const li = ul.children[i]; li.className = nieuw.className;
