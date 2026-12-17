@@ -267,8 +267,8 @@ const Geluid = (() => {
       <div class="gl-sono"><canvas id="gl-cv"></canvas><span class="gl-tijd" id="gl-tijd">0:00</span></div>
       <div id="gl-midden"></div>
       <p class="gl-fout" id="gl-fout" hidden></p>
-      <p class="gl-uitleg">Houd je telefoon stil richting het geluid. Vogels verschijnen hieronder zodra ze te horen zijn. Laat het scherm aan.</p>
       <ul class="gl-lijst" id="gl-lijst"></ul>
+      <p class="gl-uitleg">Blijf zo stil mogelijk en richt je telefoon op het geluid. Vogels verschijnen in de lijst zodra ze te horen zijn. Laat het scherm aan.</p>
       <p class="gl-bron">Herkenning met Perch van Google (Apache 2.0). Het geluid blijft op je telefoon en wordt niet bewaard.</p>`;
     return k;
   }

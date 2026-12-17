@@ -21,7 +21,7 @@
 .gl-balk{height:8px;border-radius:4px;background:#ECEDF3;overflow:hidden}
 .gl-balk i{display:block;height:100%;background:var(--blauw);transition:width .3s}
 .gl-fout{margin:8px 0;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8A1F23;font-size:14px;line-height:1.4}
-.gl-uitleg{margin:6px 2px 14px;font-size:13px;color:var(--grijs);line-height:1.45}
+.gl-uitleg{margin:14px 2px 0;font-size:13px;color:var(--grijs);line-height:1.45}
 .gl-lijst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .gl-rij{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 8px 8px 8px;transition:background .3s,opacity .3s}
 .gl-rij.nu{background:var(--blauwlicht)}
