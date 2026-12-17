@@ -11,7 +11,7 @@
 .gl-knop:disabled{opacity:.6}
 .gl-knop.aan{background:#fff;color:var(--inkt);box-shadow:0 2px 10px rgba(22,26,58,.08)}
 .gl-stip{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
-.gl-knop.aan .gl-stip{background:#E5484D;animation:gl-puls 1.4s ease-in-out infinite}
+.gl-knop.aan .gl-stip{background:var(--blauwdonker);border-radius:2px;width:11px;height:11px}
 @keyframes gl-puls{50%{opacity:.35}}
 .gl-dl{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .gl-dl b{color:var(--inkt)}
@@ -36,7 +36,7 @@
 .gl-plus{width:44px;height:44px;border-radius:50%;border:none;background:var(--blauwlicht);color:var(--blauwdonker);font:inherit;font-size:24px;line-height:1;cursor:pointer;flex:none}
 .gl-leeg{padding:18px;text-align:center;color:var(--grijs);font-size:14px;background:#fff;border-radius:16px}
 .gl-bron{margin:18px 2px 0;font-size:11.5px;color:var(--lichtgrijs);line-height:1.4}
-@media (prefers-reduced-motion:reduce){.gl-knop.aan .gl-stip{animation:none}.gl-rij,.gl-balk i{transition:none}}
+@media (prefers-reduced-motion:reduce){.gl-rij,.gl-balk i{transition:none}}
 .gl-rij.nu .gl-plus{background:#fff}
 .gl-log{font-size:11px!important;color:var(--lichtgrijs)!important;line-height:1.4}
 /* Zekerheidsbalkje onder de naam (Jidde 17 dec) */
