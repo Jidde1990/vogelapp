@@ -130,7 +130,7 @@ const Geluid = (() => {
       if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99 }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
       s.max = Math.max(s.max, p);
       if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
-      if (p >= 0.4) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
+      if (p >= 0.25) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
     }
     lijst();
   }
@@ -183,7 +183,7 @@ const Geluid = (() => {
     const vrij = i => !bezet.some(([o, u]) => i >= Math.floor(o) && i < Math.ceil(u));
     const hoogst = Math.max(...gem.slice(0, laag));
     let top = -1; for (let i = 0; i < laag; i++) if (vrij(i) && (top < 0 || gem[i] > gem[top])) top = i;
-    if (top < 0 || gem[top] < 0.05 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
+    if (top < 0 || gem[top] < 0.03 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
     let o = top, u = top; while (o > 0 && vrij(o - 1) && gem[o - 1] >= gem[top] * 0.55) o--; while (u < BANDEN - 1 && vrij(u + 1) && gem[u + 1] >= gem[top] * 0.55) u++;
     // tijd strak maken: van het eerste tot het laatste moment dat er in die banden echt geluid was
     const e = fr.map(h => { let x = 0; for (let i = o; i <= u; i++) x += h.band[i]; return x / (u - o + 1); }), em = Math.max(...e);
@@ -212,14 +212,14 @@ const Geluid = (() => {
     c.textAlign = 'left';
     // Herkende vogels: kader om het stukje waarin het model de vogel hoorde, in de hoogte waar toen het meeste geluid zat.
     // Het model weet alleen WANNEER (stukje van een paar seconden), niet welke streepjes; de hoogte is daarom een benadering.
-    const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
+    const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => s.segs.some(g => g[1] > t0)); // elke vogel in de lijst krijgt een kader (Jidde 17 dec)
     c.font = `700 ${11 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'alphabetic';
     // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat. Is er geen tweede
     // duidelijk geluid, dan delen ze het kader en staan de namen onder elkaar.
     const kaders = [], labels = [];
     for (const s of rijen) {
       if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam); // oranje = nieuwe vogelsoort voor jou (Jidde 17 dec), anders lichtblauw
-      const kl = s.nieuw ? '#F28C47' : '#8E9BFF';
+      const kl = s.nieuw ? '#F28C47' : '#E02A2A'; // rood zoals het opname-icoon (Jidde 17 dec); oranje = nieuwe soort voor jou
       for (const g of s.segs) {
         const [a, z] = g, L = (a - t0) * pps, R = (z - t0) * pps; if (R <= 0) continue; // schuift mee en verdwijnt links
         const tegelijk = kaders.filter(k => k.a < z && k.z > a);
