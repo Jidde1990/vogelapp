@@ -119,7 +119,7 @@ const Geluid = (() => {
       const p = m.p[j], naam = namen[j]; if (p < 0.2 || !naam) continue;
       if ((kans[naam] || 0) < 1 && p < 0.6) continue; // onwaarschijnlijk hier en nu: alleen bij grote zekerheid
       let s = st.soorten.get(naam);
-      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99, kleur: KLEUR[st.soorten.size % KLEUR.length] }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
+      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99 }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
       s.max = Math.max(s.max, p);
       if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
       if (p >= 0.4) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
@@ -136,7 +136,6 @@ const Geluid = (() => {
   // Geluidsdiagram (sonogram) zo fijn als het scherm toelaat: elke beeldpixel-rij een eigen toonhoogte (300 Hz tot 11 kHz),
   // FFT van 2048 punten zonder uitsmeren, decibels als kommagetal. Schaal past zich aan het geluid aan (ruisvloer = mediaan).
   const FLO = 300, FHI = 11000, BANDEN = 48;
-  const KLEUR = ['#8E9BFF', '#F2A65A', '#5BC8AF', '#F07C9C', '#E6D35A', '#B98CF0'];
   let spec = null, laatsteT = 0, fbuf = null, rijBin = null;
   function lus() {
     if (!st.aan) return;
@@ -203,7 +202,7 @@ const Geluid = (() => {
     const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
     c.font = `700 ${11 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'alphabetic';
     for (const s of rijen) {
-      const kl = s.kleur;
+      const kl = '#8E9BFF'; // één kleur voor alle vogels (Jidde 17 dec: verschillende kleuren te ingewikkeld)
       for (const g of s.segs) {
         const [a, z] = g, L = (a - t0) * pps, R = (z - t0) * pps; if (R <= 0) continue; // schuift mee en verdwijnt links
         const hb = g[2] && g[3] >= z ? g[2] : (g[2] = hoogte(a, z), g[3] = z, g[2]);
@@ -222,7 +221,7 @@ const Geluid = (() => {
     const s = st.soorten.get(naam), n = niveau(s), slug = soortSlug(naam), hoor = st.aan && nu() - s.laatst < 4, g = aantal(naam);
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
     return `<li class="gl-rij${hoor ? ' nu' : ''}${n === 1 ? ' mis' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b><i class="gl-kl" style="background:${s.kleur}"></i>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function lijst() {
