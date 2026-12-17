@@ -12,7 +12,7 @@ const Geluid = (() => {
   const WASM = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm';
   const VENSTER = 160000, SR = 32000, ZICHT = 7; // 5 s per berekening, 32 kHz; diagram toont de laatste 7 s
   const st = { knoop: null, info: null, klaar: false, bezig: null, voortgang: 0, fout: '', aan: false, w: null, ctx: null, stroom: null,
-    ring: new Float32Array(VENSTER), schrijf: 0, gevuld: 0, t0: 0, rekent: false, laatsteRun: 0, soorten: new Map(), volgorde: [], slot: null, raf: 0 };
+    ring: new Float32Array(VENSTER), hist: [], schrijf: 0, gevuld: 0, t0: 0, rekent: false, laatsteRun: 0, soorten: new Map(), volgorde: [], slot: null, raf: 0 };
   const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nu = () => (performance.now() - st.t0) / 1000;
 
@@ -89,7 +89,7 @@ const Geluid = (() => {
       fase -= x.length - 1;
     };
     bron.connect(an); bron.connect(proc); proc.connect(stil); stil.connect(ctx.destination);
-    st.soorten.clear(); st.volgorde = []; st.gevuld = 0; st.schrijf = 0; st.ring.fill(0); st.t0 = performance.now(); st.laatsteRun = 0; st.aan = true;
+    st.soorten.clear(); st.volgorde = []; st.hist = []; st.gevuld = 0; st.schrijf = 0; st.ring.fill(0); st.t0 = performance.now(); st.laatsteRun = 0; st.aan = true;
     try { st.slot = await navigator.wakeLock?.request('screen'); } catch (e) { st.slot = null; }
     teken(); lus();
   }
@@ -119,7 +119,7 @@ const Geluid = (() => {
       const p = m.p[j], naam = namen[j]; if (p < 0.2 || !naam) continue;
       if ((kans[naam] || 0) < 1 && p < 0.6) continue; // onwaarschijnlijk hier en nu: alleen bij grote zekerheid
       let s = st.soorten.get(naam);
-      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99 }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
+      if (!s) { s = { naam, max: 0, hits: [], segs: [], laatst: -99, kleur: KLEUR[st.soorten.size % KLEUR.length] }; st.soorten.set(naam, s); st.volgorde.unshift(naam); }
       s.max = Math.max(s.max, p);
       if (p >= 0.5 && (!s.hits.length || te - s.hits[s.hits.length - 1] >= 4)) s.hits.push(te);
       if (p >= 0.4) { s.laatst = te; const a = te - 3.5, z = te - 1.5, v = s.segs[s.segs.length - 1]; if (v && a <= v[1] + 0.6) v[1] = Math.max(v[1], z); else s.segs.push([a, z]); }
@@ -128,11 +128,15 @@ const Geluid = (() => {
   }
   const niveau = s => s.max >= 0.8 || s.hits.length >= 2 ? 3 : s.max >= 0.4 ? 2 : 1;
   const WOORD = ['', 'misschien', 'waarschijnlijk', 'zeker'];
+  // Balkje onder de naam: groeit mee met hoe zeker de herkenning is (Jidde 17 dec). Zelfde grenzen als de drie woorden.
+  const zeker = s => { const n = niveau(s), m = s.max, h = s.hits.length;
+    return n === 3 ? Math.min(1, 0.75 + 0.15 * Math.max(0, (m - 0.8) / 0.2) + 0.05 * h) : n === 2 ? 0.4 + 0.3 * Math.min(1, (m - 0.4) / 0.4) : 0.12 + 0.25 * Math.min(1, (m - 0.2) / 0.2); };
 
   // ---------- tekenen ----------
   // Geluidsdiagram (sonogram) zo fijn als het scherm toelaat: elke beeldpixel-rij een eigen toonhoogte (300 Hz tot 11 kHz),
   // FFT van 2048 punten zonder uitsmeren, decibels als kommagetal. Schaal past zich aan het geluid aan (ruisvloer = mediaan).
-  const FLO = 300, FHI = 11000;
+  const FLO = 300, FHI = 11000, BANDEN = 48;
+  const KLEUR = ['#8E9BFF', '#F2A65A', '#5BC8AF', '#F07C9C', '#E6D35A', '#B98CF0'];
   let spec = null, laatsteT = 0, fbuf = null, rijBin = null;
   function lus() {
     if (!st.aan) return;
@@ -156,12 +160,23 @@ const Geluid = (() => {
     const srt = Float32Array.from(col).sort(), med = srt[H >> 1], top = srt[H - 1];
     st.vloer = st.vloer == null ? med : st.vloer * 0.97 + med * 0.03;
     st.top = Math.max(top, (st.top ?? top) - 0.08, st.vloer + 30);
-    const lo = st.vloer + 4, br = st.top - lo, px = new Uint8ClampedArray(H * 4);
+    const lo = st.vloer + 4, br = st.top - lo, px = new Uint8ClampedArray(H * 4), band = new Float32Array(BANDEN);
     for (let y = 0; y < H; y++) {
       const w = Math.min(1, Math.max(0, (col[y] - lo) / br)) ** 1.15;
       px[y * 4] = 22 + w * 233; px[y * 4 + 1] = 26 + w * 229; px[y * 4 + 2] = 58 + w * 197; px[y * 4 + 3] = 255;
+      band[(y * BANDEN / H) | 0] += w * BANDEN / H;
     }
+    st.hist.push({ t: nu(), band }); while (st.hist.length && st.hist[0].t < nu() - ZICHT - 8) st.hist.shift();
     return px;
+  }
+  function hoogte(a, z) { // banden waar in [a, z] het meeste geluid zat (boven de 1,5 kHz-ruis als dat kan)
+    const fr = st.hist.filter(h => h.t >= a && h.t <= z); if (fr.length < 3) return null;
+    const gem = new Float32Array(BANDEN); for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += h.band[i] / fr.length;
+    const laag = Math.floor(BANDEN * (FHI - 1200) / (FHI - FLO)); // onder ~1,2 kHz zit vooral wind en verkeer
+    let top = 0; for (let i = 1; i < laag; i++) if (gem[i] > gem[top]) top = i;
+    if (gem[top] < 0.05) return null;
+    let o = top, u = top; while (o > 0 && gem[o - 1] >= gem[top] * 0.45) o--; while (u < BANDEN - 1 && gem[u + 1] >= gem[top] * 0.45) u++;
+    return [Math.max(0, o - 0.6), Math.min(BANDEN, u + 1.6)];
   }
   function diagram() {
     const cv = document.getElementById('gl-cv'); if (!cv) return;
@@ -183,30 +198,44 @@ const Geluid = (() => {
     c.font = `500 ${10 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,255,255,.45)'; c.textAlign = 'right';
     for (const k of [2, 4, 6, 8, 10]) { const y = (FHI - k * 1000) / (FHI - FLO) * cv.height; c.fillText(k + ' kHz', cv.width - 6 * dpr, y); }
     c.textAlign = 'left';
-    // herkende vogels: balkje met naam bovenin, op het moment dat ze te horen zijn
-    const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0)).slice(0, 4);
-    c.font = `600 ${12 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`;
-    rijen.forEach((s, r) => {
-      const y = (30 + r * 22) * dpr;
-      for (const [a, z] of s.segs) {
-        const L = (a - t0) * pps, R = (z - t0) * pps; // schuift mee met het diagram en verdwijnt links (Jidde 17 dec)
-        const bw = Math.max(R - L, c.measureText(s.naam).width + 16 * dpr); if (L + bw <= 0) continue;
-        c.fillStyle = 'rgba(84,102,232,.92)'; c.beginPath(); c.roundRect ? c.roundRect(L, y, bw, 18 * dpr, 9 * dpr) : c.rect(L, y, bw, 18 * dpr); c.fill();
-        c.fillStyle = '#fff'; c.fillText(s.naam, L + 8 * dpr, y + 9.5 * dpr);
+    // Herkende vogels: kader om het stukje waarin het model de vogel hoorde, in de hoogte waar toen het meeste geluid zat.
+    // Het model weet alleen WANNEER (stukje van een paar seconden), niet welke streepjes; de hoogte is daarom een benadering.
+    const t0 = t - ZICHT, rijen = [...st.soorten.values()].filter(s => niveau(s) >= 2 && s.segs.some(g => g[1] > t0));
+    c.font = `700 ${11 * dpr}px 'Plus Jakarta Sans', system-ui, sans-serif`; c.textBaseline = 'alphabetic';
+    for (const s of rijen) {
+      const kl = s.kleur;
+      for (const g of s.segs) {
+        const [a, z] = g, L = (a - t0) * pps, R = (z - t0) * pps; if (R <= 0) continue; // schuift mee en verdwijnt links
+        const hb = g[2] && g[3] >= z ? g[2] : (g[2] = hoogte(a, z), g[3] = z, g[2]);
+        if (!hb) continue;
+        const y1 = hb[0] / BANDEN * cv.height, y2 = hb[1] / BANDEN * cv.height;
+        c.strokeStyle = kl; c.lineWidth = 2 * dpr; c.beginPath(); c.roundRect ? c.roundRect(L, y1, R - L, y2 - y1, 6 * dpr) : c.rect(L, y1, R - L, y2 - y1); c.stroke();
+        c.fillStyle = kl + '22'; c.fill();
+        const ty = y1 > 18 * dpr ? y1 - 5 * dpr : y2 + 14 * dpr; // naam klein boven het kader, anders eronder
+        const tw = c.measureText(s.naam).width, tx = Math.max(L, Math.min(4 * dpr, R - tw)); // naam reist met het kader mee en verdwijnt met het kader
+        c.fillStyle = 'rgba(22,26,58,.75)'; c.fillRect(tx - 2 * dpr, ty - 11 * dpr, tw + 4 * dpr, 14 * dpr);
+        c.fillStyle = kl; c.fillText(s.naam, tx, ty);
       }
-    });
+    }
   }
   function rij(naam) {
     const s = st.soorten.get(naam), n = niveau(s), slug = soortSlug(naam), hoor = st.aan && nu() - s.laatst < 4, g = aantal(naam);
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
     return `<li class="gl-rij${hoor ? ' nu' : ''}${n === 1 ? ' mis' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small></span></a>
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b><i class="gl-kl" style="background:${s.kleur}"></i>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function lijst() {
     const ul = document.getElementById('gl-lijst'); if (!ul) return;
     if (!st.volgorde.length) { ul.innerHTML = `<li class="gl-leeg">${st.aan ? 'Aan het luisteren…' : 'Nog geen vogels gehoord'}</li>`; return; }
-    const html = st.volgorde.map(rij).join(''); if (ul.dataset.h === html) return; ul.dataset.h = html; ul.innerHTML = html;
+    const html = st.volgorde.map(rij).join(''); if (ul.dataset.h === html) return; ul.dataset.h = html;
+    const oud = [...ul.children].map(li => li.dataset.naam);
+    if (oud.join('|') !== st.volgorde.join('|')) { ul.innerHTML = html; return; }
+    // zelfde vogels: alleen de rijen bijwerken, zodat het balkje vloeiend meegroeit
+    const t = document.createElement('ul'); t.innerHTML = html;
+    [...t.children].forEach((nieuw, i) => { const li = ul.children[i]; li.className = nieuw.className;
+      li.querySelector('small').outerHTML = nieuw.querySelector('small').outerHTML;
+      const a = li.querySelector('.gl-zeker'), b = nieuw.querySelector('.gl-zeker'); a.className = b.className; a.firstChild.style.width = b.firstChild.style.width; });
   }
   function toonVoortgang() { const b = document.getElementById('gl-vg'); if (b) b.style.width = Math.round(st.voortgang * 100) + '%'; const t = document.getElementById('gl-vgt'); if (t) t.textContent = Math.round(st.voortgang * 100) + '%'; }
   function teken() {
