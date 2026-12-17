@@ -105,17 +105,19 @@ const Herken = (() => {
 
   function start() {
     return `<div class="hk">
-      <h1 class="hk-titel">Welke vogel <b>zie je?</b></h1>
+      <h1 class="hk-titel">Welke vogel <b>hoor je?</b></h1>
       <p class="hk-sub">Kies hoe je hem wilt herkennen.</p>
       <button class="hk-geluid" data-hk="geluid">
         <span class="hk-proef">Proefversie</span>
         <h2>Luister mee</h2>
-        <p>Hoor je een vogel? Tik hier en de app luistert meteen mee en laat zien welke vogels zingen.</p>
-        <span class="hk-golf" aria-hidden="true">${[5, 9, 14, 8, 18, 26, 15, 9, 22, 30, 19, 11, 7, 16, 24, 13, 8, 5, 11, 20, 28, 17, 10, 6].map(h => `<i style="height:${h}px"></i>`).join('')}</span>
-        <span class="hk-knop wit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Start met luisteren</span>
+        <p>Zie live welke vogels er zingen.</p>
+        <span class="hk-sono" aria-hidden="true"><b style="left:9%">Koolmees</b><b style="left:57%">Merel</b></span>
+        <span class="hk-knop blauw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Start met luisteren</span>
       </button>
-      <button class="hk-kaartje hk-foto hk-beschrijf" data-hk="begin"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><div><h3>Beschrijf wat je zag</h3><p>Grootte, kleuren en plek: na een paar tikken zie je welke vogels passen.</p></div><span class="hk-pijl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
-      <div class="hk-kaartje hk-foto"><span class="hk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Op foto</h3><p>Maak een foto of kies er een, de app zoekt welke vogel het is.</p></div><span class="hk-label">In ontwikkeling</span></div>
+      <div class="hk-duo">
+        <button class="hk-tegel2 hk-beschrijf" data-hk="begin">${silRij([11, 16, 20, 25, 33])}<h3>Beschrijf wat je zag</h3><p>Grootte, kleur en plek</p></button>
+        <div class="hk-tegel2 hk-fototegel">${(() => { const h = (Object.values(D.soorten).find(x => x.naam === 'IJsvogel') || {}).hero; return h ? `<img src="${h.foto}" alt="" style="object-position:${h.pos}">` : ''; })()}<span class="hk-label">In ontwikkeling</span><h3>Op foto</h3><p>Maak of kies een foto</p></div>
+      </div>
       </div></div>`;
   }
 
