@@ -237,7 +237,10 @@ const Herken = (() => {
   function anderen(r, x, p) {
     const lo = new Set(p.lijkt_op.map(o => o.naam));
     const rest = r.filter(y => y !== x);
-    return [...rest.slice(0, 6), ...rest.slice(6).filter(y => lo.has(y.s.n))].sort((a, b) => b.f - a.f);
+    // Volgorde (Jidde 18 dec): eerst hoe goed hij past (label), daarbinnen de kans die eronder staat.
+    const top = r[0].f, rij = y => ['Past het best', 'Past goed', 'Kan ook', 'Past minder'].indexOf(label(y, top, y === r[0])[1]);
+    const h = st.A.hn === 'j' ? hier() : null, k = y => { const kh = h ? kansHier(y.s, h) : null; return kh != null ? kh : kansMaand(y.s, st.A.hn === 'n' && st.el ? st.el.maand : MND()); };
+    return [...rest.slice(0, 6), ...rest.slice(6).filter(y => lo.has(y.s.n))].sort((a, b) => rij(a) - rij(b) || k(b) - k(a));
   }
 
   function uitslag() {
