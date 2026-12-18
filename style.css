@@ -295,7 +295,8 @@ button.tegel{font:inherit;text-align:left;border:none;cursor:pointer;width:100%;
 .tegel-pijl svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
 .tegel-naar:active{transform:scale(.98)}
 .strip-kaart .credit span{right:0;top:30px;white-space:normal;width:max-content;max-width:164px;line-height:1.35}
-/* Proef knop Mannetje/Vrouwtje (Jidde 18 dec) */
-.mv-knop{display:flex;gap:4px;padding:4px;margin:0 0 14px;background:#E9EBF3;border-radius:22px}
-.mv-knop button{flex:1;min-height:36px;border:0;border-radius:18px;background:transparent;font:inherit;font-weight:600;font-size:14px;color:var(--inkt);transition:background .2s ease,color .2s ease}
+/* Proef toggle Mannetje/Vrouwtje naast 'Zo herken je hem' (Jidde 18 dec) */
+.h3-rij{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mv-knop{display:inline-flex;gap:2px;padding:3px;background:#E9EBF3;border-radius:16px}
+.mv-knop button{width:36px;height:28px;border:0;border-radius:13px;background:transparent;font:inherit;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1;color:var(--grijs);transition:background .2s ease,color .2s ease}
 .mv-knop button.aan{background:var(--inkt);color:#fff}

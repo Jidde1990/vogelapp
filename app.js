@@ -397,7 +397,7 @@ function schermSoort(slug, vanGebied, naamHint, kleedQ) {
   if (!p0) return schermTijdelijk(slug, naamHint);
   // Proef (Jidde 18 dec): knop Mannetje/Vrouwtje; hoofdfoto, kenmerkfoto en Lijkt op wisselen mee
   const pk = p0.per_kleed, kz = pk ? (pk[(UI.mv || {})[slug]] ? UI.mv[slug] : pk[kleedQ] ? kleedQ : Object.keys(pk)[0]) : null;
-  const p = kz ? { ...p0, ...pk[kz] } : p0;
+  const p = kz ? { ...p0, ...pk[kz], hero: p0.hero } : p0;
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
   const n = aantal(p.naam);
@@ -412,12 +412,11 @@ function schermSoort(slug, vanGebied, naamHint, kleedQ) {
       <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${!heeftKijklijst() || ooitGezien(p.naam) ? '' : NWTEKST}</div>
     </div>
     <div class="soort-body">
-      ${kz ? `<div class="mv-knop" role="tablist" aria-label="Kleed">${Object.keys(pk).map(x => `<button role="tab" class="${x === kz ? 'aan' : ''}" aria-selected="${x === kz}" data-mv="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
       <div class="duo">
         ${(binnen => p.zo_reist ? `<button class="tegel donker tegel-naar" data-naar="s-reis" aria-label="Status ${esc(p.status)}: bekijk hoe hij reist">${binnen}<span class="tegel-pijl" aria-hidden="true">${ICON.pijl}</span></button>` : `<div class="tegel donker">${binnen}</div>`)(`<div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}`)}
         ${kansTegel(p, vanGebied)}
       </div>
-      <section><h3>Zo herken je hem</h3>
+      <section><h3 class="h3-rij">Zo herken je hem${kz ? `<span class="mv-knop" role="tablist" aria-label="Mannetje of vrouwtje">${Object.keys(pk).map(x => `<button role="tab" class="${x === kz ? 'aan' : ''}" aria-selected="${x === kz}" aria-label="${esc(x)}" data-mv="${esc(x)}">${x === 'Mannetje' ? '♂' : x === 'Vrouwtje' ? '♀' : esc(x)}</button>`).join('')}</span>` : ''}</h3>
         <div class="kenmerk${k.stijl === 'd' ? ' kenmerk-d' : ''}" style="aspect-ratio:${k.ratio}">
           <img src="${k.foto}" alt="${esc(k.alt)}">
           ${k.svg}
