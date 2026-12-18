@@ -48,7 +48,10 @@ const Soortkaart = (() => {
     if (!d) { sec.hidden = true; return; }
     const perId = Object.fromEntries(geb.map(g => [g.id, g]));
     // gebieden én drukke plekken buiten de gebieden samen in één top (Jidde 16 dec: steppekiekendief zat vooral bij Zeewolde)
-    const plekken = ((d.buiten || {})[naam] || []).map(([x, y, n, pl], i) => ({ g: { id: 'b' + i, naam: pl ? 'Bij ' + pl : 'Buiten de vogelgebieden', punt: [x, y], vorm: [] }, n, buiten: true }));
+    // bij elke plek buiten de gebieden het dichtstbijzijnde vogelgebied (max 15 km), zodat je er vanaf de kaart heen kunt (Jidde 18 dec)
+    const km = (a, b) => { const r = Math.PI / 180, dx = (a[0] - b[0]) * Math.cos((a[1] + b[1]) / 2 * r) * 111.32, dy = (a[1] - b[1]) * 110.57; return Math.hypot(dx, dy); };
+    const dichtbij = pt => { let best = null; for (const g of geb) if (g.punt) { const k = km(pt, g.punt); if (!best || k < best.k) best = { g, k }; } return best && best.k <= 15 ? best : null; };
+    const plekken = ((d.buiten || {})[naam] || []).map(([x, y, n, pl], i) => ({ g: { id: 'b' + i, naam: pl ? 'Bij ' + pl : 'Buiten de vogelgebieden', punt: [x, y], vorm: [] }, n, buiten: true, buur: dichtbij([x, y]) }));
     const lijst = (d.soorten[naam] || []).filter(([id]) => perId[id] && perId[id].punt).map(([id, n]) => ({ g: perId[id], n }))
       .concat(plekken).sort((a, b) => b.n - a.n);
     if (!lijst.length) { tekst.textContent = 'De laatste 30 dagen is hij niet gezien in Nederland.'; return; }
@@ -204,7 +207,7 @@ const Soortkaart = (() => {
     const x = h.lijst.find(y => y.g.id === id); if (!x) return;
     const el = laag.querySelector('.sk-gkaartje');
     el.innerHTML = `<div class="sk-gk-tekst">${datum ? `<span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span>` : ''}<b>${esc(x.g.naam)}</b><span>${h.lijst.indexOf(x) < 5 ? `Nummer ${h.lijst.indexOf(x) + 1} · ` : ''}${x.n}× gezien de laatste 30 dagen${x.buiten ? ', buiten de vogelgebieden van de app' : ''}</span></div>
-      ${x.buiten ? '' : `<a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`}`;
+      ${x.buiten ? (x.buur ? `<a class="sk-gk-knop sk-buur" href="${href(x.buur.g.id)}">Naar ${esc(x.buur.g.naam)} <small>${x.buur.k < 1 ? 'vlakbij' : Math.round(x.buur.k) + ' km'}</small>${pijl}</a>` : '') : `<a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`}`;
     el.hidden = false; laag.querySelector('.sk-gleg').hidden = true;
     // vervang de kaart-stap in de geschiedenis, dan brengt 'terug' op de gebiedspagina je naar de soortpagina
     const knop = el.querySelector('.sk-gk-knop'); if (knop) knop.onclick = e => { e.preventDefault(); const h = e.currentTarget.href; sluitMeteen(); location.replace(h); };

@@ -76,3 +76,7 @@ html.sk-vast,html.sk-vast body{overflow:hidden}
 .tegel-tik svg{width:16px;height:16px;fill:none;stroke:var(--groentekst);stroke-width:2.2;stroke-linecap:round}
 .tegel-tik svg circle{fill:var(--groentekst);stroke:none}
 .sk-naam small{display:block;font-size:12px;font-weight:500;color:var(--grijs);margin-top:1px}
+/* plek buiten de gebieden: knop naar het dichtstbijzijnde vogelgebied op een eigen regel (Jidde 18 dec) */
+.sk-gkaartje:has(.sk-buur){flex-wrap:wrap}
+.sk-gk-knop.sk-buur{flex:1 1 100%;justify-content:center;gap:6px}
+.sk-gk-knop.sk-buur small{font-weight:500;opacity:.75;font-size:12px}
