@@ -243,6 +243,8 @@ const Profiel = (() => {
   }));
   const laadBasis = () => basis ? Promise.resolve(basis) : fetch('soortkaart-basis.json').then(r => r.json()).then(b => (basis = b));
   const KRUIS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // Bij een gezochte soort blijft de kaart ver uitgezoomd, zodat je ziet waar in Nederland je bent (Jidde 17 dec)
+  const ZOOM_ZOEK = 7.3;
   async function openKaart(n, filter = null) {
     const alle = !n, w = alle ? alleWaarnemingen() : waarnemingen(n), punten = w.filter(x => x.lat != null);
     if (!laag) {
@@ -252,8 +254,9 @@ const Profiel = (() => {
         <div class="pf-kleg" hidden><span><i></i>Waarneming</span><span><i class="oranje"></i>Nieuw dit jaar</span></div>
         <div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
-      laag.querySelector('.sk-dicht').onclick = () => history.back();
+      laag.querySelector('.sk-dicht').onclick = () => (history.state && history.state.pfKaart) ? history.back() : sluitKaart(); // regel N7
       addEventListener('popstate', () => { if (!laag.hidden) sluitKaart(); });
+      addEventListener('pageshow', e => { if (e.persisted && !laag.hidden && !(history.state && history.state.pfKaart)) sluitKaart(); });
     }
     laag.querySelector('.sk-gkop').innerHTML = `<b>${alle ? 'Al je waarnemingen' : esc(n)}</b><span>${punten.length ? `${punten.length === 1 ? 'Jouw waarneming' : `Jouw ${punten.length} waarnemingen`}` : 'Nog geen plek bekend'}</span>`;
     const kj = laag.querySelector('.sk-gkaartje'); kj.hidden = true;
@@ -279,7 +282,7 @@ const Profiel = (() => {
     kaart = new maplibregl.Map({ container: doel,
       style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: basis },
       attributionControl: { compact: true }, bounds: [[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]],
-      fitBoundsOptions: { padding: { top: alle ? 150 : 90, bottom: 140, left: 40, right: 40 }, maxZoom: 13 }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+      fitBoundsOptions: { padding: { top: alle ? 150 : 90, bottom: 140, left: 40, right: 40 }, maxZoom: alle && !filter ? 13 : ZOOM_ZOEK }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
     kaart.touchZoomRotate.disableRotation();
     typeof herstelTegels === 'function' && herstelTegels(kaart);
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
@@ -319,7 +322,7 @@ const Profiel = (() => {
           kop.textContent = !q ? `Jouw ${punten.length} waarnemingen` : idx.length ? `${idx.length} waarneming${idx.length === 1 ? '' : 'en'}${ns > 1 ? ` van ${ns} soorten` : ''}` : 'Geen waarnemingen gevonden';
           const pp = (q ? idx : []).map(i => punten[i]);
           if (pp.length) { const xs = pp.map(p => p.lon), ys = pp.map(p => p.lat);
-            kaart.fitBounds([[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]], { padding: { top: 150, bottom: 140, left: 40, right: 40 }, maxZoom: 12, duration: 600 }); }
+            kaart.fitBounds([[Math.min(...xs) - 0.01, Math.min(...ys) - 0.01], [Math.max(...xs) + 0.01, Math.max(...ys) + 0.01]], { padding: { top: 150, bottom: 140, left: 40, right: 40 }, maxZoom: ZOOM_ZOEK, duration: 600 }); }
         };
         inp.oninput = () => {
           const q = inp.value.trim().toLowerCase();

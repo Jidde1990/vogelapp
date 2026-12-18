@@ -48,7 +48,10 @@ const Soortkaart = (() => {
     if (!d) { sec.hidden = true; return; }
     const perId = Object.fromEntries(geb.map(g => [g.id, g]));
     // gebieden én drukke plekken buiten de gebieden samen in één top (Jidde 16 dec: steppekiekendief zat vooral bij Zeewolde)
-    const plekken = ((d.buiten || {})[naam] || []).map(([x, y, n, pl], i) => ({ g: { id: 'b' + i, naam: pl ? 'Bij ' + pl : 'Buiten de vogelgebieden', punt: [x, y], vorm: [] }, n, buiten: true }));
+    // bij elke plek buiten de gebieden het dichtstbijzijnde vogelgebied (max 15 km), zodat je er vanaf de kaart heen kunt (Jidde 18 dec)
+    const km = (a, b) => { const r = Math.PI / 180, dx = (a[0] - b[0]) * Math.cos((a[1] + b[1]) / 2 * r) * 111.32, dy = (a[1] - b[1]) * 110.57; return Math.hypot(dx, dy); };
+    const dichtbij = pt => { let best = null; for (const g of geb) if (g.punt) { const k = km(pt, g.punt); if (!best || k < best.k) best = { g, k }; } return best && best.k <= 15 ? best : null; };
+    const plekken = ((d.buiten || {})[naam] || []).map(([x, y, n, pl], i) => ({ g: { id: 'b' + i, naam: pl ? 'Bij ' + pl : 'Buiten de vogelgebieden', punt: [x, y], vorm: [] }, n, buiten: true, buur: dichtbij([x, y]) }));
     const lijst = (d.soorten[naam] || []).filter(([id]) => perId[id] && perId[id].punt).map(([id, n]) => ({ g: perId[id], n }))
       .concat(plekken).sort((a, b) => b.n - a.n);
     if (!lijst.length) { tekst.textContent = 'De laatste 30 dagen is hij niet gezien in Nederland.'; return; }
@@ -68,8 +71,8 @@ const Soortkaart = (() => {
     vak.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
     const lijstEl = sec.querySelector('.sk-lijst');
     lijstEl.innerHTML = `<p class="sk-top">Top 5 ${wat}</p>` + lijst.slice(0, 5).map((x, i) =>
-      `<div class="sk-rij"><span class="sk-nr">${i + 1}</span>${x.buiten ? `<span class="sk-naam">${esc(x.g.naam)}<small>buiten de vogelgebieden</small></span>` : `<a class="sk-naam" href="${href(x.g.id)}">${esc(x.g.naam)}</a>`}<button class="sk-n" data-gid="${esc(x.g.id)}" aria-label="Bekijk de ${x.n} meldingen in ${esc(x.g.naam)} op de kaart">${speld}${x.n}× gezien</button></div>`).join('');
-    lijstEl.onclick = e => { const b = e.target.closest('.sk-n'); if (b) open(b.dataset.gid); };
+      `<button class="sk-rij" data-gid="${esc(x.g.id)}" aria-label="${esc(x.g.naam)}: ${x.n}× gezien, bekijk op de kaart"><span class="sk-nr">${i + 1}</span><span class="sk-naam">${esc(x.g.naam)}${x.buiten ? '<small>buiten de vogelgebieden</small>' : ''}</span><span class="sk-n">${speld}${x.n}× gezien</span></button>`).join('');
+    lijstEl.onclick = e => { const b = e.target.closest('.sk-rij'); if (b) open(b.dataset.gid); }; // hele regel klikbaar, overal hetzelfde: kaart met het gebied (Jidde 18 dec)
     naarKaart(sec);
     sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen en alle meldingen in Nederland te zien, op een gebied voor de gebiedspagina of op het aantal voor de meldingen in dat gebied.';
   }
@@ -101,7 +104,8 @@ const Soortkaart = (() => {
       laag = document.createElement('div'); laag.className = 'sk-groot'; laag.hidden = true;
       laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${kruis}</button><div class="sk-gkop"></div><div class="sk-gleg"></div><div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
-      laag.querySelector('.sk-dicht').onclick = () => history.back();
+      // Sluiten: alleen een stap terug als de kaart zelf een stap in de geschiedenis heeft; anders gewoon dicht (regel N7, Jidde 18 dec: terug sprong eindeloos heen en weer)
+      laag.querySelector('.sk-dicht').onclick = () => (history.state && history.state.skKaart) ? history.back() : sluit();
       window.addEventListener('popstate', () => { if (!laag.hidden) sluit(); });
     }
     laag.querySelector('.sk-gkop').innerHTML = `<b>${esc(h.naam)}</b><span>laatste 30 dagen</span>`;
@@ -114,6 +118,10 @@ const Soortkaart = (() => {
     if (laag.hidden) return;
     teken(h, p, gid);
   }
+
+  function sluitMeteen() { if (!laag) return; laag.classList.remove('open'); document.documentElement.classList.remove('sk-vast'); laag.hidden = true; }
+  // iPhone bewaart de pagina zoals je hem verliet: kom je terug zonder kaart-stap, dan is de kaart dicht
+  window.addEventListener('pageshow', e => { if (e.persisted && laag && !laag.hidden && !(history.state && history.state.skKaart)) sluitMeteen(); });
 
   function sluit() {
     laag.classList.remove('open'); document.documentElement.classList.remove('sk-vast');
@@ -199,10 +207,10 @@ const Soortkaart = (() => {
     const x = h.lijst.find(y => y.g.id === id); if (!x) return;
     const el = laag.querySelector('.sk-gkaartje');
     el.innerHTML = `<div class="sk-gk-tekst">${datum ? `<span class="sk-gk-datum">Melding van ${esc(dag(datum))}</span>` : ''}<b>${esc(x.g.naam)}</b><span>${h.lijst.indexOf(x) < 5 ? `Nummer ${h.lijst.indexOf(x) + 1} · ` : ''}${x.n}× gezien de laatste 30 dagen${x.buiten ? ', buiten de vogelgebieden van de app' : ''}</span></div>
-      ${x.buiten ? '' : `<a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`}`;
+      ${x.buiten ? (x.buur ? `<a class="sk-gk-knop sk-buur" href="${href(x.buur.g.id)}">Naar ${esc(x.buur.g.naam)} <small>${x.buur.k < 1 ? 'vlakbij' : Math.round(x.buur.k) + ' km'}</small>${pijl}</a>` : '') : `<a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`}`;
     el.hidden = false; laag.querySelector('.sk-gleg').hidden = true;
     // vervang de kaart-stap in de geschiedenis, dan brengt 'terug' op de gebiedspagina je naar de soortpagina
-    const knop = el.querySelector('.sk-gk-knop'); if (knop) knop.onclick = e => { e.preventDefault(); location.replace(e.currentTarget.href); };
+    const knop = el.querySelector('.sk-gk-knop'); if (knop) knop.onclick = e => { e.preventDefault(); const h = e.currentTarget.href; sluitMeteen(); location.replace(h); };
   }
 
   return { vul, open };

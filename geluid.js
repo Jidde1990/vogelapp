@@ -144,11 +144,12 @@ const Geluid = (() => {
     st.volgorde.sort((a, b) => st.soorten.get(b).zien - st.soorten.get(a).zien);
     lijst();
   }
-  const niveau = s => s.max >= 0.8 || s.hits.length >= 2 ? 3 : s.max >= 0.4 ? 2 : 1;
-  const WOORD = ['', 'misschien', 'waarschijnlijk', 'zeker'];
-  // Balkje onder de naam: groeit mee met hoe zeker de herkenning is (Jidde 17 dec). Zelfde grenzen als de drie woorden.
-  const zeker = s => { const n = niveau(s), m = s.max, h = s.hits.length;
-    return n === 3 ? Math.min(1, 0.75 + 0.15 * Math.max(0, (m - 0.8) / 0.2) + 0.05 * h) : n === 2 ? 0.4 + 0.3 * Math.min(1, (m - 0.4) / 0.4) : 0.12 + 0.25 * Math.min(1, (m - 0.2) / 0.2); };
+  // Vier niveaus (Jidde 18 dec). Herhaling telt zwaar: in de test van 13 dec was 1x gehoord 14% de juiste soort, 2x 42%, 3x+ 75%.
+  const niveau = s => { const m = s.max, h = s.hits.length; return m >= 0.9 || h >= 3 ? 4 : m >= 0.75 || h >= 2 ? 3 : m >= 0.55 ? 2 : 1; };
+  const WOORD = ['', 'onzeker', 'waarschijnlijk', 'vrij zeker', 'zeker'];
+  // Balkje onder de naam: groeit mee met hoe zeker de herkenning is (Jidde 17 dec). Zelfde grenzen als de vier woorden.
+  const zeker = s => { const n = niveau(s), m = s.max, h = s.hits.length; // balkje: elk niveau een eigen stuk, binnen het niveau groeit het mee
+    return n === 4 ? Math.min(1, 0.85 + 0.1 * Math.max(0, (m - 0.9) / 0.1) + 0.03 * h) : n === 3 ? 0.62 + 0.2 * Math.min(1, Math.max((m - 0.75) / 0.15, h >= 2 ? 0.5 : 0)) : n === 2 ? 0.4 + 0.2 * Math.min(1, (m - 0.55) / 0.2) : 0.15 + 0.22 * Math.min(1, (m - 0.4) / 0.15); };
 
   // ---------- tekenen ----------
   // Geluidsdiagram (sonogram) zo fijn als het scherm toelaat: elke beeldpixel-rij een eigen toonhoogte (300 Hz tot 11 kHz),
@@ -188,21 +189,32 @@ const Geluid = (() => {
   }
   function hoogte(a, z, bezet = []) { // banden waar in [a, z] het meeste geluid zat (boven de 1,2 kHz-ruis als dat kan), buiten al bezette banden
     const fr = st.hist.filter(h => h.t >= a - 1 && h.t <= z + 1); if (fr.length < 3) return null; // iets ruimer zoeken; daarna strak bijsnijden
-    const gem = new Float32Array(BANDEN); for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += h.band[i] / fr.length;
+    // per band alleen wat er BOVEN het gewone achtergrondgeluid van die band uitkomt (Jidde 18 dec: kaders bleven onderin hangen,
+    // omdat lage tonen van wind en verkeer altijd het meeste geluid geven)
+    const B = st.basis || new Float32Array(BANDEN), gem = new Float32Array(BANDEN);
+    for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += Math.max(0, h.band[i] - B[i]) * (B.S ? B.S[i] * 0.1 : 1) / fr.length;
     const laag = Math.floor(BANDEN * (FHI - 1200) / (FHI - FLO)); // onder ~1,2 kHz zit vooral wind en verkeer
     const vrij = i => !bezet.some(([o, u]) => i >= Math.floor(o) && i < Math.ceil(u));
     const hoogst = Math.max(...gem.slice(0, laag));
     let top = -1; for (let i = 0; i < laag; i++) if (vrij(i) && (top < 0 || gem[i] > gem[top])) top = i;
-    if (top < 0 || gem[top] < 0.03 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
+    if (top < 0 || gem[top] < 0.02 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
     let o = top, u = top; while (o > 0 && vrij(o - 1) && gem[o - 1] >= gem[top] * 0.55) o--; while (u < BANDEN - 1 && vrij(u + 1) && gem[u + 1] >= gem[top] * 0.55) u++;
     // tijd strak maken: van het eerste tot het laatste moment dat er in die banden echt geluid was
-    const e = fr.map(h => { let x = 0; for (let i = o; i <= u; i++) x += h.band[i]; return x / (u - o + 1); }), em = Math.max(...e);
+    const e = fr.map(h => { let x = 0; for (let i = o; i <= u; i++) x += Math.max(0, h.band[i] - B[i]) * (B.S ? B.S[i] : 1); return x / (u - o + 1); }), em = Math.max(...e);
     let i0 = e.findIndex(x => x >= em * 0.4), i1 = e.length - 1 - [...e].reverse().findIndex(x => x >= em * 0.4);
     return [Math.max(0, o - 0.25), Math.min(BANDEN, u + 1.25), fr[i0].t - 0.05, fr[i1].t + 0.05];
   }
   // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat; anders een eigen kader, net verschoven.
+  // achtergrondniveau per band: het 30e percentiel over de laatste ~15 s; S = hoe sterk die band normaal schommelt (onrustige banden tellen minder)
+  function basis() {
+    const B = new Float32Array(BANDEN), n = st.hist.length; if (n < 10) return B;
+    const v = new Float32Array(n);
+    const S = new Float32Array(BANDEN);
+    for (let i = 0; i < BANDEN; i++) { for (let k = 0; k < n; k++) v[k] = st.hist[k].band[i]; v.sort(); B[i] = v[(n * 0.3) | 0]; S[i] = 1 / (v[(n * 0.9) | 0] - B[i] + 0.08); }
+    B.S = S; return B;
+  }
   function indeling(t0, rijen) {
-    const dpr = devicePixelRatio || 1, kaders = [];
+    const dpr = devicePixelRatio || 1, kaders = []; st.basis = basis();
     for (const s of rijen) {
       if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam);
       const kl = s.nieuw ? '#F28C47' : '#E02A2A'; // rood zoals het opname-icoon (Jidde 17 dec); oranje = nieuwe soort voor jou
@@ -260,8 +272,8 @@ const Geluid = (() => {
   function rij(naam) {
     const s = st.soorten.get(naam), n = niveau(s), slug = soortSlug(naam), hoor = st.aan && nu() - s.laatst < 4, g = aantal(naam);
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
-    return `<li class="gl-rij${hoor ? ' nu' : ''}${n === 1 ? ' mis' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 3 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
+    return `<li class="gl-rij${hoor ? ' nu' : ''}" data-naam="${esc2(naam)}">
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 4 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function lijst() {
@@ -330,5 +342,5 @@ const Geluid = (() => {
   window.addEventListener('hashchange', () => { if (!/^#\/(herken|soort)/.test(location.hash)) stop(); else if (location.hash.startsWith('#/herken')) setTimeout(lijst, 0); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms, stand: () => ({ gevuld: st.gevuld, t: nu(), worklet: !!(st.proc && st.proc.port) }) };
+  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms, stand: () => ({ gevuld: st.gevuld, t: nu(), worklet: !!(st.proc && st.proc.port), kaders: (st.indeling || []).map(k => [k.s.naam, k.hb[0], k.hb[1]]) }) };
 })();

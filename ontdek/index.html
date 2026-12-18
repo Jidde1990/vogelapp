@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+<script>/* diepe link naar een gebied: kaart niet eerst laten zien (Jidde 18 dec) */if(/[?&#]g=/.test(location.search+location.hash))document.documentElement.classList.add('diep');setTimeout(function(){document.documentElement.classList.remove('diep')},6000)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roekoe: waar kan je nu veel vogels zien?</title>
@@ -13,6 +14,8 @@
 <link href="../lib/maplibre/maplibre-gl.css" rel="stylesheet">
 <link href="../lib/soortregel.css" rel="stylesheet">
 <script src="../lib/fotofocus.js"></script>
+<script src="../lib/teller-config.js"></script>
+<script src="../lib/teller.js" defer></script>
 <script src="../lib/soortregel.js"></script>
 <script src="../lib/maand.js"></script>
 <link href="../lib/waarnemingen.css" rel="stylesheet">
@@ -20,7 +23,7 @@
 <script src="../lib/kaartherstel.js"></script>
 <script src="../lib/zoekkruis.js"></script>
 <style>
-/* VOICE: rustig, vriendelijk, zoals de rest van de Vogelapp-schets
+/* VOICE: rustig, vriendelijk, zoals de rest van de Roekoe-schets
    IDEA: een veldkaart waar je met twee vingers in duikt
    PICTURE: de kaart zelf, schermvullend
    COLOUR and TYPE: wit land, lavendel water, paarsblauw #5466E8, oranje #F28C47, inkt #161A3A; Plus Jakarta Sans
@@ -172,6 +175,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #5466E8;outline-offse
 .pag.open{opacity:1;pointer-events:auto}
 .blad{position:absolute;top:0;bottom:0;right:0;left:0;margin:0 auto;max-width:460px;background:#F3F4F8;overflow-y:auto;overscroll-behavior:contain;transform:translateX(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .pag.open .blad{transform:none}
+/* diepe link: rustige achtergrond tot de gebiedspagina staat, zonder inschuiven */
+html.diep::after{content:'';position:fixed;inset:0;z-index:4;background:#F3F4F8}
+html.diep .pag,html.diep .blad{transition:none!important}
 .held{position:relative;height:330px;background:#161A3A center/cover no-repeat;color:#fff}
 .held:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,26,58,.35) 0,rgba(22,26,58,0) 28%,rgba(22,26,58,0) 45%,rgba(22,26,58,.82) 100%)}
 .kaartheld{background:#E9EEE4;cursor:pointer}
@@ -1252,8 +1258,9 @@ function start() {
     mijn.addEventListener('click', () => zoekMij(false));
     // diepe link vanaf het beginscherm: #g=<gebied-id> of ?g=<gebied-id>
     const diep = (location.hash.match(/[#&]g=([\w-]+)/) || location.search.match(/[?&]g=([\w-]+)/) || [])[1];
-    if (diep && gebied(diep)) setTimeout(() => { window.__toonGebied(diep); pagina(diep); }, 300);
-    else if (!window.__T) zoekMij(true);
+    const klaarDiep = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('diep')));
+    if (diep && gebied(diep)) setTimeout(() => { window.__toonGebied(diep); pagina(diep); klaarDiep(); }, 300);
+    else { klaarDiep(); if (!window.__T) zoekMij(true); }
     window.__rondom = rondom; window.__zoekMij = zoekMij;
     window.__kies = id => kies(id); window.__pagina = pagina;
     window.__toonGebied = id => { const g = gebied(id); if (!g) return; kaart.setFilter('gekozen-vlak', ['==', ['get', 'id'], id]); kaart.setFilter('gekozen-rand', ['all', ['==', ['get', 'id'], id], ['!=', ['get', 'rond'], 1]]);
