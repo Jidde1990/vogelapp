@@ -21,7 +21,12 @@ const { chromium } = require('playwright-core');
     // 1. van grote kaart naar een gebied: de kaart moet dicht zijn als je weggaat
     await p.locator('.sk-n').first().click(); await p.waitForTimeout(2500);
     if (!(await kaartOpen())) f.push('grote soortkaart opent niet');
-    await p.locator('.sk-gk-knop').first().click(); await p.waitForTimeout(2500);
+    await p.locator('.sk-gk-knop').first().click();
+    // tot de gebiedspagina staat mag de grote ontdek-kaart niet in beeld komen (Jidde 18 dec: kaart flitste eerst)
+    let flits = false;
+    for (let i = 0; i < 25; i++) { await p.waitForTimeout(100); const s = await p.evaluate(() => location.pathname.includes('/ontdek/') ? { pag: !!document.querySelector('.pag.open'), afgedekt: document.documentElement.classList.contains('diep') } : null).catch(() => null); if (s && !s.pag && !s.afgedekt) flits = true; }
+    if (flits) f.push('bij openen van een gebied vanaf de soortkaart was eerst de grote kaart te zien');
+    await p.waitForTimeout(500);
     if (!(await p.evaluate(() => location.pathname.includes('/ontdek/')))) f.push('Bekijk gebied opent geen gebiedspagina');
     const bijWeggaan = await p.evaluate(() => sessionStorage.getItem('n7-open-bij-weggaan'));
     if (bijWeggaan) f.push('grote kaart stond nog open toen je naar het gebied ging (iPhone toont hem dan weer bij terug)');
