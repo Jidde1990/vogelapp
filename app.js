@@ -429,7 +429,7 @@ function schermSoort(slug, vanGebied, naamHint) {
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
           <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
-            <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
+            <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
         <div class="streep"></div>
