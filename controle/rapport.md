@@ -1,8 +1,8 @@
 # Controle van Kim
 
-17-12-2026, 12:38:23 · https://jidde1990.github.io/vogelapp
+18-12-2026, 12:12:32 · https://jidde1990.github.io/vogelapp
 
-**Alles groen (28 controles).**
+**2 van 32 controles rood.**
 
 ## 🟢 Bijzondere meldingen liggen echt in het gebied (I21)
 
@@ -73,6 +73,15 @@
 ## 🟢 Herken op geluid opent en terug werkt (G1)
 
 
+## 🟢 Herken op foto opent en terug werkt (F2)
+
+
+## 🟢 Kop van de vogel altijd in beeld bij kleine foto's (F1)
+
+
+## 🔴 Teller actieve gebruikers: 1x per dag, zonder id of cookies (M1)
+- JS-fouten: {"requestedAttributes":{"antialias":false,"preserveDrawingBuffer":false,"powerPreference":"high-performance","failIfMajorPerformanceCaveat":false,"desynchronized":false,"alpha":true,"depth":true,"stencil":true,"premultipliedAlpha":true},"statusMessage":"Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .","type":"webglcontextcreationerror","message":"Failed to initialize WebGL"} | {"requestedAttributes":{"antialias":false,"preserveDrawingBuffer":false,"powerPreference":"high-performance","failIfMajorPerformanceCaveat":false,"desynchronized":false,"alpha":true,"depth":true,"stencil":true,"premultipliedAlpha":true},"statusMessage":"Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .","type":"webglcontextcreationerror","message":"Failed to initialize WebGL"} | {"requestedAttributes":{"antialias":false,"preserveDrawingBuffer":false,"powerPreference":"high-performance","failIfMajorPerformanceCaveat":false,"desynchronized":false,"alpha":true,"depth":true,"stencil":true,"premultipliedAlpha":true},"statusMessage":"Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .","type":"webglcontextcreationerror","message":"Failed to initialize WebGL"}
+
 ## 🟢 Elk zoekveld heeft een wis-kruisje, Enter sluit toetsenbord (I24)
 
 
@@ -81,6 +90,9 @@
 
 ## 🟢 Zwak bereik: geen halve foto's, geen lege kaart (I23)
 
+
+## 🔴 App werkt offline na één keer openen (P1)
+- offline JS-fouten: {"requestedAttributes":{"antialias":false,"preserveDrawingBuffer":false,"powerPreference":"high-performance","failIfMajorPerformanceCaveat":false,"desynchronized":false,"alpha":true,"depth":true,"stencil":true,"premultipliedAlpha":true},"statusMessage":"Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .","type":"webglcontextcreationerror","message":"Failed to initialize WebGL"}
 
 ## 🟢 Klein en groot soortkaartje: dezelfde top 5 (I26)
 
