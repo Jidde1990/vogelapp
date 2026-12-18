@@ -254,8 +254,9 @@ const Profiel = (() => {
         <div class="pf-kleg" hidden><span><i></i>Waarneming</span><span><i class="oranje"></i>Nieuw dit jaar</span></div>
         <div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
-      laag.querySelector('.sk-dicht').onclick = () => history.back();
+      laag.querySelector('.sk-dicht').onclick = () => (history.state && history.state.pfKaart) ? history.back() : sluitKaart(); // regel N7
       addEventListener('popstate', () => { if (!laag.hidden) sluitKaart(); });
+      addEventListener('pageshow', e => { if (e.persisted && !laag.hidden && !(history.state && history.state.pfKaart)) sluitKaart(); });
     }
     laag.querySelector('.sk-gkop').innerHTML = `<b>${alle ? 'Al je waarnemingen' : esc(n)}</b><span>${punten.length ? `${punten.length === 1 ? 'Jouw waarneming' : `Jouw ${punten.length} waarnemingen`}` : 'Nog geen plek bekend'}</span>`;
     const kj = laag.querySelector('.sk-gkaartje'); kj.hidden = true;
