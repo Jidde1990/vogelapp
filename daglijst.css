@@ -178,3 +178,17 @@
 .dl-dgrootrij .dl-dbezig{width:100%;height:100%;background:rgba(255,255,255,.9);border-radius:20px}
 @media (prefers-reduced-motion:reduce){.dl-dgroot.dl-dop{animation:none}}
 .dl-dgrootrij .dl-dbeeld{width:auto;max-height:100%;background:none}
+/* Inspreken (Jidde 18 dec): klein microfoontje in het zoekveld, weg zodra je typt */
+.dl-zoekveld{position:relative}
+.dl-mic{position:absolute;right:8px;bottom:7px;width:36px;height:36px;border:none;border-radius:18px;background:transparent;color:var(--grijs,#565B7A);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,box-shadow .2s}
+.dl-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dl-mic.aan{background:var(--blauw,#5466E8);color:#fff;box-shadow:0 0 0 6px rgba(84,102,232,.18);animation:dl-luister 1.4s ease-in-out infinite}
+@keyframes dl-luister{50%{box-shadow:0 0 0 10px rgba(84,102,232,.08)}}
+#dagzoek:not(:placeholder-shown)~.dl-mic{display:none}
+#dagzoek{padding-right:48px}
+.dl-spraakmelding{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--inkt,#161A3A);color:#fff;border-radius:18px;padding:12px 14px;font:500 14px/1.35 var(--font);animation:dl-uit .2s ease}
+.dl-spraakmelding span{flex:1}.dl-spraakmelding b{font-weight:700}
+.dl-spraakmelding small{display:block;color:#B9BED6;font-size:12px;margin-top:2px}
+.dl-spraakmelding button{flex:none;border:none;background:#fff;color:var(--inkt,#161A3A);border-radius:14px;padding:8px 12px;font:700 13px var(--font);min-height:36px}
+.dl-spraakmelding.zacht{background:#E4E7FB;color:var(--inkt,#161A3A)}.dl-spraakmelding.zacht small{color:var(--grijs,#565B7A)}
+@media (prefers-reduced-motion:reduce){.dl-mic.aan{animation:none}}

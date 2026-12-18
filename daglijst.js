@@ -156,7 +156,8 @@ const Daglijst = (() => {
       ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke waarneming ook waar je was.</div>' : ''}
     </div>
     ${dagregel}
-    <label class="veld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
+    <label class="veld dl-zoekveld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="${SP.status === 'luistert' ? 'Ik luister… zeg bijv. “2 kokmeeuwen”' : 'Typ een naam, bijv. “kool”'}" autocomplete="off">${SR ? `<button type="button" class="dl-mic ${SP.status === 'luistert' ? 'aan' : ''}" data-dl="spraak" aria-label="${SP.status === 'luistert' ? 'Stop met luisteren' : 'Vogel inspreken'}">${MIC}</button>` : ''}</label>
+    ${spraakMelding()}
     <div class="dl-lijst">${lijstDeel(m)}</div>
     ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
     <div class="kaartje levens">
@@ -334,6 +335,103 @@ const Daglijst = (() => {
     return DEEL ||= new Promise((ok, fout) => { const s = document.createElement('script'); s.src = 'daglijst-delen.js'; s.onload = ok; s.onerror = () => { DEEL = null; fout(); }; document.head.appendChild(s); });
   }
 
+
+  // ---------- inspreken (Jidde 18 dec): "2 kokmeeuwen" zeggen en de waarneming staat erin, zonder zoeken of tikken ----------
+  // Klein microfoontje in het zoekveld. Meteen opslaan (tijd en plek zoals bij + en Opslaan) met "Ongedaan maken".
+  // Niet verstaan: geen keuzelijst, gewoon opnieuw luisteren (Jidde 18 dec 18:34).
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const SP = { status: '', melding: null, rec: null, pogingen: 0 };
+  const GETAL = { een: 1, 'één': 1, 'eén': 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9, tien: 10, elf: 11, twaalf: 12, dertien: 13, veertien: 14, vijftien: 15, zestien: 16, zeventien: 17, achttien: 18, negentien: 19, twintig: 20, dertig: 30, veertig: 40, vijftig: 50, zestig: 60, zeventig: 70, tachtig: 80, negentig: 90, honderd: 100 };
+  const VUL = new Set(['keer', 'stuks', 'stuk', 'x', 'maal', 'de', 'het', 'een paar', 'nog', 'en', 'ik', 'zie', 'zag', 'hoor', 'hoorde', 'gezien', 'gehoord']);
+  const kaal = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  function getal(w) {
+    if (/^\d+$/.test(w)) return +w;
+    const g = GETAL[w] ?? GETAL[kaal(w)]; if (g) return g;
+    const m = kaal(w).match(/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen)en(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/);
+    return m ? GETAL[m[1]] + GETAL[m[2]] : null;
+  }
+  // meervoud naar enkelvoud, alleen het laatste woord: kokmeeuwen, koolmezen, ganzen, duiven, zwanen, reigers
+  function enkelvouden(t) {
+    const w = t.split(' '), l = w.pop(), voor = w.length ? w.join(' ') + ' ' : '';
+    const v = new Set([l]);
+    if (/mezen$/.test(l)) v.add(l.replace(/mezen$/, 'mees'));
+    if (/zen$/.test(l)) v.add(l.replace(/zen$/, 's'));
+    if (/ven$/.test(l)) v.add(l.replace(/ven$/, 'f'));
+    if (/s$/.test(l)) v.add(l.replace(/s$/, ''));
+    if (/t?jes?$/.test(l)) v.add(l.replace(/t?jes?$/, ''));
+    if (/en$/.test(l)) { const k = l.replace(/en$/, ''); v.add(k); const m = k.match(/^(.*[^aeiou])([aeiou])([^aeiou])$/); if (m) v.add(m[1] + m[2] + m[2] + m[3]); if (/(.)\1$/.test(k)) v.add(k.slice(0, -1)); }
+    return [...v].map(x => voor + x);
+  }
+  function afstand(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
+    return d[b.length];
+  }
+  // "2 kokmeeuwen", "twee kokmeeuwen", "kokmeeuw 3", "drie keer staartmees" -> { naam, n } of null
+  function begrijp(zin) {
+    const w = kaal(zin).split(' ').filter(Boolean); let n = null; const rest = [];
+    for (const x of w) { const g = getal(x); if (g != null && n == null && !(g === 1 && x === 'een' && rest.length)) n = g; else if (!VUL.has(x)) rest.push(x); }
+    if (!rest.length) return null;
+    const namen = Object.keys(D.alle), tekst = rest.join(' ');
+    const vormen = enkelvouden(tekst).flatMap(v => [v, v.replace(/ /g, '')]);
+    const sleutel = x => kaal(x).replace(/ /g, '');
+    for (const v of vormen) { const h = namen.find(nm => sleutel(nm) === v.replace(/ /g, '')); if (h) return { naam: h, n: n || 1 }; }
+    let best = null, bd = 99;
+    for (const nm of namen) { const k = sleutel(nm); for (const v of vormen) { const d = afstand(k, v.replace(/ /g, '')); if (d < bd) { bd = d; best = nm; } } }
+    return best && bd <= Math.max(1, Math.floor(sleutel(best).length * 0.15)) ? { naam: best, n: n || 1 } : null;
+  }
+  function spraakMelding() {
+    const m = SP.melding; if (!m) return '';
+    if (m.soort === 'ok') return `<div class="dl-spraakmelding" role="status"><span><b>${esc(m.naam)}</b>, ${m.n} gezien. Opgeslagen.<small>Gehoord: “${esc(m.gehoord)}”</small></span><button data-dl="spraakterug">Ongedaan maken</button></div>`;
+    return `<div class="dl-spraakmelding zacht" role="status"><span>${esc(m.tekst)}${m.gehoord ? `<small>Gehoord: “${esc(m.gehoord)}”</small>` : ''}</span></div>`;
+  }
+  function zetMelding(m, ms) { SP.melding = m; clearTimeout(SP.mt); if (ms) SP.mt = setTimeout(() => { SP.melding = null; if (location.hash.startsWith('#/daglijst')) teken(false); }, ms); }
+  function luister(opnieuw) {
+    if (!SR) return;
+    if (!opnieuw) SP.pogingen = 0;
+    try { SP.rec && SP.rec.abort(); } catch (e) {}
+    const r = new SR(); SP.rec = r; r.lang = 'nl-NL'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 5;
+    let klaar = false;
+    r.onresult = e => {
+      klaar = true; const alts = [...e.results[0]].map(a => a.transcript);
+      for (const a of alts) { const b = begrijp(a); if (b) { SP.status = ''; spraakOpslaan(b.naam, b.n, a); return; } }
+      // niet verstaan: meteen opnieuw luisteren (max 2 keer achter elkaar), anders vraagt de knop om een tik
+      SP.pogingen++;
+      zetMelding({ soort: 'niet', tekst: SP.pogingen <= 2 ? 'Dat verstond ik niet. Zeg het nog een keer.' : 'Dat verstond ik niet. Tik op de microfoon en zeg het nog een keer.', gehoord: alts[0] || '' }, 0);
+      if (SP.pogingen <= 2) { SP.status = 'luistert'; teken(false); setTimeout(() => { try { luister(true); } catch (e) { SP.status = ''; teken(false); } }, 250); }
+      else { SP.status = ''; teken(false); }
+    };
+    r.onerror = e => {
+      klaar = true; SP.status = '';
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') zetMelding({ soort: 'niet', tekst: 'De microfoon staat uit voor deze app. Zet hem aan bij de instellingen van je telefoon.' }, 9000);
+      else if (e.error === 'no-speech') zetMelding(null);
+      else if (e.error !== 'aborted') zetMelding({ soort: 'niet', tekst: 'Inspreken lukte nu niet. Tik op de microfoon en probeer het nog een keer.' }, 7000);
+      teken(false);
+    };
+    r.onend = () => { if (!klaar && SP.status === 'luistert') { SP.status = ''; teken(false); } };
+    r.start(); SP.status = 'luistert'; if (!opnieuw) zetMelding(null); teken(false);
+  }
+  function spraakOpslaan(naam, n, gehoord) {
+    const t = Date.now(), p = huidigePlek(), vers = p && Date.now() - p.t < 120000 && p.lat != null;
+    const l = lijsten(); const dag = l[vandaagStr()] ||= {};
+    const r = dag[naam] ||= { eerste: t, tikken: [] }; const nieuw = !r.tikken.length;
+    r.tikken.push({ t, n, lat: vers ? p.lat : null, lon: vers ? p.lon : null, nauwkeurig: vers ? p.nauwkeurig : null });
+    r.tikken.sort((x, y) => x.t - y.t); r.eerste = r.tikken[0].t;
+    bewaar(l);
+    if (!vers) plek(t, naam);
+    zetMelding({ soort: 'ok', naam, n, t, gehoord }, 9000);
+    UI.dq = ''; teken(false); puls();
+    if (nieuw) eersteMelder(naam);
+  }
+  function spraakTerug() {
+    const m = SP.melding; if (!m || m.soort !== 'ok') return;
+    const l = lijsten(); const r = l[vandaagStr()]?.[m.naam];
+    if (r) { r.tikken = r.tikken.filter(x => x.t !== m.t); if (!r.tikken.length) delete l[vandaagStr()][m.naam]; else r.eerste = r.tikken[0].t; bewaar(l); }
+    zetMelding(null); teken(false);
+  }
+  window.__dlSpraak = { begrijp };
+
   // ---------- tikken ----------
   // Knop Aanpassen op het kleine kaartje: verschijnt bij tikken én meteen zodra je over het kaartje schuift (Jidde 15 dec).
   function toonAanpas(mini) { mini.classList.add('toon'); clearTimeout(mini._t); mini._t = setTimeout(() => mini.classList.remove('toon'), 4000); mini.querySelector('.dl-aanpas').tabIndex = 0; }
@@ -363,6 +461,8 @@ const Daglijst = (() => {
       const balk = document.querySelector('.dl-groepbalk'); if (balk && window.scrollY > balk.offsetTop) window.scrollTo(0, balk.offsetTop - 4);
       const aan = document.querySelector('.dl-gchip.aan'); if (aan) aan.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     }
+    else if (a === 'spraak') { if (SP.status === 'luistert') { try { SP.rec && SP.rec.stop(); } catch (e) {} SP.status = ''; teken(false); } else luister(false); }
+    else if (a === 'spraakterug') spraakTerug();
     else if (!b) return;
     else if (a === 'sluit') sluitBlad();
     else if (a === 'stap') { b.n = Math.max(1, b.n + +d.s); tekenBlad(); }
