@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken, #/jij
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken, #/jij, #/jij/instellingen
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -107,7 +107,16 @@ function ooitGezien(naam) { // in je Waarneming-export, of op een eerdere dag ge
 const NIEUW = '<span class="nwster groot" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>'; // in de hoek van de grote foto
 // Label Nieuw alleen als je kijklijst al vogels bevat (Jidde 11 dec 14:14), anders is elke vogel 'nieuw'.
 // Nieuw-sterretje alleen na een Waarneming-import (Jidde 13 dec 20:46); opgeslagen daglijsten tellen later mee als er accounts zijn
-const heeftKijklijst = () => Object.keys(levenslijst().soorten || {}).length > 0;
+// Nieuw-bolletjes alleen met een account (Jidde 18 dec 17:34) én een eigen lijst: je Waarneming-lijst of een eerder opgeslagen
+// daglijst (die tellen dan mee). Zonder account zie je ze nooit, anders heeft bij de eerste keer openen elke vogel een bolletje.
+const eigenLijstActief = () => {
+  if (!localStorage.getItem('vogelapp.auth')) return false;
+  if (Object.keys(levenslijst().soorten || {}).length) return true;
+  let af = {}; try { af = JSON.parse(localStorage.getItem('vogelapp.afgerond') || '{}'); } catch (e) {}
+  const v = vandaagStr();
+  return Object.entries(lijsten()).some(([dag, l]) => (dag !== v || af[dag]) && Object.keys(l || {}).length);
+};
+const heeftKijklijst = eigenLijstActief;
 const NWTEKST = '<span class="nwtekst"><i aria-hidden="true"></i>Nieuwe vogelsoort voor jouw lijst</span>'; // soortpagina: tekst onder de naam (Jidde 13 dec)
 const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
@@ -600,9 +609,9 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? (arg === 'instellingen' ? Profiel.instellingenScherm() : Profiel.scherm()) : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
-  if (naam === 'jij') Profiel.na();
+  if (naam === 'jij' && arg !== 'instellingen') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();

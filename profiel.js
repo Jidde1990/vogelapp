@@ -265,7 +265,7 @@ const Profiel = (() => {
     if (!punten.length) {
       if (kaart) { kaart.remove(); kaart = null; }
       const e = gegevens().eerst[n];
-      doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Laad je Waarneming-lijst opnieuw in (bij Instellingen), dan komen ook de plekken op de kaart.`}</p>`;
+      doel.innerHTML = `<p class="sk-fout">${w.length ? 'Bij deze waarnemingen is geen plek bewaard.' : `Volgens je Waarneming-lijst zag je hem voor het eerst op ${esc(datumLang(e.dag))} ${esc(e.dag.slice(0, 4))}. Laad je Waarneming-lijst opnieuw in (via het tandwiel rechtsboven), dan komen ook de plekken op de kaart.`}</p>`;
       return;
     }
     // Nieuw dit jaar (Jidde 15 dec): de stip waar je een soort dit jaar voor het eerst ooit zag, in oranje
@@ -342,22 +342,23 @@ const Profiel = (() => {
   }
 
   // ---------- scherm ----------
+const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>';
   function scherm() {
-    if (!D.alle || !D.soortenlijst) return '<section class="pf-kop"><div class="streep"></div><h1>Jij</h1></section>'; // data nog niet binnen
+    if (!D.alle || !D.soortenlijst) return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>`; // data nog niet binnen
     laadExtra();
     const naam = leesNaam();
     const { eerst, dagen } = gegevens();
     const gezien = new Set(Object.keys(eerst).filter(n => D.alle[n] || D.soortenlijst?.soorten?.[n]));
     const totaal = Object.keys(eerst).length;
-    const kop = `<section class="pf-kop"><div class="streep"></div><h1>${naam ? `Hoi ${esc(naam)}` : 'Jij'}</h1>
+    const kop = `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>${naam ? `Hoi ${esc(naam)}` : 'Jij'}</h1>
       ${dagen.length ? `<p class="sub">Vogelt met de app sinds ${esc(datumLang(dagen[0].dag))}${dagen[0].dag.slice(0, 4) !== vandaagStr().slice(0, 4) ? ' ' + dagen[0].dag.slice(0, 4) : ''}</p>` : ''}</section>`;
-    const account = typeof Account !== 'undefined' ? Account.blok() : '';
+    const account = '';
     if (!totaal) return kop + account + `<section class="pf-leeg">
         <p>Hier zie je straks alles over jouw vogels: hoeveel soorten je zag, wat nieuw was en wat je nog kunt ontdekken.</p>
         <a class="knop-donker breed" href="#/daglijst">Begin een daglijst</a>
         <label class="knop-wit-rand pf-breed">Laad je Waarneming-lijst in<input id="export" type="file" accept=".csv,text/csv" hidden></label>
         ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-      </section>` + instellingen(naam);
+      </section>`;
 
     // Kopblok (Jidde 15 dec 12:50): totaal in Nederland, daarvan dit jaar, en hoeveel dit jaar nieuw op je lijst kwamen
     const jaar = vandaagStr().slice(0, 4);
@@ -385,20 +386,27 @@ const Profiel = (() => {
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
     }).join('')}</div></section>` : ''}
     ${grp.length ? `<section><h2 class="pf-h">Jouw lijst vs. vogels per groep</h2><div class="pf-kaart pf-rijen pf-groepen${st.alleGroepen ? ' alle' : ''}${st.balkGetoond ? '' : ' pf-balk-in'}">${grp.map((r, i) => groepRij(r, i, gezien, eerst)).join('')}${grp.length > 6 ? `<button class="pf-link pf-meer" data-actie="pf-groepen" data-n="${grp.length}">${st.alleGroepen ? 'Minder groepen' : `Alle ${grp.length} groepen`}</button>` : ''}</div><p class="bron">Telt de vogels die je in Nederland ieder jaar kunt zien. Tik op een groep om de hele lijst te zien.</p></section>` : ''}
-    ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}
-    ${instellingen(naam)}`;
+    ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}`;
   }
 
-  function instellingen(naam) {
-    const ll = levenslijst(); const n = Object.keys(ll.soorten || {}).length;
-    return `<section><h2 class="pf-h">Instellingen</h2><div class="pf-kaart pf-rijen">
+  // ---------- pagina Instellingen (achter het tandwiel rechtsboven, Jidde 18 dec) ----------
+  function instellingenScherm() {
+    const naam = leesNaam(), ll = levenslijst(); const n = Object.keys(ll.soorten || {}).length;
+    const A = typeof Account !== 'undefined' && Account.aan ? Account : null;
+    return `<section class="pf-instkop"><a href="#/jij" class="terug-tekst">${ICON.terug}Jij</a><div class="streep"></div><h1>Instellingen</h1></section>
+    ${A ? A.instellingen() : ''}
+    <section><h2 class="pf-h">Over jou</h2><div class="pf-kaart pf-rijen">
       <div class="pf-inst"><b>Je naam</b>${st.naamBewerk
         ? `<form class="pf-naamform" data-pfnaam><input id="pfnaam" value="${esc(naam)}" maxlength="30" autocomplete="given-name" aria-label="Je naam"><button class="knop-donker">Bewaar</button></form>`
         : `<button class="pf-link" data-actie="pf-naam">${naam ? esc(naam) : 'Vul in'}</button>`}</div>
       <div class="pf-inst"><b>Waarneming-lijst</b><label class="pf-link">${n ? `${n} soorten · ${esc(datumKort(ll.ingeladen))}` : 'Inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label></div>
       ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-      ${typeof Account !== 'undefined' ? Account.instellingen() : ''}
-    </div><p class="bron">${typeof Account !== 'undefined' && Account.ingelogd() ? 'Je lijst staat veilig in je account en op deze telefoon.' : 'Alles blijft op deze telefoon.'} Je naam staat ook op de afbeelding als je een daglijst deelt.</p></section>`;
+    </div><p class="bron">Je naam staat op de afbeelding als je een daglijst deelt. Met je Waarneming-lijst weet de app welke vogels je al eerder zag.</p></section>
+    ${A ? A.beheer() : `<p class="bron">Alles wat je in de app doet, blijft op deze telefoon.</p>`}
+    <section><h2 class="pf-h">Over Roekoe</h2><div class="pf-kaart pf-rijen">
+      <div class="pf-rijknop"><b>Privacy</b><span>Je account staat bij een dienst in Europa (Frankfurt). Je e-mailadres gebruiken we alleen om je te laten inloggen.</span></div>
+      <div class="pf-rijknop"><b>Privacyverklaring en gebruiksvoorwaarden</b><span>Komen hier te staan vóór de lancering.</span></div>
+    </div></section>`;
   }
 
   // Getallen bovenaan tellen één keer per bezoek rustig op (Jidde 15 dec: soepel, 1,4 s). Het scherm kan tijdens het
@@ -478,5 +486,5 @@ const Profiel = (() => {
     st.naamBewerk = false; herteken();
     if (typeof Account !== 'undefined') Account.bewaarNaam(v);
   });
-  return { scherm, na };
+  return { scherm, instellingenScherm, na };
 })();

@@ -6,8 +6,8 @@ const Account = (() => {
   const C = window.VOGELAPP_ACCOUNT || {};
   const AAN = !!(C.url && C.sleutel);
   const META = 'vogelapp.sync', AF = 'vogelapp.afgerond', DL = 'vogelapp.daglijsten', LL = 'vogelapp.levenslijst', NM = 'vogelapp.naam';
-  const S = { sb: null, gebruiker: null, stap: 'mail', mail: '', melding: '', fout: false, bezig: false, laden: null, verwijder: false, wacht: null, nogEens: false };
-  const leeg = () => ({ blok: () => '', instellingen: () => '', ingelogd: () => false, bewaarNaam: () => {}, aan: false });
+  const S = { sb: null, gebruiker: null, stap: 'nieuw', waarom: '', vraag: false, mail: '', melding: '', fout: false, bezig: false, laden: null, verwijder: false, wacht: null, nogEens: false };
+  const leeg = () => ({ blok: () => '', instellingen: () => '', beheer: () => '', vraagBijOpslaan: () => '', naOpslaan: () => {}, ingelogd: () => false, bewaarNaam: () => {}, aan: false });
   if (!AAN) return leeg();
 
   // ---------- opslag op de telefoon ----------
@@ -128,33 +128,73 @@ const Account = (() => {
   }
 
   // ---------- inloggen ----------
+  // Account maken met e-mail + zelfgekozen wachtwoord (Jidde 18 dec): Safari bewaart het in de sleutelhanger, daarna Face ID.
+  // Bevestigen van je adres en 'wachtwoord vergeten' gaan met een 6-cijferige code uit de mail.
+  // Stappen: nieuw (account maken) | inlog (wachtwoord) | code (code uit de mail invullen) | ww (nieuw wachtwoord kiezen, ingelogd)
   const geldigeMail = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
-  async function stuurCode(mail) {
+  const MIN_WW = 8;
+  S.stap = localStorage.getItem('vogelapp.ooitAccount') ? 'inlog' : 'nieuw';
+  const netjes = e => e?.status === 429 ? 'Er zijn net te veel pogingen gedaan. Probeer het over een paar minuten opnieuw.' : 'Dat lukte niet. Heb je internet?';
+  async function maak(mail, ww) {
+    if (!geldigeMail(mail)) return melden('Dit e-mailadres klopt niet helemaal.', true);
+    if (ww.length < MIN_WW) return melden(`Kies een wachtwoord van minstens ${MIN_WW} tekens.`, true);
+    S.mail = mail; melden('Even geduld…');
+    try {
+      const sb = await laad(); const { data, error } = await sb.auth.signUp({ email: mail, password: ww }); if (error) throw error;
+      if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { S.stap = 'inlog'; return melden('Er is al een account met dit e-mailadres. Log in met je wachtwoord.', true); }
+      if (data.session) return gelukt(data.user);
+      S.stap = 'code'; S.waarom = 'bevestig'; melden('');
+    } catch (e) { melden(/already|registered/i.test(e?.message || '') ? 'Er is al een account met dit e-mailadres. Log in met je wachtwoord.' : netjes(e), true); if (/already|registered/i.test(e?.message || '')) { S.stap = 'inlog'; herteken(); } }
+  }
+  async function inlog(mail, ww) {
     if (!geldigeMail(mail)) return melden('Dit e-mailadres klopt niet helemaal.', true);
     S.mail = mail; melden('Even geduld…');
-    try { const sb = await laad(); const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true } }); if (error) throw error; S.stap = 'code'; melden(''); }
-    catch (e) { melden(e?.status === 429 ? 'Er zijn net te veel codes verstuurd. Probeer het over een paar minuten opnieuw.' : 'Versturen lukte niet. Heb je internet?', true); }
+    try { const sb = await laad(); const { data, error } = await sb.auth.signInWithPassword({ email: mail, password: ww }); if (error) throw error; gelukt(data.user); }
+    catch (e) {
+      if (/not confirmed/i.test(e?.message || '')) return stuurCode(mail, 'bevestig');
+      melden(e?.status === 400 || /invalid/i.test(e?.message || '') ? 'Dit e-mailadres of wachtwoord klopt niet.' : netjes(e), true);
+    }
+  }
+  async function stuurCode(mail, waarom = 'vergeten') {
+    if (!geldigeMail(mail)) return melden('Vul eerst je e-mailadres in.', true);
+    S.mail = mail; melden('Even geduld…');
+    try { const sb = await laad(); const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: false } }); if (error) throw error; S.stap = 'code'; S.waarom = waarom; melden(''); }
+    catch (e) { melden(/signups not allowed|not found/i.test(e?.message || '') ? 'Er is nog geen account met dit e-mailadres.' : netjes(e), true); }
   }
   async function controleerCode(code) {
     code = code.replace(/\D/g, '');
-    if (code.length < 6) return melden('De code heeft minstens 6 cijfers.', true);
+    if (code.length < 6) return melden('De code heeft 6 cijfers.', true);
     melden('Even geduld…');
     try {
-      const sb = await laad(); const { data, error } = await sb.auth.verifyOtp({ email: S.mail, token: code, type: 'email' }); if (error) throw error;
-      S.gebruiker = data.user; S.stap = 'mail'; melden('Ingelogd. Je lijst wordt nu bewaard in je account.');
-      await sync(); herteken();
+      const sb = await laad();
+      let r = await sb.auth.verifyOtp({ email: S.mail, token: code, type: 'email' });
+      if (r.error && S.waarom === 'bevestig') r = await sb.auth.verifyOtp({ email: S.mail, token: code, type: 'signup' });
+      if (r.error) throw r.error;
+      // Wachtwoord vergeten: na de code meteen een nieuw wachtwoord laten kiezen
+      gelukt(r.data.user, S.waarom === 'vergeten' ? 'ww' : null);
     } catch (e) { melden('Deze code klopt niet of is verlopen. Vraag een nieuwe aan.', true); }
+  }
+  async function nieuwWw(ww) {
+    if (ww.length < MIN_WW) return melden(`Kies een wachtwoord van minstens ${MIN_WW} tekens.`, true);
+    melden('Even geduld…');
+    try { const { error } = await S.sb.auth.updateUser({ password: ww }); if (error) throw error; S.stap = 'nieuw'; melden('Je nieuwe wachtwoord is bewaard.'); }
+    catch (e) { melden(/different|same/i.test(e?.message || '') ? 'Dit is je huidige wachtwoord. Kies een ander.' : netjes(e), true); }
+  }
+  async function gelukt(gebruiker, volgende = null) {
+    S.gebruiker = gebruiker; S.stap = volgende || 'nieuw'; S.vraag = false; schrijf('vogelapp.ooitAccount', '1');
+    melden(volgende === 'ww' ? 'Je bent ingelogd. Kies nu een nieuw wachtwoord.' : 'Gelukt! Je lijst wordt nu bewaard in je account.');
+    await sync(); herteken();
   }
   async function uitloggen() {
     try { await S.sb?.auth.signOut(); } catch (e) {}
-    S.gebruiker = null; const m = meta(); m.uid = null; m.pull = null; m.dag = {}; m.profiel = ''; bewaarMeta(m);
-    melden('Uitgelogd. Je lijst staat nog op deze telefoon.');
+    S.gebruiker = null; S.stap = 'inlog'; const m = meta(); m.uid = null; m.pull = null; m.dag = {}; m.profiel = ''; bewaarMeta(m);
+    melden('Je bent uitgelogd. Je lijst staat nog op deze telefoon.');
   }
   async function verwijder() {
     melden('Even geduld…');
     try {
       const { error } = await S.sb.rpc('verwijder_mijn_account'); if (error) throw error;
-      await uitloggen(); S.verwijder = false; melden('Je account en alles wat erin stond, is verwijderd. Op deze telefoon staat je lijst nog.');
+      await uitloggen(); S.verwijder = false; S.stap = 'nieuw'; melden('Je account en alles wat erin stond, is verwijderd. Op deze telefoon staat je lijst nog.');
     } catch (e) { melden('Verwijderen lukte niet. Probeer het later opnieuw.', true); }
   }
   function download() {
@@ -163,41 +203,80 @@ const Account = (() => {
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
   function melden(t, fout = false) { S.melding = t; S.fout = fout; herteken(); }
-  function herteken() { if (D.alle && location.hash.startsWith('#/jij')) { const y = scrollY; teken(false); scrollTo(0, y); } }
-
-  // ---------- op de Jij-pagina ----------
-  const regel = () => S.melding ? `<p class="acc-melding${S.fout ? ' fout' : ''}" role="status">${esc(S.melding)}</p>` : '';
-  function blok() {
-    if (S.gebruiker) return S.melding && !S.verwijder ? `<section class="pf-kaart acc">${regel()}</section>` : '';
-    if (S.stap === 'code') return `<section class="pf-kaart acc">
-      <h2 class="pf-h">Vul je code in</h2>
-      <p>We stuurden een code naar <b>${esc(S.mail)}</b>. Zie je niets? Kijk ook bij je spam.</p>
-      <form data-accform="code"><input id="acccode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" aria-label="Code uit je mail"><button class="knop-donker">Inloggen</button></form>
-      ${regel()}<button class="pf-link" data-acc="opnieuw">Ander e-mailadres of nieuwe code</button></section>`;
-    return `<section class="pf-kaart acc">
-      <h2 class="pf-h">Bewaar je lijst</h2>
-      <p>Log in met je e-mailadres. Dan raak je niets kwijt als je een nieuwe telefoon krijgt. Je hebt geen wachtwoord nodig.</p>
-      <form data-accform="mail"><input id="accmail" type="email" autocomplete="email" inputmode="email" placeholder="jij@voorbeeld.nl" value="${esc(S.mail)}" aria-label="Je e-mailadres"><button class="knop-donker">Stuur code</button></form>
-      ${regel()}</section>`;
+  function herteken() {
+    if (!D.alle || !/^#\/(jij|daglijst)/.test(location.hash)) return;
+    const y = scrollY; teken(false); scrollTo(0, y);
   }
+
+  // ---------- formulieren ----------
+  const regel = () => S.melding ? `<p class="acc-melding${S.fout ? ' fout' : ''}" role="status">${esc(S.melding)}</p>` : '';
+  const mailVeld = (auto = 'username') => `<input id="accmail" name="email" type="email" autocomplete="${auto}" inputmode="email" placeholder="E-mailadres" value="${esc(S.mail)}" aria-label="Je e-mailadres" required>`;
+  const wwVeld = (nieuw) => `<input id="accww" name="password" type="password" autocomplete="${nieuw ? 'new-password' : 'current-password'}" placeholder="${nieuw ? `Kies een wachtwoord (min. ${MIN_WW} tekens)` : 'Wachtwoord'}" aria-label="Wachtwoord"${nieuw ? ` minlength="${MIN_WW}"` : ''} required>`;
+  // Het formulier om in te loggen of een account te maken. Staat op de pagina Instellingen en onder de daglijst bij Opslaan.
+  function formulier(kop = true) {
+    if (S.stap === 'code') return `${kop ? '<h2 class="pf-h">Vul je code in</h2>' : ''}
+      <p>We stuurden een code van 6 cijfers naar <b>${esc(S.mail)}</b>. Zie je niets? Kijk ook bij je spam.</p>
+      <form class="acc-form" data-accform="code"><input id="acccode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="Code uit je mail"><button class="knop-donker">${S.waarom === 'bevestig' ? 'Bevestig' : 'Inloggen'}</button></form>
+      ${regel()}<button class="pf-link" data-acc="terug">Terug</button>`;
+    if (S.stap === 'inlog') return `${kop ? '<h2 class="pf-h">Inloggen</h2>' : ''}
+      <form class="acc-form stapel" data-accform="inlog">${mailVeld()}${wwVeld(false)}<button class="knop-donker">Inloggen</button></form>
+      ${regel()}<div class="acc-links"><button class="pf-link" data-acc="vergeten">Wachtwoord vergeten? Log in met een code</button><button class="pf-link" data-acc="nieuw">Nog geen account? Maak er een</button></div>`;
+    return `${kop ? '<h2 class="pf-h">Maak een account</h2>' : ''}
+      <p>Dan staat je lijst veilig in je account en raak je niets kwijt als je een nieuwe telefoon krijgt.</p>
+      <form class="acc-form stapel" data-accform="nieuw">${mailVeld()}${wwVeld(true)}<button class="knop-donker">Account maken</button></form>
+      ${regel()}<div class="acc-links"><button class="pf-link" data-acc="inlog">Heb je al een account? Log in</button></div>`;
+  }
+  // Losse melding bovenaan de Jij-pagina (bijv. net ingelogd of uitgelogd): de rest staat achter het tandwiel
+  function blok() { return ''; }
+
+  // ---------- pagina Instellingen: het deel over je account ----------
   function instellingen() {
+    if (!S.gebruiker) return `<section class="pf-kaart acc">${formulier()}</section>`;
+    const ww = S.stap === 'ww';
+    return `<section><h2 class="pf-h">Account</h2><div class="pf-kaart pf-rijen acc">
+      <div class="pf-inst"><b>E-mailadres</b><span class="acc-mail">${esc(S.gebruiker.email || '')}</span></div>
+      <div class="pf-inst${ww ? ' acc-open' : ''}"><b>Wachtwoord</b>${ww ? '' : '<button class="pf-link" data-acc="ww">Wijzigen</button>'}
+        ${ww ? `<form class="acc-form" data-accform="ww"><input type="email" name="email" autocomplete="username" value="${esc(S.gebruiker.email || '')}" hidden><input id="accww" name="password" type="password" autocomplete="new-password" placeholder="Nieuw wachtwoord" aria-label="Nieuw wachtwoord" minlength="${MIN_WW}" required><button class="knop-donker">Bewaar</button></form>` : ''}</div>
+      ${S.melding && !S.verwijder ? `<div class="acc-meld">${regel()}</div>` : ''}
+    </div><p class="bron">Je lijst staat op deze telefoon én veilig in je account. Op een nieuwe telefoon log je in en staat alles er weer op.</p></section>`;
+  }
+  // Onderaan de pagina Instellingen: uitloggen en je gegevens
+  function beheer() {
     if (!S.gebruiker) return '';
-    return `<div class="pf-inst"><b>Account</b><span class="acc-mail">${esc(S.gebruiker.email || '')}</span></div>
-      <div class="pf-inst acc-knoppen"><button class="pf-link" data-acc="download">Download je gegevens</button><button class="pf-link" data-acc="uit">Uitloggen</button></div>
-      ${S.verwijder ? `<div class="acc-zeker"><p>Weet je het zeker? Je account en alle daglijsten in je account worden voorgoed verwijderd.</p>
+    return `<section><h2 class="pf-h">Je gegevens</h2><div class="pf-kaart pf-rijen">
+      <button class="pf-rijknop" data-acc="download"><b>Download je gegevens</b><span>Al je daglijsten en je naam in één bestand</span></button>
+      <button class="pf-rijknop" data-acc="uit"><b>Uitloggen</b><span>Je lijst blijft op deze telefoon staan</span></button>
+      ${S.verwijder ? `<div class="acc-zeker"><p>Weet je het zeker? Je account en alle daglijsten in je account worden voorgoed verwijderd. Op deze telefoon blijft je lijst staan.</p>
         <div class="acc-knoppen"><button class="knop-wit-rand klein" data-acc="nee">Annuleer</button><button class="acc-rood" data-acc="ja">Verwijder alles</button></div>${regel()}</div>`
-        : `<div class="pf-inst"><button class="pf-link rood" data-acc="verwijder">Account verwijderen</button></div>`}`;
+        : `<button class="pf-rijknop rood" data-acc="verwijder"><b>Account verwijderen</b><span>Alles in je account wordt voorgoed gewist</span></button>`}
+    </div></section>`;
+  }
+  // Onder de daglijst bij Opslaan zonder account (Jidde 18 dec): vragen om een account. Je lijst gaat nooit verloren.
+  function vraagBijOpslaan() {
+    if (S.gebruiker || !S.vraag) return '';
+    return `<section class="acc acc-vraag" id="accvraag">
+      <h2 class="pf-h">Bewaar je daglijst in een account</h2>
+      ${formulier(false)}
+      <button class="pf-link grijs" data-acc="later">Nu niet</button></section>`;
   }
 
   document.addEventListener('submit', e => {
     const f = e.target.closest('[data-accform]'); if (!f) return; e.preventDefault();
-    if (f.dataset.accform === 'mail') stuurCode(($('#accmail')?.value || '').trim().toLowerCase());
+    const mail = ($('#accmail')?.value || '').trim().toLowerCase(), ww = $('#accww')?.value || '';
+    const soort = f.dataset.accform;
+    if (soort === 'nieuw') maak(mail, ww);
+    else if (soort === 'inlog') inlog(mail, ww);
+    else if (soort === 'ww') nieuwWw(ww);
     else controleerCode($('#acccode')?.value || '');
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-acc]'); if (!b) return;
-    const a = b.dataset.acc;
-    if (a === 'opnieuw') { S.stap = 'mail'; melden(''); }
+    const a = b.dataset.acc, mail = ($('#accmail')?.value || S.mail || '').trim().toLowerCase();
+    if (a === 'nieuw' || a === 'inlog') { S.mail = mail; S.stap = a; melden(''); }
+    else if (a === 'vergeten') stuurCode(mail, 'vergeten');
+    else if (a === 'terug') { S.stap = S.waarom === 'bevestig' ? 'nieuw' : 'inlog'; melden(''); }
+    else if (a === 'ww') { S.stap = 'ww'; melden(''); const i = $('#accww'); if (i) i.focus(); }
+    else if (a === 'later') { S.vraag = false; melden(''); }
     else if (a === 'uit') uitloggen();
     else if (a === 'download') download();
     else if (a === 'verwijder') { S.verwijder = true; melden(''); }
@@ -205,5 +284,8 @@ const Account = (() => {
     else if (a === 'ja') verwijder();
   });
 
-  return { blok, instellingen, ingelogd: () => !!S.gebruiker, bewaarNaam: () => {}, aan: true, sync };
+  // Daglijst opgeslagen zonder account: vraag erom (één keer per keer opslaan)
+  function naOpslaan() { if (S.gebruiker) return; S.vraag = true; S.stap = S.stap === 'code' ? 'code' : (localStorage.getItem('vogelapp.ooitAccount') ? 'inlog' : 'nieuw'); S.melding = ''; herteken(); setTimeout(() => $('#accvraag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
+
+  return { blok, instellingen, beheer, vraagBijOpslaan, naOpslaan, ingelogd: () => !!S.gebruiker || !!localStorage.getItem('vogelapp.auth'), bewaarNaam: () => {}, aan: true, sync };
 })();

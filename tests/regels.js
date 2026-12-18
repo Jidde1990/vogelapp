@@ -201,7 +201,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   if (await p12.evaluate(() => !!window.__gebiedKaart)) for (const g of ['n1', 'n72', 'n3']) { await p12.evaluate(x => window.__gebiedKaart(x), g); await p12.waitForTimeout(700); await kijk12('kaartje ' + g); }
   for (const h of ['#/daglijst', '#/herken', '#/soort/brilduiker']) { await p12.goto(BASE + '/' + h); await p12.waitForTimeout(1500); await kijk12(h); }
   UIT('Geen teksten die twijfel over de data uitstralen (I20)', f12);
-  // I22: zonder kijklijst (geen import) nergens "nieuw" of "nog niet in jouw kijklijst"; met kijklijst blijven bolletje en "N nieuw" bij elkaar (Jidde 15 dec).
+  // I22 (bijgewerkt 18 dec: alleen met account): zonder account of zonder kijklijst nergens "nieuw" of "nog niet in jouw kijklijst"; met kijklijst blijven bolletje en "N nieuw" bij elkaar (Jidde 15 dec).
   const f13 = [];
   const c13 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', geolocation: { latitude: 52.381, longitude: 4.636 }, permissions: ['geolocation'] });
   const p13 = await c13.newPage();
@@ -209,11 +209,15 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   const t13 = await p13.evaluate(() => document.getElementById('home').innerText);
   const m13 = t13.match(/\d+\s*nieuwe?\b|nog niet in jouw (kijk|waarnemingen)lijst/i); if (m13) f13.push('zonder kijklijst staat er toch: "' + m13[0] + '"');
   await p13.evaluate(() => localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ soorten: { Merel: '2020-01-01', Koolmees: '2020-01-01' } })));
+  // Sinds 18 dec (Jidde): Nieuw alleen MET account. Import zonder account = nog steeds nergens nieuw.
+  await p13.reload(); await p13.waitForTimeout(3500);
+  if (await p13.locator('.nwster, .gk .nwt').count()) f13.push('Nieuw te zien zonder account (alleen een ingeladen lijst)');
+  await p13.evaluate(() => localStorage.setItem('vogelapp.auth', JSON.stringify({ access_token: 'x', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'test' } })));
   await p13.reload(); await p13.waitForTimeout(3500);
   const nw13 = await p13.evaluate(() => [...document.querySelectorAll('.gk .nwt')].map(e => e.getClientRects().length));
   if (!nw13.length) f13.push('met kijklijst geen "N nieuw" bij de gebieden');
   if (nw13.some(n => n > 1)) f13.push('bolletje en "N nieuw" vallen uit elkaar over twee regels');
-  UIT('Nieuw alleen met kijklijst, netjes op één regel (I22)', f13);
+  UIT('Nieuw alleen met account en kijklijst, netjes op één regel (I22)', f13);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

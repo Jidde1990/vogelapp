@@ -129,6 +129,8 @@ const Daglijst = (() => {
     const laatste = Math.max(0, ...Object.values(dag).flatMap(r => (r.tikken || []).map(t => t.t)));
     return laatste > ts ? null : ts;
   }
+  // Opgeslagen zonder account: onder de daglijst vragen om een account (Jidde 18 dec). De lijst blijft altijd op de telefoon.
+  const vraagAccount = () => { if (typeof Account !== 'undefined' && Account.aan && !Account.ingelogd()) Account.naOpslaan(); };
   function rondAf() { const a = afgerondLijst(); a[vandaagStr()] = Date.now(); localStorage.setItem(AF_KEY, JSON.stringify(a)); S.open = true; S.wis = false; teken(false); }
 
   function scherm() {
@@ -154,6 +156,7 @@ const Daglijst = (() => {
       ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke waarneming ook waar je was.</div>' : ''}
     </div>
     ${dagregel}
+    ${typeof Account !== 'undefined' ? Account.vraagBijOpslaan() : ''}
     <label class="veld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
     <div class="dl-lijst">${lijstDeel(m)}</div>
     ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
@@ -351,8 +354,8 @@ const Daglijst = (() => {
     else if (a === 'wis') { S.wis = true; teken(false); }
     else if (a === 'wisnee') { S.wis = false; teken(false); }
     else if (a === 'wisja') { const l = lijsten(); delete l[vandaagStr()]; bewaar(l); S.wis = false; S.open = false; teken(false); }
-    else if (a === 'afronden') rondAf();
-    else if (a === 'opslaandeel') { rondAf(); laadDelen().then(() => DaglijstDelen.open()).catch(() => {}); } // Opslaan en delen (Jidde 15 dec)
+    else if (a === 'afronden') { rondAf(); vraagAccount(); }
+    else if (a === 'opslaandeel') { rondAf(); vraagAccount(); laadDelen().then(() => DaglijstDelen.open()).catch(() => {}); } // Opslaan en delen (Jidde 15 dec)
     else if (a === 'deel') laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
     else if (a === 'alles') { S.alles = !S.alles; teken(false); }
     else if (a === 'weergave') { S.weergave = d.w; S.gekozen = null; localStorage.setItem('vogelapp.dlweergave', d.w); teken(false); }

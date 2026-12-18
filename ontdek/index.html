@@ -564,7 +564,16 @@ function toonNwUitleg() {
   el.querySelector('.bzk-x').onclick = () => { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); };
 }
 // Nieuw voor jou (sterretje, schakelaar) alleen na een Waarneming-import (Jidde 13 dec 20:46); daglijsten tellen later mee met accounts
-function heeftImport() { try { const ll = JSON.parse(localStorage.getItem('vogelapp.levenslijst') || 'null'); return !!(ll && ll.soorten && Object.keys(ll.soorten).length); } catch (e) { return false; } }
+// Vanaf 18 dec (Jidde): alleen met een account én een eigen lijst (Waarneming-import of een eerder opgeslagen daglijst). Zelfde regel als app.js eigenLijstActief.
+function heeftImport() {
+  try {
+    if (!localStorage.getItem('vogelapp.auth')) return false;
+    const ll = JSON.parse(localStorage.getItem('vogelapp.levenslijst') || 'null'); if (ll && ll.soorten && Object.keys(ll.soorten).length) return true;
+    const af = JSON.parse(localStorage.getItem('vogelapp.afgerond') || '{}'), dl = JSON.parse(localStorage.getItem('vogelapp.daglijsten') || '{}');
+    const d = new Date(), v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    return Object.entries(dl).some(([dag, l]) => (dag !== v || af[dag]) && Object.keys(l || {}).length);
+  } catch (e) { return false; }
+}
 const STER = '<span class="nwster" role="img" aria-label="Nieuw voor jou" title="Nieuw voor jou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>';
 // Oranje bolletje 'Nieuw voor jou' op elke vogelfoto (Jidde 13 dec): alleen na Waarneming-import.
 // Werkt vanzelf voor elk element met data-soort (of data-vogel) en een foto erin, ook voor nieuwe plekken.

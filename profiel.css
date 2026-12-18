@@ -162,3 +162,26 @@
 .pf-maanddagen{padding:0 0 6px 12px;border-left:2px solid #EEF0F6;margin:0 0 8px 4px}
 .pf-maanddagen .pf-dagblok+.pf-dagblok{border-top:1px solid #EEF0F6}
 .pf-dagblok .pf-daglijst{animation:none}
+/* Tandwiel rechtsboven op Jij en pagina Instellingen (Jidde 18 dec) */
+.pf-kop{position:relative}
+.pf-tandwiel{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:22px;background:var(--wit);display:flex;align-items:center;justify-content:center;color:var(--inkt)}
+.pf-tandwiel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-kop h1{padding-right:52px}
+.pf-instkop .terug-tekst{margin-bottom:10px}
+.pf-instkop h1{margin-bottom:4px}
+.pf-rijknop{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 0;font:inherit;color:inherit;cursor:pointer}
+.pf-rijknop b{display:block;font-size:14px}
+.pf-rijknop span{display:block;font-size:12.5px;color:var(--grijs);margin-top:2px}
+.pf-rijknop.rood b{color:#B3261E}
+.pf-inst .acc-mail{text-align:right;max-width:62%}
+.acc-form.stapel{flex-direction:column}
+.acc-form.stapel .knop-donker{width:100%}
+.acc-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}
+.acc-links .pf-link{padding:8px 0}
+.acc-open{flex-direction:column;align-items:stretch;padding-bottom:12px}
+.acc-open form{display:flex;gap:8px}
+.acc-meld{padding:6px 0 12px}
+.acc-vraag{background:var(--wit);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:0 0 0 2px var(--blauwlicht)}
+.acc-vraag .pf-h{font-size:18px}
+.pf-link.grijs{color:var(--grijs);font-weight:600}
+.pf-rijen>*+.pf-rijknop{border-top:1px solid #EEF0F6}
