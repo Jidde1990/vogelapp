@@ -49,7 +49,9 @@ const Daglijst = (() => {
   function lijstDeel(m) {
     const q = UI.dq.trim().toLowerCase();
     if (q) {
-      const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
+      // meest voorkomende soorten eerst: kans in heel NL deze maand (Jidde 18 dec: bij "duif" eerst houtduif); Stadsduif wordt weinig gemeld, net als in Herken
+      const KANS = (D.kansNL && D.kansNL.kans) || {}, vaak = n => Math.max(KANS[n] || 0, n === 'Stadsduif' ? 40 : 0);
+      const hits = Object.values(D.alle).filter(s => s.naam.toLowerCase().includes(q)).sort((a, b) => vaak(b.naam) - vaak(a.naam) || a.naam.localeCompare(b.naam, 'nl'));
       // zachte animatie: alleen soorten die er bij deze letter nieuw bijkomen schuiven in, de rest blijft rustig staan (Jidde 16 dec)
       const vorig = S.zoekVorig || new Set(); let k = 0;
       const html = hits.map(s => { const r = rij(s.naam, m); return vorig.has(s.naam) ? r : r.replace('class="dlrij krij', `style="--i:${Math.min(k++, 8)}" class="dl-zin dlrij krij`); }).join('');
