@@ -396,7 +396,7 @@ function schermSoort(slug, vanGebied, naamHint, kleedQ) {
   const p0 = D.soorten[slug];
   if (!p0) return schermTijdelijk(slug, naamHint);
   // Proef (Jidde 18 dec): knop Mannetje/Vrouwtje; hoofdfoto, kenmerkfoto en Lijkt op wisselen mee
-  const pk = p0.per_kleed, kz = pk ? (pk[(UI.mv || {})[slug]] ? UI.mv[slug] : pk[kleedQ] ? kleedQ : Object.keys(pk)[0]) : null;
+  const pk = p0.per_kleed, kz = pk ? (pk[kleedQ] ? kleedQ : Object.keys(pk)[0]) : null; // standaard altijd het eerste kleed (mannetje)
   const p = kz ? { ...p0, ...pk[kz], hero: p0.hero } : p0;
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
@@ -431,7 +431,7 @@ function schermSoort(slug, vanGebied, naamHint, kleedQ) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
+          <a href="#/soort/${soortSlug(l.naam)}${(o => kz && kz !== Object.keys(pk)[0] && o && o.per_kleed && o.per_kleed[kz] ? '?k=' + encodeURIComponent(kz) : '')(D.soorten[soortSlug(l.naam)])}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
             <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
@@ -680,7 +680,7 @@ document.addEventListener('click', e => {
     if (n === 1) eersteMelder(d.tik);
   }
   else if (d.min) { min(d.min); tekenMetSchuif(); }
-  else if (d.mv) { UI.mv = UI.mv || {}; UI.mv[location.hash.split('/')[2].split('?')[0]] = d.mv; teken(false); }
+  else if (d.mv) { const [h, q = ''] = location.hash.split('?'); const u = new URLSearchParams(q); u.set('k', d.mv); history.replaceState(null, '', h + '?' + u); teken(false); }
   else if (d.kleed) kijker(location.hash.split('/')[2].split('?')[0], +d.kleed, 0);
   else if (d.kijker) {
     const k = $('#kijker');

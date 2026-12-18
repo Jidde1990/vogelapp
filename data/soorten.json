@@ -28981,6 +28981,97 @@
    ],
    "tekst": "Broedt in het hoge noorden en overwintert op zee, langs de kusten van Noord- en West-Europa.",
    "bronnen": "Vogelbescherming (vogelgids); Bird Migration Atlas (EURING/CMS)"
+  },
+  "per_kleed": {
+   "Mannetje": {},
+   "Vrouwtje": {
+    "kenmerken": {
+     "ratio": "1000/666",
+     "foto": "fotos/1f0b2c44308aa612f647e8244d2ae6cd.jpg",
+     "alt": "Vrouwtje zwarte zee-eend met kenmerken aangewezen",
+     "svg": "<svg class=\"kenmerk-lijnen\" viewBox=\"0 0 354 235.8\" aria-hidden=\"true\"><g fill=\"none\" stroke-linecap=\"round\"><g stroke=\"rgba(22,26,58,.45)\" stroke-width=\"3.4\"><path d=\"M234.0 63.0 L214.2 89.5\"/><path d=\"M178.0 75.0 L196.7 102.2\"/><path d=\"M246.0 150.0 L236.3 118.2\"/><path d=\"M137.0 162.0 L146.2 130.1\"/></g><g stroke=\"#fff\" stroke-width=\"1.6\"><path d=\"M234.0 63.0 L214.2 89.5\"/><path d=\"M178.0 75.0 L196.7 102.2\"/><path d=\"M246.0 150.0 L236.3 118.2\"/><path d=\"M137.0 162.0 L146.2 130.1\"/></g></g></svg>",
+     "labels": [
+      {
+       "tekst": "donkere kap",
+       "regels": [
+        "donkere kap"
+       ],
+       "x": 64.41,
+       "y": 17.81,
+       "b": 24.86,
+       "h": 8.91
+      },
+      {
+       "tekst": "lichte wang",
+       "regels": [
+        "lichte wang"
+       ],
+       "x": 28.81,
+       "y": 22.9,
+       "b": 23.16,
+       "h": 8.91
+      },
+      {
+       "tekst": "donkere snavel",
+       "regels": [
+        "donkere snavel"
+       ],
+       "x": 67.8,
+       "y": 63.62,
+       "b": 28.81,
+       "h": 8.91
+      },
+      {
+       "tekst": "donkerbruin lijf",
+       "regels": [
+        "donkerbruin lijf"
+       ],
+       "x": 11.86,
+       "y": 68.71,
+       "b": 28.53,
+       "h": 8.91
+      }
+     ],
+     "punten": [
+      [
+       59,
+       41
+      ],
+      [
+       57,
+       46.5
+      ],
+      [
+       66,
+       46.5
+      ],
+      [
+       42,
+       51.5
+      ]
+     ],
+     "credit": "Karsten Ste · CC BY · labels toegevoegd",
+     "stijl": "d",
+     "marge": 18
+    },
+    "lijkt_op": [
+     {
+      "foto": "fotos/2190934edc610cc541b0066fd26e675c.jpg",
+      "pos": "50% 45%",
+      "naam": "Krooneend",
+      "kop": "",
+      "tekst": "Lichter bruin, met een roze vlekje op de snavelpunt. Leeft op plassen en meren, niet op zee."
+     },
+     {
+      "foto": "fotos/882ea85358ac4a6f2ec33e2b05d0df1a.jpg",
+      "pos": "50% 45%",
+      "naam": "Grote zee-eend",
+      "kop": "",
+      "tekst": "Wit in de vleugel en twee lichte vlekken op de kop in plaats van een lichte wang."
+     }
+    ],
+    "lijkt_op_credits": "Krooneend: Fyodor Pudovikov (CC BY); Grote zee-eend: egorbirder (CC BY)"
+   }
   }
  },
  "oeverpieper": {
