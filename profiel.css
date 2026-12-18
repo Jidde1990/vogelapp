@@ -198,3 +198,18 @@
 .pf-grijs .pf-dicht .pf-t>span{color:var(--grijs)}
 .pf-slot svg{width:18px;height:18px;fill:none;stroke:var(--grijs);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-nog{margin:0;padding:10px 0;font-size:12.5px;color:var(--grijs)}
+/* Jij zonder account (Jidde 19 dec: visueel beter) */
+.pf-held-acc h2{margin:14px 0 6px;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.pf-held-acc p{margin:0 0 18px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.9);max-width:20em}
+.pf-held-stapel.groot img,.pf-held-stapel.groot .pf-letter{width:46px;height:46px;margin-left:-12px;border:2.5px solid #4A5BDD}
+.pf-held-stapel.groot>:first-child{margin-left:0}
+.pf-held-knop{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:#fff;color:#3445C4;font-weight:800;font-size:15px}
+.pf-held-link{display:block;text-align:center;margin-top:12px;font-size:13.5px;font-weight:700;color:#fff;opacity:.9}
+.pf-voordelen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-voordelen>div{background:var(--wit);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.pf-voordelen b{font-size:14.5px;line-height:1.25;margin-top:6px}
+.pf-voordelen>div>span:last-child{font-size:12.5px;line-height:1.4;color:var(--grijs)}
+.pf-vic{width:38px;height:38px;border-radius:12px;background:var(--blauwlicht);display:flex;align-items:center;justify-content:center;color:var(--blauw)}
+.pf-vic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-nwbol{width:14px;height:14px;border-radius:7px;background:var(--oranje);box-shadow:0 0 0 3px #fff}
+.pf-vic:has(.pf-nwbol){background:#FFF1E6}

@@ -400,19 +400,25 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       <div class="pf-kaart pf-rijen pf-grijs">${af.slice(0, 5).map(d => `<a class="pf-rij pf-dicht" href="#/jij/instellingen" aria-label="${esc(dagNaam(d.dag))}: maak een account om deze daglijst te openen"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : 'Daglijst'}</span></span><span class="pf-slot">${slot}</span></a>`).join('')}
       ${af.length > 5 ? `<p class="pf-nog">en nog ${af.length - 5} daglijst${af.length - 5 === 1 ? '' : 'en'}</p>` : ''}</div>
       <p class="bron">Maak een account om je daglijsten te openen.</p></section>` : '';
+    const fotos = ['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Koolmees'].filter(fotoVan);
+    const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const voordelen = [
+      [ic('<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>'), 'Daglijsten bewaren', 'Elke dag terugzien: wat, waar en hoeveel'],
+      ['<i class="pf-nwbol"></i>', 'Nieuw voor jou', 'Een oranje bolletje bij vogels die je nog nooit zag'],
+      [ic('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'), 'Jouw gebieden', 'Waar jij de meeste nieuwe soorten kunt zien'],
+      [ic('<path d="M5 19V11M12 19V5M19 19v-6"/>'), 'Je eigen cijfers', 'Hoeveel soorten je zag, dit jaar en in totaal']
+    ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
+    <section class="pf-held pf-held-acc">
+      ${fotos.length ? `<span class="pf-held-stapel groot">${fotos.map(n => img(n)).join('')}</span>` : ''}
+      <h2>Maak Roekoe van jou</h2>
+      <p>Met een account bewaar je je daglijsten en zie je welke vogels nieuw voor je zijn.</p>
+      <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
+      ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
+    </section>
     ${lijst}
-    <section class="pf-kaart pf-uitleg">
-      <h2 class="pf-h">Maak de app van jou</h2>
-      <p>Met een account wordt Roekoe jouw vogelapp:</p>
-      <ul class="pf-lijstje">
-        <li><b>Je daglijsten bewaren</b><span>Alles wat je telde, per dag en per plek.</span></li>
-        <li><b>Nieuwe vogels voor jou</b><span>Een oranje bolletje bij soorten die je nog nooit zag.</span></li>
-        <li><b>Gebieden die voor jou goed zijn</b><span>Waar je de meeste nieuwe soorten kunt zien.</span></li>
-        <li><b>Je eigen cijfers</b><span>Hoeveel soorten je zag, dit jaar en in totaal.</span></li>
-      </ul>
-      <a class="knop-donker breed" href="#/jij/instellingen">${ooit ? 'Inloggen' : 'Account maken'}</a>
-      ${ooit ? '' : '<a class="pf-link" href="#/jij/instellingen" data-acc="inlog">Heb je al een account? Log in</a>'}
+    <section><h2 class="pf-h">Dit krijg je erbij</h2>
+      <div class="pf-voordelen">${voordelen.map(([i, t, u]) => `<div><span class="pf-vic">${i}</span><b>${t}</b><span>${u}</span></div>`).join('')}</div>
     </section>`;
   }
 
