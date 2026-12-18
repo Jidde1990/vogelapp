@@ -31,6 +31,7 @@ const Herken = (() => {
     dt: { t: 'Wat deed hij?', u: 'Kies wat je hem het langst zag doen.', o: [['z', 'Zwom', 'zoals een eend'], ['d', 'Dook onder water', 'en kwam verderop boven'], ['l', 'Liep of scharrelde op de grond', ''], ['h', 'Hipte door struiken of bomen', ''], ['k', 'Klom tegen een boomstam', 'omhoog of rondom'], ['v', 'Vloog, zweefde of hing stil', 'in de lucht'], ['s', 'Stond stil in of bij het water', 'vaak lang en geduldig']] },
     vl: { t: 'Hoe vloog hij?', u: 'Kies wat het meest op zijn vlucht lijkt.', o: [['c', 'Zweefde in rondjes', 'bijna zonder vleugelslag, zoals een buizerd'], ['b', 'Hing stil op één plek', 'met snel trillende vleugels'], ['g', 'In een groep of V-formatie', 'zoals ganzen of spreeuwen'], ['r', 'Gewoon rechtuit', 'met vleugelslagen, zoals een eend, duif of kraai']] },
     sn: { t: 'Hoe zag de snavel eruit?', u: '', o: [['D', 'Kort en dik', 'zoals een vink'], ['N', 'Spits', 'zoals een mees of kraai'], ['P', 'Plat en breed', 'zoals een eend'], ['L', 'Lang', 'zoals een reiger of specht'], ['H', 'Met een haak', 'zoals een roofvogel']] },
+    ft: { t: 'Lijkt hij op een van deze?', u: 'Tik op de vogel die het meest lijkt. Staat hij er niet tussen, tik dan op Geen van deze.' },
     op: { t: 'Viel je iets anders op?', u: '', o: [['K', 'Een kuif', 'veren die omhoog staan'], ['T', 'Een lange staart', 'langer dan het lijf'], ['P', 'Lange poten', ''], ['V', 'Witte vlek of streep op de vleugel', 'vooral als hij vliegt'], ['S', 'Stippen op de borst', ''], ['X', 'Niets bijzonders', '']] },
   };
   const DTPL = { W: 'zds', O: 'zdlhs', T: 'lhkv', B: 'hklv', V: 'lvs' };
@@ -71,6 +72,7 @@ const Herken = (() => {
     if (a.dt) m *= s.dt.includes(a.dt) ? 1 : a.dt === 'v' ? .6 : .3;
     if (a.sn) m *= s.sn === a.sn ? 1 : .3;
     if (a.op) m *= a.op === 'X' ? (s.op.length ? .7 : 1) : (s.op.includes(a.op) ? 1 : .3);
+    if (a.fx && a.fx.includes(s.n)) m *= .15; // 'Geen van deze' bij de foto-stap
     return m;
   }
   // Waar je bent (Jidde 14 dec): zag je hem hier en vandaag, dan telt de kans op deze plek;
@@ -146,9 +148,19 @@ const Herken = (() => {
   function vraag() {
     const vi = st.volg.indexOf('dt'), vj = st.volg.indexOf('vl');
     if (st.A.pl === 'L' && vi > -1) { st.volg[vi] = 'vl'; delete st.A.dt; } else if (st.A.pl !== 'L' && vj > -1) { st.volg[vj] = 'dt'; delete st.A.vl; }
-    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 6), slim = st.stap >= 5;
+    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 7), slim = st.stap >= 6;
     const mg = mogelijk(rang()).map(x => x.s);
     const komt = o => o === 'X' || mg.some(s => heeft(q, s, o));
+    if (q === 'ft') { // foto-stap (Jidde 18 dec): zes vogels die het best passen, plus 'Geen van deze'
+      const zes = rang().slice(0, 6); if (mg.length <= 1) return null;
+      return `<div class="hk hk-vragen">
+      <div class="hk-kop"><button class="hk-rond" data-hk="terug" aria-label="Terug">${ICON.terug}</button><div class="hk-voort">${Array.from({ length: tot }, (_, i) => `<span class="${i <= st.stap ? 'af' : ''}"></span>`).join('')}</div></div>
+      ${balk()}
+      <div class="hk-vraag"><div class="hk-nr">Vraag ${st.stap + 1}</div><h2>${V.t}</h2><p class="hk-uitleg">${V.u}</p>
+      <div class="hk-fotos">${zes.map(x => { const q2 = D.soorten[x.s.slug]; return `<button class="hk-ft" data-hk="kies" data-k="${x.s.slug}"><img src="${q2.hero.foto}" alt="" style="object-position:${q2.hero.pos}"><b>${esc(q2.naam)}</b></button>`; }).join('')}</div>
+      <button class="hk-tegel hk-geen" data-hk="kies" data-k="nee"><b>Geen van deze</b></button>
+      <button class="hk-weetniet" data-hk="skip">Weet ik niet</button></div></div>`;
+    }
     let opts = V.o || [];
     if (q === 'dt' && st.A.pl && DTPL[st.A.pl]) opts = opts.filter(o => DTPL[st.A.pl].includes(o[0]));
     if (q === 'sn' || q === 'op') opts = opts.filter(o => komt(o[0]) && !(st.A.pl === 'L' && o[0] === 'K'));
@@ -319,7 +331,8 @@ const Herken = (() => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
     if (a === 'geluid') { st.fase = 'geluid'; herteken(); Geluid.luister(); } // meteen luisteren (Jidde 17 dec)
-    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
+    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt', 'ft']; st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
+    else if (a === 'kies' && q === 'ft') { if (b.dataset.k === 'nee') { st.A.fx = rang().slice(0, 6).map(x => x.s.n); volgende(); } else { st.fase = 'uitslag'; st.keuze = b.dataset.k; herteken(); } }
     else if (a === 'kies' && q === 'hn' && b.dataset.k === 'n') { st.A.hn = 'n'; herteken(); const w = document.getElementById('hk-waar'); if (w) w.scrollIntoView({ block: 'center' }); }
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn') st.el = null; b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
     else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
@@ -333,7 +346,7 @@ const Herken = (() => {
     else if (a === 'waar') { st.el.plek = st.sugg[+b.dataset.i]; herteken(); }
     else if (a === 'waarweg') { st.el.plek = null; herteken(); const w = document.getElementById('hk-waar'); if (w) w.focus(); }
     else if (a === 'skip') { if (q === 'kl') st.A.kl = []; else delete st.A[q]; volgende(); }
-    else if (a === 'terug') { if (st.stap > 0) { st.stap--; } else st.fase = 'start'; herteken(); }
+    else if (a === 'terug') { if (st.stap > 0) { st.stap--; if (st.volg[st.stap] === 'ft') delete st.A.fx; } else st.fase = 'start'; herteken(); }
     else if (a === 'bekijk') { st.fase = 'uitslag'; st.keuze = null; herteken(); }
     else if (a === 'naarvragen') { st.fase = 'vraag'; herteken(); }
     else if (a === 'kiesoort') { st.keuze = b.dataset.s; herteken(); }
