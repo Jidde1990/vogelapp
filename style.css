@@ -298,5 +298,5 @@ button.tegel{font:inherit;text-align:left;border:none;cursor:pointer;width:100%;
 /* Proef toggle Mannetje/Vrouwtje naast 'Zo herken je hem' (Jidde 18 dec) */
 .h3-rij{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mv-knop{display:inline-flex;gap:2px;padding:3px;background:#E9EBF3;border-radius:16px}
-.mv-knop button{width:36px;height:28px;border:0;border-radius:13px;background:transparent;font:inherit;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1;color:var(--grijs);transition:background .2s ease,color .2s ease}
-.mv-knop button.aan{background:var(--inkt);color:#fff}
+.mv-knop button{width:36px;height:28px;padding:0;border:0;border-radius:13px;background:transparent;color:var(--lichtgrijs);display:inline-flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.mv-knop button.aan{background:#fff;color:var(--inkt);box-shadow:0 1px 3px rgba(22,26,58,.15)}
