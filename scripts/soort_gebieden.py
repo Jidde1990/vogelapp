@@ -13,7 +13,6 @@ Werkwijze (16 dec, sneller en eerlijker dan tellen per gebiedsvorm bij GBIF):
 Uitvoer: data/soort-gebieden.json en data/soort-punten/
 Gebruik: python scripts/soort_gebieden.py
 """
-import re
 import json, sys, math, datetime
 from collections import Counter
 from pathlib import Path
@@ -116,9 +115,7 @@ def plekken_buiten(los, plaatsen):
         ps = [q for di in (-1, 0, 1) for dj in (-1, 0, 1) for q in hokken.pop((i + di, j + dj), [])]
         if len(ps) < 2:
             break
-        # alleen echte plaatsnamen van de melder; namen met cijfers (wegen als 'A2', genummerde plassen als
-        # 'Kraaijenbergse Plassen 8') vallen af, dan de dichtstbijzijnde woonplaats (Jidde 18 dec)
-        namen = Counter(q[3] for q in ps if len(q) > 3 and q[3] and not re.search(r'\d', q[3]))
+        namen = Counter(q[3] for q in ps if len(q) > 3 and q[3])
         cx, cy = (i + 0.5) * HOK[0], (j + 0.5) * HOK[1]
         naam = namen.most_common(1)[0][0] if namen else (dichtste_plaats(cx, cy, plaatsen) if plaatsen else '')
         uit.append([round(cx, 4), round(cy, 4), len(ps), naam])
