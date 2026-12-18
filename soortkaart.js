@@ -101,7 +101,8 @@ const Soortkaart = (() => {
       laag = document.createElement('div'); laag.className = 'sk-groot'; laag.hidden = true;
       laag.innerHTML = `<div class="sk-gkaart"></div><button class="sk-dicht" aria-label="Sluit de kaart">${kruis}</button><div class="sk-gkop"></div><div class="sk-gleg"></div><div class="sk-gkaartje" hidden></div>`;
       document.body.appendChild(laag);
-      laag.querySelector('.sk-dicht').onclick = () => history.back();
+      // Sluiten: alleen een stap terug als de kaart zelf een stap in de geschiedenis heeft; anders gewoon dicht (regel N7, Jidde 18 dec: terug sprong eindeloos heen en weer)
+      laag.querySelector('.sk-dicht').onclick = () => (history.state && history.state.skKaart) ? history.back() : sluit();
       window.addEventListener('popstate', () => { if (!laag.hidden) sluit(); });
     }
     laag.querySelector('.sk-gkop').innerHTML = `<b>${esc(h.naam)}</b><span>laatste 30 dagen</span>`;
@@ -114,6 +115,10 @@ const Soortkaart = (() => {
     if (laag.hidden) return;
     teken(h, p, gid);
   }
+
+  function sluitMeteen() { if (!laag) return; laag.classList.remove('open'); document.documentElement.classList.remove('sk-vast'); laag.hidden = true; }
+  // iPhone bewaart de pagina zoals je hem verliet: kom je terug zonder kaart-stap, dan is de kaart dicht
+  window.addEventListener('pageshow', e => { if (e.persisted && laag && !laag.hidden && !(history.state && history.state.skKaart)) sluitMeteen(); });
 
   function sluit() {
     laag.classList.remove('open'); document.documentElement.classList.remove('sk-vast');
@@ -202,7 +207,7 @@ const Soortkaart = (() => {
       ${x.buiten ? '' : `<a class="sk-gk-knop" href="${href(x.g.id)}">Bekijk gebied${pijl}</a>`}`;
     el.hidden = false; laag.querySelector('.sk-gleg').hidden = true;
     // vervang de kaart-stap in de geschiedenis, dan brengt 'terug' op de gebiedspagina je naar de soortpagina
-    const knop = el.querySelector('.sk-gk-knop'); if (knop) knop.onclick = e => { e.preventDefault(); location.replace(e.currentTarget.href); };
+    const knop = el.querySelector('.sk-gk-knop'); if (knop) knop.onclick = e => { e.preventDefault(); const h = e.currentTarget.href; sluitMeteen(); location.replace(h); };
   }
 
   return { vul, open };
