@@ -4,7 +4,8 @@
 .ft-beeld{text-align:center;line-height:0}
 .ft-vlak{position:relative;display:inline-block;max-width:100%;border-radius:18px}
 .ft-vlak img{border-radius:18px}
-.ft-vlak img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* foto zo hoog dat de knop eronder zonder scrollen boven de menubalk past (Jidde 18 dec) */
+.ft-vlak img{display:block;max-width:100%;max-height:62vh;max-height:max(180px,calc(100svh - 336px - env(safe-area-inset-bottom)));width:auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 /* kader om de vogel: buiten het kader iets donkerder, hoeken met een ruim aanraakvlak */
 .ft-donker{position:absolute;inset:0;overflow:hidden;border-radius:18px;pointer-events:none}
 .ft-donker span{position:absolute;border-radius:6px;box-shadow:0 0 0 9999px rgba(22,26,58,.38);transition:box-shadow .2s ease}
@@ -16,7 +17,7 @@
 .ft-kader i[data-sleep="rb"]{right:-22px;top:-22px;cursor:nesw-resize}
 .ft-kader i[data-sleep="lo"]{left:-22px;bottom:-22px;cursor:nesw-resize}
 .ft-kader i[data-sleep="ro"]{right:-22px;bottom:-22px;cursor:nwse-resize}
-.ft-tip{margin:0 2px 10px;font-size:14px;line-height:1.4;color:var(--grijs)}
+.ft-tip{margin:0 2px 6px;font-size:14px;line-height:1.4;color:var(--grijs)}
 .ft .ft-herken{display:block;width:100%;margin-top:12px}
 .ft #ft-midden{margin:14px 0 6px}
 .ft #ft-onder{margin-top:14px}
@@ -27,3 +28,6 @@
 .ft-eerste{padding:10px}
 .ft-eerste .gl-foto{width:68px;height:68px}
 .ft-eerste .gl-nm b{font-size:18px}
+.ft-herkent{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:var(--inkt);font-weight:400;white-space:normal}
+.gl-nm .ft-herkent b{font-weight:600;font-size:inherit;white-space:normal;overflow:visible;display:inline;color:inherit}
+.ft-eerste .ft-herkent{font-size:14px}

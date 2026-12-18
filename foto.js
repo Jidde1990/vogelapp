@@ -120,12 +120,26 @@ const Foto = (() => {
 
   // ---------- scherm ----------
   const WOORD = p => p >= 0.8 ? 'zeker' : p >= 0.5 ? 'waarschijnlijk' : 'misschien';
+  // Korte herkentekst bij de uitslag (Jidde 18 dec): de kenmerken van de soortpagina ("Zo herken je hem"),
+  // en bij "Lijkt ook op" het verschil met de beste soort, als de soortpagina dat geeft.
+  const lijst = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
+  function herkenTekst(naam, beste) {
+    const p = (D.soorten || {})[soortSlug(naam)];
+    if (!beste) {
+      const b = (D.soorten || {})[soortSlug(st.uitslag.lijst[0].naam)], l = b && (b.lijkt_op || []).find(x => x.naam === naam);
+      if (l) return esc2(l.tekst);
+      const k = p && p.kenmerken && p.kenmerken.labels;
+      return k && k.length ? 'Zo herken je hem: ' + esc2(lijst(k.map(x => x.tekst))) + '.' : '';
+    }
+    const k = p && p.kenmerken && p.kenmerken.labels;
+    return k && k.length ? `<b>Zo herken je hem:</b> ${esc2(lijst(k.map(x => x.tekst)))}.` : '';
+  }
   function rij(r, eerste) {
-    const naam = r.naam, slug = soortSlug(naam), g = aantal(naam);
+    const naam = r.naam, slug = soortSlug(naam), g = aantal(naam), ht = herkenTekst(naam, eerste);
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
     const n = r.p >= 0.8 ? 3 : r.p >= 0.5 ? 2 : 1;
     return `<li class="gl-rij${eerste ? ' ft-eerste' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b>${eerste ? `<small class="${n === 3 ? 'z' : ''}">${WOORD(r.p)}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(Math.max(0.12, r.p) * 100)}%"></i></span>` : g ? `<small><em>${g} gezien</em></small>` : ''}</span></a>
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b>${eerste ? `<small class="${n === 3 ? 'z' : ''}">${WOORD(r.p)}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(Math.max(0.12, r.p) * 100)}%"></i></span>` : g ? `<small><em>${g} gezien</em></small>` : ''}${ht ? `<span class="ft-herkent">${ht}</span>` : ''}</span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function uitslag() {
@@ -152,7 +166,7 @@ const Foto = (() => {
       : !st.klaar && st.geenModel
         ? `<div class="gl-dl"><b>Eenmalig downloaden</b><p>Voor herkenning op foto heeft de app een herkenningsmodel nodig van ongeveer 40&nbsp;MB${'' /* rekenmotor gedeeld met geluid */}. Doe dit liefst via wifi. Daarna werkt het ook zonder internet.</p><button class="gl-knop" data-ft="download">Downloaden</button></div>`
         : st.rekent || (st.bezig && !st.uitslag) ? `<p class="gl-leeg">Even kijken…</p>` : uitslag();
-    k.querySelector('#ft-onder').innerHTML = kiesKnop(st.img ? 'Andere foto' : 'Kies of maak een foto', 'gl-knop' + (st.uitslag ? ' ft-licht' : ''));
+    k.querySelector('#ft-onder').innerHTML = kiesKnop(st.img ? 'Andere foto' : 'Kies of maak een foto', 'gl-knop' + (st.img ? ' ft-licht' : ''));
     const f = st.fout || (st.nietBewaard ? 'Het model werkt nu, maar kon niet op je telefoon bewaard worden. Volgende keer moet je het opnieuw downloaden.' : '');
     k.querySelector('#ft-fout').textContent = f; k.querySelector('#ft-fout').hidden = !f;
   }
@@ -193,7 +207,7 @@ const Foto = (() => {
   function maakKnoop() {
     const k = document.createElement('div'); k.className = 'gl ft';
     k.innerHTML = `<div class="gl-kop"><button class="hk-rond" data-ft="terug" aria-label="Terug">${ICON.terug}</button><h1>Op foto</h1><span class="gl-proef">Proefversie</span></div>
-      <p class="ft-tip" id="ft-tip" hidden>Zet het kader om de vogel. Sleep het kader, of trek aan een hoek om het groter of kleiner te maken.</p>
+      <p class="ft-tip" id="ft-tip" hidden>Zet het kader om de vogel.</p>
       <div class="ft-beeld" id="ft-beeld"></div>
       <button class="gl-knop ft-herken" id="ft-herken" data-ft="herken" hidden>Herken deze vogel</button>
       <p class="gl-fout" id="ft-fout" hidden></p>
