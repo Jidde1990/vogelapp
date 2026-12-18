@@ -68,8 +68,8 @@ const Soortkaart = (() => {
     vak.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
     const lijstEl = sec.querySelector('.sk-lijst');
     lijstEl.innerHTML = `<p class="sk-top">Top 5 ${wat}</p>` + lijst.slice(0, 5).map((x, i) =>
-      `<div class="sk-rij"><span class="sk-nr">${i + 1}</span>${x.buiten ? `<span class="sk-naam">${esc(x.g.naam)}<small>buiten de vogelgebieden</small></span>` : `<a class="sk-naam" href="${href(x.g.id)}">${esc(x.g.naam)}</a>`}<button class="sk-n" data-gid="${esc(x.g.id)}" aria-label="Bekijk de ${x.n} meldingen in ${esc(x.g.naam)} op de kaart">${speld}${x.n}× gezien</button></div>`).join('');
-    lijstEl.onclick = e => { const b = e.target.closest('.sk-n'); if (b) open(b.dataset.gid); };
+      `<button class="sk-rij" data-gid="${esc(x.g.id)}" aria-label="${esc(x.g.naam)}: ${x.n}× gezien, bekijk op de kaart"><span class="sk-nr">${i + 1}</span><span class="sk-naam">${esc(x.g.naam)}${x.buiten ? '<small>buiten de vogelgebieden</small>' : ''}</span><span class="sk-n">${speld}${x.n}× gezien</span></button>`).join('');
+    lijstEl.onclick = e => { const b = e.target.closest('.sk-rij'); if (b) open(b.dataset.gid); }; // hele regel klikbaar, overal hetzelfde: kaart met het gebied (Jidde 18 dec)
     naarKaart(sec);
     sec.querySelector('.sk-bron').textContent = 'Meldingen op Waarneming.nl (via GBIF). Tik op de kaart om in te zoomen en alle meldingen in Nederland te zien, op een gebied voor de gebiedspagina of op het aantal voor de meldingen in dat gebied.';
   }
