@@ -148,7 +148,7 @@ const Herken = (() => {
   function vraag() {
     const vi = st.volg.indexOf('dt'), vj = st.volg.indexOf('vl');
     if (st.A.pl === 'L' && vi > -1) { st.volg[vi] = 'vl'; delete st.A.dt; } else if (st.A.pl !== 'L' && vj > -1) { st.volg[vj] = 'dt'; delete st.A.vl; }
-    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 7), slim = st.stap >= 6;
+    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 6), slim = st.stap >= 5;
     const mg = mogelijk(rang()).map(x => x.s);
     const komt = o => o === 'X' || mg.some(s => heeft(q, s, o));
     if (q === 'ft') { // foto-stap (Jidde 18 dec): zes vogels die het best passen, plus 'Geen van deze'
@@ -334,7 +334,7 @@ const Herken = (() => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
     if (a === 'geluid') { st.fase = 'geluid'; herteken(); Geluid.luister(); } // meteen luisteren (Jidde 17 dec)
-    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt', 'ft']; st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
+    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; // foto-stap 'ft' weer uit (Jidde 18 dec: lastig) st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
     else if (a === 'kies' && q === 'ft') { if (b.dataset.k === 'nee') { st.A.fx = rang().slice(0, 6).map(x => x.s.n); volgende(); } else { st.fase = 'uitslag'; st.keuze = b.dataset.k; herteken(); } }
     else if (a === 'kies' && q === 'hn' && b.dataset.k === 'n') { st.A.hn = 'n'; herteken(); const w = document.getElementById('hk-waar'); if (w) w.scrollIntoView({ block: 'center' }); }
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn') st.el = null; b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
