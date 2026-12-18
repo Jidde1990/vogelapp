@@ -1,6 +1,535 @@
 {
- "uitleg": "Echte waarnemingen zoals een beginner ze invult, los van data/herken.json opgesteld. Zomervogels met hn=n (ergens anders of eerder). Elke fout die Jidde in de quiz vindt komt hier als waarneming bij (regel H1). Zomervogels met hn=n en maand=6. Eis ook: zeldzame soorten (<2% kans) zelden onterecht in de top 3 (Jidde 17 dec, dwerggans).",
+ "uitleg": "Echte waarnemingen zoals een beginner ze invult, los van data/herken.json opgesteld. Zomervogels met hn=n (ergens anders of eerder). Elke fout die Jidde in de quiz vindt komt hier als waarneming bij (regel H1). Zomervogels met hn=n en maand=6. Eis ook: zeldzame soorten (<2% kans) zelden onterecht in de top 3 (Jidde 17 dec, dwerggans). 18 dec: in de lucht en vloog geschrapt (Jidde); die waarnemingen staan geparkeerd onder geparkeerd_lucht.",
  "waarnemingen": [
+  {
+   "soort": "Roodborst",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 14,
+    "kl": [
+     "oranje",
+     "bruin"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Koolmees",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 14,
+    "kl": [
+     "geel",
+     "zwart"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Pimpelmees",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 11,
+    "kl": [
+     "blauw",
+     "geel"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Merel",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 25,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Huismus",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 15,
+    "kl": [
+     "bruin",
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Vink",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 15,
+    "kl": [
+     "oranje",
+     "bruin"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Ekster",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 45,
+    "kl": [
+     "zwart",
+     "wit"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Wilde eend",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 55,
+    "kl": [
+     "groen",
+     "bruin"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Meerkoet",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 37,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Fuut",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 48,
+    "kl": [
+     "bruin",
+     "wit"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Knobbelzwaan",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 150,
+    "kl": [
+     "wit"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Blauwe reiger",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 90,
+    "kl": [
+     "grijs"
+    ],
+    "dt": "s"
+   }
+  },
+  {
+   "soort": "Kuifeend",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 43,
+    "kl": [
+     "zwart",
+     "wit"
+    ],
+    "dt": "d"
+   }
+  },
+  {
+   "soort": "Grote bonte specht",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 23,
+    "kl": [
+     "zwart",
+     "wit",
+     "oranje"
+    ],
+    "dt": "k"
+   }
+  },
+  {
+   "soort": "Boomklever",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 14,
+    "kl": [
+     "blauw",
+     "oranje"
+    ],
+    "dt": "k"
+   }
+  },
+  {
+   "soort": "Winterkoning",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 10,
+    "kl": [
+     "bruin"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Kievit",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 30,
+    "kl": [
+     "zwart",
+     "wit"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Grauwe gans",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 80,
+    "kl": [
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Turkse tortel",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 32,
+    "kl": [
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Waterhoen",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 33,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Aalscholver",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 85,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "d"
+   }
+  },
+  {
+   "soort": "Halsbandparkiet",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 40,
+    "kl": [
+     "groen"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Grauwe gans",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 75,
+    "kl": [
+     "grijs",
+     "bruin"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Grauwe gans",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 80,
+    "kl": [
+     "grijs"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Kokmeeuw",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 38,
+    "kl": [
+     "wit",
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Zilvermeeuw",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 60,
+    "kl": [
+     "wit",
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Houtduif",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 40,
+    "kl": [
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Kauw",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 33,
+    "kl": [
+     "zwart",
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Zwarte kraai",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 47,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Spreeuw",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 21,
+    "kl": [
+     "zwart"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Grote zilverreiger",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 90,
+    "kl": [
+     "wit"
+    ],
+    "dt": "s"
+   }
+  },
+  {
+   "soort": "Kleine zilverreiger",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 60,
+    "kl": [
+     "wit"
+    ],
+    "dt": "s"
+   }
+  },
+  {
+   "soort": "Scholekster",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 42,
+    "kl": [
+     "zwart",
+     "wit",
+     "oranje"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Tureluur",
+   "antwoorden": {
+    "pl": "O",
+    "cm": 27,
+    "kl": [
+     "bruin",
+     "oranje"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Bergeend",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 60,
+    "kl": [
+     "wit",
+     "oranje",
+     "groen"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Smient",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 48,
+    "kl": [
+     "bruin",
+     "grijs"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Wintertaling",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 35,
+    "kl": [
+     "bruin",
+     "groen"
+    ],
+    "dt": "z"
+   }
+  },
+  {
+   "soort": "Nijlgans",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 68,
+    "kl": [
+     "bruin",
+     "oranje"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Gaai",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 34,
+    "kl": [
+     "bruin",
+     "blauw"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Boomkruiper",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 12,
+    "kl": [
+     "bruin"
+    ],
+    "dt": "k"
+   }
+  },
+  {
+   "soort": "Groene specht",
+   "antwoorden": {
+    "pl": "V",
+    "cm": 32,
+    "kl": [
+     "groen",
+     "oranje"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Staartmees",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 14,
+    "kl": [
+     "wit",
+     "zwart"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Goudhaan",
+   "antwoorden": {
+    "pl": "B",
+    "cm": 9,
+    "kl": [
+     "geel",
+     "groen"
+    ],
+    "dt": "h"
+   }
+  },
+  {
+   "soort": "Heggenmus",
+   "antwoorden": {
+    "pl": "T",
+    "cm": 14,
+    "kl": [
+     "bruin",
+     "grijs"
+    ],
+    "dt": "l"
+   }
+  },
+  {
+   "soort": "Fuut",
+   "antwoorden": {
+    "pl": "W",
+    "cm": 48,
+    "kl": [
+     "bruin",
+     "wit",
+     "oranje"
+    ],
+    "dt": "d"
+   }
+  }
+ ],
+ "geparkeerd_lucht": [
   {
    "soort": "Buizerd",
    "antwoorden": {
@@ -580,284 +1109,6 @@
      "zwart"
     ],
     "dt": "v"
-   }
-  },
-  {
-   "soort": "Roodborst",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 14,
-    "kl": [
-     "oranje",
-     "bruin"
-    ],
-    "dt": "h"
-   }
-  },
-  {
-   "soort": "Koolmees",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 14,
-    "kl": [
-     "geel",
-     "zwart"
-    ],
-    "dt": "h"
-   }
-  },
-  {
-   "soort": "Pimpelmees",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 11,
-    "kl": [
-     "blauw",
-     "geel"
-    ],
-    "dt": "h"
-   }
-  },
-  {
-   "soort": "Merel",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 25,
-    "kl": [
-     "zwart"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Huismus",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 15,
-    "kl": [
-     "bruin",
-     "grijs"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Vink",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 15,
-    "kl": [
-     "oranje",
-     "bruin"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Ekster",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 45,
-    "kl": [
-     "zwart",
-     "wit"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Wilde eend",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 55,
-    "kl": [
-     "groen",
-     "bruin"
-    ],
-    "dt": "z"
-   }
-  },
-  {
-   "soort": "Meerkoet",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 37,
-    "kl": [
-     "zwart"
-    ],
-    "dt": "z"
-   }
-  },
-  {
-   "soort": "Fuut",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 48,
-    "kl": [
-     "bruin",
-     "wit"
-    ],
-    "dt": "z"
-   }
-  },
-  {
-   "soort": "Knobbelzwaan",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 150,
-    "kl": [
-     "wit"
-    ],
-    "dt": "z"
-   }
-  },
-  {
-   "soort": "Blauwe reiger",
-   "antwoorden": {
-    "pl": "O",
-    "cm": 90,
-    "kl": [
-     "grijs"
-    ],
-    "dt": "s"
-   }
-  },
-  {
-   "soort": "Kuifeend",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 43,
-    "kl": [
-     "zwart",
-     "wit"
-    ],
-    "dt": "d"
-   }
-  },
-  {
-   "soort": "Grote bonte specht",
-   "antwoorden": {
-    "pl": "B",
-    "cm": 23,
-    "kl": [
-     "zwart",
-     "wit",
-     "oranje"
-    ],
-    "dt": "k"
-   }
-  },
-  {
-   "soort": "Boomklever",
-   "antwoorden": {
-    "pl": "B",
-    "cm": 14,
-    "kl": [
-     "blauw",
-     "oranje"
-    ],
-    "dt": "k"
-   }
-  },
-  {
-   "soort": "Winterkoning",
-   "antwoorden": {
-    "pl": "B",
-    "cm": 10,
-    "kl": [
-     "bruin"
-    ],
-    "dt": "h"
-   }
-  },
-  {
-   "soort": "Kievit",
-   "antwoorden": {
-    "pl": "V",
-    "cm": 30,
-    "kl": [
-     "zwart",
-     "wit"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Grauwe gans",
-   "antwoorden": {
-    "pl": "V",
-    "cm": 80,
-    "kl": [
-     "grijs"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Turkse tortel",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 32,
-    "kl": [
-     "grijs"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Waterhoen",
-   "antwoorden": {
-    "pl": "O",
-    "cm": 33,
-    "kl": [
-     "zwart"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Aalscholver",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 85,
-    "kl": [
-     "zwart"
-    ],
-    "dt": "d"
-   }
-  },
-  {
-   "soort": "Halsbandparkiet",
-   "antwoorden": {
-    "pl": "T",
-    "cm": 40,
-    "kl": [
-     "groen"
-    ],
-    "dt": "h"
-   }
-  },
-  {
-   "soort": "Grauwe gans",
-   "antwoorden": {
-    "pl": "V",
-    "cm": 75,
-    "kl": [
-     "grijs",
-     "bruin"
-    ],
-    "dt": "l"
-   }
-  },
-  {
-   "soort": "Grauwe gans",
-   "antwoorden": {
-    "pl": "W",
-    "cm": 80,
-    "kl": [
-     "grijs"
-    ],
-    "dt": "z"
    }
   }
  ]

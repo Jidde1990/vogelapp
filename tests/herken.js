@@ -22,5 +22,13 @@ const { chromium } = require('playwright-core');
   const mis = uit.filter(x => x.rang > 3).map(x => `${x.soort}: plek ${x.rang} (boven: ${x.top.join(', ')})`);
   console.log(`top 3: ${t3}/${uit.length}, top 7: ${t7}/${uit.length}, zeldzaam onterecht: ${zz.length}\n` + mis.join('\n'));
   if (f.length) f.push(...mis.slice(0, 10));
+  // H2 (Jidde 18 dec): nergens een keuze voor 'in de lucht' of 'vliegend'
+  await p.click('[data-hk=begin]'); await p.waitForTimeout(300);
+  for (let i = 0; i < 8 && await p.$('.hk-vragen'); i++) {
+    const t = (await p.$$eval('.hk-vraag [data-hk=kies]', e => e.map(x => x.innerText))).join(' | ');
+    if (/lucht|vlieg|vloog|zweef/i.test(t.replace(/Kuifeend|Zwaluw/gi, ''))) f.push('keuze over vliegen of de lucht: ' + t.slice(0, 120));
+    const k = await p.$('.hk-vraag [data-hk=kies]'); if (k) { await k.click(); await p.waitForTimeout(350); } else await p.click('[data-hk=volgende]');
+    if (await p.$('.hk-elders')) await p.click('.hk-elders [data-hk=volgende]');
+  }
   UIT('Herkenquiz vindt echte waarnemingen (H1)', f); await b.close();
 })();
