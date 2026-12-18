@@ -21,7 +21,8 @@ const Daglijst = (() => {
 
   // ---------- lijst ----------
   function telling(dag) { const m = {}; for (const [n, r] of Object.entries(dag)) m[n] = r.tikken.reduce((s, t) => s + aantalVan(t), 0); return m; }
-  function volgordeVanZien(dag) { return Object.keys(dag).sort((a, b) => Math.min(...dag[a].tikken.map(t => t.t)) - Math.min(...dag[b].tikken.map(t => t.t))); }
+  // nieuwste waarneming bovenaan (Jidde 18 dec); soort met de laatste tik eerst
+  function volgordeVanZien(dag) { return Object.keys(dag).sort((a, b) => Math.max(...dag[b].tikken.map(t => t.t)) - Math.max(...dag[a].tikken.map(t => t.t))); }
 
   function verwachtHier() {
     const pg = gebiedBijPlek(huidigePlek()); const plek = huidigePlek();
