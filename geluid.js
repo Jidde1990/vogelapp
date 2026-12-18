@@ -188,21 +188,32 @@ const Geluid = (() => {
   }
   function hoogte(a, z, bezet = []) { // banden waar in [a, z] het meeste geluid zat (boven de 1,2 kHz-ruis als dat kan), buiten al bezette banden
     const fr = st.hist.filter(h => h.t >= a - 1 && h.t <= z + 1); if (fr.length < 3) return null; // iets ruimer zoeken; daarna strak bijsnijden
-    const gem = new Float32Array(BANDEN); for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += h.band[i] / fr.length;
+    // per band alleen wat er BOVEN het gewone achtergrondgeluid van die band uitkomt (Jidde 18 dec: kaders bleven onderin hangen,
+    // omdat lage tonen van wind en verkeer altijd het meeste geluid geven)
+    const B = st.basis || new Float32Array(BANDEN), gem = new Float32Array(BANDEN);
+    for (const h of fr) for (let i = 0; i < BANDEN; i++) gem[i] += Math.max(0, h.band[i] - B[i]) * (B.S ? B.S[i] * 0.1 : 1) / fr.length;
     const laag = Math.floor(BANDEN * (FHI - 1200) / (FHI - FLO)); // onder ~1,2 kHz zit vooral wind en verkeer
     const vrij = i => !bezet.some(([o, u]) => i >= Math.floor(o) && i < Math.ceil(u));
     const hoogst = Math.max(...gem.slice(0, laag));
     let top = -1; for (let i = 0; i < laag; i++) if (vrij(i) && (top < 0 || gem[i] > gem[top])) top = i;
-    if (top < 0 || gem[top] < 0.03 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
+    if (top < 0 || gem[top] < 0.02 || (bezet.length && gem[top] < hoogst * 0.35)) return null; // geen tweede duidelijk geluid
     let o = top, u = top; while (o > 0 && vrij(o - 1) && gem[o - 1] >= gem[top] * 0.55) o--; while (u < BANDEN - 1 && vrij(u + 1) && gem[u + 1] >= gem[top] * 0.55) u++;
     // tijd strak maken: van het eerste tot het laatste moment dat er in die banden echt geluid was
-    const e = fr.map(h => { let x = 0; for (let i = o; i <= u; i++) x += h.band[i]; return x / (u - o + 1); }), em = Math.max(...e);
+    const e = fr.map(h => { let x = 0; for (let i = o; i <= u; i++) x += Math.max(0, h.band[i] - B[i]) * (B.S ? B.S[i] : 1); return x / (u - o + 1); }), em = Math.max(...e);
     let i0 = e.findIndex(x => x >= em * 0.4), i1 = e.length - 1 - [...e].reverse().findIndex(x => x >= em * 0.4);
     return [Math.max(0, o - 0.25), Math.min(BANDEN, u + 1.25), fr[i0].t - 0.05, fr[i1].t + 0.05];
   }
   // Twee vogels tegelijk: de tweede krijgt de volgende plek in de hoogte waar duidelijk geluid zat; anders een eigen kader, net verschoven.
+  // achtergrondniveau per band: het 30e percentiel over de laatste ~15 s; S = hoe sterk die band normaal schommelt (onrustige banden tellen minder)
+  function basis() {
+    const B = new Float32Array(BANDEN), n = st.hist.length; if (n < 10) return B;
+    const v = new Float32Array(n);
+    const S = new Float32Array(BANDEN);
+    for (let i = 0; i < BANDEN; i++) { for (let k = 0; k < n; k++) v[k] = st.hist[k].band[i]; v.sort(); B[i] = v[(n * 0.3) | 0]; S[i] = 1 / (v[(n * 0.9) | 0] - B[i] + 0.08); }
+    B.S = S; return B;
+  }
   function indeling(t0, rijen) {
-    const dpr = devicePixelRatio || 1, kaders = [];
+    const dpr = devicePixelRatio || 1, kaders = []; st.basis = basis();
     for (const s of rijen) {
       if (s.nieuw == null) s.nieuw = !!nieuwFoto(s.naam);
       const kl = s.nieuw ? '#F28C47' : '#E02A2A'; // rood zoals het opname-icoon (Jidde 17 dec); oranje = nieuwe soort voor jou
@@ -330,5 +341,5 @@ const Geluid = (() => {
   window.addEventListener('hashchange', () => { if (!/^#\/(herken|soort)/.test(location.hash)) stop(); else if (location.hash.startsWith('#/herken')) setTimeout(lijst, 0); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms, stand: () => ({ gevuld: st.gevuld, t: nu(), worklet: !!(st.proc && st.proc.port) }) };
+  return { scherm, na, stop, luister: start, bezig: () => st.aan, rekentijd: () => st.ms, stand: () => ({ gevuld: st.gevuld, t: nu(), worklet: !!(st.proc && st.proc.port), kaders: (st.indeling || []).map(k => [k.s.naam, k.hb[0], k.hb[1]]) }) };
 })();
