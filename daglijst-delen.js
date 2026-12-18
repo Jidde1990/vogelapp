@@ -105,6 +105,7 @@ window.DaglijstDelen = (() => {
   function sluit() { zetVast(false); const e = els(); e.achter.hidden = true; e.blad.hidden = true; S.beelden.forEach(b => b.url && URL.revokeObjectURL(b.url)); S.beelden = []; const o = document.getElementById('dl-dgroot'); if (o) o.hidden = true; }
   function kies() {
     const g = gegevens(); const e = els();
+    e.blad.classList.remove('dl-dvoorbeeld');
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
       <div class="dl-dkop">Wat waren je meest bijzondere waarnemingen? <small>Kies er maximaal 3</small></div>
       <div class="dl-dkeuze">${(() => { const kz = keuze(g.zien); return opZeldzaamheid(g.zien).map(n => { const s = D.alle[n] || {}; const i = kz.alle.indexOf(n), eigen = kz.eigen.includes(n);
@@ -130,6 +131,10 @@ window.DaglijstDelen = (() => {
       <button class="dl-dterug" data-dd="terug">Andere hoogtepunten kiezen</button>`;
     const sw = document.getElementById('dl-dswipe');
     sw.addEventListener('scroll', () => { const i = Math.round(sw.scrollLeft / sw.clientWidth); if (i !== S.huidig) { S.huidig = i; zetHuidig(); } }, { passive: true });
+    // tijdens het swipen niet ook omhoog en omlaag schuiven (Jidde 18 dec)
+    sw.addEventListener('touchstart', e => { sw._x = e.touches[0].clientX; sw._y = e.touches[0].clientY; }, { passive: true });
+    sw.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - sw._y) > Math.abs(e.touches[0].clientX - sw._x)) e.preventDefault(); }, { passive: false });
+    e.blad.classList.add('dl-dvoorbeeld');
     zetHuidig();
   }
   function zetHuidig() {
@@ -142,11 +147,23 @@ window.DaglijstDelen = (() => {
     k.innerHTML = b.url ? `<img class="dl-dbeeld" src="${b.url}" alt="${SOORTEN[b.soort]}">` : '<span class="dl-dbezig">Dit ontwerp lukte niet</span>';
     if (i === S.huidig) zetHuidig();
   }
+  // groot bekijken: schermvullend, ook hier swipen tussen de ontwerpen; tik of × sluit (Jidde 18 dec)
   function groot(i) {
-    const b = S.beelden[i]; if (!b || !b.url) return;
+    if (!S.beelden[i] || !S.beelden[i].url) return;
     let o = document.getElementById('dl-dgroot');
-    if (!o) { document.body.insertAdjacentHTML('beforeend', '<div id="dl-dgroot" class="dl-dgroot" role="dialog" aria-label="Afbeelding groot"><img alt=""><button class="dl-sluit" aria-label="Sluiten">×</button></div>'); o = document.getElementById('dl-dgroot'); o.addEventListener('click', () => { o.hidden = true; }); }
-    o.querySelector('img').src = b.url; o.hidden = false;
+    if (!o) {
+      document.body.insertAdjacentHTML('beforeend', '<div id="dl-dgroot" class="dl-dgroot" role="dialog" aria-label="Afbeelding groot" hidden><div class="dl-dgrootrij"></div><div class="dl-dpunten"></div><button class="dl-sluit" aria-label="Sluiten">×</button></div>');
+      o = document.getElementById('dl-dgroot');
+      const rij = o.querySelector('.dl-dgrootrij');
+      o.addEventListener('click', () => { o.hidden = true; const sw = document.getElementById('dl-dswipe'); if (sw) sw.scrollTo({ left: S.huidig * sw.clientWidth }); });
+      rij.addEventListener('scroll', () => { const k = Math.round(rij.scrollLeft / rij.clientWidth); if (k !== S.huidig) { S.huidig = k; zetHuidig(); } o.querySelectorAll('.dl-dpunten span').forEach((x, j) => x.classList.toggle('aan', j === k)); }, { passive: true });
+      o.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - (o._y || 0)) > Math.abs(e.touches[0].clientX - (o._x || 0))) e.preventDefault(); }, { passive: false });
+      o.addEventListener('touchstart', e => { o._x = e.touches[0].clientX; o._y = e.touches[0].clientY; }, { passive: true });
+    }
+    const rij = o.querySelector('.dl-dgrootrij');
+    rij.innerHTML = S.beelden.map(b => `<figure>${b.url ? `<img src="${b.url}" alt="${SOORTEN[b.soort]}">` : ''}</figure>`).join('');
+    o.querySelector('.dl-dpunten').innerHTML = S.beelden.map((b, j) => `<span class="${j === i ? 'aan' : ''}"></span>`).join('');
+    o.hidden = false; rij.scrollLeft = i * rij.clientWidth;
   }
   async function maakAlles() {
     const g = gegevens();
@@ -428,7 +445,7 @@ window.DaglijstDelen = (() => {
     // bovenpaneel
     schaduw(c, 30, 10, .15); rond(c, 24, PT, W - 48, PB - PT, 32); c.fillStyle = 'rgba(243,244,248,.97)'; c.fill(); geenSchaduw(c);
     const datum = new Date(g.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
-    tekst(c, `${datum} · ${uur(g.start)} TOT ${uur(g.eind)}`, 56, PT + binnen + 22, `700 22px ${FONT}`, GRIJS, { ls: '2px' });
+    tekst(c, datum, 56, PT + binnen + 22, `700 22px ${FONT}`, GRIJS, { ls: '2px' });
     tr.forEach((r, i) => tekst(c, r, 56, tY + 52 + i * 66, `800 62px ${FONT}`, INKT, { ls: '-1.8px' }));
     // profiel
     rond(c, 44, rijY, 390, 196, 26); c.fillStyle = '#fff'; c.fill();
@@ -439,12 +456,13 @@ window.DaglijstDelen = (() => {
     ooitR.forEach((r, i) => { if (i === 0) { const nb = tekst(c, String(g.ooit), 156, py, `700 20px ${FONT}`, INKT); tekst(c, r.slice(String(g.ooit).length), 156 + nb, py, `500 20px ${FONT}`, GRIJS); } else tekst(c, r, 156, py, `500 20px ${FONT}`, GRIJS); py += 26; });
     if (g.kijk && g.nieuw.size) { bol(c, 162, py - 7, 6, ORANJE); tekst(c, `+${g.nieuw.size} nieuw vandaag`, 176, py, `600 20px ${FONT}`, '#B4561F'); }
     // tegels
-    const tegels = [[String(g.zien.length), vandaagDag() ? 'vogelsoorten vandaag gezien' : 'vogelsoorten gezien', true], [String(g.vogels), 'vogels geteld'], [g.punten.length > 1 ? `${g.km.toFixed(1).replace('.', ',')} km` : '–', 'gelopen'], [g.eind > g.start ? duur(g.eind - g.start) : '–', 'op pad']];
+    // Geen km en geen tijd op pad: die kloppen niet als je pas halverwege begint met invoeren (Jidde 18 dec)
+    const tegels = [[String(g.zien.length), vandaagDag() ? 'vogelsoorten vandaag gezien' : 'vogelsoorten gezien', true], [String(g.vogels), 'vogels geteld']];
     tegels.forEach(([w, l, hl], i) => {
-      const x = 448 + (i % 2) * 299, y = rijY + Math.floor(i / 2) * 103, tw = 289, th = 93;
+      const x = 448 + i * 299, y = rijY, tw = 289, th = 196;
       rond(c, x, y, tw, th, 22); c.fillStyle = hl ? BLAUW : '#fff'; c.fill();
-      tekst(c, w, x + 20, y + (hl ? 48 : 46), `800 ${hl ? 40 : 34}px ${FONT}`, hl ? '#fff' : INKT, { ls: '-0.6px' });
-      tekst(c, past(c, l, `${hl ? 600 : 500} 17px ${FONT}`, tw - 30), x + 18, y + 78, `${hl ? 600 : 500} 17px ${FONT}`, hl ? '#fff' : GRIJS);
+      tekst(c, w, x + 24, y + 104, `800 ${hl ? 64 : 56}px ${FONT}`, hl ? '#fff' : INKT, { ls: '-1px' });
+      regels(c, l, `${hl ? 600 : 500} 20px ${FONT}`, tw - 44).slice(0, 2).forEach((r, k) => tekst(c, r, x + 24, y + 146 + k * 25, `${hl ? 600 : 500} 20px ${FONT}`, hl ? '#fff' : GRIJS));
     });
 
     // onderpaneel: de hele lijst, genummerd, met "2×"
@@ -527,9 +545,9 @@ window.DaglijstDelen = (() => {
     const { cv, c } = await canvasMet();
     // kop
     schaduw(c, 24, 6, .08); rond(c, 24, 250, W - 48, 330, 28); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
-    tekst(c, `${datumTekst(g)} · ${uur(g.start)} tot ${uur(g.eind)}`.toUpperCase(), 58, 300, `700 22px ${FONT}`, GRIJS, { ls: '1.5px' });
+    tekst(c, datumTekst(g).toUpperCase(), 58, 300, `700 22px ${FONT}`, GRIJS, { ls: '1.5px' });
     tekst(c, past(c, `Een ${dagdeel(g.start, g.eind)} vogels tellen`, `800 62px ${FONT}`, W - 116), 56, 380, `800 62px ${FONT}`, INKT, { ls: '-1.5px' });
-    tegelRij(c, 58, 418, W - 116, 128, [[naam, `${g.ooit} vogelsoorten ooit gezien`, false, 1.5], [String(g.zien.length), 'vogelsoorten', true], [String(g.vogels), 'vogels geteld'], [g.eind > g.start ? duur(g.eind - g.start) : '–', 'buiten']]);
+    tegelRij(c, 58, 418, W - 116, 128, [[naam, `${g.ooit} vogelsoorten ooit gezien`, false, 1.5], [String(g.zien.length), 'vogelsoorten', true], [String(g.vogels), 'vogels geteld']]);
     // drie hoogtepunten
     const hoog = keuze(g.zien).alle; const fotos = await Promise.all(hoog.map(fotoVan));
     const kb = (W - 48 - 32) / 3;
@@ -567,7 +585,7 @@ window.DaglijstDelen = (() => {
     const g = gegevens(); const naam = (localStorage.getItem(NAAM) || '').trim() || 'Vogelaar';
     const n = vogelVanDeDag(g); const s = D.alle[n] || {}; const ft = feitjeVan(n);
     const { cv, c } = await canvasMet();
-    tekst(c, `${naam} · ${datumTekst(g)} · ${uur(g.start)} tot ${uur(g.eind)}`.toUpperCase(), 60, 266, `700 22px ${FONT}`, GRIJS, { ls: '1.5px' });
+    tekst(c, `${naam} · ${datumTekst(g)}`.toUpperCase(), 60, 266, `700 22px ${FONT}`, GRIJS, { ls: '1.5px' });
     tekst(c, vandaagDag() ? 'Mijn daglijst van vandaag' : `Mijn daglijst van ${new Date(g.start).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })}`, 58, 332, `800 50px ${FONT}`, INKT, { ls: '-1.2px' });
     // fotokaart, iets scheef; zonder feitje schuift hij naar het midden
     const kx = ft ? 90 : 210, kb = 660, foto = await fotoVan(n);
