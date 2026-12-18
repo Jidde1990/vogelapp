@@ -26443,7 +26443,122 @@
     "tekst": "De krooneend zoekt zijn eten op twee manieren: hij duikt onder, maar grondelt ook met zijn kop onder water.",
     "lijst": "Duikt en grondelt."
    }
-  ]
+  ],
+  "per_kleed": {
+   "Mannetje": {
+    "lijkt_op": [
+     {
+      "foto": "fotos/fb6da099a0bae06dba8708bf40af29b0.jpg",
+      "pos": "50% 40%",
+      "naam": "Tafeleend",
+      "kop": "Ook een duikeend met roodbruine kop",
+      "tekst": "Grijze rug en een donkere snavel."
+     },
+     {
+      "foto": "fotos/e05973e866700ad313b54fedaf1be256.jpg",
+      "pos": "50% 45%",
+      "naam": "Smient",
+      "kop": "",
+      "tekst": "Kleinere grondeleend met een crèmekleurige bles op de kop en een klein blauwgrijs snaveltje."
+     }
+    ],
+    "lijkt_op_credits": "Tafeleend: SIA (CC BY); Smient: Don Loarie (CC BY)"
+   },
+   "Vrouwtje": {
+    "hero": {
+     "foto": "fotos/2f194eb7950b3e484839be6e165f41d4.jpg",
+     "pos": "50% 45%",
+     "door": "Gergely Nigg",
+     "lic": "CC BY"
+    },
+    "kenmerken": {
+     "ratio": "1000/667",
+     "foto": "fotos/2190934edc610cc541b0066fd26e675c.jpg",
+     "alt": "Vrouwtje krooneend met kenmerken aangewezen",
+     "svg": "<svg class=\"kenmerk-lijnen\" viewBox=\"0 0 354 236.1\" aria-hidden=\"true\"><g fill=\"none\" stroke-linecap=\"round\"><g stroke=\"rgba(22,26,58,.45)\" stroke-width=\"3.4\"><path d=\"M241.0 39.0 L257.5 67.8\"/><path d=\"M202.0 66.0 L240.9 98.2\"/><path d=\"M308.0 192.0 L308.0 122.3\"/><path d=\"M159.3 192.0 L159.3 150.7\"/></g><g stroke=\"#fff\" stroke-width=\"1.6\"><path d=\"M241.0 39.0 L257.5 67.8\"/><path d=\"M202.0 66.0 L240.9 98.2\"/><path d=\"M308.0 192.0 L308.0 122.3\"/><path d=\"M159.3 192.0 L159.3 150.7\"/></g></g></svg>",
+     "labels": [
+      {
+       "tekst": "donkere kap",
+       "regels": [
+        "donkere kap"
+       ],
+       "x": 44.92,
+       "y": 7.62,
+       "b": 24.86,
+       "h": 8.89
+      },
+      {
+       "tekst": "lichte wang",
+       "regels": [
+        "lichte wang"
+       ],
+       "x": 35.59,
+       "y": 19.06,
+       "b": 23.16,
+       "h": 8.89
+      },
+      {
+       "tekst": "roze snavelpunt",
+       "regels": [
+        "roze snavelpunt"
+       ],
+       "x": 59.32,
+       "y": 81.32,
+       "b": 29.94,
+       "h": 8.89
+      },
+      {
+       "tekst": "egaal bruin",
+       "regels": [
+        "egaal bruin"
+       ],
+       "x": 24.58,
+       "y": 81.32,
+       "b": 22.32,
+       "h": 8.89
+      }
+     ],
+     "punten": [
+      [
+       74,
+       32
+      ],
+      [
+       70,
+       44
+      ],
+      [
+       87,
+       48
+      ],
+      [
+       45,
+       60
+      ]
+     ],
+     "credit": "Fyodor Pudovikov · CC BY · labels toegevoegd",
+     "stijl": "d",
+     "marge": 18
+    },
+    "lijkt_op": [
+     {
+      "foto": "fotos/52bfecb45db9f820257e756fbf035ba3.jpg",
+      "pos": "50% 45%",
+      "naam": "Zwarte zee-eend",
+      "kop": "Vrouwtje met donkere kap en lichte wang",
+      "tekst": "Het vrouwtje is donkerbruin en mist het roze vlekje op de snavelpunt. Zit vooral op zee."
+     },
+     {
+      "foto": "fotos/ee1e8047af0174e85cf8c3a26232fa5a.jpg",
+      "pos": "50% 45%",
+      "naam": "Tafeleend",
+      "kop": "",
+      "tekst": "Het vrouwtje heeft een grijzer lijf, een egaal bruine kop en een donkere snavel met een lichte band."
+     }
+    ],
+    "lijkt_op_credits": "Zwarte zee-eend: Morgan Caygill (CC BY); Tafeleend: Charlie Farrell (CC BY)"
+   }
+  }
  },
  "koereiger": {
   "slug": "koereiger",

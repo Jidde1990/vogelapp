@@ -392,9 +392,12 @@ function schermTijdelijk(slug, naamHint) {
   </div>`;
 }
 
-function schermSoort(slug, vanGebied, naamHint) {
-  const p = D.soorten[slug];
-  if (!p) return schermTijdelijk(slug, naamHint);
+function schermSoort(slug, vanGebied, naamHint, kleedQ) {
+  const p0 = D.soorten[slug];
+  if (!p0) return schermTijdelijk(slug, naamHint);
+  // Proef (Jidde 18 dec): knop Mannetje/Vrouwtje; hoofdfoto, kenmerkfoto en Lijkt op wisselen mee
+  const pk = p0.per_kleed, kz = pk ? (pk[(UI.mv || {})[slug]] ? UI.mv[slug] : pk[kleedQ] ? kleedQ : Object.keys(pk)[0]) : null;
+  const p = kz ? { ...p0, ...pk[kz] } : p0;
   const s = D.alle[p.naam] || {};
   const kans = s.kans ?? (D.kansen.voorbeeld ? null : 0); // voorbeelddata heeft alleen de top 40
   const n = aantal(p.naam);
@@ -409,6 +412,7 @@ function schermSoort(slug, vanGebied, naamHint) {
       <div class="soort-naam"><h1${naamMaat(p.naam)}>${esc(p.naam)}</h1>${!heeftKijklijst() || ooitGezien(p.naam) ? '' : NWTEKST}</div>
     </div>
     <div class="soort-body">
+      ${kz ? `<div class="mv-knop" role="tablist" aria-label="Kleed">${Object.keys(pk).map(x => `<button role="tab" class="${x === kz ? 'aan' : ''}" aria-selected="${x === kz}" data-mv="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
       <div class="duo">
         ${(binnen => p.zo_reist ? `<button class="tegel donker tegel-naar" data-naar="s-reis" aria-label="Status ${esc(p.status)}: bekijk hoe hij reist">${binnen}<span class="tegel-pijl" aria-hidden="true">${ICON.pijl}</span></button>` : `<div class="tegel donker">${binnen}</div>`)(`<div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}`)}
         ${kansTegel(p, vanGebied)}
@@ -600,7 +604,7 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint, new URLSearchParams(qs).get('k')) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
   if (naam === 'jij') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
@@ -677,6 +681,7 @@ document.addEventListener('click', e => {
     if (n === 1) eersteMelder(d.tik);
   }
   else if (d.min) { min(d.min); tekenMetSchuif(); }
+  else if (d.mv) { UI.mv = UI.mv || {}; UI.mv[location.hash.split('/')[2].split('?')[0]] = d.mv; teken(false); }
   else if (d.kleed) kijker(location.hash.split('/')[2].split('?')[0], +d.kleed, 0);
   else if (d.kijker) {
     const k = $('#kijker');
