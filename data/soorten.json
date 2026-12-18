@@ -3730,16 +3730,16 @@
     "tekst": "Lichtere poten en wipt niet met zijn staart. Zingt heel anders."
    },
    {
-    "foto": "fotos/da8f0ad3817c8fddaae8ccba72418fcf.jpg",
-    "pos": "50% 40%",
-    "naam": "Huismus",
-    "kop": "Ook bruin en klein",
-    "tekst": "Geen oranje en geen witte stuit."
+    "foto": "fotos/b728eb0bbf685739d3cbc33bf8fb4fe2.jpg",
+    "pos": "50% 45%",
+    "naam": "Fluiter",
+    "kop": "Ook een groengele boszanger",
+    "tekst": "Citroengele keel en wenkbrauw en een helderwitte buik."
    }
   ],
   "zo_vind_je": "In bossen, parken en tuinen met bomen en struiken. In het voorjaar hoor je hem overal zijn naam roepen: tjif-tjaf. Een paar blijven 's winters, vaak bij water in de stad.",
   "_groep": "Zangvogels",
-  "lijkt_op_credits": "Fitis: ChrisMcV (CC0); Huismus: Dag Endresen (CC0)",
+  "lijkt_op_credits": "Fitis: ChrisMcV (CC0); Fluiter: Михаил Голомысов (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Hij zingt zijn eigen naam",
@@ -16671,16 +16671,16 @@
     "tekst": "Een effen bruine rug en een witte buik."
    },
    {
-    "foto": "fotos/1bd96dd49849e5c75a58f13dc2868449.jpg",
+    "foto": "fotos/3838bdc42f6257409bcf1556b10d5e05.jpg",
     "pos": "50% 40%",
-    "naam": "Brilduiker",
-    "kop": "Ook zwart-wit op het water",
-    "tekst": "Groter; de man heeft een groen-zwarte kop met een witte wangvlek."
+    "naam": "Paarse strandloper",
+    "kop": "Ook een gedrongen steltloper van de rotskust",
+    "tekst": "Egaal donkergrijs, zonder zwart-wit borstpatroon, met een gebogen snavel met gele basis."
    }
   ],
   "zo_vind_je": "Langs de kust, vooral op dijken, pieren en strekdammen. Keert steentjes en wier om op zoek naar voedsel.",
   "_groep": "Strandvogels",
-  "lijkt_op_credits": "Bontbekplevier: Ged Tranter (CC BY); Brilduiker: Jidde Hoogkamer ()",
+  "lijkt_op_credits": "Bontbekplevier: Ged Tranter (CC BY); Paarse strandloper: Laurel Meredyk (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Eet echt alles",
@@ -17114,9 +17114,8 @@
     "tekst": "Stadsduiven nestelen op vensterbanken, richels en onder bruggen, zoals hun voorouders op rotsrichels. Een paar kan meerdere legsels per jaar grootbrengen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden 9000 tot 18.000 paar stadsduiven (2018-2020), en dat aantal loopt langzaam terug.",
-    "info": true
+    "titel": "Blijft dicht bij huis",
+    "tekst": "De meeste stadsduiven brengen hun hele leven door vlak bij hun broedplek. Om te eten vliegen ze hooguit een paar kilometer, soms naar akkers buiten de stad."
    }
   ],
   "kenmerken": {
@@ -17254,6 +17253,11 @@
     "titel": "Een vensterbank als rotsrichel",
     "tekst": "Stadsduiven nestelen op vensterbanken, richels en onder bruggen, zoals hun voorouders op rotsrichels. Een paar kan meerdere legsels per jaar grootbrengen.",
     "lijst": "Nestelt op vensterbanken en onder bruggen; meerdere legsels per jaar."
+   },
+   {
+    "titel": "Blijft dicht bij huis",
+    "tekst": "De meeste stadsduiven brengen hun hele leven door vlak bij hun broedplek. Om te eten vliegen ze hooguit een paar kilometer, soms naar akkers buiten de stad.",
+    "lijst": "Blijft zijn hele leven dicht bij huis."
    }
   ]
  },
@@ -26408,16 +26412,16 @@
     "tekst": "Grijze rug en een donkere snavel."
    },
    {
-    "foto": "fotos/dbf52b45bcbbe21f4ed66e291c53ae82.jpg",
-    "pos": "45% 50%",
-    "naam": "Wilde eend",
-    "kop": "Ook een grote eend",
-    "tekst": "Het mannetje heeft een groene kop en een gele snavel."
+    "foto": "fotos/52bfecb45db9f820257e756fbf035ba3.jpg",
+    "pos": "50% 45%",
+    "naam": "Zwarte zee-eend",
+    "kop": "Vrouwtje met donkere kap en lichte wang",
+    "tekst": "Het vrouwtje is donkerbruin en mist het roze vlekje op de snavelpunt. Zit vooral op zee."
    }
   ],
   "zo_vind_je": "Op de Vinkeveense Plassen, de Gouwzee en de oostelijke randmeren.",
   "_groep": "Watervogels",
-  "lijkt_op_credits": "Tafeleend: SIA (CC BY); Wilde eend: gianluigi (CC0)",
+  "lijkt_op_credits": "Tafeleend: SIA (CC BY); Zwarte zee-eend: Morgan Caygill (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Mee-eten met je partner",
@@ -27388,13 +27392,12 @@
     "tekst": "De pontische meeuw komt oorspronkelijk van rond de Zwarte Zee en de Kaspische Zee. Hij breidt zich naar het westen uit en broedt inmiddels zelfs in Nederland."
    },
    {
-    "titel": "Een lastige meeuw",
-    "tekst": "De pontische meeuw is lastig te herkennen, want hij lijkt sterk op de zilvermeeuw. Let op de witte kop met een lange, dunne snavel en lange vleugels."
+    "titel": "Ontdekt door beter te kijken",
+    "tekst": "Dat de pontische meeuw nu vaker wordt gezien, komt niet alleen doordat hij toeneemt. Vogelaars zijn hem ook veel beter gaan herkennen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In 2023 broedden er 160 tot 170 paar pontische meeuwen in Nederland, en het aantal groeit snel. In de winter zijn er 250 tot 500 (2012/13-2014/15).",
-    "info": true
+    "titel": "Een lastige meeuw",
+    "tekst": "De pontische meeuw is lastig te herkennen, want hij lijkt sterk op de zilvermeeuw. Let op de witte kop met een lange, dunne snavel en lange vleugels."
    }
   ],
   "kenmerken": {
@@ -27523,6 +27526,11 @@
     "titel": "Van de Zwarte Zee naar hier",
     "tekst": "De pontische meeuw komt oorspronkelijk van rond de Zwarte Zee en de Kaspische Zee. Hij breidt zich naar het westen uit en broedt inmiddels zelfs in Nederland.",
     "lijst": "Van de Zwarte Zee, nu broedt hij zelfs bij ons."
+   },
+   {
+    "titel": "Ontdekt door beter te kijken",
+    "tekst": "Dat de pontische meeuw nu vaker wordt gezien, komt niet alleen doordat hij toeneemt. Vogelaars zijn hem ook veel beter gaan herkennen.",
+    "lijst": "Hij neemt toe, maar wordt ook veel beter herkend."
    },
    {
     "titel": "Een lastige meeuw",
@@ -29024,9 +29032,8 @@
     "tekst": "De spotvogel zingt luid, snel en gevarieerd, met veel nagebootste geluiden van andere vogels erin."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In Nederland broeden zo'n 12.000 tot 18.000 paar spotvogels (2018-2020). Sinds 1990 namen ze af, maar de laatste twaalf jaar weer licht toe.",
-    "info": true
+    "titel": "Liever boerenland dan bos",
+    "tekst": "Anders dan de meeste zangvogels broedt de spotvogel liever in boerenland met hagen, houtwallen en erfbeplanting dan in een bos."
    }
   ],
   "kenmerken": {
@@ -29137,6 +29144,11 @@
     "titel": "Een zanger die anderen nadoet",
     "tekst": "De spotvogel zingt luid, snel en gevarieerd, met veel nagebootste geluiden van andere vogels erin.",
     "lijst": "Zingt luid en snel, vol imitaties van andere vogels."
+   },
+   {
+    "titel": "Liever boerenland dan bos",
+    "tekst": "Anders dan de meeste zangvogels broedt de spotvogel liever in boerenland met hagen, houtwallen en erfbeplanting dan in een bos.",
+    "lijst": "Broedt liever in boerenland met hagen dan in een bos."
    }
   ],
   "zo_reist": {
@@ -29603,16 +29615,16 @@
     "tekst": "Kleiner, met een roze snavel en oranje kuif in de zomer."
    },
    {
-    "foto": "fotos/359380cf09e03ee9937b315f2fd711c1.jpg",
-    "pos": "50% 30%",
-    "naam": "Aalscholver",
-    "kop": "Ook laag in het water",
-    "tekst": "Helemaal zwart, met een haaksnavel."
+    "foto": "fotos/a4f9a0133412eebb9d9fdfed9c0a103d.jpg",
+    "pos": "50% 40%",
+    "naam": "Parelduiker",
+    "kop": "Zelfde vorm en winterkleed",
+    "tekst": "Zonder wit gezicht, houdt de snavel recht en heeft vaak een witte vlek achter op de flank."
    }
   ],
   "zo_vind_je": "Van oktober tot mei langs de hele Noordzeekust, vooral bij rustig weer. Goede plekken zijn de Brouwersdam en het Oostvoornse Meer.",
   "_groep": "Watervogels",
-  "lijkt_op_credits": "Fuut: Helen Bovill (CC BY); Aalscholver: Frank Sengpiel (CC BY)",
+  "lijkt_op_credits": "Fuut: Helen Bovill (CC BY); Parelduiker: Marta Kuznetsova (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Gevoelig voor windmolens op zee",
@@ -39600,9 +39612,8 @@
     "tekst": "Het mannetje steppekiekendief is bleek lichtgrijs, met alleen een smalle zwarte wig in zijn vleugelpunten. Vrouwtjes en jongen zijn veel lastiger te herkennen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "In 2017 broedde voor het eerst een paartje steppekiekendieven in Nederland. In 2025 was er 1 broedpaar.",
-    "info": true
+    "titel": "Steeds vaker te zien",
+    "tekst": "Sinds de eeuwwisseling wordt de steppekiekendief in Nederland steeds vaker gezien, vooral op doortrek in april en in het najaar."
    }
   ],
   "kenmerken": {
@@ -39721,16 +39732,16 @@
     "tekst": "Het mannetje heeft een witte stuit en een bredere zwarte vleugelpunt."
    },
    {
-    "foto": "fotos/3b01fba9ea54d88ee4f495849e3af2d5.jpg",
-    "pos": "50% 40%",
-    "naam": "Zilvermeeuw",
-    "kop": "Ook zo bleek grijs",
-    "tekst": "Een meeuw: grotere kop en zwarte vleugelpunten met witte stippen."
+    "foto": "fotos/06f8dbbf975e546b1b28c73b29d55a30.jpg",
+    "pos": "50% 45%",
+    "naam": "Grauwe kiekendief",
+    "kop": "Vrouwtjes bijna niet uit elkaar te houden",
+    "tekst": "Het mannetje heeft een zwarte band over de bovenvleugel. Het vrouwtje mist de lichte halsring."
    }
   ],
   "zo_vind_je": "Zeldzaam. Vooral op doortrek in het voorjaar en najaar, laag jagend boven open akkers en graslanden. Heeft in Groningen al gebroed.",
   "_groep": "Roofvogels",
-  "lijkt_op_credits": "Blauwe kiekendief: Mikhail Nevsky (CC BY); Zilvermeeuw: Jidde Hoogkamer ()",
+  "lijkt_op_credits": "Blauwe kiekendief: Mikhail Nevsky (CC BY); Grauwe kiekendief: Марат Адиев (CC BY)",
   "feitjes_pool": [
    {
     "titel": "Een nest in een Groningse akker",
@@ -39741,6 +39752,11 @@
     "titel": "Een spookachtig grijs mannetje",
     "tekst": "Het mannetje steppekiekendief is bleek lichtgrijs, met alleen een smalle zwarte wig in zijn vleugelpunten. Vrouwtjes en jongen zijn veel lastiger te herkennen.",
     "lijst": "Mannetje bleekgrijs met een smalle zwarte wig in de vleugelpunt."
+   },
+   {
+    "titel": "Steeds vaker te zien",
+    "tekst": "Sinds de eeuwwisseling wordt de steppekiekendief in Nederland steeds vaker gezien, vooral op doortrek in april en in het najaar.",
+    "lijst": "Hij wordt hier steeds vaker gezien."
    }
   ],
   "zo_reist": {
@@ -40773,9 +40789,8 @@
     "tekst": "Volwassen middelste jagers hebben in de broedtijd twee verlengde middelste staartveren met een lepelvormig uiteinde. Daaraan herken je ze meteen."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De middelste jager broedt niet in Nederland. Hij trekt in klein aantal langs de kust, vooral in de herfst. In het voorjaar zie je hem minder vaak.",
-    "info": true
+    "titel": "Lemmingjaren",
+    "tekst": "Was het een goed lemmingjaar op de toendra, dan trekken er in de herfst veel meer middelste jagers langs onze kust. Het gaat dan vooral om jonge vogels."
    }
   ],
   "kenmerken": {
@@ -40894,6 +40909,11 @@
     "titel": "Staartveren als lepels",
     "tekst": "Volwassen middelste jagers hebben in de broedtijd twee verlengde middelste staartveren met een lepelvormig uiteinde. Daaraan herken je ze meteen.",
     "lijst": "Volwassen vogels hebben twee lepelvormige staartveren."
+   },
+   {
+    "titel": "Lemmingjaren",
+    "tekst": "Was het een goed lemmingjaar op de toendra, dan trekken er in de herfst veel meer middelste jagers langs onze kust. Het gaat dan vooral om jonge vogels.",
+    "lijst": "Na een goed lemmingjaar komen er veel meer langs, vooral jonge."
    }
   ]
  },
@@ -44785,13 +44805,12 @@
     "tekst": "Tot 1975 was de kuifleeuwerik een vrij gewone broedvogel in Nederland. De laatste had in 2015 een territorium in een nieuwbouwwijk bij Den Bosch. Nu broedt hij hier waarschijnlijk niet meer."
    },
    {
-    "titel": "Een spitse kuif en roestrode ondervleugels",
-    "tekst": "De kuifleeuwerik heeft een lange, spitse kuif en is grijzer dan de veldleeuwerik. In de vlucht zie je zijn roestkleurige ondervleugels."
+    "titel": "Van de steppe naar de stad",
+    "tekst": "Van oorsprong woont de kuifleeuwerik op steppen en in halfwoestijnen. In Nederland werd hij in de vorige eeuw juist een bekende stadsvogel."
    },
    {
-    "titel": "Waarom hij verdween",
-    "tekst": "De kuifleeuwerik broedt op droge, kale grond, in Nederland vooral tussen de huizen. Waarschijnlijk verdween hij doordat steden steeds minder braakliggende terreinen hebben. Het is een standvogel, dus nieuwe vogels komen hier zelden aan.",
-    "info": true
+    "titel": "Een spitse kuif en roestrode ondervleugels",
+    "tekst": "De kuifleeuwerik heeft een lange, spitse kuif en is grijzer dan de veldleeuwerik. In de vlucht zie je zijn roestkleurige ondervleugels."
    }
   ],
   "kenmerken": {
@@ -44903,6 +44922,11 @@
     "titel": "De laatste woonde in een nieuwbouwwijk",
     "tekst": "Tot 1975 was de kuifleeuwerik een vrij gewone broedvogel in Nederland. De laatste had in 2015 een territorium in een nieuwbouwwijk bij Den Bosch. Nu broedt hij hier waarschijnlijk niet meer.",
     "lijst": "Tot 1975 vrij gewoon, de laatste zat in 2015 bij Den Bosch."
+   },
+   {
+    "titel": "Van de steppe naar de stad",
+    "tekst": "Van oorsprong woont de kuifleeuwerik op steppen en in halfwoestijnen. In Nederland werd hij in de vorige eeuw juist een bekende stadsvogel.",
+    "lijst": "Een steppevogel die bij ons een stadsvogel werd."
    },
    {
     "titel": "Een spitse kuif en roestrode ondervleugels",
@@ -46478,9 +46502,8 @@
     "tekst": "Een volwassen roze spreeuw is roze met zwart. Jonge vogels zijn helemaal niet roze, maar bleek grijsbruin, en die zie je in de herfst het vaakst."
    },
    {
-    "titel": "Waar hij vandaan komt",
-    "tekst": "De roze spreeuw broedt van Oost-Europa en Turkije tot ver in Azië. In sommige jaren trekken er ineens veel meer naar West-Europa dan normaal.",
-    "info": true
+    "titel": "Mee met de spreeuwen",
+    "tekst": "De meeste roze spreeuwen die je hier ziet, zijn jonge vogels in de herfst. Je vindt ze meestal tussen een groep gewone spreeuwen."
    }
   ],
   "kenmerken": {
@@ -46605,6 +46628,11 @@
     "titel": "Jongen zijn niet roze",
     "tekst": "Een volwassen roze spreeuw is roze met zwart. Jonge vogels zijn helemaal niet roze, maar bleek grijsbruin, en die zie je in de herfst het vaakst.",
     "lijst": "Volwassen roze met zwart, jongen bleek grijsbruin."
+   },
+   {
+    "titel": "Mee met de spreeuwen",
+    "tekst": "De meeste roze spreeuwen die je hier ziet, zijn jonge vogels in de herfst. Je vindt ze meestal tussen een groep gewone spreeuwen.",
+    "lijst": "Meestal een jonge vogel tussen gewone spreeuwen."
    }
   ]
  },
@@ -46785,13 +46813,12 @@
     "tekst": "Tot rond 1990 zaten er in strenge winters tot 20.000 taigarietganzen in Nederland. Nu zie je er per winter hooguit een paar. Ook in Duitsland en Zweden zijn ze sterk afgenomen."
    },
    {
-    "titel": "Meer bij strenge vorst",
-    "tekst": "Hoeveel taigarietganzen naar het westen komen, hangt af van het weer. In strenge winters zie je er meer dan in zachte."
+    "titel": "Lang één soort",
+    "tekst": "Taiga- en toendrarietgans werden lang als één soort gezien. Pas sinds kort gelden ze als twee aparte soorten."
    },
    {
-    "titel": "Zo herken je hem",
-    "tekst": "De taigarietgans lijkt sterk op de toendrarietgans. Hij is groter en heeft meestal meer geel-oranje op zijn snavel, maar de kenmerken overlappen, dus zeker weten is lastig.",
-    "info": true
+    "titel": "Meer bij strenge vorst",
+    "tekst": "Hoeveel taigarietganzen naar het westen komen, hangt af van het weer. In strenge winters zie je er meer dan in zachte."
    }
   ],
   "kenmerken": {
@@ -46914,6 +46941,11 @@
     "titel": "Van 20.000 naar een handvol",
     "tekst": "Tot rond 1990 zaten er in strenge winters tot 20.000 taigarietganzen in Nederland. Nu zie je er per winter hooguit een paar. Ook in Duitsland en Zweden zijn ze sterk afgenomen.",
     "lijst": "Vroeger tot 20.000 in strenge winters, nu hooguit een paar."
+   },
+   {
+    "titel": "Lang één soort",
+    "tekst": "Taiga- en toendrarietgans werden lang als één soort gezien. Pas sinds kort gelden ze als twee aparte soorten.",
+    "lijst": "Taiga- en toendrarietgans gelden pas sinds kort als twee soorten."
    },
    {
     "titel": "Meer bij strenge vorst",
@@ -47922,9 +47954,8 @@
     "tekst": "De zang van de struikrietzanger is rustig en zit vol imitaties van andere vogels. Elk stukje herhaalt hij een paar keer."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "De struikrietzanger broedt van Finland tot ver in Rusland, en zijn broedgebied breidt zich in Europa uit. In Nederland wordt hij elk jaar gezien, maar het blijft een zeldzame vogel.",
-    "info": true
+    "titel": "Een nieuwe broedvogel",
+    "tekst": "In 2021 broedde voor het eerst een zuiver paar struikrietzangers in Nederland, op Texel. De soort breidt zich vanuit het oosten uit naar het westen."
    }
   ],
   "kenmerken": {
@@ -48062,6 +48093,11 @@
     "titel": "Een zang vol nadoen",
     "tekst": "De zang van de struikrietzanger is rustig en zit vol imitaties van andere vogels. Elk stukje herhaalt hij een paar keer.",
     "lijst": "Zingt rustig, met veel herhalingen en nagedane vogels."
+   },
+   {
+    "titel": "Een nieuwe broedvogel",
+    "tekst": "In 2021 broedde voor het eerst een zuiver paar struikrietzangers in Nederland, op Texel. De soort breidt zich vanuit het oosten uit naar het westen.",
+    "lijst": "In 2021 broedde voor het eerst een paar in Nederland, op Texel."
    }
   ],
   "zo_reist": {
@@ -48107,9 +48143,8 @@
     "tekst": "Het vaal stormvogeltje is een kleine, heel donkere zeevogel. Anders dan het stormvogeltje heeft hij een licht gevorkte staart."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "Het vaal stormvogeltje broedt niet in Nederland, maar trekt hier in klein aantal langs: 100 tot 500 vogels per jaar. Herken het aan de gevorkte staart.",
-    "info": true
+    "titel": "Op weg naar de tropen",
+    "tekst": "In de herfst trekt het vaal stormvogeltje van de noordelijke Atlantische Oceaan naar tropische zeeën. Juist dan waait er soms een langs onze kust."
    }
   ],
   "kenmerken": {
@@ -48212,6 +48247,11 @@
     "titel": "Een staart met een vorkje",
     "tekst": "Het vaal stormvogeltje is een kleine, heel donkere zeevogel. Anders dan het stormvogeltje heeft hij een licht gevorkte staart.",
     "lijst": "Klein en donker, met een licht gevorkte staart."
+   },
+   {
+    "titel": "Op weg naar de tropen",
+    "tekst": "In de herfst trekt het vaal stormvogeltje van de noordelijke Atlantische Oceaan naar tropische zeeën. Juist dan waait er soms een langs onze kust.",
+    "lijst": "Trekt in de herfst naar tropische zeeën; dan waait er soms een langs."
    }
   ]
  },
@@ -48233,13 +48273,12 @@
     "tekst": "De vale pijlstormvogel broedt alleen rond de Balearen in de Middellandse Zee. Wereldwijd staat hij op de Rode Lijst als ernstig bedreigd."
    },
    {
-    "titel": "Bruin in plaats van zwart-wit",
-    "tekst": "De vale pijlstormvogel is bruin van boven en vuilwit van onderen. Hij is daarmee veel minder zwart-wit dan de noordse pijlstormvogel."
+    "titel": "Ruien in de Golf van Biskaje",
+    "tekst": "Na het broeden verlaten vale pijlstormvogels de Middellandse Zee om in de Atlantische Oceaan hun veren te wisselen, vooral in de Golf van Biskaje. Een deel vliegt daarna door naar het noorden."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "Na het broeden trekken vale pijlstormvogels de Atlantische Oceaan op, en een deel komt verder naar het noorden. In Nederland zie je er per jaar hooguit een paar tientallen, vooral in de nazomer.",
-    "info": true
+    "titel": "Bruin in plaats van zwart-wit",
+    "tekst": "De vale pijlstormvogel is bruin van boven en vuilwit van onderen. Hij is daarmee veel minder zwart-wit dan de noordse pijlstormvogel."
    }
   ],
   "kenmerken": {
@@ -48352,6 +48391,11 @@
     "titel": "Ernstig bedreigd",
     "tekst": "De vale pijlstormvogel broedt alleen rond de Balearen in de Middellandse Zee. Wereldwijd staat hij op de Rode Lijst als ernstig bedreigd.",
     "lijst": "Broedt alleen rond de Balearen en is ernstig bedreigd."
+   },
+   {
+    "titel": "Ruien in de Golf van Biskaje",
+    "tekst": "Na het broeden verlaten vale pijlstormvogels de Middellandse Zee om in de Atlantische Oceaan hun veren te wisselen, vooral in de Golf van Biskaje. Een deel vliegt daarna door naar het noorden.",
+    "lijst": "Ze ruien in de Golf van Biskaje; een deel vliegt door naar het noorden."
    },
    {
     "titel": "Bruin in plaats van zwart-wit",
@@ -52818,9 +52862,8 @@
     "tekst": "De grote karekiet lijkt op een kleine karekiet, maar is een stuk groter, met een forse snavel en een lichte wenkbrauwstreep."
    },
    {
-    "titel": "Zo vaak in Nederland",
-    "tekst": "Vroeger was de grote karekiet een gewone broedvogel in de waterrijke delen van Nederland. In 2025 broedden er nog maar 105 tot 120 paar, vooral in de noordelijke Randmeren.",
-    "info": true
+    "titel": "Riet met natte voeten",
+    "tekst": "De grote karekiet broedt alleen in stevig riet dat in diep water staat. Doordat zulke rietkragen verdwenen, ging hij in Nederland sterk achteruit."
    }
   ],
   "kenmerken": {
@@ -52937,6 +52980,11 @@
     "titel": "Een kleine karekiet in het groot",
     "tekst": "De grote karekiet lijkt op een kleine karekiet, maar is een stuk groter, met een forse snavel en een lichte wenkbrauwstreep.",
     "lijst": "Lijkt op een kleine karekiet, maar veel groter."
+   },
+   {
+    "titel": "Riet met natte voeten",
+    "tekst": "De grote karekiet broedt alleen in stevig riet dat in diep water staat. Doordat zulke rietkragen verdwenen, ging hij in Nederland sterk achteruit.",
+    "lijst": "Hij heeft stevig riet in diep water nodig, en dat verdwijnt."
    }
   ],
   "zo_reist": {
@@ -54063,9 +54111,8 @@
     "tekst": "Een mannetje kleine vliegenvanger heeft een oranje keel en lijkt wat op een roodborst. Je herkent hem aan de zwarte staart met witte zijkanten, die hij vaak omhoog houdt."
    },
    {
-    "titel": "Vooral in de herfst",
-    "tekst": "De kleine vliegenvanger is een zeldzame maar vaste doortrekker. Je maakt de meeste kans in de herfst, op de Waddeneilanden en aan de kust.",
-    "info": true
+    "titel": "Bijna een buurman",
+    "tekst": "De dichtstbijzijnde kleine vliegenvangers broeden maar zo'n 150 kilometer van de Nederlandse grens, in Duitsland. Toch is een broedgeval in Nederland nooit zeker vastgesteld."
    }
   ],
   "kenmerken": {
@@ -54197,6 +54244,11 @@
     "titel": "Een kleine roodborst met witte staart",
     "tekst": "Een mannetje kleine vliegenvanger heeft een oranje keel en lijkt wat op een roodborst. Je herkent hem aan de zwarte staart met witte zijkanten, die hij vaak omhoog houdt.",
     "lijst": "Oranje keel en een zwart-witte staart die vaak omhoog staat."
+   },
+   {
+    "titel": "Bijna een buurman",
+    "tekst": "De dichtstbijzijnde kleine vliegenvangers broeden maar zo'n 150 kilometer van de Nederlandse grens, in Duitsland. Toch is een broedgeval in Nederland nooit zeker vastgesteld.",
+    "lijst": "Broedt op 150 km van de grens, maar nooit zeker in Nederland."
    }
   ]
  },
@@ -54536,9 +54588,8 @@
     "tekst": "De waterrietzanger lijkt op een rietzanger, maar is geler en sterker gestreept. Hij heeft een lichte streep midden over zijn kruin."
    },
    {
-    "titel": "Wereldwijd bedreigd",
-    "tekst": "De waterrietzanger staat wereldwijd te boek als kwetsbaar. Hij broedt alleen in een klein gebied in Oost-Europa, waaronder Polen.",
-    "info": true
+    "titel": "Op hun eerste reis",
+    "tekst": "De waterrietzangers die in augustus door Nederland trekken, zijn bijna allemaal jonge vogels op weg naar Afrika."
    }
   ],
   "kenmerken": {
@@ -54652,6 +54703,11 @@
     "titel": "Een gele streep over de kruin",
     "tekst": "De waterrietzanger lijkt op een rietzanger, maar is geler en sterker gestreept. Hij heeft een lichte streep midden over zijn kruin.",
     "lijst": "Lijkt op een rietzanger, met een lichte streep over de kruin."
+   },
+   {
+    "titel": "Op hun eerste reis",
+    "tekst": "De waterrietzangers die in augustus door Nederland trekken, zijn bijna allemaal jonge vogels op weg naar Afrika.",
+    "lijst": "Bijna alle waterrietzangers hier zijn jonge vogels op trek."
    }
   ],
   "zo_reist": {
