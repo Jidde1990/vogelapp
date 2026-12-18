@@ -15843,6 +15843,27 @@
     ]
    },
    {
+    "label": "Vrouwtje",
+    "season": "Voorjaar en zomer",
+    "tip": "Kleiner dan het mannetje en zonder kraag: geschubd grijsbruin.",
+    "img": "fotos/734b7883124a92721a42afff93ff7888.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/734b7883124a92721a42afff93ff7888.jpg",
+      "cap": "Oranje poten en een geschubde rug.",
+      "by": "Константин Селивёрстов",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/75dea61969dc1416e945b60e784b8005.jpg",
+      "cap": "Een vrouwtje in ondiep water.",
+      "by": "Сергей Неклюдов",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
     "label": "Volwassen",
     "season": "Het hele jaar",
     "tip": "Geschubde rug, kleine kop.",
@@ -32654,6 +32675,21 @@
       "lic": "CC BY"
      }
     ]
+   },
+   {
+    "label": "Vrouwtje in zomerkleed",
+    "season": "Zomer, in het noorden",
+    "tip": "Grijzer en meer gestreept dan het mannetje, met een vuilwitte kop.",
+    "img": "fotos/fc6942459b67b80fc6c45ea67503270b.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/fc6942459b67b80fc6c45ea67503270b.jpg",
+      "cap": "Een vrouwtje in het broedgebied.",
+      "by": "Piotr Lukasik",
+      "lic": "CC BY"
+     }
+    ]
    }
   ],
   "lijkt_op": [
@@ -37681,15 +37717,27 @@
     ]
    },
    {
-    "label": "Zomerkleed",
+    "label": "Vrouwtje in zomerkleed",
     "season": "Zomer",
-    "tip": "Steenrood, met een witte wang.",
-    "img": "fotos/6ba533625163712e5a37c7ae0f3efe8b.jpg",
+    "tip": "Steenrood, met een zwarte kruin en een witte wang. Feller dan het mannetje.",
+    "img": "fotos/72309abf99badccf4fbf2ccc1d1a5bde.jpg",
     "pos": "50% 45%",
     "shots": [
      {
+      "img": "fotos/72309abf99badccf4fbf2ccc1d1a5bde.jpg",
+      "cap": "Zwemmend.",
+      "by": "Dan Vickers",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/de7e320ce21988f98abf4148b3f64114.jpg",
+      "cap": "Zwarte kruin en witte wang.",
+      "by": "Nigel Voaden",
+      "lic": "CC BY"
+     },
+     {
       "img": "fotos/6ba533625163712e5a37c7ae0f3efe8b.jpg",
-      "cap": "Vrouwtje in zomerkleed.",
+      "cap": "Op het water.",
       "by": "Pål A. Olsvik",
       "lic": "CC BY"
      }
@@ -38971,6 +39019,27 @@
       "img": "fotos/f842175226969dd8f94b82882845a85c.jpg",
       "cap": "Zwarte keel.",
       "by": "egorbirder",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vrouwtje in zomerkleed",
+    "season": "Voorjaar",
+    "tip": "Doffer dan het mannetje: een gestreepte keel en een roodbruine nek.",
+    "img": "fotos/bfee99610737904ea2dfcd41646955ef.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/bfee99610737904ea2dfcd41646955ef.jpg",
+      "cap": "Roodbruine nek.",
+      "by": "Nigel Voaden",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/f2d671a68a384c55d289d38d54ba3292.jpg",
+      "cap": "Gestreepte borst.",
+      "by": "Piotr Lukasik",
       "lic": "CC BY"
      }
     ]
@@ -41632,6 +41701,27 @@
       "lic": "CC BY"
      }
     ]
+   },
+   {
+    "label": "Vrouwtje",
+    "season": "Winter en voorjaar",
+    "tip": "Bruin, met een grijze kop en een donkere vlek rond het oog. Lijkt sterk op een vrouwtje smient.",
+    "img": "fotos/7e20f3167046f13f028d9526a31c6322.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/7e20f3167046f13f028d9526a31c6322.jpg",
+      "cap": "Grijze kop en donkere oogvlek.",
+      "by": "Xochitl Zambrano",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/ca38af0dda675952fb45243cef5c4fea.jpg",
+      "cap": "Op het gras.",
+      "by": "Guerric Haché",
+      "lic": "CC0"
+     }
+    ]
    }
   ],
   "lijkt_op": [
@@ -41739,7 +41829,7 @@
    {
     "label": "Mannetje",
     "season": "Winter en voorjaar",
-    "tip": "Een witte verticale streep op de zijborst. Het vrouwtje is niet van een gewone wintertaling te onderscheiden.",
+    "tip": "Een witte verticale streep op de zijborst.",
     "img": "fotos/67d6a51e3538453fd4ca4f9d9113c80f.jpg",
     "pos": "50% 45%",
     "shots": [
@@ -41753,6 +41843,21 @@
       "img": "fotos/12af9041d26c85d6d750585aa8be602b.jpg",
       "cap": "Aan de oever.",
       "by": "steve b",
+      "lic": "CC0"
+     }
+    ]
+   },
+   {
+    "label": "Vrouwtje",
+    "season": "Winter en voorjaar",
+    "tip": "Gevlekt bruin. Niet van een vrouwtje wintertaling te onderscheiden.",
+    "img": "fotos/9bc3098e69e58e3dea8a81c99a060366.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/9bc3098e69e58e3dea8a81c99a060366.jpg",
+      "cap": "Een vrouwtje.",
+      "by": "Dario Taraborelli",
       "lic": "CC0"
      }
     ]
@@ -42353,9 +42458,9 @@
   "grootte": "18 tot 19 cm, spanwijdte 32 tot 41 cm.",
   "kleden": [
    {
-    "label": "Zomerkleed",
+    "label": "Vrouwtje in zomerkleed",
     "season": "Zomer",
-    "tip": "Blauwgrijs, met een oranjerode hals en een witte keel.",
+    "tip": "Donkergrijze kop, oranjerode hals en witte keel. Feller dan het mannetje.",
     "img": "fotos/abc53a3c79e4076985bde5fe87573813.jpg",
     "pos": "50% 45%",
     "shots": [
@@ -42369,6 +42474,12 @@
       "img": "fotos/34c8f7ccfe5c936037b4719e0b028c62.jpg",
       "cap": "Van dichtbij.",
       "by": "Andrea Battisti",
+      "lic": "CC BY"
+     },
+     {
+      "img": "fotos/9c8e49c418bd4760b9e51b5ca8d9061e.jpg",
+      "cap": "Op een meertje.",
+      "by": "Ingvild Riska",
       "lic": "CC BY"
      }
     ]
@@ -51622,6 +51733,21 @@
       "img": "fotos/fc82faf6c26c4d2b8b492a60cafc8923.jpg",
       "cap": "Op een tak.",
       "by": "SIA",
+      "lic": "CC BY"
+     }
+    ]
+   },
+   {
+    "label": "Vrouwtje",
+    "season": "Het hele jaar",
+    "tip": "Gestreept grijsbruin, met een lichte wangvlek en zonder geel.",
+    "img": "fotos/af39bc53a98e868561ef684e078e6c07.jpg",
+    "pos": "50% 45%",
+    "shots": [
+     {
+      "img": "fotos/af39bc53a98e868561ef684e078e6c07.jpg",
+      "cap": "Lichte buik met roestbruine streepjes.",
+      "by": "Евгений Маринкин",
       "lic": "CC BY"
      }
     ]

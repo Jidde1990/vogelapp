@@ -151,3 +151,10 @@ body.hk-bezig .tabs{display:none}
 .hk-kaart img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .hk-kaart b{font-size:14.5px;padding:8px 10px 0}
 .hk-kaart small{font-size:12px;color:var(--grijs);padding:1px 10px 10px}
+/* Foto-stap: Lijkt hij op een van deze? (Jidde 18 dec) */
+.hk-fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hk-ft{background:#fff;border:1.5px solid transparent;border-radius:14px;overflow:hidden;padding:0;display:flex;flex-direction:column;font-family:var(--font);color:var(--inkt);cursor:pointer;text-align:left}
+.hk-ft img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.hk-ft b{font-size:14px;padding:7px 10px 9px}
+.hk-ft:active{border-color:var(--blauw)}
+.hk-geen{margin-top:8px;min-height:0;padding:13px 14px;align-items:center;width:100%}
