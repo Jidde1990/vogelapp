@@ -1,5 +1,5 @@
 // Zorgt dat de app ook zonder bereik opent. Bij elke nieuwe versie het nummer ophogen.
-const VERSIE = 'vogelapp-v27';
+const VERSIE = 'vogelapp-v28';
 const BESTANDEN = ['./', 'index.html', 'style.css', 'app.js', 'soortkaart.js', 'soortkaart.css', 'soortkaart-basis.json', 'lib/soortregel.css', 'lib/soortregel.js', 'lib/fotofocus.js', 'lib/teller.js', 'lib/teller-config.js', 'data/fotofocus.json', 'daglijst.js', 'daglijst.css', 'daglijst-delen.js', 'maandgrafiek.js', 'maandgrafiek.css', 'herken.js', 'foto.js', 'foto.css', 'lib/foto-worker.js', 'data/foto.json', 'herken.css', 'geluid.js', 'geluid.css', 'data/geluid.json', 'lib/geluid-worker.js', 'lib/geluid-opname.js', 'lib/ort/ort.wasm.bundle.min.mjs', 'profiel.js', 'profiel.css', 'account.js', 'lib/account-config.js', 'data/herken.json', 'data/maand-gezien.json', 'data/groepen.json', 'lib/maand.js', 'lib/waarnemingen.js', 'lib/kaartherstel.js', 'lib/zoekkruis.js', 'data/zeldzaamheid.json', 'lib/waarnemingen.css', 'manifest.webmanifest', 'icons/icon-192.png', 'ontdek/kaart/start-basis.png',
   'data/gebieden.json', 'data/soortenlijst.json', 'data/soorten.json', 'data/namen.json', 'data/landelijk.json', 'data/kans-landelijk.json', 'data/nu-bijzonder.json', 'data/exoten.json',
   'data/kennemerduinen/kansen.json', 'data/kennemerduinen/meldingen.json',
