@@ -1,9 +1,23 @@
 /* Herken op foto (foto.js); lijst en knoppen komen uit geluid.css */
-.ft-beeld{position:relative;border-radius:18px;overflow:hidden;background:#161A3A;min-height:120px}
+.ft-beeld{position:relative;padding:10px 0}
 .ft-beeld:empty{display:none}
-.ft-beeld img{display:block;width:100%;max-height:62vh;object-fit:contain;cursor:crosshair}
-.ft-punt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(22,26,58,.45);pointer-events:none}
-.ft-tip{margin:8px 2px 0;font-size:13px;color:var(--grijs)}
+.ft-beeld{text-align:center;line-height:0}
+.ft-vlak{position:relative;display:inline-block;max-width:100%;border-radius:18px}
+.ft-vlak img{border-radius:18px}
+.ft-vlak img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* kader om de vogel: buiten het kader iets donkerder, hoeken met een ruim aanraakvlak */
+.ft-donker{position:absolute;inset:0;overflow:hidden;border-radius:18px;pointer-events:none}
+.ft-donker span{position:absolute;border-radius:6px;box-shadow:0 0 0 9999px rgba(22,26,58,.38);transition:box-shadow .2s ease}
+.ft-vlak.sleept .ft-donker span{box-shadow:0 0 0 9999px rgba(22,26,58,.5)}
+.ft-kader{position:absolute;border:2px solid #fff;border-radius:6px;touch-action:none;cursor:move}
+.ft-kader i{position:absolute;width:44px;height:44px;touch-action:none}
+.ft-kader i::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(22,26,58,.4);left:14px;top:14px}
+.ft-kader i[data-sleep="lb"]{left:-22px;top:-22px;cursor:nwse-resize}
+.ft-kader i[data-sleep="rb"]{right:-22px;top:-22px;cursor:nesw-resize}
+.ft-kader i[data-sleep="lo"]{left:-22px;bottom:-22px;cursor:nesw-resize}
+.ft-kader i[data-sleep="ro"]{right:-22px;bottom:-22px;cursor:nwse-resize}
+.ft-tip{margin:0 2px 10px;font-size:14px;line-height:1.4;color:var(--grijs)}
+.ft .ft-herken{display:block;width:100%;margin-top:12px}
 .ft #ft-midden{margin:14px 0 6px}
 .ft #ft-onder{margin-top:14px}
 .ft label.gl-knop{cursor:pointer}
