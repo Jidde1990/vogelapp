@@ -37,6 +37,23 @@ const Foto = (() => {
     }
     return st.info;
   }
+  // Kleden (mannetje/vrouwtje) per soort: klein bestand, pas geladen bij de eerste uitslag (Jidde 18 dec).
+  async function kleden() {
+    if (!st.kleden) st.kleden = fetch('data/foto-kleden.json').then(r => r.json()).then(K => {
+      const q = Uint8Array.from(atob(K.vectoren), c => c.charCodeAt(0)), v = new Int8Array(q.buffer);
+      K.M = new Float32Array(v.length); for (let i = 0; i < v.length; i++) K.M[i] = v[i] * K.schaal[(i / 768) | 0];
+      return K;
+    }).catch(() => null);
+    return st.kleden;
+  }
+  // Welk kleed past het best bij de foto? Alleen als het duidelijk is (verschil >= drempel), anders null.
+  function kleed(naam) {
+    const K = st.K, e = st.e; if (!K || !e) return null;
+    const L = K.soorten[soortSlug(naam)]; if (!L || L.length < 2) return null;
+    const sc = L.map(k => { let c = 0; for (let i = 0; i < 768; i++) c += K.M[k.r * 768 + i] * e[i]; return [c, k]; }).sort((a, b) => b[0] - a[0]);
+    return sc[0][0] - sc[1][0] >= K.drempel ? sc[0][1] : null;
+  }
+  const wie = l => /^Mannetje/.test(l) ? 'het mannetje' : /^Vrouwtje/.test(l) ? 'het vrouwtje' : '';
   async function haal(url, deel, totaal) {
     const r = await fetch(url); if (!r.ok) throw new Error('download ' + r.status);
     const n = +r.headers.get('Content-Length') || 0, rd = r.body.getReader(), stukken = []; let k = 0;
@@ -113,7 +130,9 @@ const Foto = (() => {
       return 100 * c + 2 * Math.log(Math.min(1, ((kans[naam] || 0) + 0.3) / 1.3));
     });
     const mx = Math.max(...z), ex = z.map(x => Math.exp(x - mx)), som = ex.reduce((a, b) => a + b, 0);
+    st.e = e;
     st.uitslag = { vogel: pv >= I.vogel.drempel, lijst: I.namen.map((naam, j) => ({ naam, p: ex[j] / som })).sort((a, b) => b.p - a.p).slice(0, 3) };
+    if (!st.K) kleden().then(K => { if (K) { st.K = K; if (st.uitslag) teken(); } });
     teken();
     const u = st.knoop && st.knoop.querySelector('#ft-midden'); if (u && u.scrollIntoView) u.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -123,20 +142,24 @@ const Foto = (() => {
   // Korte herkentekst bij de uitslag (Jidde 18 dec): de kenmerken van de soortpagina ("Zo herken je hem"),
   // en bij "Lijkt ook op" het verschil met de beste soort, als de soortpagina dat geeft.
   const lijst = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
-  function herkenTekst(naam, beste) {
+  function herkenTekst(naam, beste, kl) {
     const p = (D.soorten || {})[soortSlug(naam)];
+    const kt = kl && wie(kl.label) ? kl.tip.charAt(0).toLowerCase() + kl.tip.slice(1) : '';
     if (!beste) {
       const b = (D.soorten || {})[soortSlug(st.uitslag.lijst[0].naam)], l = b && (b.lijkt_op || []).find(x => x.naam === naam);
       if (l) return esc2(l.tekst);
+      if (kt) return `Zo herken je ${wie(kl.label)}: ${esc2(kt)}`;
       const k = p && p.kenmerken && p.kenmerken.labels;
       return k && k.length ? 'Zo herken je hem: ' + esc2(lijst(k.map(x => x.tekst))) + '.' : '';
     }
+    if (kt) return `<b>Zo herken je ${wie(kl.label)}:</b> ${esc2(kt)}`;
     const k = p && p.kenmerken && p.kenmerken.labels;
     return k && k.length ? `<b>Zo herken je hem:</b> ${esc2(lijst(k.map(x => x.tekst)))}.` : '';
   }
   function rij(r, eerste) {
-    const naam = r.naam, slug = soortSlug(naam), g = aantal(naam), ht = herkenTekst(naam, eerste);
-    const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
+    const naam = r.naam, slug = soortSlug(naam), g = aantal(naam), kl = kleed(naam), ht = herkenTekst(naam, eerste, kl);
+    const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {};
+    const foto = kl ? kl.img : a.foto || h.foto, pos = kl ? kl.pos : a.foto ? a.pos : h.pos;
     const n = r.p >= 0.8 ? 3 : r.p >= 0.5 ? 2 : 1;
     return `<li class="gl-rij${eerste ? ' ft-eerste' : ''}" data-naam="${esc2(naam)}">
       <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b>${eerste ? `<small class="${n === 3 ? 'z' : ''}">${WOORD(r.p)}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(Math.max(0.12, r.p) * 100)}%"></i></span>` : g ? `<small><em>${g} gezien</em></small>` : ''}${ht ? `<span class="ft-herkent">${ht}</span>` : ''}</span></a>
