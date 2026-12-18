@@ -27,7 +27,8 @@ const Herken = (() => {
     hn: { t: 'Zag je hem hier en vandaag?', o: [['j', 'Ja, hier en vandaag'], ['n', 'Nee, ergens anders of eerder', 'bijvoorbeeld op vakantie of vorig jaar']] },
     pl: { t: 'Waar zag je hem?', u: 'Kies de plek die het best past.', o: [['W', 'Op het water'], ['O', 'Aan de waterkant of op het strand'], ['T', 'In de tuin, het park of de stad'], ['B', 'In het bos of in bomen'], ['V', 'Op gras, akker of heide']] }, // 'Hoog in de lucht' geschrapt (Jidde 18 dec: te onzeker)
     cm: { t: 'Hoe groot was hij?', u: 'Schuif naar de vogel die er het meest op lijkt. Precies hoeft niet.' },
-    kl: { t: 'Welke kleuren zag je?', u: 'Kies er maximaal drie. Alleen wat je echt opviel.', o: [['zwart', 'Zwart', '#1E1F24'], ['wit', 'Wit', '#FFFFFF'], ['grijs', 'Grijs', '#9AA0AE'], ['bruin', 'Bruin', '#8A5A36'], ['geel', 'Geel', '#F2CB2E'], ['oranje', 'Rood of oranje', 'linear-gradient(135deg,#D23A32 50%,#EC7A2C 50%)'], ['blauw', 'Blauw', '#3C79D2'], ['groen', 'Groen', '#3F9A55']] },
+    kh: { t: 'Welke kleur had hij vooral?', u: 'De kleur van het grootste deel van de vogel. Kies er één of twee.', o: [['zwart', 'Zwart', '#1E1F24'], ['wit', 'Wit', '#FFFFFF'], ['grijs', 'Grijs', '#9AA0AE'], ['bruin', 'Bruin', '#8A5A36'], ['geel', 'Geel', '#F2CB2E'], ['oranje', 'Rood of oranje', 'linear-gradient(135deg,#D23A32 50%,#EC7A2C 50%)'], ['blauw', 'Blauw', '#3C79D2'], ['groen', 'Groen', '#3F9A55']] },
+    ka: { t: 'Viel er nog een andere kleur op?', u: 'Bijvoorbeeld van de snavel, de poten of een vlek. Kies er hooguit twee, of tik op Volgende.', o: [['zwart', 'Zwart', '#1E1F24'], ['wit', 'Wit', '#FFFFFF'], ['grijs', 'Grijs', '#9AA0AE'], ['bruin', 'Bruin', '#8A5A36'], ['geel', 'Geel', '#F2CB2E'], ['oranje', 'Rood of oranje', 'linear-gradient(135deg,#D23A32 50%,#EC7A2C 50%)'], ['blauw', 'Blauw', '#3C79D2'], ['groen', 'Groen', '#3F9A55']] },
     dt: { t: 'Wat deed hij?', u: 'Kies wat je hem het langst zag doen.', o: [['z', 'Zwom', 'zoals een eend'], ['d', 'Dook onder water', 'en kwam verderop boven'], ['l', 'Liep of scharrelde op de grond', ''], ['h', 'Hipte door struiken of bomen', ''], ['k', 'Klom tegen een boomstam', 'omhoog of rondom'], ['s', 'Stond stil in of bij het water', 'vaak lang en geduldig']] },
     vl: { t: 'Hoe vloog hij?', u: 'Kies wat het meest op zijn vlucht lijkt.', o: [['c', 'Zweefde in rondjes', 'bijna zonder vleugelslag, zoals een buizerd'], ['b', 'Hing stil op één plek', 'met snel trillende vleugels'], ['g', 'In een groep of V-formatie', 'zoals ganzen of spreeuwen'], ['r', 'Gewoon rechtuit', 'met vleugelslagen, zoals een eend, duif of kraai']] },
     sn: { t: 'Hoe zag de snavel eruit?', u: '', o: [['D', 'Kort en dik', 'zoals een vink'], ['N', 'Spits', 'zoals een mees of kraai'], ['P', 'Plat en breed', 'zoals een eend'], ['L', 'Lang', 'zoals een reiger of specht'], ['H', 'Met een haak', 'zoals een roofvogel']] },
@@ -46,14 +47,14 @@ const Herken = (() => {
       const cnt = mg.soorten || {}; st.plaatsen = pl;
       const slugVan = {}; for (const [slug, p] of Object.entries(D.soorten)) slugVan[p.naam] = slug;
       const kans = (D.kansNL && D.kansNL.kans) || {};
-      st.data = Object.entries(h.soorten).filter(([n]) => slugVan[n]).map(([n, [cm, kl, pl, dt, sn, op, vl]]) => ({
+      st.data = Object.entries(h.soorten).filter(([n]) => slugVan[n]).map(([n, [cm, kl, pl, dt, sn, op, vl, hd]]) => { const alle = [...new Set(kl.split(',').map(k => k === 'rood' ? 'oranje' : k))], kh = (hd || '').split(',').filter(Boolean); return {
         n, slug: slugVan[n], cm,
-        kl: [...new Set(kl.split(',').map(k => k === 'rood' ? 'oranje' : k))],
+        kl: alle, kh: kh.length ? kh : alle.slice(0, 2), ka: alle.filter(k => !(kh.length ? kh : alle.slice(0, 2)).includes(k)),
         pl: [...new Set(pl.split('').map(p => p === 'S' ? 'O' : p))],
         dt: dt.split('').filter(d => d !== 'g'), sn: sn === 'S' ? 'N' : sn, op: op.split(''), vl: vl.split(''),
         c: cnt[n] || null,
         p: Math.max(kans[n] != null ? kans[n] : cnt[n] ? cnt[n][MND() - 1] / 150 : 0, KANS_MIN[n] || 0),
-      }));
+      }; });
       st.sil = SIL.map(s => g.icoon[s.g]); st.groep = g.groep || {}; st.gvolg = g.volgorde || []; st.gicoon = g.icoon || {};
       st.laden = null;
       if (location.hash.startsWith('#/herken')) teken(false);
@@ -68,7 +69,9 @@ const Herken = (() => {
     if (a.pl) m *= a.pl !== 'L' ? (s.pl.includes(a.pl) ? 1 : .25) : s.pl.includes('L') || s.vl.some(v => 'cb'.includes(v)) ? 1 : s.vl.includes('g') ? .6 : .5;
     if (a.vl) m *= a.vl === 'r' || s.vl.includes(a.vl) ? 1 : .3;
     if (a.cm) { const g = Math.log(s.cm / a.cm); m *= Math.max(.04, Math.exp(-((g / SD) ** 2))); }
-    for (const k of a.kl || []) m *= s.kl.includes(k) ? 1 : .3;
+    // Kleuren (Jidde 18 dec): hoofdkleur en opvallende kleur apart; een kleur op de verkeerde plek telt half.
+    for (const k of a.kh || []) m *= s.kh.includes(k) ? 1 : s.kl.includes(k) ? .4 : .15;
+    for (const k of a.ka || []) m *= s.ka.includes(k) ? 1 : s.kh.includes(k) ? .7 : .25;
     if (a.dt) m *= s.dt.includes(a.dt) ? 1 : a.dt === 'v' ? .6 : .3;
     if (a.sn) m *= s.sn === a.sn ? 1 : .3;
     if (a.op) m *= a.op === 'X' ? (s.op.length ? .7 : 1) : (s.op.includes(a.op) ? 1 : .3);
@@ -85,7 +88,7 @@ const Herken = (() => {
   }
   const kansHier = (s, h) => h && h.kans ? Math.max(h.kans[s.n] || 0, KANS_MIN[s.n] || 0) : null;
   // Kans weegt mee als wortel (Jidde 17 dec: dwerggans kwam te makkelijk bovenaan); gewone vogels eerst, zeldzame niet uitgesloten.
-  const basis = k => Math.pow(Math.max(.03, Math.min(1, k / 25)), .5);
+  const basis = k => Math.pow(Math.max(.03, Math.min(1, k / 25)), .6);
   const kansMaand = (s, m) => m === MND() || !s.c ? s.p : Math.max(s.c[m - 1] / 150, KANS_MIN[s.n] ? KANS_MIN[s.n] * s.c[m - 1] / Math.max(1, s.c[MND() - 1]) : 0);
   function elders() { // gekozen plek bij "ergens anders of eerder": het vogelgebied daar of dichtbij (15 km)
     const e = st.el; if (!e || !e.plek || !GEB) return null;
@@ -148,7 +151,7 @@ const Herken = (() => {
   function vraag() {
     const vi = st.volg.indexOf('dt'), vj = st.volg.indexOf('vl');
     if (st.A.pl === 'L' && vi > -1) { st.volg[vi] = 'vl'; delete st.A.dt; } else if (st.A.pl !== 'L' && vj > -1) { st.volg[vj] = 'dt'; delete st.A.vl; }
-    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 6), slim = st.stap >= 5;
+    const q = st.volg[st.stap], V = VR[q], tot = Math.max(st.volg.length, 7), slim = st.stap >= 6;
     const mg = mogelijk(rang()).map(x => x.s);
     const komt = o => o === 'X' || mg.some(s => heeft(q, s, o));
     if (q === 'ft') { // foto-stap (Jidde 18 dec): zes vogels die het best passen, plus 'Geen van deze'
@@ -171,7 +174,7 @@ const Herken = (() => {
       <p class="hk-uitleg">${slim ? `Hierin verschillen de ${mg.length} vogels die nog over zijn het meest.` : q === 'hn' ? hnUitleg() : V.u}</p>`;
     if (q === 'pl') h += `<div class="hk-tegels">${opts.map(([k, t]) => `<button class="hk-tegel${st.A.pl === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><b>${t}</b></button>`).join('')}</div>`;
     if (q === 'cm') h += `<div class="hk-grootte"><div class="hk-maat" id="hk-maat"></div>${silRij([28, 40, 50, 62, 84], 'hk-gsil')}<input type="range" id="hk-schuif" min="0" max="100" step="0.5" value="${vUit(st.A.cm || 25).toFixed(1)}" aria-label="Grootte"></div><button class="hk-knop oranje" data-hk="volgende">Volgende</button>`;
-    if (q === 'kl') h += `<div class="hk-kleuren">${opts.map(([k, t, c]) => `<button class="hk-kleur${(st.A.kl || []).includes(k) ? ' kies' : ''}" data-hk="kleur" data-k="${k}" aria-pressed="${(st.A.kl || []).includes(k)}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${k === 'wit' || k === 'geel' ? '#161A3A' : '#fff'}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${t}</button>`).join('')}</div><button class="hk-knop oranje" data-hk="volgende">Volgende</button>`;
+    if (q === 'kh' || q === 'ka') h += `<div class="hk-kleuren">${opts.map(([k, t, c]) => `<button class="hk-kleur${(st.A[q] || []).includes(k) ? ' kies' : ''}" data-hk="kleur" data-k="${k}" aria-pressed="${(st.A[q] || []).includes(k)}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${k === 'wit' || k === 'geel' ? '#161A3A' : '#fff'}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${t}</button>`).join('')}</div><button class="hk-knop oranje" data-hk="volgende">Volgende</button>`;
     if (q === 'hn') opts = opts.map(o => o[0] === 'j' ? [o[0], o[1], hnPlek()] : o);
     if (q === 'hn' || q === 'dt' || q === 'op' || q === 'vl') h += `<div class="hk-tegels lijst">${opts.map(([k, t, u]) => `<button class="hk-tegel${st.A[q] === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><span><b>${t}</b>${u ? `<small>${u}</small>` : ''}</span></button>`).join('')}</div>`;
     if (q === 'sn') h += `<div class="hk-tegels">${opts.map(([k, t, u]) => `<button class="hk-tegel${st.A.sn === k ? ' kies' : ''}" data-hk="kies" data-k="${k}"><svg class="hk-bek" viewBox="0 0 40 32" aria-hidden="true">${BEK[k]}</svg><b>${t}</b><small>${u}</small></button>`).join('')}</div>`;
@@ -218,7 +221,8 @@ const Herken = (() => {
     const r = [], A = st.A;
     if (A.pl) r.push([s.pl.includes(A.pl) || (A.pl === 'L' && s.vl.some(v => 'cbg'.includes(v))), PW[A.pl]]);
     if (A.cm) { const g = s.cm / A.cm; r.push([g < 1.6 && g > .62, g >= 1.6 ? `groter: ± ${s.cm} cm` : g <= .62 ? `kleiner: ± ${s.cm} cm` : `± ${s.cm} cm`]); }
-    for (const k of A.kl || []) r.push([s.kl.includes(k), k === 'oranje' ? 'rood of oranje' : k]);
+    for (const k of A.kh || []) r.push([s.kh.includes(k), (k === 'oranje' ? 'rood of oranje' : k) + (s.kh.includes(k) ? '' : ' als hoofdkleur')]);
+    for (const k of A.ka || []) r.push([s.kl.includes(k), k === 'oranje' ? 'rood of oranje' : k]);
     if (A.dt) r.push([s.dt.includes(A.dt) || A.dt === 'v', WD[A.dt]]);
     if (A.vl) r.push([A.vl === 'r' || s.vl.includes(A.vl), VR.vl.o.find(o => o[0] === A.vl)[1].toLowerCase()]);
     if (A.sn) r.push([s.sn === A.sn, WD[A.sn]]);
@@ -334,11 +338,11 @@ const Herken = (() => {
     const b = e.target.closest('[data-hk]'); if (!b || !location.hash.startsWith('#/herken')) return;
     const a = b.dataset.hk, q = st.volg[st.stap];
     if (a === 'geluid') { st.fase = 'geluid'; herteken(); Geluid.luister(); } // meteen luisteren (Jidde 17 dec)
-    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kl', 'dt']; /* foto-stap 'ft' weer uit (Jidde 18 dec: lastig) */ st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
+    else if (a === 'begin' || a === 'opnieuw') { st.A = {}; st.stap = 0; st.volg = ['hn', 'pl', 'cm', 'kh', 'ka', 'dt']; /* foto-stap 'ft' weer uit (Jidde 18 dec: lastig) */ st.el = null; st.geenPlek = false; st.fase = 'vraag'; herteken(); zoekPlek(); }
     else if (a === 'kies' && q === 'ft') { if (b.dataset.k === 'nee') { st.A.fx = rang().slice(0, 6).map(x => x.s.n); volgende(); } else { st.fase = 'uitslag'; st.keuze = b.dataset.k; herteken(); } }
     else if (a === 'kies' && q === 'hn' && b.dataset.k === 'n') { st.A.hn = 'n'; herteken(); const w = document.getElementById('hk-waar'); if (w) w.scrollIntoView({ block: 'center' }); }
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn') st.el = null; b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
-    else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
+    else if (a === 'kleur') { let k = st.A[q] || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 2 ? [...k, c] : k; st.A[q] = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'volgende') volgende();
     else if (a === 'alle') { st.fase = 'alle'; herteken(); }
     else if (a === 'naarstart') { st.fase = 'start'; herteken(); }
@@ -348,7 +352,7 @@ const Herken = (() => {
     else if (a === 'maand') { st.el.maand = +b.dataset.m; document.querySelectorAll('.hk-mnd').forEach(x => x.classList.toggle('kies', x === b)); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'waar') { st.el.plek = st.sugg[+b.dataset.i]; herteken(); }
     else if (a === 'waarweg') { st.el.plek = null; herteken(); const w = document.getElementById('hk-waar'); if (w) w.focus(); }
-    else if (a === 'skip') { if (q === 'kl') st.A.kl = []; else delete st.A[q]; volgende(); }
+    else if (a === 'skip') { if (q === 'kh' || q === 'ka') st.A[q] = []; else delete st.A[q]; volgende(); }
     else if (a === 'terug') { if (st.stap > 0) { st.stap--; if (st.volg[st.stap] === 'ft') delete st.A.fx; } else st.fase = 'start'; herteken(); }
     else if (a === 'bekijk') { st.fase = 'uitslag'; st.keuze = null; herteken(); }
     else if (a === 'naarvragen') { st.fase = 'vraag'; herteken(); }

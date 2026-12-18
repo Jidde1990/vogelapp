@@ -1,16 +1,21 @@
 {
- "uitleg": "Echte waarnemingen zoals een beginner ze invult, los van data/herken.json opgesteld. Zomervogels met hn=n (ergens anders of eerder). Elke fout die Jidde in de quiz vindt komt hier als waarneming bij (regel H1). Zomervogels met hn=n en maand=6. Eis ook: zeldzame soorten (<2% kans) zelden onterecht in de top 3 (Jidde 17 dec, dwerggans). 18 dec: in de lucht en vloog geschrapt (Jidde); die waarnemingen staan geparkeerd onder geparkeerd_lucht.",
+ "uitleg": "Echte waarnemingen zoals een beginner ze invult, los van data/herken.json opgesteld. Zomervogels met hn=n (ergens anders of eerder). Elke fout die Jidde in de quiz vindt komt hier als waarneming bij (regel H1). Zomervogels met hn=n en maand=6. Eis ook: zeldzame soorten (<2% kans) zelden onterecht in de top 3 (Jidde 17 dec, dwerggans). 18 dec: in de lucht en vloog geschrapt (Jidde); die waarnemingen staan geparkeerd onder geparkeerd_lucht. 18 dec: kleuren als hoofdkleur (kh) en opvallende kleur (ka), los van de data ingevuld. 18 dec: kleuren als hoofdkleur (kh) en opvallende kleur (ka), los van de data ingevuld.",
  "waarnemingen": [
   {
    "soort": "Roodborst",
    "antwoorden": {
     "pl": "T",
     "cm": 14,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "oranje",
      "bruin"
     ],
-    "dt": "h"
+    "kh": [
+     "oranje",
+     "bruin"
+    ],
+    "ka": []
    }
   },
   {
@@ -18,11 +23,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 14,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "geel",
      "zwart"
     ],
-    "dt": "h"
+    "kh": [
+     "geel",
+     "zwart"
+    ],
+    "ka": []
    }
   },
   {
@@ -30,11 +40,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 11,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "blauw",
      "geel"
     ],
-    "dt": "h"
+    "kh": [
+     "blauw",
+     "geel"
+    ],
+    "ka": []
    }
   },
   {
@@ -42,10 +57,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 25,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -53,11 +74,18 @@
    "antwoorden": {
     "pl": "T",
     "cm": 15,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "bruin",
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "bruin",
+     "grijs"
+    ],
+    "ka": [
+     "zwart"
+    ]
    }
   },
   {
@@ -65,11 +93,18 @@
    "antwoorden": {
     "pl": "T",
     "cm": 15,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "oranje",
      "bruin"
     ],
-    "dt": "l"
+    "kh": [
+     "bruin",
+     "oranje"
+    ],
+    "ka": [
+     "wit"
+    ]
    }
   },
   {
@@ -77,11 +112,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 45,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart",
      "wit"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart",
+     "wit"
+    ],
+    "ka": []
    }
   },
   {
@@ -89,11 +129,18 @@
    "antwoorden": {
     "pl": "W",
     "cm": 55,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "groen",
      "bruin"
     ],
-    "dt": "z"
+    "kh": [
+     "groen",
+     "grijs"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -101,10 +148,16 @@
    "antwoorden": {
     "pl": "W",
     "cm": 37,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "z"
+    "kh": [
+     "zwart"
+    ],
+    "ka": [
+     "wit"
+    ]
    }
   },
   {
@@ -112,11 +165,16 @@
    "antwoorden": {
     "pl": "W",
     "cm": 48,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "bruin",
      "wit"
     ],
-    "dt": "z"
+    "kh": [
+     "bruin",
+     "wit"
+    ],
+    "ka": []
    }
   },
   {
@@ -124,10 +182,16 @@
    "antwoorden": {
     "pl": "W",
     "cm": 150,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "wit"
     ],
-    "dt": "z"
+    "kh": [
+     "wit"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -135,10 +199,14 @@
    "antwoorden": {
     "pl": "O",
     "cm": 90,
-    "kl": [
+    "dt": "s",
+    "kl_oud": [
      "grijs"
     ],
-    "dt": "s"
+    "kh": [
+     "grijs"
+    ],
+    "ka": []
    }
   },
   {
@@ -146,11 +214,18 @@
    "antwoorden": {
     "pl": "W",
     "cm": 43,
-    "kl": [
+    "dt": "d",
+    "kl_oud": [
      "zwart",
      "wit"
     ],
-    "dt": "d"
+    "kh": [
+     "zwart",
+     "wit"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -158,12 +233,19 @@
    "antwoorden": {
     "pl": "B",
     "cm": 23,
-    "kl": [
+    "dt": "k",
+    "kl_oud": [
      "zwart",
      "wit",
      "oranje"
     ],
-    "dt": "k"
+    "kh": [
+     "zwart",
+     "wit"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -171,11 +253,16 @@
    "antwoorden": {
     "pl": "B",
     "cm": 14,
-    "kl": [
+    "dt": "k",
+    "kl_oud": [
      "blauw",
      "oranje"
     ],
-    "dt": "k"
+    "kh": [
+     "blauw",
+     "oranje"
+    ],
+    "ka": []
    }
   },
   {
@@ -183,10 +270,14 @@
    "antwoorden": {
     "pl": "B",
     "cm": 10,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "bruin"
     ],
-    "dt": "h"
+    "kh": [
+     "bruin"
+    ],
+    "ka": []
    }
   },
   {
@@ -194,11 +285,18 @@
    "antwoorden": {
     "pl": "V",
     "cm": 30,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart",
      "wit"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart",
+     "wit"
+    ],
+    "ka": [
+     "groen"
+    ]
    }
   },
   {
@@ -206,10 +304,16 @@
    "antwoorden": {
     "pl": "V",
     "cm": 80,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "grijs"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -217,10 +321,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 32,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "grijs"
+    ],
+    "ka": [
+     "zwart"
+    ]
    }
   },
   {
@@ -228,10 +338,16 @@
    "antwoorden": {
     "pl": "O",
     "cm": 33,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -239,10 +355,14 @@
    "antwoorden": {
     "pl": "W",
     "cm": 85,
-    "kl": [
+    "dt": "d",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "d"
+    "kh": [
+     "zwart"
+    ],
+    "ka": []
    }
   },
   {
@@ -250,10 +370,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 40,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "groen"
     ],
-    "dt": "h"
+    "kh": [
+     "groen"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -261,11 +387,16 @@
    "antwoorden": {
     "pl": "V",
     "cm": 75,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "grijs",
      "bruin"
     ],
-    "dt": "l"
+    "kh": [
+     "grijs",
+     "bruin"
+    ],
+    "ka": []
    }
   },
   {
@@ -273,10 +404,14 @@
    "antwoorden": {
     "pl": "W",
     "cm": 80,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "grijs"
     ],
-    "dt": "z"
+    "kh": [
+     "grijs"
+    ],
+    "ka": []
    }
   },
   {
@@ -284,11 +419,18 @@
    "antwoorden": {
     "pl": "O",
     "cm": 38,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "wit",
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "wit",
+     "grijs"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -296,11 +438,18 @@
    "antwoorden": {
     "pl": "O",
     "cm": 60,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "wit",
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "wit",
+     "grijs"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -308,10 +457,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 40,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "grijs"
+    ],
+    "ka": [
+     "wit"
+    ]
    }
   },
   {
@@ -319,11 +474,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 33,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart",
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart",
+     "grijs"
+    ],
+    "ka": []
    }
   },
   {
@@ -331,10 +491,14 @@
    "antwoorden": {
     "pl": "V",
     "cm": 47,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart"
+    ],
+    "ka": []
    }
   },
   {
@@ -342,10 +506,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 21,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart"
+    ],
+    "ka": [
+     "wit"
+    ]
    }
   },
   {
@@ -353,10 +523,16 @@
    "antwoorden": {
     "pl": "O",
     "cm": 90,
-    "kl": [
+    "dt": "s",
+    "kl_oud": [
      "wit"
     ],
-    "dt": "s"
+    "kh": [
+     "wit"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -364,10 +540,16 @@
    "antwoorden": {
     "pl": "O",
     "cm": 60,
-    "kl": [
+    "dt": "s",
+    "kl_oud": [
      "wit"
     ],
-    "dt": "s"
+    "kh": [
+     "wit"
+    ],
+    "ka": [
+     "zwart"
+    ]
    }
   },
   {
@@ -375,12 +557,19 @@
    "antwoorden": {
     "pl": "O",
     "cm": 42,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "zwart",
      "wit",
      "oranje"
     ],
-    "dt": "l"
+    "kh": [
+     "zwart",
+     "wit"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -388,11 +577,17 @@
    "antwoorden": {
     "pl": "O",
     "cm": 27,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "bruin",
      "oranje"
     ],
-    "dt": "l"
+    "kh": [
+     "bruin"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -400,12 +595,19 @@
    "antwoorden": {
     "pl": "W",
     "cm": 60,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "wit",
      "oranje",
      "groen"
     ],
-    "dt": "z"
+    "kh": [
+     "wit",
+     "zwart"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -413,11 +615,18 @@
    "antwoorden": {
     "pl": "W",
     "cm": 48,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "bruin",
      "grijs"
     ],
-    "dt": "z"
+    "kh": [
+     "grijs",
+     "bruin"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -425,11 +634,18 @@
    "antwoorden": {
     "pl": "W",
     "cm": 35,
-    "kl": [
+    "dt": "z",
+    "kl_oud": [
      "bruin",
      "groen"
     ],
-    "dt": "z"
+    "kh": [
+     "grijs",
+     "bruin"
+    ],
+    "ka": [
+     "groen"
+    ]
    }
   },
   {
@@ -437,11 +653,17 @@
    "antwoorden": {
     "pl": "V",
     "cm": 68,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "bruin",
      "oranje"
     ],
-    "dt": "l"
+    "kh": [
+     "bruin"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -449,11 +671,17 @@
    "antwoorden": {
     "pl": "B",
     "cm": 34,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "bruin",
      "blauw"
     ],
-    "dt": "h"
+    "kh": [
+     "bruin"
+    ],
+    "ka": [
+     "blauw"
+    ]
    }
   },
   {
@@ -461,10 +689,16 @@
    "antwoorden": {
     "pl": "B",
     "cm": 12,
-    "kl": [
+    "dt": "k",
+    "kl_oud": [
      "bruin"
     ],
-    "dt": "k"
+    "kh": [
+     "bruin"
+    ],
+    "ka": [
+     "wit"
+    ]
    }
   },
   {
@@ -472,11 +706,17 @@
    "antwoorden": {
     "pl": "V",
     "cm": 32,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "groen",
      "oranje"
     ],
-    "dt": "l"
+    "kh": [
+     "groen"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   },
   {
@@ -484,11 +724,16 @@
    "antwoorden": {
     "pl": "B",
     "cm": 14,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "wit",
      "zwart"
     ],
-    "dt": "h"
+    "kh": [
+     "wit",
+     "zwart"
+    ],
+    "ka": []
    }
   },
   {
@@ -496,11 +741,17 @@
    "antwoorden": {
     "pl": "B",
     "cm": 9,
-    "kl": [
+    "dt": "h",
+    "kl_oud": [
      "geel",
      "groen"
     ],
-    "dt": "h"
+    "kh": [
+     "groen"
+    ],
+    "ka": [
+     "geel"
+    ]
    }
   },
   {
@@ -508,11 +759,16 @@
    "antwoorden": {
     "pl": "T",
     "cm": 14,
-    "kl": [
+    "dt": "l",
+    "kl_oud": [
      "bruin",
      "grijs"
     ],
-    "dt": "l"
+    "kh": [
+     "bruin",
+     "grijs"
+    ],
+    "ka": []
    }
   },
   {
@@ -520,12 +776,19 @@
    "antwoorden": {
     "pl": "W",
     "cm": 48,
-    "kl": [
+    "dt": "d",
+    "kl_oud": [
      "bruin",
      "wit",
      "oranje"
     ],
-    "dt": "d"
+    "kh": [
+     "bruin",
+     "wit"
+    ],
+    "ka": [
+     "oranje"
+    ]
    }
   }
  ],
