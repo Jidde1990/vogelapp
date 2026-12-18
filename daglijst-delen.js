@@ -124,7 +124,7 @@ window.DaglijstDelen = (() => {
     const e = els();
     const kanDelen = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'daglijst.png', { type: 'image/png' })] }));
     e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Je afbeelding</b><small>Swipe om een ontwerp te kiezen. Tik om hem groot te zien.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
-      <div class="dl-dswipe" id="dl-dswipe">${S.beelden.map((b, i) => `<figure data-i="${i}"><button class="dl-dbeeldknop" data-dd="groot" data-i="${i}" aria-label="${SOORTEN[b.soort]} groot bekijken">${b.url ? `<img class="dl-dbeeld" src="${b.url}" alt="${SOORTEN[b.soort]}">` : '<span class="dl-dbezig">Afbeelding maken…</span>'}</button><figcaption>${SOORTEN[b.soort]}</figcaption></figure>`).join('')}</div>
+      <div class="dl-dswipe" id="dl-dswipe">${S.beelden.map((b, i) => `<figure data-i="${i}"><button class="dl-dbeeldknop" data-dd="groot" data-i="${i}" aria-label="${SOORTEN[b.soort]} groot bekijken">${inhoud(b)}</button><figcaption>${SOORTEN[b.soort]}</figcaption></figure>`).join('')}</div>
       <div class="dl-dpunten">${S.beelden.map((b, i) => `<span class="${i === S.huidig ? 'aan' : ''}"></span>`).join('')}</div>
       ${kanDelen ? '<button class="dl-opslaan" data-dd="deel">Delen</button>' : ''}
       <a class="dl-dbewaar ${kanDelen ? '' : 'hoofd'}" id="dl-dbewaar" download="daglijst-${S.datum || vandaagStr()}.png">Afbeelding bewaren</a>
@@ -142,14 +142,17 @@ window.DaglijstDelen = (() => {
     if (a) { if (b.url) a.href = b.url; else a.removeAttribute('href'); }
     document.querySelectorAll('.dl-dpunten span').forEach((x, i) => x.classList.toggle('aan', i === S.huidig));
   }
+  // inhoud van één ontwerp: afbeelding, nog bezig, of mislukt (zelfde in het swipe-scherm en in groot)
+  const inhoud = b => b.url ? `<img class="dl-dbeeld" src="${b.url}" alt="${SOORTEN[b.soort]}">` : `<span class="dl-dbezig">${b.mislukt ? 'Dit ontwerp lukte niet' : 'Afbeelding maken…'}</span>`;
   function vulBeeld(i) {
-    const b = S.beelden[i]; const k = document.querySelector(`.dl-dswipe [data-dd="groot"][data-i="${i}"]`); if (!k) return;
-    k.innerHTML = b.url ? `<img class="dl-dbeeld" src="${b.url}" alt="${SOORTEN[b.soort]}">` : '<span class="dl-dbezig">Dit ontwerp lukte niet</span>';
+    const b = S.beelden[i];
+    const k = document.querySelector(`.dl-dswipe [data-dd="groot"][data-i="${i}"]`); if (k) k.innerHTML = inhoud(b);
+    const f = document.querySelectorAll('#dl-dgroot .dl-dgrootrij figure')[i]; if (f) f.innerHTML = inhoud(b);
     if (i === S.huidig) zetHuidig();
   }
   // groot bekijken: schermvullend, ook hier swipen tussen de ontwerpen; tik of × sluit (Jidde 18 dec)
   function groot(i) {
-    if (!S.beelden[i] || !S.beelden[i].url) return;
+    if (!S.beelden[i]) return;
     let o = document.getElementById('dl-dgroot');
     if (!o) {
       document.body.insertAdjacentHTML('beforeend', '<div id="dl-dgroot" class="dl-dgroot" role="dialog" aria-label="Afbeelding groot" hidden><div class="dl-dgrootrij"></div><div class="dl-dpunten"></div><button class="dl-sluit" aria-label="Sluiten">×</button></div>');
@@ -161,9 +164,11 @@ window.DaglijstDelen = (() => {
       o.addEventListener('touchstart', e => { o._x = e.touches[0].clientX; o._y = e.touches[0].clientY; }, { passive: true });
     }
     const rij = o.querySelector('.dl-dgrootrij');
-    rij.innerHTML = S.beelden.map(b => `<figure>${b.url ? `<img src="${b.url}" alt="${SOORTEN[b.soort]}">` : ''}</figure>`).join('');
+    rij.innerHTML = S.beelden.map(b => `<figure>${inhoud(b)}</figure>`).join('');
     o.querySelector('.dl-dpunten').innerHTML = S.beelden.map((b, j) => `<span class="${j === i ? 'aan' : ''}"></span>`).join('');
-    o.hidden = false; rij.scrollLeft = i * rij.clientWidth;
+    // eerst op de juiste plek zetten, dan pas tonen: geen schok opzij (Jidde 18 dec)
+    o.style.visibility = 'hidden'; o.hidden = false; rij.style.scrollSnapType = 'none'; rij.scrollLeft = i * rij.clientWidth;
+    requestAnimationFrame(() => { rij.scrollLeft = i * rij.clientWidth; rij.style.scrollSnapType = ''; o.style.visibility = ''; o.classList.remove('dl-dop'); void o.offsetWidth; o.classList.add('dl-dop'); });
   }
   async function maakAlles() {
     const g = gegevens();
@@ -486,7 +491,8 @@ window.DaglijstDelen = (() => {
     tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
     tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
 
-    return new Promise((ok, fout) => cv.toBlob(b => b ? ok(b) : fout(new Error('leeg')), 'image/png'));
+    if (kaart && kaart.beeld) kaart.beeld.width = kaart.beeld.height = 0;
+    return naarBlob(cv);
   }
 
   // ---------- gedeelde stukken voor de lay-outs zonder kaart ----------
@@ -504,7 +510,7 @@ window.DaglijstDelen = (() => {
     tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
     tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
   }
-  const naarBlob = cv => new Promise((ok, fout) => cv.toBlob(b => b ? ok(b) : fout(new Error('leeg')), 'image/png'));
+  const naarBlob = cv => new Promise((ok, fout) => cv.toBlob(b => { cv.width = cv.height = 0; b ? ok(b) : fout(new Error('leeg')); }, 'image/png'));
   const datumTekst = g => new Date(g.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
   // De hele lijst, genummerd met "2×", in een vak (x, y, b) van hooguit maxH hoog. Kolommen en letter passen zich aan.
   function lijstIn(c, g, x, y, b, maxH, opt = {}) {
