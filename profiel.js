@@ -346,6 +346,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
   function scherm() {
     if (!D.alle || !D.soortenlijst) return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>`; // data nog niet binnen
     laadExtra();
+    if (!persoonlijk()) return zonderAccount();
     const naam = leesNaam();
     const { eerst, dagen } = gegevens();
     const gezien = new Set(Object.keys(eerst).filter(n => D.alle[n] || D.soortenlijst?.soorten?.[n]));
@@ -389,6 +390,32 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}`;
   }
 
+  // Jij zonder account (Jidde 19 dec): alleen laten zien wat je met een account krijgt
+  function zonderAccount() {
+    const ooit = localStorage.getItem('vogelapp.ooitAccount');
+    // Opgeslagen daglijsten wel zichtbaar, maar lichtgrijs en zonder aantallen: openen kan pas met een account (Jidde 19 dec 00:05)
+    const af = gegevens().dagen.filter(d => afgerondDag(d.dag)).reverse();
+    const slot = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const lijst = af.length ? `<section><h2 class="pf-h">Jouw daglijsten</h2>
+      <div class="pf-kaart pf-rijen pf-grijs">${af.slice(0, 5).map(d => `<a class="pf-rij pf-dicht" href="#/jij/instellingen" aria-label="${esc(dagNaam(d.dag))}: maak een account om deze daglijst te openen"><span class="pf-t"><b>${esc(dagNaam(d.dag))}</b><span>${d.gebied ? esc(d.gebied.naam) : 'Daglijst'}</span></span><span class="pf-slot">${slot}</span></a>`).join('')}
+      ${af.length > 5 ? `<p class="pf-nog">en nog ${af.length - 5} daglijst${af.length - 5 === 1 ? '' : 'en'}</p>` : ''}</div>
+      <p class="bron">Maak een account om je daglijsten te openen.</p></section>` : '';
+    return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
+    ${lijst}
+    <section class="pf-kaart pf-uitleg">
+      <h2 class="pf-h">Maak de app van jou</h2>
+      <p>Met een account wordt Roekoe jouw vogelapp:</p>
+      <ul class="pf-lijstje">
+        <li><b>Je daglijsten bewaren</b><span>Alles wat je telde, per dag en per plek.</span></li>
+        <li><b>Nieuwe vogels voor jou</b><span>Een oranje bolletje bij soorten die je nog nooit zag.</span></li>
+        <li><b>Gebieden die voor jou goed zijn</b><span>Waar je de meeste nieuwe soorten kunt zien.</span></li>
+        <li><b>Je eigen cijfers</b><span>Hoeveel soorten je zag, dit jaar en in totaal.</span></li>
+      </ul>
+      <a class="knop-donker breed" href="#/jij/instellingen">${ooit ? 'Inloggen' : 'Account maken'}</a>
+      ${ooit ? '' : '<a class="pf-link" href="#/jij/instellingen" data-acc="inlog">Heb je al een account? Log in</a>'}
+    </section>`;
+  }
+
   // ---------- pagina Instellingen (achter het tandwiel rechtsboven, Jidde 18 dec) ----------
   function instellingenScherm() {
     const naam = leesNaam(), ll = levenslijst(); const n = Object.keys(ll.soorten || {}).length;
@@ -399,9 +426,9 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       <div class="pf-inst"><b>Je naam</b>${st.naamBewerk
         ? `<form class="pf-naamform" data-pfnaam><input id="pfnaam" value="${esc(naam)}" maxlength="30" autocomplete="given-name" aria-label="Je naam"><button class="knop-donker">Bewaar</button></form>`
         : `<button class="pf-link" data-actie="pf-naam">${naam ? esc(naam) : 'Vul in'}</button>`}</div>
-      <div class="pf-inst"><b>Waarneming-lijst</b><label class="pf-link">${n ? `${n} soorten · ${esc(datumKort(ll.ingeladen))}` : 'Inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label></div>
+      ${persoonlijk() ? `<div class="pf-inst"><b>Waarneming-lijst</b><label class="pf-link">${n ? `${n} soorten · ${esc(datumKort(ll.ingeladen))}` : 'Inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label></div>` : ''}
       ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-    </div><p class="bron">Je naam staat op de afbeelding als je een daglijst deelt. Met je Waarneming-lijst weet de app welke vogels je al eerder zag.</p></section>
+    </div><p class="bron">Je naam staat op de afbeelding als je een daglijst deelt. ${persoonlijk() ? 'Met je Waarneming-lijst weet de app welke vogels je al eerder zag.' : ''}</p></section>
     ${A ? A.beheer() : `<p class="bron">Alles wat je in de app doet, blijft op deze telefoon.</p>`}
     <section><h2 class="pf-h">Over Roekoe</h2><div class="pf-kaart pf-rijen">
       <div class="pf-rijknop"><b>Privacy</b><span>Je account staat bij een dienst in Europa (Frankfurt). Je e-mailadres gebruiken we alleen om je te laten inloggen.</span></div>

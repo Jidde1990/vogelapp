@@ -186,3 +186,15 @@
 .pf-link.grijs{color:var(--grijs);font-weight:600}
 .pf-rijen>*+.pf-rijknop{border-top:1px solid #EEF0F6}
 .acc-klein{margin:10px 0 0!important;font-size:12.5px!important;color:var(--grijs)!important}
+.pf-uitleg p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--tekst)}
+.pf-lijstje{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.pf-lijstje li{padding-left:22px;position:relative}
+.pf-lijstje li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:10px;border-radius:5px;background:var(--oranje)}
+.pf-lijstje b{display:block;font-size:14.5px}
+.pf-lijstje span{font-size:13px;color:var(--grijs);line-height:1.4}
+.pf-uitleg .knop-donker.breed{display:flex;width:100%;justify-content:center}
+.pf-uitleg .pf-link{display:block;text-align:center;width:100%}
+.pf-grijs .pf-dicht{color:inherit;opacity:.45}
+.pf-grijs .pf-dicht .pf-t>span{color:var(--grijs)}
+.pf-slot svg{width:18px;height:18px;fill:none;stroke:var(--grijs);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-nog{margin:0;padding:10px 0;font-size:12.5px;color:var(--grijs)}

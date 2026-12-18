@@ -162,14 +162,18 @@ const Daglijst = (() => {
     <label class="veld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
     <div class="dl-lijst">${lijstDeel(m)}</div>
     ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
-    <div class="kaartje levens">
+    ${persoonlijk() ? `<div class="kaartje levens">
       <strong>Jouw soortenlijst</strong>
       <span>${(() => { const l = levenslijst(); const n = Object.keys(l.soorten || {}).length;
         return n ? `${n} vogelsoorten uit je Waarneming-export (ingeladen ${datumKort(l.ingeladen)}). Daarmee weet de app wat nieuw voor jou is.`
-          : 'Laad je export van Waarneming.nl in, dan weet de app welke soorten nieuw voor jou zijn. Het bestand blijft alleen op deze telefoon.'; })()}</span>
+          : 'Laad je export van Waarneming.nl in, dan weet de app welke soorten nieuw voor jou zijn.'; })()}</span>
       <label class="knop-wit-rand">${Object.keys(levenslijst().soorten || {}).length ? 'Nieuwe export inladen' : 'Export inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label>
       ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-    </div>
+    </div>` : `<div class="kaartje levens">
+      <strong>Maak de app van jou</strong>
+      <span>Met een account bewaar je je daglijsten, laad je je Waarneming-lijst in en zie je welke vogels nieuw voor jou zijn.</span>
+      <a class="knop-wit-rand" href="#/jij/instellingen">Account maken</a>
+    </div>`}
     ${GRP && GRP.makers.length && S.weergave === 'groep' ? `<p class="bron">Vogelsilhouetten: PhyloPic. ${esc(GRP.makers.join(' · '))}.</p>` : ''}`;
   }
 

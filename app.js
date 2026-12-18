@@ -117,6 +117,9 @@ const eigenLijstActief = () => {
   return Object.entries(lijsten()).some(([dag, l]) => (dag !== v || af[dag]) && Object.keys(l || {}).length);
 };
 const heeftKijklijst = eigenLijstActief;
+// Persoonlijke onderdelen (Jij, opgeslagen daglijsten, Waarneming-lijst, nieuw voor jou) alleen met een account (Jidde 19 dec 00:01).
+// Staat accounts uit (lege config), dan werkt alles zoals vroeger.
+const persoonlijk = () => typeof Account === 'undefined' || !Account.aan || Account.ingelogd();
 const NWTEKST = '<span class="nwtekst"><i aria-hidden="true"></i>Nieuwe vogelsoort voor jouw lijst</span>'; // soortpagina: tekst onder de naam (Jidde 13 dec)
 const nieuwTag = naam => !heeftKijklijst() || ooitGezien(naam) ? '' : NIEUW;
 // Op een foto in een lijst: klein label, altijd linksonder op de foto.
@@ -663,6 +666,7 @@ document.addEventListener('input', e => {
 
 document.addEventListener('change', async e => {
   if (e.target.id !== 'export' || !e.target.files[0]) return;
+  if (!persoonlijk()) { location.hash = '#/jij/instellingen'; return; }
   try { const n = importeerExport(await e.target.files[0].text()); UI.importMelding = `Gelukt: ${n} vogelsoorten ingeladen.`; }
   catch (fout) { UI.importMelding = fout.message || 'Dit bestand kon niet worden gelezen.'; }
   teken(false);
