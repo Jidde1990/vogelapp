@@ -265,9 +265,10 @@ window.DaglijstDelen = (() => {
     const rijY = tY + tr.length * 66 + 6;
     const PB = rijY + 196 + 22;
     // onderpaneel past zich aan het aantal soorten aan; het kaartvenster vult de ruimte ertussen
-    const LB = 1545, n = g.zien.length, kol = n > 48 ? 5 : 4, rij = Math.max(1, Math.ceil(n / kol));
-    const lh = Math.min(28.5, (325 - 44) / rij), fs = Math.max(11, Math.min(19, lh * .68));
-    const LT = Math.round(LB - rij * lh - 44);
+    // soortenlijst duidelijker in beeld (Jidde 18 dec): wit vlak, grotere letters, tot ~430 px hoog
+    const LB = 1545, n = g.zien.length, kol = n <= 16 ? 2 : n <= 33 ? 3 : n <= 56 ? 4 : 5, rij = Math.max(1, Math.ceil(n / kol));
+    const lh = Math.min(40, (430 - 40) / rij);
+    const LT = Math.round(LB - rij * lh - 40);
     const venster = { top: PB + 20, onder: LT - 10 };
     // liggende route (veel breder dan hoog): route in een middenband, kaartjes erboven en eronder (Jidde 14 dec 19:21)
     if (g.punten.length > 1) { const la = g.punten.map(p => p.lat), lo = g.punten.map(p => p.lon);
@@ -471,19 +472,8 @@ window.DaglijstDelen = (() => {
     });
 
     // onderpaneel: de hele lijst, genummerd, met "2×"
-    schaduw(c, 30, 10, .15); rond(c, 24, LT, W - 48, LB - LT, 32); c.fillStyle = 'rgba(243,244,248,.97)'; c.fill(); geenSchaduw(c);
-    const kw = (W - 48 - 60 - (kol - 1) * 22) / kol;
-    g.zien.forEach((s, i) => {
-      const k = Math.floor(i / rij), r = i % rij, x = 54 + k * (kw + 22), y = LT + 22 + r * lh + lh * .72;
-      tekst(c, `${i + 1}.`, x + 30, y, `400 ${fs}px ${FONT}`, '#9EA3BD', { align: 'right' });
-      const tel = `${g.aantal(s)}×`; c.font = `600 ${fs}px ${FONT}`; const tb = c.measureText(tel).width;
-      const ruimte = kw - 40 - tb - 8 - (g.nieuw.has(s) ? fs * .7 : 0);
-      const nm = past(c, s, `500 ${fs}px ${FONT}`, ruimte);
-      const nw = tekst(c, nm, x + 38, y, `500 ${fs}px ${FONT}`, INKT);
-      if (g.nieuw.has(s)) bol(c, x + 38 + nw + fs * .45, y - fs * .33, fs * .22, ORANJE);
-      tekst(c, tel, x + kw, y, `600 ${fs}px ${FONT}`, BLAUW, { align: 'right' });
-      c.fillStyle = '#E1E3EC'; c.fillRect(x, y + lh * .28, kw, 1);
-    });
+    schaduw(c, 30, 10, .15); rond(c, 24, LT, W - 48, LB - LT, 32); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
+    lijstIn(c, g, 58, LT + 20, W - 116, rij * lh, { lh: 40, fs: 25 });
 
     // voetbalk
     rond(c, 24, 1560, W - 48, 110, 28); c.fillStyle = INKT; c.fill();
