@@ -493,7 +493,7 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <script src="../lib/maplibre/maplibre-gl.js"></script>
 <script>
 {
-const NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 99, /* geen vaste namen bij hutten en torens; tik toont de naam (Jidde 13 dec) */ NIV_BZ = NIV_HUT, // bezoekerscentra tegelijk met hutten en torens (Jidde 13 dec)
+const NIV_PARKEER = 11.2, NIV_GEBIED = 8, NIV_LAND = 9.6, NIV_HUT = 9, NIV_HUTNAAM = 99, /* geen vaste namen bij hutten en torens; tik toont de naam (Jidde 13 dec) */ NIV_BZ = NIV_HUT, // bezoekerscentra tegelijk met hutten en torens (Jidde 13 dec)
       NIV_BZNAAM = 99; // geen naamlabels bij bezoekerscentra op de kaart (Jidde 13 dec); tik op het icoon toont de naam
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D;
@@ -505,10 +505,12 @@ const SW = (k, t) => `<span><b class="sw" style="background:${k}"></b>${t}</span
 // legenda in- en uitklapbaar (Jidde 13 dec); stand onthouden op de telefoon
 document.addEventListener('click', e => { const k = e.target.closest('#uitleg .legknop'); if (!k) return; const u = document.getElementById('uitleg'); const d = u.classList.toggle('dicht'); try { localStorage.setItem('vogelapp.legenda', d ? 'dicht' : 'open'); } catch (_) {} });
 try { if (localStorage.getItem('vogelapp.legenda') !== 'open') document.getElementById('uitleg').classList.add('dicht'); } catch (_) { document.getElementById('uitleg').classList.add('dicht'); } // standaard ingeklapt (Jidde 13 dec)
+// legenda toont alleen wat op dit zoomniveau echt op de kaart staat; landschap niet in de legenda (Jidde 18 dec, regel K1)
 const UITLEG = [
   '<div class="legsec"><div class="legkop">Aantal vogelsoorten per gebied in deze maand</div><div class="leg">%NWLEG%</div>%RING%</div>',
+  '<div class="legsec"><div class="legkop">Aantal vogelsoorten per gebied in deze maand</div><div class="leg">%NWLEG%</div>%RING%</div>',
   '<div class="legsec"><div class="legkop">Aantal vogelsoorten per gebied in deze maand</div><div class="leg">%NWLEG%</div>%RING%</div><div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster een"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span></div></div>',
-  '<div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div></div><div class="legsec"><div class="legkop">Landschap</div><div class="legrooster drie">' + SW('#AEC7F0','water') + SW('#B8D6A8','bos') + SW('#BFDCC6','riet') + SW('#E3CDE4','heide') + SW('#F0E2BE','duin') + '</div></div>'];
+  '<div class="legsec"><div class="legkop">Op de kaart</div><div class="legrooster"><span><img id="ihut" alt="">Kijkhut</span><span><img id="itoren" alt="">Toren</span><span><img id="ibezoek" alt="">Bezoekerscentrum</span><span><img id="iparkeer" alt="">Parkeren</span></div></div>'];
 // 'Nu bijzonder in Nederland' komt elke nacht vers uit data/nu-bijzonder.json (regel Jidde 10 dec); de vaste lijst is alleen terugval.
 // Fotopad vanuit ontdek/: relatief ('fotos/..') krijgt ../ ervoor; een vast pad ('/vogelapp/fotos/..', op proefadressen) blijft zoals het is.
 const AF = f => !f ? '' : /^(https?:|\/)/.test(f) ? f : '../' + f;
@@ -907,7 +909,7 @@ function start() {
       'icon-image': ['match', ['get', 't'], 'h', 'hut', 'b', 'bezoek', 'toren'], 'symbol-sort-key': ['match', ['get', 't'], 'b', 0, 1],
       'icon-size': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0.62, 12, 0.85, 14, 1], 'icon-allow-overlap': true, 'icon-padding': 0 },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], NIV_HUT, 0, NIV_HUT + 0.4, 1] } });
-    kaart.addLayer({ id: 'parkeer', type: 'symbol', source: 'landschap', minzoom: 11.2, filter: ['==', ['get', 'k'], 'C'], layout: { 'icon-image': 'parkeer', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.55, 13, 0.75], 'icon-allow-overlap': false, 'icon-padding': 4 }, paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 11.6, 1] } });
+    kaart.addLayer({ id: 'parkeer', type: 'symbol', source: 'landschap', minzoom: NIV_PARKEER, filter: ['==', ['get', 'k'], 'C'], layout: { 'icon-image': 'parkeer', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.55, 13, 0.75], 'icon-allow-overlap': false, 'icon-padding': 4 }, paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 11.6, 1] } });
     // bezoekerscentra: al zichtbaar op gebiedsniveau, iets groter dan de hutten en altijd bovenop
     kaart.addLayer({ id: 'bezoek', type: 'symbol', source: 'bezoek', minzoom: NIV_BZ, layout: {
       'icon-image': 'bezoek', 'icon-size': ['interpolate', ['linear'], ['zoom'], NIV_BZ, 0.62, 10, 0.85, 12, 1, 14, 1.1], 'icon-allow-overlap': true, 'icon-ignore-placement': false },
@@ -1100,8 +1102,8 @@ function start() {
     }
     let wacht = 0, hintGetoond = false;
     const ververs = () => {
-      const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < L ? 1 : 2;
-      document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Landschap en kijkhutten'][n];
+      const z = kaart.getZoom(), n = z < NIV_GEBIED - 0.6 ? 0 : z < NIV_HUT + 0.4 ? 1 : z < NIV_PARKEER ? 2 : 3;
+      document.getElementById('niveau').textContent = ['Heel Nederland', 'Gebieden', 'Gebieden en kijkhutten', 'Kijkhutten en parkeren'][n];
       const u = document.getElementById('uitleg'); if (u.dataset.n != n) { u.dataset.n = n; u.innerHTML = '<button class="legknop" type="button" aria-label="Legenda in- of uitklappen"><span>Legenda</span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="leginh">' + UITLEG[n].replace('%NWLEG%', nwLegenda()).replace('%RING%', RING_AAN ? '<div class="leg"><i class="goedring"></i>Nu een goede tijd</div>' : '').replace(/Aantal vogelsoorten per gebied in deze maand/g, KV() === 'nw' ? 'Aantal nieuwe vogelsoorten voor jou per gebied in deze maand' : 'Aantal vogelsoorten per gebied in deze maand') + '</div>'; const a = document.getElementById('ihut'), b = document.getElementById('itoren'); if (a) { a.src = IC.hut; b.src = IC.toren; document.getElementById('ibezoek').src = IC.bezoek; const ip = document.getElementById('iparkeer'); if (ip) ip.src = IC.parkeer; } }
       // tikmelding weg (Jidde 13 dec 20:39)
       laadLandschap();
