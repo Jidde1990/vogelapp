@@ -11616,16 +11616,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd. Grootte: RSPB.",
   "feitjes": [
    {
+    "titel": "Hulp uit het noorden",
+    "tekst": "Onze groenlingen blijven 's winters meestal in Nederland. Ze krijgen dan gezelschap van groenlingen uit Scandinavië en Noord-Europa."
+   },
+   {
     "titel": "Ziek van de voertafel",
     "tekst": "Groenlingen worden de laatste jaren veel minder, door een ziekte die zich verspreidt waar veel vogels samen eten en drinken. Een schone voertafel en drinkschaal helpen om die verspreiding af te remmen."
    },
    {
     "titel": "Groen met gele randjes",
     "tekst": "Het mannetje groenling is groen, met felgeel op de vleugels en de staart. Het vrouwtje is een stuk doffer."
-   },
-   {
-    "titel": "Een snavel voor zaden",
-    "tekst": "De groenling heeft een dikke, stevige snavel, gemaakt om zaden te eten. Op de voertafel kiest hij graag zonnebloempitten."
    }
   ],
   "kenmerken": {
@@ -11756,6 +11756,11 @@
   "_groep": "Zangvogels",
   "lijkt_op_credits": "Sijs: Cosimo Costanzia di Costigliole (CC BY); Geelgors: Diego González Dopico (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Hulp uit het noorden",
+    "tekst": "Onze groenlingen blijven 's winters meestal in Nederland. Ze krijgen dan gezelschap van groenlingen uit Scandinavië en Noord-Europa.",
+    "lijst": "In de winter komen er groenlingen uit het noorden bij."
+   },
    {
     "titel": "Ziek van de voertafel",
     "tekst": "Groenlingen worden de laatste jaren veel minder, door een ziekte die zich verspreidt waar veel vogels samen eten en drinken. Een schone voertafel en drinkschaal helpen om die verspreiding af te remmen.",
@@ -20056,8 +20061,8 @@
     "tekst": "De eider broedt sinds 1906 in Nederland, vrijwel alleen in de duinen van de Waddeneilanden. Na een piek rond 1995 daalden de aantallen weer, tot 3.300 à 3.800 paar in 2024."
    },
    {
-    "titel": "Mosselen als hoofdgerecht",
-    "tekst": "De eider eet vooral mosselen en andere schelpdieren. Ook krabben en andere kreeftachtigen staan op het menu."
+    "titel": "Aan de zuidrand",
+    "tekst": "De meeste eiders broeden ver in het noorden. Nederland ligt aan de zuidrand van het gebied waar ze broeden."
    }
   ],
   "kenmerken": {
@@ -20192,6 +20197,11 @@
     "titel": "Sinds 1906 op de Wadden",
     "tekst": "De eider broedt sinds 1906 in Nederland, vrijwel alleen in de duinen van de Waddeneilanden. Na een piek rond 1995 daalden de aantallen weer, tot 3.300 à 3.800 paar in 2024.",
     "lijst": "Broedt sinds 1906 op de Wadden, nu zo'n 3.500 paar."
+   },
+   {
+    "titel": "Aan de zuidrand",
+    "tekst": "De meeste eiders broeden ver in het noorden. Nederland ligt aan de zuidrand van het gebied waar ze broeden.",
+    "lijst": "Nederland is de zuidgrens van zijn broedgebied."
    },
    {
     "titel": "Mosselen als hoofdgerecht",
@@ -21407,12 +21417,12 @@
     "tekst": "De meeste eenden zie je juist in de winter, maar de zomertaling is een zomergast. Hij overwintert in Afrika, ten zuiden van de Sahara, en komt in maart en april terug."
    },
    {
-    "titel": "Een witte halve maan",
-    "tekst": "Het mannetje herken je meteen aan de brede witte streep die als een halve maan boven zijn oog loopt. In vlucht valt ook zijn lichtblauwe voorvleugel op."
+    "titel": "Een eend die klinkt als een kikker",
+    "tekst": "Het mannetje zomertaling kwaakt niet. Hij maakt een droog, ratelend geluidje dat meer op een kikker lijkt dan op een eend."
    },
    {
-    "titel": "Een lichtblauwe vleugel",
-    "tekst": "Vliegt het mannetje zomertaling over, dan zie je een lichtblauwe voorvleugel. Hij is iets groter dan een wintertaling."
+    "titel": "Een witte halve maan",
+    "tekst": "Het mannetje herken je meteen aan de brede witte streep die als een halve maan boven zijn oog loopt. In vlucht valt ook zijn lichtblauwe voorvleugel op."
    }
   ],
   "kenmerken": {
@@ -21527,6 +21537,11 @@
     "titel": "Een eend die in de zomer komt",
     "tekst": "De meeste eenden zie je juist in de winter, maar de zomertaling is een zomergast. Hij overwintert in Afrika, ten zuiden van de Sahara, en komt in maart en april terug.",
     "lijst": "Een zomergast: overwintert in Afrika, terug in maart-april."
+   },
+   {
+    "titel": "Een eend die klinkt als een kikker",
+    "tekst": "Het mannetje zomertaling kwaakt niet. Hij maakt een droog, ratelend geluidje dat meer op een kikker lijkt dan op een eend.",
+    "lijst": "Het mannetje klinkt meer als een kikker dan als een eend."
    },
    {
     "titel": "Een witte halve maan",
@@ -25181,12 +25196,12 @@
     "tekst": "Als de bonte vliegenvanger uit Afrika terugkomt, zit er vaak al een koolmees in de nestkast die hij wil. Koolmezen vechten fel om hun kast en doden soms zelfs een vliegenvangermannetje."
    },
    {
-    "titel": "Overwinteren in West-Afrika",
-    "tekst": "Na de zomer vliegt de bonte vliegenvanger naar West-Afrika, waar hij overwintert. Het mannetje is van boven zwart tot grijsbruin met een witte vleugelvlek, het vrouwtje is bruiner."
+    "titel": "Noorderlingen zijn zwarter",
+    "tekst": "Bonte vliegenvangermannetjes in Nederland zijn vaak grijsbruin en lijken dan op het vrouwtje. Doortrekkers uit het noorden, eind april en in mei, zijn veel dieper zwart."
    },
    {
-    "titel": "Zwart-wit met een witte vleugelvlek",
-    "tekst": "Het mannetje bonte vliegenvanger is van boven donker en van onder wit, met een witte vlek op zijn vleugel. Het vrouwtje is bruiner."
+    "titel": "Overwinteren in West-Afrika",
+    "tekst": "Na de zomer vliegt de bonte vliegenvanger naar West-Afrika, waar hij overwintert. Het mannetje is van boven zwart tot grijsbruin met een witte vleugelvlek, het vrouwtje is bruiner."
    }
   ],
   "kenmerken": {
@@ -25307,6 +25322,11 @@
     "titel": "Levensgevaarlijke nestkast",
     "tekst": "Als de bonte vliegenvanger uit Afrika terugkomt, zit er vaak al een koolmees in de nestkast die hij wil. Koolmezen vechten fel om hun kast en doden soms zelfs een vliegenvangermannetje.",
     "lijst": "Koolmezen doden soms een mannetje dat hun nestkast wil."
+   },
+   {
+    "titel": "Noorderlingen zijn zwarter",
+    "tekst": "Bonte vliegenvangermannetjes in Nederland zijn vaak grijsbruin en lijken dan op het vrouwtje. Doortrekkers uit het noorden, eind april en in mei, zijn veel dieper zwart.",
+    "lijst": "Zwarte mannetjes in mei komen vaak uit het noorden."
    },
    {
     "titel": "Overwinteren in West-Afrika",
@@ -29211,12 +29231,12 @@
     "tekst": "In het najaar vliegt de braamsluiper niet naar het zuidwesten, maar naar het zuidoosten. Hij gaat via de Balkan en het oosten van de Middellandse Zee naar Afrika."
    },
    {
-    "titel": "Verraden door een ratel",
-    "tekst": "De braamsluiper is lastig te zien in het struikgewas. Vaak merk je hem pas op aan zijn snelle, klepperende ratel, of aan een korte tik die klinkt als twee steentjes tegen elkaar."
+    "titel": "Maar een paar weken zang",
+    "tekst": "De braamsluiper zingt vooral eind april en begin mei. Liggen de eieren eenmaal in het nest, dan wordt hij snel stil en is hij nog lastiger te vinden."
    },
    {
-    "titel": "Een donker maskertje",
-    "tekst": "De braamsluiper heeft donkere veertjes op zijn wang. Die steken af tegen zijn witte keel, waardoor het lijkt alsof hij een maskertje draagt."
+    "titel": "Verraden door een ratel",
+    "tekst": "De braamsluiper is lastig te zien in het struikgewas. Vaak merk je hem pas op aan zijn snelle, klepperende ratel, of aan een korte tik die klinkt als twee steentjes tegen elkaar."
    }
   ],
   "kenmerken": {
@@ -29322,6 +29342,11 @@
     "titel": "Een omweg via het oosten",
     "tekst": "In het najaar vliegt de braamsluiper niet naar het zuidwesten, maar naar het zuidoosten. Hij gaat via de Balkan en het oosten van de Middellandse Zee naar Afrika.",
     "lijst": "Trekt via de Balkan en het oostelijk Middellandse Zeegebied naar Afrika."
+   },
+   {
+    "titel": "Maar een paar weken zang",
+    "tekst": "De braamsluiper zingt vooral eind april en begin mei. Liggen de eieren eenmaal in het nest, dan wordt hij snel stil en is hij nog lastiger te vinden.",
+    "lijst": "Zingt vooral rond begin mei, daarna wordt hij stil."
    },
    {
     "titel": "Verraden door een ratel",
@@ -35361,8 +35386,8 @@
     "tekst": "Het verenkleed van de houtsnip lijkt op een laagje dorre bladeren. Overdag zit hij stil in dichte begroeiing en pas in de schemer komt hij tevoorschijn."
    },
    {
-    "titel": "Een steltloper die in het bos woont",
-    "tekst": "De houtsnip is een steltloper, maar hij leeft in het bos. 's Nachts gaat hij naar weilanden in de buurt om te eten."
+    "titel": "Een mannetje zonder vaste partner",
+    "tekst": "Bij de houtsnip duurt een paar maar kort: het mannetje paart met meerdere vrouwtjes. Het vrouwtje broedt de eieren uit en zorgt alleen voor de jongen."
    }
   ],
   "kenmerken": {
@@ -35506,6 +35531,11 @@
     "titel": "Een vogel van dorre bladeren",
     "tekst": "Het verenkleed van de houtsnip lijkt op een laagje dorre bladeren. Overdag zit hij stil in dichte begroeiing en pas in de schemer komt hij tevoorschijn.",
     "lijst": "Zijn veren lijken op dorre bladeren; overdag zie je hem bijna niet."
+   },
+   {
+    "titel": "Een mannetje zonder vaste partner",
+    "tekst": "Bij de houtsnip duurt een paar maar kort: het mannetje paart met meerdere vrouwtjes. Het vrouwtje broedt de eieren uit en zorgt alleen voor de jongen.",
+    "lijst": "Mannetje paart met meerdere vrouwtjes; zij zorgt alleen."
    },
    {
     "titel": "Een steltloper die in het bos woont",
@@ -35906,12 +35936,12 @@
     "tekst": "De kleine rietganzen die in Nederland overwinteren, broeden vrijwel allemaal op Spitsbergen. Die populatie brengt de winter door in Denemarken, Nederland en België."
    },
    {
-    "titel": "Een gans met een eigen plan",
-    "tekst": "Voor de Spitsbergen-populatie bestaat sinds 2012 een internationaal beheerplan. Het doel: een stabiele populatie van rond de 60.000 ganzen."
+    "titel": "Even naar Friesland",
+    "tekst": "In oktober en november zitten tienduizenden kleine rietganzen bij elkaar in Zuidwest-Friesland. Voor eind december trekken de meeste door naar Vlaanderen."
    },
    {
-    "titel": "Roze poten en een donkere kop",
-    "tekst": "De kleine rietgans heeft roze poten en een korte snavel met roze. Zijn donkere kop steekt af tegen de lichtere hals en het lijf."
+    "titel": "Een gans met een eigen plan",
+    "tekst": "Voor de Spitsbergen-populatie bestaat sinds 2012 een internationaal beheerplan. Het doel: een stabiele populatie van rond de 60.000 ganzen."
    }
   ],
   "kenmerken": {
@@ -36033,6 +36063,11 @@
     "titel": "Wintergasten van Spitsbergen",
     "tekst": "De kleine rietganzen die in Nederland overwinteren, broeden vrijwel allemaal op Spitsbergen. Die populatie brengt de winter door in Denemarken, Nederland en België.",
     "lijst": "Broedt op Spitsbergen, overwintert bij ons."
+   },
+   {
+    "titel": "Even naar Friesland",
+    "tekst": "In oktober en november zitten tienduizenden kleine rietganzen bij elkaar in Zuidwest-Friesland. Voor eind december trekken de meeste door naar Vlaanderen.",
+    "lijst": "In de herfst massaal in Zuidwest-Friesland, daarna naar België."
    },
    {
     "titel": "Een gans met een eigen plan",
@@ -36525,12 +36560,12 @@
     "tekst": "Een grote zee-eend is bijna helemaal zwart, maar heeft witte vlakken in de vleugels. Daarmee onderscheid je hem van de veel talrijkere zwarte zee-eend."
    },
    {
-    "titel": "Wintergast uit het noorden",
-    "tekst": "Grote zee-eenden broeden niet bij ons, maar in Scandinavië en Rusland."
+    "titel": "Vaker landinwaarts",
+    "tekst": "De grote zee-eend leeft 's winters vooral op zee, net als de zwarte zee-eend. Toch zie je hem vaker op meren in het binnenland dan zijn veel talrijkere neef."
    },
    {
-    "titel": "In groepen op zee",
-    "tekst": "In de winter zitten grote zee-eenden in groepen op zee."
+    "titel": "Wintergast uit het noorden",
+    "tekst": "Grote zee-eenden broeden niet bij ons, maar in Scandinavië en Rusland."
    }
   ],
   "kenmerken": {
@@ -36645,6 +36680,11 @@
     "titel": "Witte vlaggetjes op de vleugel",
     "tekst": "Een grote zee-eend is bijna helemaal zwart, maar heeft witte vlakken in de vleugels. Daarmee onderscheid je hem van de veel talrijkere zwarte zee-eend.",
     "lijst": "Zwart met witte vleugelvlakken, anders dan de zwarte zee-eend."
+   },
+   {
+    "titel": "Vaker landinwaarts",
+    "tekst": "De grote zee-eend leeft 's winters vooral op zee, net als de zwarte zee-eend. Toch zie je hem vaker op meren in het binnenland dan zijn veel talrijkere neef.",
+    "lijst": "Duikt vaker in het binnenland op dan de zwarte zee-eend."
    },
    {
     "titel": "Wintergast uit het noorden",
@@ -36835,12 +36875,12 @@
     "tekst": "Het smelleken is onze kleinste valk. Toch jaagt hij razendsnel en wendbaar op zangvogels, die hij in de vlucht grijpt."
    },
    {
-    "titel": "Blauwgrijs mannetje, bruin vrouwtje",
-    "tekst": "Het mannetje smelleken is blauwgrijs van boven, met een oranjebruine, gestreepte borst. Vrouwtjes en jonge vogels zijn bruin van boven."
+    "titel": "Reist mee met zijn eten",
+    "tekst": "Het smelleken trekt in de herfst mee met de kleine vogels waar hij op jaagt, zoals graspiepers en vinken. Zie je veel trekkende piepers, dan heb je dus ook meer kans op een smelleken."
    },
    {
-    "titel": "Boven akkers en kwelders",
-    "tekst": "In de winter heb je de meeste kans op een smelleken boven open akkers en kwelders, vooral in de buurt van de kust."
+    "titel": "Blauwgrijs mannetje, bruin vrouwtje",
+    "tekst": "Het mannetje smelleken is blauwgrijs van boven, met een oranjebruine, gestreepte borst. Vrouwtjes en jonge vogels zijn bruin van boven."
    }
   ],
   "kenmerken": {
@@ -36941,6 +36981,11 @@
     "titel": "Klein maar razendsnel",
     "tekst": "Het smelleken is onze kleinste valk. Toch jaagt hij razendsnel en wendbaar op zangvogels, die hij in de vlucht grijpt.",
     "lijst": "Onze kleinste valk grijpt zangvogels in volle vlucht."
+   },
+   {
+    "titel": "Reist mee met zijn eten",
+    "tekst": "Het smelleken trekt in de herfst mee met de kleine vogels waar hij op jaagt, zoals graspiepers en vinken. Zie je veel trekkende piepers, dan heb je dus ook meer kans op een smelleken.",
+    "lijst": "Trekt mee met graspiepers en vinken: zijn prooi."
    },
    {
     "titel": "Blauwgrijs mannetje, bruin vrouwtje",
@@ -37792,12 +37837,12 @@
     "tekst": "Het bokje vertrouwt volledig op zijn schutkleur. Het drukt zich stil tegen de grond en vliegt pas op het allerlaatste moment op, vlak voor je voeten."
    },
    {
-    "titel": "Kleine broer van de watersnip",
-    "tekst": "Het bokje lijkt op een watersnip, maar is een stuk kleiner."
+    "titel": "Wippen op een veer",
+    "tekst": "Terwijl het bokje met zijn snavel in de modder prikt, wipt zijn hele lijf ritmisch op en neer. Het lijkt alsof hij op een veer staat."
    },
    {
-    "titel": "Kort stukje en weer neer",
-    "tekst": "Vliegt een bokje toch op, dan gaat het laag en snel. Na een kort stukje landt het alweer."
+    "titel": "Kleine broer van de watersnip",
+    "tekst": "Het bokje lijkt op een watersnip, maar is een stuk kleiner."
    }
   ],
   "kenmerken": {
@@ -37898,6 +37943,11 @@
     "titel": "Pas weg als je er bijna op staat",
     "tekst": "Het bokje vertrouwt volledig op zijn schutkleur. Het drukt zich stil tegen de grond en vliegt pas op het allerlaatste moment op, vlak voor je voeten.",
     "lijst": "Vliegt pas op als je er bijna op staat."
+   },
+   {
+    "titel": "Wippen op een veer",
+    "tekst": "Terwijl het bokje met zijn snavel in de modder prikt, wipt zijn hele lijf ritmisch op en neer. Het lijkt alsof hij op een veer staat.",
+    "lijst": "Wipt bij het eten op en neer, als op een veer."
    },
    {
     "titel": "Kleine broer van de watersnip",
@@ -38277,8 +38327,8 @@
     "tekst": "In de winter zit de grote burgemeester graag in havens. Daar scharrelt hij visafval bij elkaar."
    },
    {
-    "titel": "Koffie met veel melk",
-    "tekst": "Jonge grote burgemeesters zijn licht okerbruin, als koffie met veel melk. Net als de volwassen vogels hebben ze lichte vleugelpunten zonder zwart."
+    "titel": "Mee met het ijs",
+    "tekst": "Na het broeden trekt de grote burgemeester mee naar het zuiden met de rand van het poolijs. Veel blijven dicht bij het ijs, maar een paar komen tot aan de Noordzee."
    }
   ],
   "kenmerken": {
@@ -38391,6 +38441,11 @@
     "titel": "Op visafval in de haven",
     "tekst": "In de winter zit de grote burgemeester graag in havens. Daar scharrelt hij visafval bij elkaar.",
     "lijst": "In de winter op visafval in havens."
+   },
+   {
+    "titel": "Mee met het ijs",
+    "tekst": "Na het broeden trekt de grote burgemeester mee naar het zuiden met de rand van het poolijs. Veel blijven dicht bij het ijs, maar een paar komen tot aan de Noordzee.",
+    "lijst": "Volgt in de winter de rand van het poolijs naar het zuiden."
    },
    {
     "titel": "Koffie met veel melk",
@@ -40061,12 +40116,12 @@
     "tekst": "De bladkoning broedt in Siberië en hoort in Zuidoost-Azië te overwinteren. Toch zien we hem in de herfst steeds vaker in West-Europa. Misschien ontstaat er een nieuwe trekroute."
    },
    {
-    "titel": "Klein maar een verre reiziger",
-    "tekst": "Een bladkoning is een piepklein vogeltje. Toch vliegt hij elk jaar van Siberië naar Zuidoost-Azië."
+    "titel": "Eind september aan de kust",
+    "tekst": "De meeste bladkoningen zie je in Nederland eind september en begin oktober. Je vindt ze dan vooral langs de kust en op de Waddeneilanden."
    },
    {
-    "titel": "Zo groot als een goudhaan",
-    "tekst": "De bladkoning is een klein groen vogeltje, ongeveer zo groot als een goudhaan, met een opvallende gele wenkbrauwstreep. Vaak vind je hem pas door zijn roep."
+    "titel": "Klein maar een verre reiziger",
+    "tekst": "Een bladkoning is een piepklein vogeltje. Toch vliegt hij elk jaar van Siberië naar Zuidoost-Azië."
    }
   ],
   "kenmerken": {
@@ -40164,6 +40219,11 @@
     "titel": "Verdwaald of een nieuwe route?",
     "tekst": "De bladkoning broedt in Siberië en hoort in Zuidoost-Azië te overwinteren. Toch zien we hem in de herfst steeds vaker in West-Europa. Misschien ontstaat er een nieuwe trekroute.",
     "lijst": "Een Siberische vogel die steeds vaker in West-Europa opduikt."
+   },
+   {
+    "titel": "Eind september aan de kust",
+    "tekst": "De meeste bladkoningen zie je in Nederland eind september en begin oktober. Je vindt ze dan vooral langs de kust en op de Waddeneilanden.",
+    "lijst": "Beste kans: eind september, langs de kust en op de Wadden."
    },
    {
     "titel": "Klein maar een verre reiziger",
@@ -40323,12 +40383,12 @@
     "tekst": "Grote kruisbekken komen alleen in sommige jaren naar ons toe, in grote invasies zoals in 1982 en 1990. Dat gebeurt als er in hun noordelijke leefgebied te weinig voedsel is."
    },
    {
-    "titel": "Een papegaaiensnavel",
-    "tekst": "De grote kruisbek heeft een dikke, krachtige snavel waarvan de punten gekruist zijn. In het Engels heet hij daarom parrot crossbill: papegaaikruisbek."
+    "titel": "Soms blijft er een paar hangen",
+    "tekst": "Na een grote invasie blijven er soms grote kruisbekken achter om in Nederland te broeden. Blijvend vestigen deed hij zich hier nooit."
    },
    {
-    "titel": "Rood mannetje, groen vrouwtje",
-    "tekst": "Het mannetje van de grote kruisbek is dofrood, het vrouwtje geelgroen. Hij is wel een stuk forser dan de gewone kruisbek, met een grote kop."
+    "titel": "Een papegaaiensnavel",
+    "tekst": "De grote kruisbek heeft een dikke, krachtige snavel waarvan de punten gekruist zijn. In het Engels heet hij daarom parrot crossbill: papegaaikruisbek."
    }
   ],
   "kenmerken": {
@@ -40457,6 +40517,11 @@
     "lijst": "Komt in invasiejaren, als er in het noorden te weinig voedsel is."
    },
    {
+    "titel": "Soms blijft er een paar hangen",
+    "tekst": "Na een grote invasie blijven er soms grote kruisbekken achter om in Nederland te broeden. Blijvend vestigen deed hij zich hier nooit.",
+    "lijst": "Na een invasie broedt er soms een paar in Nederland."
+   },
+   {
     "titel": "Een papegaaiensnavel",
     "tekst": "De grote kruisbek heeft een dikke, krachtige snavel waarvan de punten gekruist zijn. In het Engels heet hij daarom parrot crossbill: papegaaikruisbek.",
     "lijst": "Dikke gekruiste snavel, als van een papegaai."
@@ -40486,12 +40551,12 @@
     "tekst": "De kleine alk is niet groter dan een spreeuw. Toch is het een echte zeevogel die in het hoge noorden broedt, in het Noordpoolgebied."
    },
    {
-    "titel": "Meegeblazen door de storm",
-    "tekst": "Kleine alken zie je vooral als het stormt. Dan trekken ze soms in grote aantallen langs de kust."
+    "titel": "Een zeevogel op plankton",
+    "tekst": "De kleine alk eet vooral plankton: piepkleine diertjes die hij duikend uit het zeewater vangt. Andere alken eten juist vooral vis."
    },
    {
-    "titel": "Laag en razendsnel over de golven",
-    "tekst": "De kleine alk vliegt snel en laag over het water, met razendsnelle vleugelslagen."
+    "titel": "Meegeblazen door de storm",
+    "tekst": "Kleine alken zie je vooral als het stormt. Dan trekken ze soms in grote aantallen langs de kust."
    }
   ],
   "kenmerken": {
@@ -40619,6 +40684,11 @@
     "titel": "Een alk zo groot als een spreeuw",
     "tekst": "De kleine alk is niet groter dan een spreeuw. Toch is het een echte zeevogel die in het hoge noorden broedt, in het Noordpoolgebied.",
     "lijst": "Zo groot als een spreeuw, broedt in het Noordpoolgebied."
+   },
+   {
+    "titel": "Een zeevogel op plankton",
+    "tekst": "De kleine alk eet vooral plankton: piepkleine diertjes die hij duikend uit het zeewater vangt. Andere alken eten juist vooral vis.",
+    "lijst": "Eet vooral plankton, geen grote vissen."
    },
    {
     "titel": "Meegeblazen door de storm",
@@ -41325,13 +41395,12 @@
     "tekst": "Als een van de weinige papegaaien bouwt de monniksparkiet zelf een nest van takken. Vaak bouwen ze samen één groot nest met een hele reeks nestkamers."
    },
    {
-    "titel": "Groen met een grijs gezicht",
-    "tekst": "De monniksparkiet is felgroen, met een lichtgrijs gezicht en een lichtgrijze borst. Zijn vleugelpunten zijn blauw."
+    "titel": "Twee kolonies",
+    "tekst": "In Nederland leven de monniksparkieten vooral in twee kleine kolonies: in Apeldoorn en bij Ouddorp op Goeree. Ze stammen af van ontsnapte kooivogels."
    },
    {
-    "titel": "Waar hij vandaan komt",
-    "tekst": "De monniksparkiet komt oorspronkelijk uit Zuid-Amerika, waar hij in open grasland leeft. De vogels in Nederland stammen af van ontsnapte kooivogels, net als de wilde groepen in Amerikaanse steden.",
-    "info": true
+    "titel": "Groen met een grijs gezicht",
+    "tekst": "De monniksparkiet is felgroen, met een lichtgrijs gezicht en een lichtgrijze borst. Zijn vleugelpunten zijn blauw."
    }
   ],
   "kenmerken": {
@@ -41443,6 +41512,11 @@
     "titel": "Een flatgebouw van takken",
     "tekst": "Als een van de weinige papegaaien bouwt de monniksparkiet zelf een nest van takken. Vaak bouwen ze samen één groot nest met een hele reeks nestkamers.",
     "lijst": "Bouwt samen met anderen één groot takkennest met veel kamers."
+   },
+   {
+    "titel": "Twee kolonies",
+    "tekst": "In Nederland leven de monniksparkieten vooral in twee kleine kolonies: in Apeldoorn en bij Ouddorp op Goeree. Ze stammen af van ontsnapte kooivogels.",
+    "lijst": "Woont in twee kolonies: Apeldoorn en Goeree."
    },
    {
     "titel": "Groen met een grijs gezicht",
@@ -42233,16 +42307,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids) en Sovon (soortinfo), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Een tweede poging in Nederland",
+    "tekst": "Sommige kwartels die al in Zuid-Europa hebben gebroed, vliegen later in het seizoen naar het noorden voor een tweede poging. Daardoor hoor je hier tot ver in de zomer nog nieuwe roepende kwartels."
+   },
+   {
     "titel": "Hoor je wel, zie je bijna nooit",
     "tekst": "Een kwartel leeft zo verborgen dat je hem bijna nooit ziet. Je hoort hem wel: vooral in de schemering roept het mannetje zijn \"kwik-me-dit\"."
    },
    {
     "titel": "Kwarteljaren",
     "tekst": "Het aantal kwartels in Nederland verschilt sterk van jaar tot jaar. In goede 'kwarteljaren' roepen er veel meer dan anders."
-   },
-   {
-    "titel": "Een hoentje dat naar Afrika trekt",
-    "tekst": "De kwartel hoort bij dezelfde familie als de patrijs, maar is anders dan de patrijs een echte trekvogel. De meeste kwartels overwinteren in Afrika."
    }
   ],
   "kenmerken": {
@@ -42351,6 +42425,11 @@
   "_groep": "Overige vogels",
   "lijkt_op_credits": "Patrijs: Вячеслав Юсупов (CC BY); Veldleeuwerik: Paul Lewis (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Een tweede poging in Nederland",
+    "tekst": "Sommige kwartels die al in Zuid-Europa hebben gebroed, vliegen later in het seizoen naar het noorden voor een tweede poging. Daardoor hoor je hier tot ver in de zomer nog nieuwe roepende kwartels.",
+    "lijst": "Zuid-Europese kwartels broeden soms nóg een keer bij ons."
+   },
    {
     "titel": "Hoor je wel, zie je bijna nooit",
     "tekst": "Een kwartel leeft zo verborgen dat je hem bijna nooit ziet. Je hoort hem wel: vooral in de schemering roept het mannetje zijn \"kwik-me-dit\".",
@@ -52403,16 +52482,16 @@
   "bronnen": "Kenmerken, grootte en status: Vogelbescherming (vogelgids, met Sovon-aantallen), in onze eigen woorden. Foto's: iNaturalist, zelf gecontroleerd.",
   "feitjes": [
    {
+    "titel": "Vroeger ook op de heide",
+    "tekst": "Tot ongeveer 1950 broedde de grauwe kiekendief in allerlei delen van Nederland, ook op heide, hoogveen en in de duinen. Nu broedt hij bijna alleen nog in akkers in Groningen."
+   },
+   {
     "titel": "Een nest in de akker",
     "tekst": "De grauwe kiekendief broedt op de grond. Tegenwoordig doet hij dat vooral in akkers, in Nederland vooral in Groningen."
    },
    {
     "titel": "De slankste kiekendief",
     "tekst": "Het mannetje is grijs, met zwarte vleugelpunten en een zwarte streep over zijn vleugel. Het is de slankste kiekendief, met lange, spitse vleugels."
-   },
-   {
-    "titel": "Winter in Afrika",
-    "tekst": "De grauwe kiekendief is een zomergast. De winter brengt hij door in Afrika, ten zuiden van de Sahara."
    }
   ],
   "kenmerken": {
@@ -52556,6 +52635,11 @@
   "_groep": "Roofvogels",
   "lijkt_op_credits": "Blauwe kiekendief: Mikhail Nevsky (CC BY); Steppekiekendief: Katerina Kalogerini (CC BY)",
   "feitjes_pool": [
+   {
+    "titel": "Vroeger ook op de heide",
+    "tekst": "Tot ongeveer 1950 broedde de grauwe kiekendief in allerlei delen van Nederland, ook op heide, hoogveen en in de duinen. Nu broedt hij bijna alleen nog in akkers in Groningen.",
+    "lijst": "Broedde tot 1950 ook op heide en in de duinen."
+   },
    {
     "titel": "Een nest in de akker",
     "tekst": "De grauwe kiekendief broedt op de grond. Tegenwoordig doet hij dat vooral in akkers, in Nederland vooral in Groningen.",
