@@ -129,8 +129,10 @@ const Daglijst = (() => {
     const laatste = Math.max(0, ...Object.values(dag).flatMap(r => (r.tikken || []).map(t => t.t)));
     return laatste > ts ? null : ts;
   }
-  // Opgeslagen zonder account: onder de daglijst vragen om een account (Jidde 18 dec). De lijst blijft altijd op de telefoon.
-  const vraagAccount = () => { if (typeof Account !== 'undefined' && Account.aan && !Account.ingelogd()) Account.naOpslaan(); };
+  // Opslaan kan alleen met een account (Jidde 18 dec 23:59). Zonder account: eerst het account-blok, daarna wordt er alsnog opgeslagen.
+  // Tellen kan altijd; de tikken blijven op de telefoon staan.
+  const zonderAccount = daarna => { if (typeof Account !== 'undefined' && Account.aan && !Account.ingelogd()) { Account.naOpslaan(daarna); return true; } return false; };
+  const delen = () => laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
   function rondAf() { const a = afgerondLijst(); a[vandaagStr()] = Date.now(); localStorage.setItem(AF_KEY, JSON.stringify(a)); S.open = true; S.wis = false; teken(false); }
 
   function scherm() {
@@ -354,8 +356,8 @@ const Daglijst = (() => {
     else if (a === 'wis') { S.wis = true; teken(false); }
     else if (a === 'wisnee') { S.wis = false; teken(false); }
     else if (a === 'wisja') { const l = lijsten(); delete l[vandaagStr()]; bewaar(l); S.wis = false; S.open = false; teken(false); }
-    else if (a === 'afronden') { rondAf(); vraagAccount(); }
-    else if (a === 'opslaandeel') { rondAf(); vraagAccount(); laadDelen().then(() => DaglijstDelen.open()).catch(() => {}); } // Opslaan en delen (Jidde 15 dec)
+    else if (a === 'afronden') { if (!zonderAccount(rondAf)) rondAf(); }
+    else if (a === 'opslaandeel') { const doe = () => { rondAf(); delen(); }; if (!zonderAccount(doe)) doe(); } // Opslaan en delen (Jidde 15 dec)
     else if (a === 'deel') laadDelen().then(() => DaglijstDelen.open()).catch(() => {});
     else if (a === 'alles') { S.alles = !S.alles; teken(false); }
     else if (a === 'weergave') { S.weergave = d.w; S.gekozen = null; localStorage.setItem('vogelapp.dlweergave', d.w); teken(false); }

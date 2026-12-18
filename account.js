@@ -181,8 +181,10 @@ const Account = (() => {
     catch (e) { melden(/different|same/i.test(e?.message || '') ? 'Dit is je huidige wachtwoord. Kies een ander.' : netjes(e), true); }
   }
   async function gelukt(gebruiker, volgende = null) {
-    S.gebruiker = gebruiker; S.stap = volgende || 'nieuw'; S.vraag = false; schrijf('vogelapp.ooitAccount', '1');
+    const daarna = S.vraag ? S.daarna : null;
+    S.gebruiker = gebruiker; S.stap = volgende || 'nieuw'; S.vraag = false; S.daarna = null; schrijf('vogelapp.ooitAccount', '1');
     melden(volgende === 'ww' ? 'Je bent ingelogd. Kies nu een nieuw wachtwoord.' : 'Gelukt! Je lijst wordt nu bewaard in je account.');
+    if (daarna) { S.melding = ''; daarna(); } // Opslaan van de daglijst afmaken waarvoor je inlogde
     await sync(); herteken();
   }
   async function uitloggen() {
@@ -251,13 +253,15 @@ const Account = (() => {
         : `<button class="pf-rijknop rood" data-acc="verwijder"><b>Account verwijderen</b><span>Alles in je account wordt voorgoed gewist</span></button>`}
     </div></section>`;
   }
-  // Onder de daglijst bij Opslaan zonder account (Jidde 18 dec): vragen om een account. Je lijst gaat nooit verloren.
+  // Daglijst opslaan kan alleen met een account (Jidde 18 dec 23:59). Tellen kan altijd; Opslaan zonder account opent dit blok.
+  // Na inloggen of account maken wordt de daglijst meteen opgeslagen.
   function vraagBijOpslaan() {
     if (S.gebruiker || !S.vraag) return '';
     return `<section class="acc acc-vraag" id="accvraag">
-      <h2 class="pf-h">Bewaar je daglijst in een account</h2>
+      <h2 class="pf-h">Maak een account om je daglijst op te slaan</h2>
       ${formulier(false)}
-      <button class="pf-link grijs" data-acc="later">Nu niet</button></section>`;
+      <p class="acc-klein">Je tellingen blijven intussen gewoon op deze telefoon staan.</p>
+      <button class="pf-link grijs" data-acc="later">Annuleer</button></section>`;
   }
 
   document.addEventListener('submit', e => {
@@ -276,7 +280,7 @@ const Account = (() => {
     else if (a === 'vergeten') stuurCode(mail, 'vergeten');
     else if (a === 'terug') { S.stap = S.waarom === 'bevestig' ? 'nieuw' : 'inlog'; melden(''); }
     else if (a === 'ww') { S.stap = 'ww'; melden(''); const i = $('#accww'); if (i) i.focus(); }
-    else if (a === 'later') { S.vraag = false; melden(''); }
+    else if (a === 'later') { S.vraag = false; S.daarna = null; melden(''); }
     else if (a === 'uit') uitloggen();
     else if (a === 'download') download();
     else if (a === 'verwijder') { S.verwijder = true; melden(''); }
@@ -285,7 +289,7 @@ const Account = (() => {
   });
 
   // Daglijst opgeslagen zonder account: vraag erom (één keer per keer opslaan)
-  function naOpslaan() { if (S.gebruiker) return; S.vraag = true; S.stap = S.stap === 'code' ? 'code' : (localStorage.getItem('vogelapp.ooitAccount') ? 'inlog' : 'nieuw'); S.melding = ''; herteken(); setTimeout(() => $('#accvraag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
+  function naOpslaan(daarna) { if (S.gebruiker) return; S.vraag = true; S.daarna = daarna || null; S.stap = S.stap === 'code' ? 'code' : (localStorage.getItem('vogelapp.ooitAccount') ? 'inlog' : 'nieuw'); S.melding = ''; herteken(); setTimeout(() => $('#accvraag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
 
   return { blok, instellingen, beheer, vraagBijOpslaan, naOpslaan, ingelogd: () => !!S.gebruiker || !!localStorage.getItem('vogelapp.auth'), bewaarNaam: () => {}, aan: true, sync };
 })();

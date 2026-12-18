@@ -185,3 +185,4 @@
 .acc-vraag .pf-h{font-size:18px}
 .pf-link.grijs{color:var(--grijs);font-weight:600}
 .pf-rijen>*+.pf-rijknop{border-top:1px solid #EEF0F6}
+.acc-klein{margin:10px 0 0!important;font-size:12.5px!important;color:var(--grijs)!important}
