@@ -1,5 +1,5 @@
 // Vogelapp: gewone JavaScript, geen bouwstap.
-// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken
+// Schermen: #/vandaag, #/soort/<slug>, #/daglijst, #/doorsturen, #/herken, #/jij
 'use strict';
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -15,6 +15,12 @@ const dagNummer = () => Math.floor(Date.now() / 864e5);
 const tijd = ms => new Date(ms).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 const datumKort = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }).replace('.', '') : '';
 const woord = p => p >= 50 ? 'grote kans' : p >= 20 ? 'goede kans' : p >= 5 ? 'met wat geluk' : 'bijzonder';
+// "Blauwe kiekendief: Naam (CC BY); Zilvermeeuw: Naam ()" -> { 'Blauwe kiekendief': 'Naam · CC BY', ... } (fotobron achter ©, Jidde 16 dec)
+function fotoBronnen(t) {
+  const uit = {}; String(t || '').split(/;\s*/).forEach(d => { const i = d.indexOf(':'); if (i < 1) return;
+    const m = d.slice(i + 1).trim().match(/^(.*?)\s*(?:\(([^)]*)\))?$/); uit[d.slice(0, i).trim()] = m[2] ? `${m[1]} · ${m[2]}` : m[1]; });
+  return uit;
+}
 const ICON = {
   plek: '<svg class="plek-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   pijl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -404,7 +410,7 @@ function schermSoort(slug, vanGebied, naamHint) {
     </div>
     <div class="soort-body">
       <div class="duo">
-        <div class="tegel donker"><div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}</div>
+        ${(binnen => p.zo_reist ? `<button class="tegel donker tegel-naar" data-naar="s-reis" aria-label="Status ${esc(p.status)}: bekijk hoe hij reist">${binnen}<span class="tegel-pijl" aria-hidden="true">${ICON.pijl}</span></button>` : `<div class="tegel donker">${binnen}</div>`)(`<div class="tegel-kop">STATUS</div><div class="tegel-groot">${esc(p.status)}</div>${p.status_extra ? `<div class="tegel-klein">${esc(p.status_extra)}</div>` : ''}`)}
         ${kansTegel(p, vanGebied)}
       </div>
       <section><h3>Zo herken je hem</h3>
@@ -422,9 +428,8 @@ function schermSoort(slug, vanGebied, naamHint) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}
+          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
             <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span class="blauw">${esc(l.kop)}</span><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
-        ${p.lijkt_op_credits ? `<p class="credits-regel">Foto's: ${esc(p.lijkt_op_credits)}</p>` : ''}
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
         <div class="streep"></div>
@@ -434,7 +439,7 @@ function schermSoort(slug, vanGebied, naamHint) {
       <div class="feitjes">${feitjesNu(p).map(f => `<div class="feitje"><span class="stip"></span><div><strong>${esc(f.titel)}</strong><span>${esc(f.tekst)}</span></div></div>`).join('')}</div>` : ''}
       <section class="sk" data-soortkaart="${esc(p.naam)}" data-slug="${esc(slug)}"><h3>Waar is de ${esc(kleineLetter(p.naam))} veel gezien?</h3><p class="sk-tekst">Even laden…</p><div class="sk-kaart" hidden></div><div class="sk-lijst"></div><p class="sk-bron"></p></section>
       <section class="mg" data-maandgrafiek="${esc(p.naam)}" hidden><h3>Wanneer zie je de ${esc(kleineLetter(p.naam))}?</h3><p class="mg-tekst">Zo vaak is hij per maand gezien in Nederland. Tik op een maand voor het aantal.</p><div class="mg-kaart"></div><p class="mg-bron"></p></section>
-      ${p.zo_reist ? `<section><strong class="klein-kop">Zo reist hij</strong>
+      ${p.zo_reist ? `<section id="s-reis"><strong class="klein-kop">Zo reist hij</strong>
         <div class="reis"><img src="${p.zo_reist.foto}" alt="${esc(p.zo_reist.alt)}" loading="lazy">
           <div class="legenda">${p.zo_reist.legenda.map(l => `<span><span style="${esc(l.stijl)}"></span>${esc(l.tekst)}</span>`).join('')}</div>
           <p>${esc(p.zo_reist.tekst)}</p></div></section>` : ''}
@@ -522,6 +527,7 @@ function importeerExport(tekst) {
   const [kop, ...rijen] = leesCsv(tekst.replace(/^\uFEFF/, ''));
   const k = n => kop.indexOf(n);
   const iNaam = k('species name'), iWet = k('scientific name'), iGroep = k('species group'), iDatum = k('date');
+  const iTijd = k('time'), iAantal = k('number'), iPlek = k('location'), iLat = k('lat'), iLng = k('lng'), iLand = k('country');
   if (iNaam < 0 || iWet < 0) throw new Error('Dit lijkt geen export van Waarneming.nl.');
   // Onze namen opzoeken: via wetenschappelijke naam, anders via de naam zonder hoofdletters.
   const opWet = {};
@@ -529,15 +535,25 @@ function importeerExport(tekst) {
   Object.assign(opWet, D.vasteNamen?.namen || {});
   const opNaam = {}; for (const n of Object.keys(D.alle)) opNaam[n.toLowerCase()] = n;
   const soorten = {};
+  // Plekken uit de export (Jidde 15 dec): per soort [datum, tijd, lat, lon, plek-nummer, aantal]; blijven op de telefoon
+  const plekken = {}, plekNamen = [], plekNr = {};
   for (const r of rijen) {
     if (iGroep >= 0 && r[iGroep] !== 'Vogels') continue;
+    if (iLand >= 0 && r[iLand] && !/^(nederland|netherlands|nl)$/i.test(r[iLand].trim())) continue; // alleen Nederland
     const wet = (r[iWet] || '').split(' ').slice(0, 2).join(' ');
     const ruw = (r[iNaam] || '').replace(/ ssp .*$/, '');
     const naam = opWet[wet] || opNaam[ruw.toLowerCase()] || ruw.charAt(0) + ruw.slice(1).toLowerCase();
     const datum = r[iDatum] || '';
     if (!soorten[naam] || datum < soorten[naam]) soorten[naam] = datum;
+    const lat = parseFloat(r[iLat]), lon = parseFloat(r[iLng]);
+    if (iLat >= 0 && iLng >= 0 && isFinite(lat) && isFinite(lon) && /^\d{4}-\d\d-\d\d$/.test(datum)) {
+      const pn = (r[iPlek] || '').trim(); if (!(pn in plekNr)) { plekNr[pn] = plekNamen.length; plekNamen.push(pn); }
+      (plekken[naam] = plekken[naam] || []).push([datum, (r[iTijd] || '').slice(0, 5), +lat.toFixed(5), +lon.toFixed(5), plekNr[pn], Math.max(1, parseInt(r[iAantal], 10) || 1)]);
+    }
   }
   localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ ingeladen: vandaagStr(), soorten }));
+  try { localStorage.setItem('vogelapp.exportplekken', JSON.stringify({ plekken: plekNamen, soorten: plekken })); }
+  catch (e) { localStorage.removeItem('vogelapp.exportplekken'); } // te groot voor de telefoon: lijst werkt dan zonder plekken
   return Object.keys(soorten).length;
 }
 
@@ -545,6 +561,7 @@ function importeerExport(tekst) {
 function eersteMelder(naam) {
   const s = D.alle[naam];
   if (!s || (s.kans ?? 0) >= 5 || s.laatst === vandaagStr()) return;
+  try { const l = JSON.parse(localStorage.getItem('vogelapp.eerste') || '[]'); l.push({ dag: vandaagStr(), naam }); localStorage.setItem('vogelapp.eerste', JSON.stringify(l)); } catch (e) {} // telt mee op Jij
   const el = $('#beloning');
   el.innerHTML = `<div class="beloning-kaart">
     <div class="beloning-foto">${s.foto ? `<img src="${s.foto}" alt="${esc(naam)}" style="object-position:${s.pos || '50% 50%'}">` : ''}<span class="label-oranje">JIJ BENT DE EERSTE</span></div>
@@ -564,6 +581,9 @@ function waarVan(naam) {
   return { naam, totaal: m ? m.gezien : null, cellen: m ? m.cellen || [] : [], dagen: 30, gevoelig: gev.has(naam) };
 }
 document.addEventListener('click', e => {
+  const cr = e.target.closest('a .credit'); if (cr) { e.preventDefault(); e.stopPropagation(); cr.focus(); return; }
+  const nr = e.target.closest('[data-naar]'); if (nr) { const doel = document.getElementById(nr.dataset.naar); if (doel) { const y = doel.getBoundingClientRect().top + scrollY - 80; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } return; }
+
   const w = e.target.closest && e.target.closest('[data-waar]'); if (!w) return;
   e.preventDefault(); e.stopPropagation(); Waarnemingen.toon(waarVan(w.dataset.waar));
 }, true);
@@ -580,15 +600,34 @@ function teken(animatie = true) {
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
-  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : schermVandaag();
+  main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
+  if (naam === 'jij') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
   if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
   const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === tab));
+  zetTab(tab);
 }
+
+// Menubalk: de open tab schuift breed. Kom je van de Ontdek-pagina (aparte pagina), dan start de balk
+// op de vorige tab en schuift hij daarna door, zodat de animatie ook dan loopt (Jidde 15 dec).
+function zetTab(tab) {
+  const zet = t => document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('actief', a.dataset.tab === t));
+  let vorige = null;
+  try { vorige = sessionStorage.getItem('vogelapp.vorigetab'); sessionStorage.removeItem('vogelapp.vorigetab'); } catch (_) {}
+  if (!vorige || vorige === tab || !document.querySelector(`.tabs a[data-tab="${vorige}"]`)) return zet(tab);
+  document.querySelectorAll('.tabs a, .tabs a span').forEach(el => el.style.transition = 'none');
+  zet(vorige); void document.querySelector('.tabs').offsetWidth;
+  document.querySelectorAll('.tabs a, .tabs a span').forEach(el => el.style.transition = '');
+  requestAnimationFrame(() => requestAnimationFrame(() => zet(tab)));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('.tabs a[data-tab="ontdek"]'); if (!a) return;
+  const nu = document.querySelector('.tabs a.actief');
+  try { if (nu) sessionStorage.setItem('vogelapp.vorigetab', nu.dataset.tab); } catch (_) {}
+});
 
 // Daglijst opnieuw tekenen met een zachte schuif-animatie: rijen glijden naar hun nieuwe plek.
 function tekenMetSchuif() {

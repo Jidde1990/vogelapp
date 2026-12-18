@@ -133,6 +133,7 @@ const Soortkaart = (() => {
       dragRotate: false, pitchWithRotate: false, touchPitch: false
     });
     kaart.touchZoomRotate.disableRotation();
+    typeof herstelTegels === 'function' && herstelTegels(kaart);
     kaart.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     const gebieden = { type: 'FeatureCollection', features: [] }, stippen = { type: 'FeatureCollection', features: [] }, meld = { type: 'FeatureCollection', features: [] };
     h.lijst.slice(0, 5).forEach(x => { // alleen de top 5, net als het kleine kaartje (Jidde 15 dec)

@@ -3,6 +3,7 @@
 .dl-plekrij{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 10px 10px 14px;font-size:13px}
 .dl-plekrij span{flex:1}
 .dl-plekrij .klein{flex:none}
+.dl-locknop{flex:none;min-height:40px;padding:0 16px;border:none;border-radius:20px;background:var(--blauw);color:#fff;font:700 13px var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(84,102,232,.3)}
 
 /* soortregel in de daglijst: alleen foto en naam (gedeelde soortregel, kleinere foto) */
 .dlrij{display:flex;align-items:center;gap:10px;margin-top:0}
@@ -88,7 +89,9 @@
 .dl-minikaart{position:relative;height:150px;border-radius:14px;overflow:hidden;background:#DDE6D0;cursor:pointer;user-select:none;-webkit-user-select:none}
 .dl-kaartvlak{position:absolute!important;inset:0}
 .dl-speld{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blauw);border:3px solid #fff;box-shadow:0 0 0 6px rgba(84,102,232,.22),0 2px 6px rgba(22,26,58,.3);pointer-events:none;z-index:2}
-.dl-geenplek{position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;font-weight:600;color:var(--grijs);background:#fff;border-radius:10px;padding:3px 8px}
+.dl-hierknop{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);min-height:42px;padding:0 18px;border:none;border-radius:21px;background:var(--blauw);color:#fff;font:700 14px var(--font);white-space:nowrap;box-shadow:0 4px 14px rgba(84,102,232,.35)}
+.dl-hierknop:disabled{opacity:.8}
+.dl-geenplek{max-width:calc(100% - 24px);position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;font-weight:600;color:var(--grijs);background:#fff;border-radius:10px;padding:3px 8px}
 .dl-aanpas{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);margin-top:-36px;min-height:40px;border-radius:20px;border:none;background:var(--inkt);color:#fff;font:700 14px var(--font);padding:0 18px;box-shadow:0 4px 14px rgba(22,26,58,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .dl-minikaart.toon .dl-aanpas,.dl-aanpas:focus-visible{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .dl-opslaan{min-height:52px;border-radius:26px;border:none;background:var(--blauw);color:#fff;font:800 16px var(--font)}
@@ -110,3 +113,41 @@
 .dl-hiergroot{white-space:nowrap;position:absolute;z-index:3;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;border-radius:22px;border:none;background:#fff;color:var(--blauwdonker);font:700 14px var(--font);padding:0 18px;box-shadow:0 2px 10px rgba(22,26,58,.25)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.dl-blad,.dl-groot,.dl-paneel,.dl-achter{animation:none}}
+
+/* Deel je daglijst (ontwerp B3, Jidde 14 dec) */
+.dl-paneelknoppen{display:flex;gap:8px;margin:12px 12px 8px}
+.dl-paneelknoppen.dl-eind{margin:18px 0 6px}
+.dl-paneelknoppen .dl-deelknop{flex:1;width:auto;margin:0}
+.dl-afrondknop{flex:none;min-height:46px;padding:0 18px;border:1.5px solid var(--lijn);border-radius:14px;background:#fff;color:var(--inkt);font:700 15px var(--font)}
+.dl-afgerond{margin:12px 12px 0;padding:10px 12px;border-radius:12px;background:#E6F4EA;color:#1D6B3A;font-size:13px;font-weight:600;line-height:1.4}
+.dl-deelknop{display:block;width:calc(100% - 24px);margin:12px 12px 8px;min-height:46px;border:none;border-radius:14px;background:var(--blauw,#5466E8);color:#fff;font:700 15px var(--font)}
+.dl-deel{gap:12px;overscroll-behavior:contain}
+.dl-dnaam{display:flex;flex-direction:column;gap:6px;font:600 13px var(--font);color:var(--grijs)}
+.dl-dnaam input{min-height:44px;border:1px solid #E1E3EC;border-radius:12px;padding:0 12px;font:500 16px var(--font);color:var(--inkt)}
+.dl-dkop{font:700 15px var(--font);color:var(--inkt)}.dl-dkop small{font-weight:500;color:var(--grijs);margin-left:4px}
+.dl-dkeuze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:44dvh;overflow-y:auto}
+.dl-dsoort{position:relative;display:flex;flex-direction:column;gap:4px;border:2px solid transparent;border-radius:14px;background:var(--achter,#F3F4F8);padding:4px 4px 8px;font:600 12px var(--font);color:var(--inkt);text-align:left}
+.dl-dsoort img,.dl-dsoort .dl-letter{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:grid;place-items:center}
+.dl-dsoort span{padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-dsoort.aan{border-color:var(--inkt,#161A3A);background:#fff}
+.dl-dsoort.voor{border-color:#C5C9D9;background:#fff}.dl-dsoort.voor b{background:#9EA3BD}
+.dl-dsoort b{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--inkt,#161A3A);color:#fff;font:700 13px var(--font);display:grid;place-items:center;border:2px solid #fff}
+.dl-dbeeld{width:100%;max-height:58dvh;object-fit:contain;border-radius:14px;background:var(--achter,#F3F4F8)}
+.dl-dbewaar{display:grid;place-items:center;min-height:44px;border-radius:14px;border:1px solid #E1E3EC;color:var(--inkt);font:700 15px var(--font);text-decoration:none}
+.dl-dbewaar.hoofd{background:var(--blauw,#5466E8);color:#fff;border:none}
+.dl-dterug{min-height:40px;border:none;background:none;color:var(--grijs);font:600 13px var(--font)}
+
+/* Dichtgeklapte daglijst valt meer op (Jidde 14 dec 19:56): blauw blok, wit getal */
+.dl-dagblok{box-shadow:0 6px 18px rgba(84,102,232,.28)}
+.dl-dagblok>.dl-dagregel{background:var(--blauw);color:#fff;min-height:68px;padding:12px 16px}
+.dl-dagblok.open>.dl-dagregel{border-radius:18px 18px 0 0}
+.dl-dagblok .dl-drt small{color:rgba(255,255,255,.8);font-size:13px;font-weight:600}
+.dl-dagblok .dl-drt b{font-size:17px;font-weight:600}
+.dl-dagblok .dl-drn{color:#fff;margin:0;font-size:22px;font-weight:800}
+.dl-pijlrond{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.dl-dagblok .dl-pijl{stroke:#fff}
+
+/* zoekresultaten schuiven zacht in (Jidde 16 dec) */
+.dl-zin{animation:dl-zin .28s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 30ms)}
+@keyframes dl-zin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dl-zin{animation:none}}

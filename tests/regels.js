@@ -20,8 +20,8 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p.goto(BASE + '/ontdek/'); await p.waitForFunction(() => window.__pagina); await p.waitForTimeout(1500);
   for (const id of gebieden) {
     await p.evaluate(i => window.__pagina(i), id); await p.waitForTimeout(350);
-    const namen = await p.evaluate(() => [...document.querySelectorAll('#bijzhier .vogel')].map(e => e.dataset.soort));
-    if (namen.length > 6) f1.push(`${id}: ${namen.length} soorten (max 6)`);
+    const namen = await p.evaluate(() => [...document.querySelectorAll('#s-recent .kmk')].filter(e => e.querySelector('[data-waar]')).map(e => e.dataset.soort));
+    if (namen.length > 4) f1.push(`${id}: ${namen.length} recente soorten (max 4)`);
     for (const n of namen) {
       const st = (vast[n] || {}).status, a = A[n];
       if (EXOOT.includes(n)) f1.push(`${id}: ${n} is een exoot`);
@@ -41,7 +41,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p.evaluate(() => window.__pagina('n88')); await p.waitForTimeout(1500);
   const geb = await meet('#kanslijst .krij');
   await p.goto(BASE + '/#/daglijst'); await p.waitForTimeout(1500);
-  await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
+  if (await p.locator('[data-actie=plek]').count()) await p.locator('[data-actie=plek]').click(); await p.waitForTimeout(2500);
   const dag = await meet('.dl-lijst .dlrij');
   if (!geb) f2.push('geen soortregel gevonden op de gebiedspagina');
   if (!dag) f2.push('geen soortregel gevonden in de daglijst');
@@ -75,7 +75,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await c2.route('https://nominatim.openstreetmap.org/**', r => r.fulfill({ json: { address: { suburb: 'Centrum', city: 'Haarlem' } } }));
   await c2.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2490719', count: 50 }] }] } }));
   const p2 = await c2.newPage();
-  await p2.goto(BASE + '/#/daglijst'); await p2.waitForTimeout(1500); await p2.locator('[data-actie=plek]').click(); await p2.waitForTimeout(3000);
+  await p2.goto(BASE + '/#/daglijst'); await p2.waitForTimeout(1500); if (await p2.locator('[data-actie=plek]').count()) await p2.locator('[data-actie=plek]').click(); await p2.waitForTimeout(3000);
   const tekst = await p2.evaluate(() => document.body.innerText);
   if (/Kennemer|Zuidpier/i.test(tekst)) f4.push('daglijst buiten een gebied noemt nog een vast gebied');
   if (!/Centrum, Haarlem/.test(tekst)) f4.push('daglijst noemt de eigen plek niet');
@@ -107,7 +107,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await c4.route('https://api.gbif.org/**', r => r.fulfill({ json: { facets: [{ counts: [{ name: '2493095', count: 80 }, { name: '2490719', count: 50 }] }] } }));
   const p4 = await c4.newPage();
   await p4.addInitScript(() => localStorage.removeItem('vogelapp.omgeving'));
-  await p4.goto(BASE + '/#/daglijst'); await p4.waitForTimeout(1500); await p4.locator('[data-actie=plek]').click(); await p4.waitForTimeout(3000);
+  await p4.goto(BASE + '/#/daglijst'); await p4.waitForTimeout(1500); if (await p4.locator('[data-actie=plek]').count()) await p4.locator('[data-actie=plek]').click(); await p4.waitForTimeout(3000);
   const tekst4 = await p4.evaluate(() => document.body.innerText);
   ['Bladkoning', 'Merel'].forEach(n => { if (!tekst4.includes(n)) f5.push('daglijst laat ' + n + ' weg'); });
   await c4.close();
@@ -120,7 +120,7 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   if (!ids6.length) f6.push('geen gebieden met recente meldingen in data/gebied-meldingen.json');
   for (const i of ids6) {
     await p6.evaluate(x => window.__pagina(x), i); await p6.waitForTimeout(500);
-    const r6 = await p6.evaluate(() => [...document.querySelectorAll('#bijzhier [data-soort]')].map(e => [e.dataset.soort, !!e.querySelector('[data-waar]')]));
+    const r6 = await p6.evaluate(() => [...document.querySelectorAll('#s-recent [data-soort]')].filter(e => /gezien in 30 dagen/.test(e.textContent)).map(e => [e.dataset.soort, !!e.querySelector('[data-waar]')]));
     r6.filter(([n, link]) => !link && gmd[i].some(x => x.naam === n)).forEach(([n]) => f6.push(i + ': ' + n + ' heeft meldingen maar geen waarnemingslink'));
   }
   UIT('Bijzondere vogels hebben een waarnemingslink (I14)', f6);
@@ -190,6 +190,30 @@ const EXOOT = ['Stadsduif', 'Mandarijneend', 'Nijlgans', 'Halsbandparkiet', 'Gro
   await p11.evaluate(() => window.__soortVel('Testvogel zonder pagina', false)); await p11.waitForTimeout(1800);
   if (!/#\/soort\/testvogel-zonder-pagina/.test(p11.url())) f11.push('tik op soort zonder pagina in Ontdek opent de tijdelijke pagina niet (' + p11.url() + ')');
   UIT('Soorten zonder pagina blijven zichtbaar met tijdelijke pagina (I19)', f11);
+  // I20: geen teksten die twijfel over de data uitstralen, zoals "nog weinig vogellijsten" of "rekenen we nog uit" (Jidde 14 dec).
+  const f12 = [], TWIJFEL = /weinig (vogel)?lijsten|weinig gemeld|weinig gegevens|weinig data|nog uit\b|erop lijken|geschat|schatting|ongeveer berekend|niet zeker of/i;
+  const p12 = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })).newPage();
+  await p12.goto(BASE + '/ontdek/'); await p12.waitForFunction(() => window.__pagina); await p12.waitForTimeout(2500);
+  const kijk12 = async w => { const t = await p12.evaluate(() => document.body.innerText); const m = t.match(TWIJFEL); if (m) f12.push(w + ': "' + t.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ') + '"'); };
+  await kijk12('start');
+  for (const g of ['n3', 'n6', 'n19', 'n1', 'n72', 'n88']) { await p12.evaluate(x => window.__pagina(x), g); await p12.waitForTimeout(900); await kijk12('gebied ' + g); await p12.evaluate(() => document.getElementById('terug').click()); await p12.waitForTimeout(400); }
+  await p12.click('#hkaart'); await p12.waitForTimeout(1200);
+  if (await p12.evaluate(() => !!window.__gebiedKaart)) for (const g of ['n1', 'n72', 'n3']) { await p12.evaluate(x => window.__gebiedKaart(x), g); await p12.waitForTimeout(700); await kijk12('kaartje ' + g); }
+  for (const h of ['#/daglijst', '#/herken', '#/soort/brilduiker']) { await p12.goto(BASE + '/' + h); await p12.waitForTimeout(1500); await kijk12(h); }
+  UIT('Geen teksten die twijfel over de data uitstralen (I20)', f12);
+  // I22: zonder kijklijst (geen import) nergens "nieuw" of "nog niet in jouw kijklijst"; met kijklijst blijven bolletje en "N nieuw" bij elkaar (Jidde 15 dec).
+  const f13 = [];
+  const c13 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', geolocation: { latitude: 52.381, longitude: 4.636 }, permissions: ['geolocation'] });
+  const p13 = await c13.newPage();
+  await p13.goto(BASE + '/ontdek/'); await p13.waitForTimeout(3500);
+  const t13 = await p13.evaluate(() => document.getElementById('home').innerText);
+  const m13 = t13.match(/\d+\s*nieuwe?\b|nog niet in jouw (kijk|waarnemingen)lijst/i); if (m13) f13.push('zonder kijklijst staat er toch: "' + m13[0] + '"');
+  await p13.evaluate(() => localStorage.setItem('vogelapp.levenslijst', JSON.stringify({ soorten: { Merel: '2020-01-01', Koolmees: '2020-01-01' } })));
+  await p13.reload(); await p13.waitForTimeout(3500);
+  const nw13 = await p13.evaluate(() => [...document.querySelectorAll('.gk .nwt')].map(e => e.getClientRects().length));
+  if (!nw13.length) f13.push('met kijklijst geen "N nieuw" bij de gebieden');
+  if (nw13.some(n => n > 1)) f13.push('bolletje en "N nieuw" vallen uit elkaar over twee regels');
+  UIT('Nieuw alleen met kijklijst, netjes op één regel (I22)', f13);
   UIT('Bijzondere vogels hier is echt bijzonder (I8)', [...f1, ...errs.slice(0, 3).map(e => 'js-fout: ' + e)]);
   UIT('Daglijst en gebiedslijst: zelfde soortregel (O8)', f2);
   await b.close();

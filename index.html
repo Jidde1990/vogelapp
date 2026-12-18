@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#F3F4F8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Vogelapp">
-<title>Vogelapp</title>
+<meta name="apple-mobile-web-app-title" content="Roekoe">
+<title>Roekoe</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -26,11 +26,13 @@
 <link rel="stylesheet" href="soortkaart.css">
 <link rel="stylesheet" href="maandgrafiek.css">
 <link rel="stylesheet" href="herken.css">
+<link rel="stylesheet" href="geluid.css">
+<link rel="stylesheet" href="profiel.css">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <span class="logo">vogelapp<span class="dot">.</span></span>
+    <span class="logo">roekoe<span class="dot">.</span></span>
     <span class="pill" id="gebied-pill"></span>
   </header>
   <main id="scherm" class="scherm" tabindex="-1"></main>
@@ -47,17 +49,32 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
       <span>Daglijst</span>
     </a>
+    <a href="#/jij" data-tab="jij">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span>Jij</span>
+    </a>
   </nav>
+  <script>/* meteen de juiste (of vorige) tab tonen, zodat de balk niet eerst leeg is */
+  (function () { let t = null; try { t = sessionStorage.getItem('vogelapp.vorigetab'); } catch (_) {}
+    const h = (location.hash.match(/^#\/([a-z]+)/) || [])[1]; t = t || ({ soort: 'ontdek', doorsturen: 'daglijst' })[h] || h;
+    const a = t && document.querySelector('.tabs a[data-tab="' + t + '"]'); if (a) a.classList.add('actief'); })();</script>
 </div>
 <div id="kijker" class="kijker" hidden role="dialog" aria-label="Foto's"></div>
 <div id="beloning" class="beloning" hidden role="dialog"></div>
+<script src="lib/fotofocus.js"></script>
 <script src="lib/soortregel.js"></script>
 <script src="lib/maand.js"></script>
 <script src="lib/waarnemingen.js"></script>
+<script src="lib/kaartherstel.js"></script>
+<script src="lib/zoekkruis.js"></script>
 <script src="app.js"></script>
 <script src="daglijst.js"></script>
 <script src="soortkaart.js"></script>
 <script src="maandgrafiek.js"></script>
+<script src="geluid.js"></script>
 <script src="herken.js"></script>
+<script src="lib/account-config.js"></script>
+<script src="account.js"></script>
+<script src="profiel.js"></script>
 </body>
 </html>
