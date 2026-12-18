@@ -53,7 +53,7 @@ const Herken = (() => {
         c: cnt[n] || null,
         p: Math.max(kans[n] != null ? kans[n] : cnt[n] ? cnt[n][MND() - 1] / 150 : 0, KANS_MIN[n] || 0),
       }));
-      st.sil = SIL.map(s => g.icoon[s.g]);
+      st.sil = SIL.map(s => g.icoon[s.g]); st.groep = g.groep || {}; st.gvolg = g.volgorde || []; st.gicoon = g.icoon || {};
       st.laden = null;
       if (location.hash.startsWith('#/herken')) teken(false);
     });
@@ -133,6 +133,7 @@ const Herken = (() => {
         <button class="hk-tegel2 hk-beschrijf" data-hk="begin">${silRij([11, 16, 20, 25, 33])}<h3>Beschrijf wat je zag</h3><p>Grootte, kleur en plek</p></button>
         <label class="hk-tegel2 hk-fototegel"><input type="file" accept="image/*" data-ft="kies" hidden>${(() => { const h = (Object.values(D.soorten).find(x => x.naam === 'IJsvogel') || {}).hero; return h ? `<img src="${h.foto}" alt="" style="object-position:${h.pos}">` : ''; })()}<span class="hk-label">Proefversie</span><h3>Op foto</h3><p>Maak of kies een foto</p></label>
       </div>
+      <button class="hk-blader" data-hk="alle"><span class="hk-bfotos">${['Roodborst', 'IJsvogel', 'Grutto'].map(n => { const h = (Object.values(D.soorten).find(x => x.naam === n) || {}).hero; return h ? `<img src="${h.foto}" alt="" style="object-position:${h.pos}">` : ''; }).join('')}</span><span><b>Blader door alle vogels</b><small>${st.data ? st.data.length : ''} vogelsoorten, per groep of op kans</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div></div>`;
   }
 
@@ -252,12 +253,34 @@ const Herken = (() => {
     </div>`;
   }
 
+  // Blader door alle vogels (wens Jidde 17 dec): zoeken, groep kiezen, sorteren op kans of A tot Z.
+  function alleLijst() {
+    const b = st.bl, t = (b.q || '').trim().toLowerCase();
+    let l = st.data.filter(s => (!b.g || st.groep[s.n] === b.g) && (!t || s.n.toLowerCase().includes(t)));
+    l.sort(b.sort === 'az' ? (a, c) => a.n.localeCompare(c.n, 'nl') : (a, c) => c.p - a.p || a.n.localeCompare(c.n, 'nl'));
+    return l;
+  }
+  function alleKaarten() {
+    const l = alleLijst(), b = st.bl;
+    return (l.length ? '' : '<p class="hk-sub">Geen vogel gevonden.</p>') + `<div class="hk-raster">${l.slice(0, b.n).map(s => { const q = D.soorten[s.slug]; return `<a class="hk-kaart" href="#/soort/${s.slug}"><img src="${q.hero.foto}" alt="" loading="lazy" style="object-position:${q.hero.pos}"><b>${esc(q.naam)}</b><small>${esc(q.status)} · ${s.p >= 1 ? woord(s.p) : 'zelden gezien'}</small></a>`; }).join('')}</div>${l.length > b.n ? `<button class="hk-knop rand" data-hk="meer">Laad meer (${l.length - b.n})</button>` : ''}`;
+  }
+  function alle() {
+    const b = st.bl || (st.bl = { q: '', g: '', sort: 'kans', n: 40 });
+    return `<div class="hk hk-alle">
+      <div class="hk-kop"><button class="hk-rond" data-hk="naarstart" aria-label="Terug">${ICON.terug}</button><h2 class="hk-koptitel">Alle vogels</h2></div>
+      <input id="hk-zoek" type="search" placeholder="Zoek een vogel" autocomplete="off" value="${esc(b.q)}" aria-label="Zoek een vogel">
+      <div class="hk-groepen">${['', ...st.gvolg].map(g => `<button class="hk-gr${b.g === g ? ' kies' : ''}" data-hk="groep" data-g="${esc(g)}">${g ? `<i style="--m:url(${st.gicoon[g]})"></i>` : '<i class="alle">Alle</i>'}<span>${g ? esc(g) : 'Alle groepen'}</span></button>`).join('')}</div>
+      <div class="hk-sort"><button class="${b.sort === 'kans' ? 'kies' : ''}" data-hk="sort" data-s="kans">Meeste kans nu</button><button class="${b.sort === 'az' ? 'kies' : ''}" data-hk="sort" data-s="az">A tot Z</button></div>
+      <div id="hk-alle">${alleKaarten()}</div>
+    </div>`;
+  }
   function scherm() {
-    document.body.classList.toggle('hk-bezig', st.fase !== 'start');
+    document.body.classList.toggle('hk-bezig', st.fase !== 'start' && st.fase !== 'alle');
     if (!st.data) { laad(); return '<div class="hk"><p class="hk-sub">Even laden…</p></div>'; }
     if (st.fase === 'geluid') return Geluid.scherm();
     if (st.fase === 'foto') return Foto.scherm();
     if (st.fase === 'uitslag') return uitslag();
+    if (st.fase === 'alle') return alle();
     if (st.fase === 'vraag') { const h = vraag(); if (h) return h; volgende(true); return scherm(); }
     return start();
   }
@@ -287,6 +310,7 @@ const Herken = (() => {
   }
 
   document.addEventListener('input', e => {
+    if (e.target.id === 'hk-zoek') { st.bl.q = e.target.value; st.bl.n = 40; document.getElementById('hk-alle').innerHTML = alleKaarten(); return; }
     if (e.target.id !== 'hk-waar') return;
     st.sugg = suggesties(e.target.value);
     document.getElementById('hk-sugg').innerHTML = st.sugg.map((x, i) => `<button data-hk="waar" data-i="${i}">${esc(x.naam)}${x.g ? '<small>vogelgebied</small>' : ''}</button>`).join('');
@@ -300,6 +324,11 @@ const Herken = (() => {
     else if (a === 'kies') { st.A[q] = b.dataset.k; if (q === 'hn') st.el = null; b.parentNode.querySelectorAll('.hk-tegel').forEach(x => x.classList.toggle('kies', x === b)); setTimeout(() => volgende(), 220); }
     else if (a === 'kleur') { let k = st.A.kl || []; const c = b.dataset.k; k = k.includes(c) ? k.filter(x => x !== c) : k.length < 3 ? [...k, c] : k; st.A.kl = k; document.querySelectorAll('.hk-kleur').forEach(x => { const on = k.includes(x.dataset.k); x.classList.toggle('kies', on); x.setAttribute('aria-pressed', on); }); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'volgende') volgende();
+    else if (a === 'alle') { st.fase = 'alle'; herteken(); }
+    else if (a === 'naarstart') { st.fase = 'start'; herteken(); }
+    else if (a === 'groep') { st.bl.g = b.dataset.g; st.bl.n = 40; document.querySelectorAll('.hk-gr').forEach(x => x.classList.toggle('kies', x === b)); document.getElementById('hk-alle').innerHTML = alleKaarten(); }
+    else if (a === 'sort') { st.bl.sort = b.dataset.s; st.bl.n = 40; document.querySelectorAll('.hk-sort button').forEach(x => x.classList.toggle('kies', x === b)); document.getElementById('hk-alle').innerHTML = alleKaarten(); }
+    else if (a === 'meer') { st.bl.n += 40; document.getElementById('hk-alle').innerHTML = alleKaarten(); }
     else if (a === 'maand') { st.el.maand = +b.dataset.m; document.querySelectorAll('.hk-mnd').forEach(x => x.classList.toggle('kies', x === b)); const bk = document.querySelector('.hk-balk'); if (bk) bk.outerHTML = balk(); }
     else if (a === 'waar') { st.el.plek = st.sugg[+b.dataset.i]; herteken(); }
     else if (a === 'waarweg') { st.el.plek = null; herteken(); const w = document.getElementById('hk-waar'); if (w) w.focus(); }
