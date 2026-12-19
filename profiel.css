@@ -226,10 +226,10 @@
 .pf-voordelen.kort b{margin:0;font-size:13px}
 .pf-voordelen.kort .pf-vic{width:32px;height:32px;flex:none}
 /* Zonder account: echte Jij-pagina wazig onder de accountknop (Jidde 19 dec) */
-.pf-opslot{position:relative;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pf-opslot{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none}
+.pf-opslot *{pointer-events:none}
 .pf-opslot>section>:not(.pf-h),.pf-opslot>section.pf-held{filter:blur(5px);opacity:.8}
-.pf-opslot .pf-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pf-opslot .pf-h::after{content:"Gratis met account";flex:none;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--blauwdonker);background:#E9ECFD;border-radius:11px;padding:4px 9px;white-space:nowrap}
+.pf-opregel{margin:-6px 0 18px;font-size:14px;line-height:1.45;color:var(--tekst)}
 .pf-opslot>section{margin-bottom:22px}
 .pf-slotkaart{position:relative;z-index:2}
 /* Jij zonder account, versie B: welkom met voorbeelden (Jidde 19 dec) */
