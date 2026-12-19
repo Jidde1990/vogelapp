@@ -192,9 +192,6 @@ html.diep .pag,html.diep .blad{transition:none!important}
 .pag.open .held .bovenin{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top));left:max(14px,calc(50% - 216px));right:max(14px,calc(50% - 216px))}
 .kop .rond{flex:none}
 .rond{width:44px;height:44px;border-radius:22px;border:none;background:#fff;color:#161A3A;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.bewaar{height:44px;border-radius:22px;border:none;background:#fff;color:#161A3A;font:700 14px 'Plus Jakarta Sans',sans-serif;padding:0 16px 0 12px;display:flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:background .2s ease,color .2s ease}
-.bewaar.aan{background:#5466E8;color:#fff}
-.bewaar svg{transition:transform .25s ease}.bewaar.aan svg{transform:scale(1.1)}
 .held .onder{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
 .label{display:inline-block;background:#F28C47;color:#161A3A;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px}
 .held h1{margin:8px 0 2px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
@@ -1292,7 +1289,6 @@ const ICOON = {
   klok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5466E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
 };
 const foto = n => D.fotos[n] ? `background-image:url('${esc(D.fotos[n])}');background-position:${esc((D.fotopos || {})[n] || '50% 50%')}` : '';
-let bewaard = new Set();
 const PIJL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 let SOORTEN = null;
 fetch('soorten.json').then(r => r.json()).then(x => { SOORTEN = naarApp(x); });
@@ -1715,7 +1711,7 @@ function pagina(id) {
   blad.innerHTML = `
   <div class="held kaartheld" data-naar="kaart" role="button" aria-label="Open ${esc(g.naam)} op de kaart">
     <div class="bovenin"><button class="rond" id="terug" aria-label="Terug naar de kaart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="bewaar${bewaard.has(id) ? ' aan' : ''}" id="bewaar" aria-pressed="${bewaard.has(id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="${bewaard.has(id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>${bewaard.has(id) ? 'Bewaard' : 'Bewaar'}</span></button></div>
+    </div>
     <div class="onder">${g.best[mnd] >= mx - 1 ? '<span class="label">NU GOED</span>' : ''}<h1>${esc(g.naam)}</h1><div class="waar">${esc(g.provincie)}<span class="opkaart">Op de kaart ${PIJL}</span></div></div>
   </div>
   <div class="inhoud">
@@ -1749,7 +1745,6 @@ function pagina(id) {
   document.getElementById('terug').onclick = () => { if (new URLSearchParams(location.search).get('terug') === '1' && history.length > 1) history.back(); else dicht(); };
   pag.onclick = e => { if (e.target === pag) dicht(); };
   document.onkeydown = e => { if (e.key === 'Escape') dicht(); };
-  document.getElementById('bewaar').onclick = e => { const b = e.currentTarget, aan = !bewaard.has(id); aan ? bewaard.add(id) : bewaard.delete(id); b.classList.toggle('aan', aan); b.setAttribute('aria-pressed', aan); b.querySelector('svg').setAttribute('fill', aan ? 'currentColor' : 'none'); b.querySelector('span').textContent = aan ? 'Bewaard' : 'Bewaar'; };
   blad.onclick = e => {
     const v = e.target.closest('[data-soort]'); if (v) { soortVel(v.dataset.soort, !gezien.has(v.dataset.soort)); return; }
     if (e.target.closest('.bovenin')) return;
