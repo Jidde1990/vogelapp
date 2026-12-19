@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+<script>/* H5 (Jidde 18 dec): open je de app opnieuw vanaf het beginscherm van je telefoon (geïnstalleerde app, geen tik in de app), dan kom je terug waar je was, als dat minder dan 3 uur geleden is */(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(document.referrer||location.search||location.hash||(n&&n.type!=='navigate')){localStorage.removeItem('vogelapp.waarwas');return;}var app=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);var w=JSON.parse(localStorage.getItem('vogelapp.waarwas')||'null');if(app&&w&&w.h&&w.h.indexOf('#/')===0&&Date.now()-w.t<3*3600e3){document.documentElement.style.visibility='hidden';location.replace('../'+w.h);return;}localStorage.removeItem('vogelapp.waarwas');}catch(e){}})();</script>
 <script>/* diepe link naar een gebied: kaart niet eerst laten zien (Jidde 18 dec) */if(/[?&#]g=/.test(location.search+location.hash))document.documentElement.classList.add('diep');setTimeout(function(){document.documentElement.classList.remove('diep')},6000)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
