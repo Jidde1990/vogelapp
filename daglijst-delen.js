@@ -106,8 +106,8 @@ window.DaglijstDelen = (() => {
   function kies() {
     const g = gegevens(); const e = els();
     e.blad.classList.remove('dl-dvoorbeeld');
-    e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Maak een afbeelding voor Instagram, TikTok of Facebook.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
-      <div class="dl-dkop">Wat waren je meest bijzondere waarnemingen? <small>Kies er maximaal 3</small></div>
+    e.blad.innerHTML = `<div class="dl-bladkop"><div><b>Deel je daglijst</b><small>Laat je vrienden zien wat je vandaag zag.</small></div><button class="dl-sluit" data-dd="sluit" aria-label="Sluiten">×</button></div>
+      <div class="dl-dkop">Wat waren je leukste waarnemingen? <small>Kies er maximaal 3</small></div>
       <div class="dl-dkeuze">${(() => { const kz = keuze(g.zien); return opZeldzaamheid(g.zien).map(n => { const s = D.alle[n] || {}; const i = kz.alle.indexOf(n), eigen = kz.eigen.includes(n);
         return `<button class="dl-dsoort ${eigen ? 'aan' : i >= 0 ? 'voor' : ''}" data-dd="kies" data-naam="${esc(n)}" aria-pressed="${eigen}">${s.foto ? `<img src="${s.foto}" alt="" style="object-position:${s.pos || '50% 50%'}">` : `<span class="dl-letter">${esc(n[0])}</span>`}<span>${esc(n)}</span>${i >= 0 ? `<b>${i + 1}</b>` : ''}</button>`; }).join(''); })()}</div>
       <button class="dl-opslaan" data-dd="maak">Maak afbeelding</button>`;

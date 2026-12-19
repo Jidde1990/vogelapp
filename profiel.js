@@ -354,7 +354,7 @@ const Profiel = (() => {
       ${dagen.length ? `<p class="sub">Vogelt met de app sinds ${esc(datumLang(dagen[0].dag))}${dagen[0].dag.slice(0, 4) !== vandaagStr().slice(0, 4) ? ' ' + dagen[0].dag.slice(0, 4) : ''}</p>` : ''}</section>`;
     const account = typeof Account !== 'undefined' ? Account.blok() : '';
     if (!totaal) return kop + account + `<section class="pf-leeg">
-        <p>Hier zie je straks alles over jouw vogels: hoeveel soorten je zag, wat nieuw was en wat je nog kunt ontdekken.</p>
+        <p>Hier komen je daglijsten te staan, met alle vogels die je zag.</p>
         <a class="knop-donker breed" href="#/daglijst">Begin een daglijst</a>
         <label class="knop-wit-rand pf-breed">Laad je Waarneming-lijst in<input id="export" type="file" accept=".csv,text/csv" hidden></label>
         ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
