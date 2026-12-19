@@ -462,7 +462,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const sub = `Zie overal welke vogels nieuw voor je zijn. ${nooit}`;
     return `<section class="pf-held pf-held-acc">
       <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(n => img(n)).join('')}</span>
-      <h2>Maak Roekoe van jou</h2><p>${sub}</p>
+      <h2>Maak Roekoe persoonlijk</h2><p>${sub}</p>
       <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Gratis account maken'}</a>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>`;
