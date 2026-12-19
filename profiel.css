@@ -273,3 +273,4 @@
 .wk-slot li b{width:30px;height:30px;border-radius:15px;background:var(--blauwlicht);color:var(--blauwdonker);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
 .pf-held-knop.donker{background:var(--inkt);color:#fff}
 .wk-mock:not(.wk-blauw):not(.wk-map){padding-top:34px;justify-content:flex-start}
+.wk-mock{height:206px}.wk-mock .wk-rij{padding:7px 10px}
