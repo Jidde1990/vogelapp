@@ -458,8 +458,8 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
     // Opsomming van de voordelen (Jidde 19 dec 17:02), volgorde uit het panel: nieuw voor jou, nooit kwijt, eigen overzicht
-    const bewaar = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} nooit meer kwijt, ook niet met een nieuwe telefoon` : af.length ? `Je ${af.length} daglijsten nooit meer kwijt, ook niet met een nieuwe telefoon` : 'Je daglijsten nooit meer kwijt, ook niet met een nieuwe telefoon';
-    const punten = ['Overal zien welke vogels nieuw voor je zijn', bewaar, 'Je eigen cijfers en een kaart van waar je elke vogel zag'];
+    // Kort en scanbaar (Jidde 19 dec 17:03): geen lange zinnen, geen 'nieuwe telefoon'
+    const punten = ['Zie welke vogels nieuw voor je zijn', 'Bewaar al je daglijsten', 'Zie waar je elke vogel zag'];
     const vink = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const sub = `<ul class="pf-held-lijst">${punten.map(t => `<li>${vink}<span>${t}</span></li>`).join('')}</ul>`;
     return `<section class="pf-held pf-held-acc">
