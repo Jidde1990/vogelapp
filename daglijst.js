@@ -156,7 +156,7 @@ const Daglijst = (() => {
       ${localStorage.getItem('vogelapp.geenplek') ? '<div class="melding">Je telefoon geeft je plek nog niet door. Sta locatie toe voor deze site, dan bewaren we bij elke waarneming ook waar je was.</div>' : ''}
     </div>
     ${dagregel}
-    <label class="veld dl-zoekveld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="${SP.status === 'luistert' ? 'Ik luister… zeg bijv. “2 kokmeeuwen”' : 'Typ een naam, bijv. “kool”'}" autocomplete="off">${SR ? `<button type="button" class="dl-mic ${SP.status === 'luistert' ? 'aan' : ''}" data-dl="spraak" aria-label="${SP.status === 'luistert' ? 'Stop met luisteren' : 'Vogel inspreken'}">${MIC}</button>` : ''}</label>
+    <label class="veld dl-zoekveld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="${SP.status === 'luistert' ? 'Zeg het nu, bijv. “2 kokmeeuwen”' : SP.status === 'start' ? 'Even wachten…' : 'Typ een naam, bijv. “kool”'}" autocomplete="off">${SR ? `<button type="button" class="dl-mic ${SP.status === 'luistert' ? 'aan' : SP.status === 'start' ? 'start' : ''}" data-dl="spraak" aria-label="${SP.status ? 'Stop met luisteren' : 'Vogel inspreken'}">${MIC}</button>` : ''}</label>
     ${spraakMelding()}
     <div class="dl-lijst">${lijstDeel(m)}</div>
     ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
@@ -396,11 +396,9 @@ const Daglijst = (() => {
     r.onresult = e => {
       klaar = true; const alts = [...e.results[0]].map(a => a.transcript);
       for (const a of alts) { const b = begrijp(a); if (b) { SP.status = ''; spraakOpslaan(b.naam, b.n, a); return; } }
-      // niet verstaan: meteen opnieuw luisteren (max 2 keer achter elkaar), anders vraagt de knop om een tik
-      SP.pogingen++;
-      zetMelding({ soort: 'niet', tekst: SP.pogingen <= 2 ? 'Dat verstond ik niet. Zeg het nog een keer.' : 'Dat verstond ik niet. Tik op de microfoon en zeg het nog een keer.', gehoord: alts[0] || '' }, 0);
-      if (SP.pogingen <= 2) { SP.status = 'luistert'; teken(false); setTimeout(() => { try { luister(true); } catch (e) { SP.status = ''; teken(false); } }, 250); }
-      else { SP.status = ''; teken(false); }
+      // niet verstaan: niet vanzelf opnieuw starten (elke start geeft op de iPhone een piepje, Jidde 19 dec)
+      zetMelding({ soort: 'niet', tekst: 'Dat verstond ik niet. Tik op de microfoon en zeg het nog een keer.', gehoord: alts[0] || '' }, 0);
+      SP.status = ''; teken(false);
     };
     r.onerror = e => {
       klaar = true; SP.status = '';
@@ -409,8 +407,11 @@ const Daglijst = (() => {
       else if (e.error !== 'aborted') zetMelding({ soort: 'niet', tekst: 'Inspreken lukte nu niet. Tik op de microfoon en probeer het nog een keer.' }, 7000);
       teken(false);
     };
-    r.onend = () => { if (!klaar && SP.status === 'luistert') { SP.status = ''; teken(false); } };
-    r.start(); SP.status = 'luistert'; if (!opnieuw) zetMelding(null); teken(false);
+    // pas rood als de microfoon echt opneemt (op de iPhone duurt het opstarten even)
+    const nuAan = () => { if (SP.rec === r && SP.status === 'start') { SP.status = 'luistert'; teken(false); } };
+    r.onaudiostart = nuAan; r.onsoundstart = nuAan; r.onspeechstart = nuAan;
+    r.onend = () => { if (!klaar && SP.rec === r && SP.status) { SP.status = ''; teken(false); } };
+    r.start(); SP.status = 'start'; zetMelding(null); teken(false);
   }
   function spraakOpslaan(naam, n, gehoord) {
     const t = Date.now(), p = huidigePlek(), vers = p && Date.now() - p.t < 120000 && p.lat != null;
@@ -461,7 +462,7 @@ const Daglijst = (() => {
       const balk = document.querySelector('.dl-groepbalk'); if (balk && window.scrollY > balk.offsetTop) window.scrollTo(0, balk.offsetTop - 4);
       const aan = document.querySelector('.dl-gchip.aan'); if (aan) aan.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     }
-    else if (a === 'spraak') { if (SP.status === 'luistert') { try { SP.rec && SP.rec.stop(); } catch (e) {} SP.status = ''; teken(false); } else luister(false); }
+    else if (a === 'spraak') { if (SP.status) { try { SP.rec && SP.rec.stop(); } catch (e) {} SP.status = ''; teken(false); } else luister(false); }
     else if (a === 'spraakterug') spraakTerug();
     else if (!b) return;
     else if (a === 'sluit') sluitBlad();
