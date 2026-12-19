@@ -1,8 +1,8 @@
 # Controle van Kim
 
-18-12-2026, 12:12:32 · https://jidde1990.github.io/vogelapp
+19-12-2026, 11:44:02 · https://jidde1990.github.io/vogelapp
 
-**2 van 32 controles rood.**
+**4 van 36 controles rood.**
 
 ## 🟢 Bijzondere meldingen liggen echt in het gebied (I21)
 
@@ -19,8 +19,9 @@
 ## 🟢 Elke vogelnaam en foto klikbaar (N1)
 
 
-## 🟢 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
-
+## 🔴 Soortpagina's: foto's, herkenfoto, marges, breedte, terugknop (O1-O5, N3)
+- grauwe-gors: Zo herken je hem zonder foto
+- kleine-trap: Zo herken je hem zonder foto
 
 ## 🟢 Elke klikbare tegel doet iets (N2)
 
@@ -95,6 +96,18 @@
 - offline JS-fouten: {"requestedAttributes":{"antialias":false,"preserveDrawingBuffer":false,"powerPreference":"high-performance","failIfMajorPerformanceCaveat":false,"desynchronized":false,"alpha":true,"depth":true,"stencil":true,"premultipliedAlpha":true},"statusMessage":"Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .","type":"webglcontextcreationerror","message":"Failed to initialize WebGL"}
 
 ## 🟢 Klein en groot soortkaartje: dezelfde top 5 (I26)
+
+
+## 🔴 Terug springt nooit heen en weer (N7)
+- test liep vast: locator.click: Timeout 10000ms exceeded.
+
+## 🟢 Pagina achter een venster schuift niet mee (N8)
+
+
+## 🟢 Zoeken in de daglijst: vaakst voorkomend eerst (Z1)
+
+
+## 🟢 Daglijst: nieuwste waarneming bovenaan (D2)
 
 
 ## 🟢 Schermen vergeleken met goedgekeurde versie
