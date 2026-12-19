@@ -1,0 +1,11 @@
+/* Bron- en uitlegteksten achter een klein i-icoon (regel B1, Jidde 18 dec): nooit een lange grijze bronalinea zonder tik. */
+.ibron{margin:0}
+.ibron>summary{list-style:none;cursor:pointer;display:flex;justify-content:flex-end;-webkit-tap-highlight-color:transparent}
+.ibron>summary::-webkit-details-marker{display:none}
+.ibron>summary .ib-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;border:1.5px solid #C9CCDA;background:#fff;color:#8A8E9E;font:800 11px/1 'Plus Jakarta Sans',sans-serif;box-sizing:border-box}
+.ibron[open]>summary .ib-i{border-color:#5466E8;color:#5466E8}
+.ibron>p{margin:6px 2px 10px;font-size:12.5px;line-height:1.45;color:#565B7A}
+/* in een blok met kop: icoon rechts naast de kop, tekst opent onder de kop */
+.ib-blok{position:relative}
+.ib-blok>h3{padding-right:34px}
+.ib-blok>.ibron>summary{position:absolute;top:0;right:0;padding:2px 0 8px 8px}

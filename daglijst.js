@@ -168,7 +168,7 @@ const Daglijst = (() => {
       <label class="knop-wit-rand">${Object.keys(levenslijst().soorten || {}).length ? 'Nieuwe export inladen' : 'Export inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label>
       ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
     </div>
-    ${GRP && GRP.makers.length && S.weergave === 'groep' ? `<p class="bron">Vogelsilhouetten: PhyloPic. ${esc(GRP.makers.join(' · '))}.</p>` : ''}`;
+    ${GRP && GRP.makers.length && S.weergave === 'groep' ? `<details class="ibron"><summary aria-label="Bronnen"><span class="ib-i">i</span></summary><p>Vogelsilhouetten: PhyloPic. ${esc(GRP.makers.join(' · '))}.</p></details>` : ''}`;
   }
 
   // ---------- invoermenu ----------
