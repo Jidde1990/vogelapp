@@ -400,15 +400,15 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
     // Kop altijd 'Maak Roekoe van jou' (Jidde 19 dec 14:04); de klaarstaande daglijst staat in de regel eronder
     const kop = 'Maak Roekoe van jou';
-    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Maak een gratis account, dan open je hem weer en zie je meteen wat er nieuw voor je was.` : af.length ? `Je ${af.length} daglijsten staan klaar. Maak een gratis account, dan open je ze weer en zie je meteen wat er nieuw voor je was.` : 'Met een gratis account bewaar je elke daglijst en zie je welke vogels nieuw voor je zijn.';
+    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Met een gratis account open je hem weer.` : af.length ? `Je ${af.length} daglijsten staan klaar. Met een gratis account open je ze weer.` : 'Met een gratis account bewaar je elke daglijst.';
     const knop = (extra = '') => `<a class="pf-held-knop${extra}" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>`;
     const f = n => img(n);
     const vb = '<span class="wk-vb">Voorbeeld</span>';
     const kaarten = [
-      ['Je eigen cijfers', 'Hoeveel vogelsoorten je zag, en hoeveel daarvan dit jaar nieuw waren.',
-        `<div class="wk-mock wk-blauw">${vb}<b class="wk-groot">86</b><span>vogelsoorten gezien in Nederland</span><div class="wk-tg"><i><b>54</b>dit jaar</i><i><b>9</b>nieuw in 2026</i></div></div>`],
       ['Al je daglijsten', 'Elke dag terugzien: waar je was, wat je zag en hoeveel.',
         `<div class="wk-mock">${vb}${[['za 12 dec', 'Kennemerduinen', 31], ['zo 6 dec', 'Lauwersmeer', 44], ['za 28 nov', 'Oostvaardersplassen', 38]].map(([d, g, n]) => `<div class="wk-rij"><span><b>${d}</b><small>${g}</small></span><em>${n} soorten</em></div>`).join('')}</div>`],
+      ['Je eigen cijfers', 'Hoeveel vogelsoorten je zag, en hoeveel daarvan dit jaar nieuw waren.',
+        `<div class="wk-mock wk-blauw">${vb}<b class="wk-groot">86</b><span>vogelsoorten gezien in Nederland</span><div class="wk-tg"><i><b>54</b>dit jaar</i><i><b>9</b>nieuw in 2026</i></div></div>`],
       ['Nieuw voor jou', 'Een oranje bolletje bij elke vogel die je nog nooit zag. Zo weet je waar je op moet letten.',
         `<div class="wk-mock">${vb}<div class="wk-vogels">${['Baardman', 'Blauwborst', 'Lepelaar'].map((n, i) => `<span class="wk-v"><span class="wk-f">${f(n)}${i < 2 ? '<i class="wk-nw"></i>' : ''}</span><small>${n}</small></span>`).join('')}</div></div>`],
       ['Gebieden die bij jou passen', 'Zie waar je de meeste vogels kunt zien die nog niet op je lijst staan.',
@@ -420,6 +420,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       ['Kost het geld?', 'Nee. Een account is gratis, en alle functies in de app zijn gratis.'],
       ['Hoe lang duurt het?', 'Ongeveer een halve minuut. Je vult je e-mailadres in, kiest een wachtwoord en bevestigt met een code uit je mail.'],
       ['Wat doen jullie met mijn e-mailadres?', 'We gebruiken het alleen om je te laten inloggen. Je krijgt geen nieuwsbrief en geen reclame.'],
+      ['Wie ziet mijn waarnemingen?', 'Alleen jij. Andere gebruikers zien je daglijsten en plekken niet, tenzij je zelf een daglijst deelt.'],
       ['Raak ik mijn daglijst kwijt?', 'Nee. Alles wat je al telde, staat op je telefoon en gaat mee naar je account.'],
       ['Kan ik weer stoppen?', 'Ja. Bij Instellingen verwijder je je account en alles wat erin staat.']
     ];
