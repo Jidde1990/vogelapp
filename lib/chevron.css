@@ -1,0 +1,19 @@
+/* N10 (Jidde 18 dec): overal waar je een soortpagina opent, staat een klein grijs pijltje achter de naam.
+   Testers tikten niet op vogels omdat niet te zien was dat dat kon. Rijen met een pijl rechts (.krij, .rij in lijsten) hebben hem al. */
+.gk2-v[data-soort] .gk2-vn::after,
+.bk[data-soort] .tx>b::after,
+.vk[data-soort] .tx>b::after,
+.vogel[data-soort] .nm::after,
+.kmk[data-soort]>b::after,
+.kaartje[data-soort] .bijzkaart b::after,
+.rij[data-soort] .l::after,
+.hk-kaart>b::after,
+.gl-link .gl-nm>b::after,
+.pf-vk[href]>b::after,
+.krij-link .kr1>b::after,
+.hk-in h2>a::after{
+  content:"";display:inline-block;width:.72em;height:.72em;margin-left:.22em;vertical-align:-.02em;flex:none;
+  background:#9AA0BC;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.pijl-klein svg{stroke:#9AA0BC!important}
