@@ -7,7 +7,20 @@ const Profiel = (() => {
   // Snelheid (Jidde 15 dec, een jaar aan daglijsten): opgeslagen lijsten één keer inlezen en per soort indexeren,
   // pas opnieuw als er echt iets veranderd is. Voorheen las elke soort de hele opslag opnieuw (1,1 s bij 160 dagen).
   const C = { ruw: null, dl: {}, idx: null, eruw: null, ep: null, gsleutel: null, g: null };
-  function leesDL() { const ruw = localStorage.getItem('vogelapp.daglijsten') || ''; if (ruw !== C.ruw) { C.ruw = ruw; C.dl = lijsten(); C.idx = null; C.g = null; AW = null; } return C.dl; }
+  // Voorbeeld (Jidde 19 dec 17:15): zonder account en zonder daglijst staat onder het blauwe blok een wazige pagina met verzonnen vogels
+  let VB = false;
+  function voorbeeldDL() {
+    const dl = {}, nu = new Date();
+    const dagen = [[3, 52.405, 4.585, ['Koolmees', 'Pimpelmees', 'Merel', 'Roodborst', 'Vink', 'Kuifmees', 'Goudhaan', 'Boomkruiper', 'Grote bonte specht', 'Buizerd']],
+      [10, 52.43, 5.32, ['Grauwe gans', 'Brandgans', 'Wilde eend', 'Smient', 'Wintertaling', 'Grote zilverreiger', 'Blauwe reiger', 'Aalscholver', 'Kievit', 'Zeearend', 'Bruine kiekendief']],
+      [17, 52.40, 4.59, ['Ekster', 'Gaai', 'Houtduif', 'Winterkoning', 'Boomklever', 'Staartmees', 'IJsvogel', 'Sperwer']]];
+    for (const [terug, lat, lon, namen] of dagen) {
+      const d = new Date(nu); d.setDate(d.getDate() - terug); const dag = d.toISOString().slice(0, 10), t0 = d.setHours(9, 0, 0, 0);
+      dl[dag] = {}; namen.forEach((n, i) => { dl[dag][n] = { tikken: [{ t: t0 + i * 240000, n: 1 + (i % 3), lat: lat + i * 0.0012, lon: lon + i * 0.0009 }] }; });
+    }
+    return dl;
+  }
+  function leesDL() { const ruw = VB ? '#voorbeeld' : localStorage.getItem('vogelapp.daglijsten') || ''; if (ruw !== C.ruw) { C.ruw = ruw; C.dl = VB ? voorbeeldDL() : lijsten(); C.idx = null; C.g = null; AW = null; } return C.dl; }
   let GRP = null, GRP_BEZIG = false, ZZ = null, ZZ_BEZIG = false, GEB_KLAAR = false, PL = null, PL_BEZIG = false;
   // Buiten een vogelgebied: de dichtstbijzijnde plaats (ontdek/plaatsen.json: [naam, lon, lat, inwoners]); verder dan 3 km = "bij <plaats>" (Jidde 15 dec)
   function plaatsBij(p) {
@@ -354,7 +367,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const kop = `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>${naam ? `Hoi ${esc(naam)}` : 'Jij'}</h1>
       ${dagen.length ? `<p class="sub">Vogelt met de app sinds ${esc(datumLang(dagen[0].dag))}${dagen[0].dag.slice(0, 4) !== vandaagStr().slice(0, 4) ? ' ' + dagen[0].dag.slice(0, 4) : ''}</p>` : ''}</section>`;
     const account = '';
-    if (opSlot && !totaal) return zonderAccount();
+    if (opSlot && !totaal) { VB = true; try { return kop + scherm(); } finally { VB = false; leesDL(); } }
     if (!totaal) return kop + account + `<section class="pf-leeg">
         <p>Hier zie je straks alles over jouw vogels: hoeveel soorten je zag, wat nieuw was en wat je nog kunt ontdekken.</p>
         <a class="knop-donker breed" href="#/daglijst">Begin een daglijst</a>
@@ -372,7 +385,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const nieuw = Object.entries(eerst).filter(([n]) => D.alle[n]).sort((a, b) => b[1].dag.localeCompare(a[1].dag)).slice(0, 8);
     const grp = perGroep(gezien);
 
-    return kop + (opSlot ? accountKaart() + '<div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
+    return (VB ? '' : kop) + (opSlot ? accountKaart() + '<div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
     <section class="pf-held${heldIn ? ' pf-held-in' : ''}">
       <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(telNu(totaal))}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
       ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
