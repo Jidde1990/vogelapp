@@ -457,12 +457,14 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const ooit = localStorage.getItem('vogelapp.ooitAccount');
     const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-    // Teksten akkoord Jidde 19 dec 16:57 (tekstthread, panel: eerst nieuw voor jou, dan nooit kwijt)
-    const nooit = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : af.length ? `Je ${af.length} daglijsten raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : 'Wat je opslaat, raak je nooit meer kwijt, ook niet met een nieuwe telefoon.';
-    const sub = `Zie overal welke vogels nieuw voor je zijn. ${nooit}`;
+    // Opsomming van de voordelen (Jidde 19 dec 17:02), volgorde uit het panel: nieuw voor jou, nooit kwijt, eigen overzicht
+    const bewaar = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} nooit meer kwijt, ook niet met een nieuwe telefoon` : af.length ? `Je ${af.length} daglijsten nooit meer kwijt, ook niet met een nieuwe telefoon` : 'Je daglijsten nooit meer kwijt, ook niet met een nieuwe telefoon';
+    const punten = ['Overal zien welke vogels nieuw voor je zijn', bewaar, 'Je eigen cijfers en een kaart van waar je elke vogel zag'];
+    const vink = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const sub = `<ul class="pf-held-lijst">${punten.map(t => `<li>${vink}<span>${t}</span></li>`).join('')}</ul>`;
     return `<section class="pf-held pf-held-acc">
       <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(n => img(n)).join('')}</span>
-      <h2>Maak Roekoe persoonlijk</h2><p>${sub}</p>
+      <h2>Maak Roekoe persoonlijk</h2>${sub}
       <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Gratis account maken'}</a>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>`;
@@ -493,7 +495,6 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
     ${blauwBlok()}
-    <div class="pf-voordelen kort">${voordelen.map(([i, t]) => `<div><span class="pf-vic">${i}</span><b>${t}</b></div>`).join('')}</div>
     ${lijst}`;
   }
 
