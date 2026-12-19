@@ -398,8 +398,9 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const ooit = localStorage.getItem('vogelapp.ooitAccount');
     const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-    const kop = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar` : af.length ? `Je ${af.length} daglijsten staan klaar` : 'Maak Roekoe van jou';
-    const sub = af.length ? 'Maak een gratis account, dan open je hem weer en zie je meteen wat er nieuw voor je was.' : 'Met een gratis account bewaar je elke daglijst en zie je welke vogels nieuw voor je zijn.';
+    // Kop altijd 'Maak Roekoe van jou' (Jidde 19 dec 14:04); de klaarstaande daglijst staat in de regel eronder
+    const kop = 'Maak Roekoe van jou';
+    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Maak een gratis account, dan open je hem weer en zie je meteen wat er nieuw voor je was.` : af.length ? `Je ${af.length} daglijsten staan klaar. Maak een gratis account, dan open je ze weer en zie je meteen wat er nieuw voor je was.` : 'Met een gratis account bewaar je elke daglijst en zie je welke vogels nieuw voor je zijn.';
     const knop = (extra = '') => `<a class="pf-held-knop${extra}" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>`;
     const f = n => img(n);
     const vb = '<span class="wk-vb">Voorbeeld</span>';
