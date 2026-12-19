@@ -607,6 +607,7 @@ function teken(animatie = true) {
   main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
   if (naam === 'jij') Profiel.na();
+  try { localStorage.setItem('vogelapp.waarwas', JSON.stringify({ h: location.hash, t: Date.now() })); } catch (_) {} // H5: bij heropenen terug naar dit scherm
   document.body.classList.toggle('op-soort', naam === 'soort');
   document.body.classList.toggle('soort-menu', naam === 'soort' && !inVeld);
   if (naam === 'soort' && !inVeld) main.querySelectorAll('.actiebalk').forEach(a => a.remove());
