@@ -425,11 +425,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       ['Kan ik weer stoppen?', 'Ja. Bij Instellingen verwijder je je account en alles wat erin staat.']
     ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
-    <section class="pf-held pf-held-acc">
-      <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(f).join('')}</span>
-      <h2>${kop}</h2><p>${sub}</p>${knop()}
-      ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
-    </section>
+    ${blauwBlok()}
     <section><h2 class="pf-h">Dit krijg je met een account</h2>
       <div class="wk-slider" id="wkslider">${kaarten.map(([t, u, m]) => `<div class="wk-kaart">${m}<b>${t}</b><p>${u}</p></div>`).join('')}</div>
       <div class="wk-stip" id="wkstip">${kaarten.map((_, i) => `<i${i ? '' : ' class="aan"'}></i>`).join('')}</div>
@@ -452,16 +448,17 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
   }, true);
 
   // Accountknop boven de wazige Jij-pagina. Meestal heeft een nieuwe gebruiker hooguit één daglijst (Jidde 19 dec).
-  function accountKaart() {
+  function accountKaart() { return blauwBlok(); }
+  // Het blauwe blok bovenaan Jij zonder account, gelijk in versie A en B (Jidde 19 dec)
+  function blauwBlok() {
     const ooit = localStorage.getItem('vogelapp.ooitAccount');
     const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-    const kop = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar` : af.length ? `Je ${af.length} daglijsten staan klaar` : 'Je eerste vogels staan klaar';
-    return `<section class="pf-held pf-held-acc pf-slotkaart">
-      <h2>${kop}</h2>
-      <p>Hieronder zie je wat er op je eigen pagina komt. Met een account zie je ook wat erin staat.</p>
+    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Met een gratis account open je hem weer.` : af.length ? `Je ${af.length} daglijsten staan klaar. Met een gratis account open je ze weer.` : 'Met een gratis account bewaar je elke daglijst.';
+    return `<section class="pf-held pf-held-acc">
+      <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(n => img(n)).join('')}</span>
+      <h2>Maak Roekoe van jou</h2><p>${sub}</p>
       <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
-      <p class="pf-held-klein">${ooit ? 'Log in met je wachtwoord of met een code uit je mail.' : 'Kost een halve minuut. Gratis en zonder reclame. Je e-mailadres gebruiken we alleen om in te loggen, en je kunt je account altijd verwijderen.'}</p>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>`;
   }
