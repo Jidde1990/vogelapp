@@ -372,7 +372,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const nieuw = Object.entries(eerst).filter(([n]) => D.alle[n]).sort((a, b) => b[1].dag.localeCompare(a[1].dag)).slice(0, 8);
     const grp = perGroep(gezien);
 
-    return kop + (opSlot ? accountKaart() + '<p class="pf-opregel">Dit is jouw pagina. Met een gratis account zie je wat erin staat.</p><div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
+    return kop + (opSlot ? accountKaart() + '<p class="pf-opregel">Hier komen je daglijsten te staan, met alle vogels die je zag.</p><div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
     <section class="pf-held${heldIn ? ' pf-held-in' : ''}">
       <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(telNu(totaal))}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
       ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
@@ -398,7 +398,9 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
     // Kop altijd 'Maak Roekoe van jou' (Jidde 19 dec 14:04); de klaarstaande daglijst staat in de regel eronder
     const kop = 'Maak Roekoe van jou';
-    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Met een gratis account open je hem weer.` : af.length ? `Je ${af.length} daglijsten staan klaar. Met een gratis account open je ze weer.` : 'Met een gratis account bewaar je elke daglijst.';
+    // Teksten akkoord Jidde 19 dec 16:57 (tekstthread, panel: eerst nieuw voor jou, dan nooit kwijt)
+    const nooit = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : af.length ? `Je ${af.length} daglijsten raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : 'Wat je opslaat, raak je nooit meer kwijt, ook niet met een nieuwe telefoon.';
+    const sub = `Zie overal welke vogels nieuw voor je zijn. ${nooit}`;
     const knop = (extra = '') => `<a class="pf-held-knop${extra}" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>`;
     const f = n => img(n);
     const vb = '<span class="wk-vb">Voorbeeld</span>';
@@ -455,11 +457,13 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const ooit = localStorage.getItem('vogelapp.ooitAccount');
     const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
     const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-    const sub = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar. Met een gratis account open je hem weer.` : af.length ? `Je ${af.length} daglijsten staan klaar. Met een gratis account open je ze weer.` : 'Met een gratis account bewaar je elke daglijst.';
+    // Teksten akkoord Jidde 19 dec 16:57 (tekstthread, panel: eerst nieuw voor jou, dan nooit kwijt)
+    const nooit = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : af.length ? `Je ${af.length} daglijsten raak je dan nooit meer kwijt, ook niet met een nieuwe telefoon.` : 'Wat je opslaat, raak je nooit meer kwijt, ook niet met een nieuwe telefoon.';
+    const sub = `Zie overal welke vogels nieuw voor je zijn. ${nooit}`;
     return `<section class="pf-held pf-held-acc">
       <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(n => img(n)).join('')}</span>
       <h2>Maak Roekoe van jou</h2><p>${sub}</p>
-      <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
+      <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Gratis account maken'}</a>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>`;
   }
@@ -488,15 +492,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       [ic('<path d="M5 19V11M12 19V5M19 19v-6"/>'), 'Je eigen cijfers']
     ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
-    <section class="pf-held pf-held-acc">
-      ${fotos.length ? `<span class="pf-held-stapel groot">${fotos.map(n => img(n)).join('')}</span>` : ''}
-      <h2>${kop}</h2>
-      <p>${sub}</p>
-      <div class="pf-wazig" aria-hidden="true"><div class="pf-wazig-in"><b>148</b><span>vogelsoorten gezien in Nederland</span><div><i>63</i><i>12</i></div></div><span class="pf-wazig-slot">${slot}Jouw cijfers</span></div>
-      <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
-      <p class="pf-held-klein">${ooit ? 'Log in met je wachtwoord of met een code uit je mail.' : 'Kost een halve minuut. Gratis en zonder reclame. Je e-mailadres gebruiken we alleen om in te loggen, en je kunt je account altijd verwijderen.'}</p>
-      ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
-    </section>
+    ${blauwBlok()}
     <div class="pf-voordelen kort">${voordelen.map(([i, t]) => `<div><span class="pf-vic">${i}</span><b>${t}</b></div>`).join('')}</div>
     ${lijst}`;
   }
