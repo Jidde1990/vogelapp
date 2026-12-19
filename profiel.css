@@ -274,3 +274,18 @@
 .pf-held-knop.donker{background:var(--inkt);color:#fff}
 .wk-mock:not(.wk-blauw):not(.wk-map){padding-top:34px;justify-content:flex-start}
 .wk-mock{height:206px}.wk-mock .wk-rij{padding:7px 10px}
+.wk-rij{gap:10px}
+.wk-dum{flex:none;width:34px;height:34px;border-radius:10px;overflow:hidden;background:var(--inkt)}
+.wk-dum img,.wk-dum .pf-letter{width:100%;height:100%;object-fit:cover}
+.wk-tx{flex:1;min-width:0}
+.wk-laatst{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:rgba(255,255,255,.88)}
+.wk-laatst b{color:#fff}
+.wk-laatst .pf-held-stapel img{width:26px;height:26px;margin-left:-8px;border-width:2px}
+.wk-laatst .pf-held-stapel img:first-child{margin-left:0}
+.wk-blauw .wk-tg{margin-top:8px}
+.wk-blauw{padding-top:14px}.wk-blauw .wk-groot{font-size:40px}
+.wk-strook{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:-6px -6px 18px}
+.wk-strook img,.wk-strook .pf-letter{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.wk-rij em{flex:none;white-space:nowrap}
+.wk-tx b,.wk-tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-or{position:static}

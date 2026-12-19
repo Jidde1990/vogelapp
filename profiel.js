@@ -406,13 +406,13 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const vb = '<span class="wk-vb">Voorbeeld</span>';
     const kaarten = [
       ['Al je daglijsten', 'Elke dag terugzien: waar je was, wat je zag en hoeveel.',
-        `<div class="wk-mock">${vb}${[['za 12 dec', 'Kennemerduinen', 31], ['zo 6 dec', 'Lauwersmeer', 44], ['za 28 nov', 'Oostvaardersplassen', 38]].map(([d, g, n]) => `<div class="wk-rij"><span><b>${d}</b><small>${g}</small></span><em>${n} soorten</em></div>`).join('')}</div>`],
+        `<div class="wk-mock">${vb}${[['za 12 dec', 'Kennemerduinen', 31, 'Kuifmees'], ['zo 6 dec', 'Lauwersmeer', 44, 'Zeearend'], ['za 28 nov', 'Oostvaardersplassen', 38, 'Grote zilverreiger']].map(([d, g, n, v]) => `<div class="wk-rij"><span class="wk-dum">${f(v)}</span><span class="wk-tx"><b>${d}</b><small>${g}</small></span><em>${n} soorten</em></div>`).join('')}</div>`],
       ['Je eigen cijfers', 'Hoeveel vogelsoorten je zag, en hoeveel daarvan dit jaar nieuw waren.',
-        `<div class="wk-mock wk-blauw">${vb}<b class="wk-groot">86</b><span>vogelsoorten gezien in Nederland</span><div class="wk-tg"><i><b>54</b>dit jaar</i><i><b>9</b>nieuw in 2026</i></div></div>`],
+        `<div class="wk-mock wk-blauw">${vb}<b class="wk-groot">86</b><span>vogelsoorten gezien in Nederland</span><div class="wk-laatst"><span class="pf-held-stapel">${['Kluut', 'Putter', 'Goudhaan'].map(f).join('')}</span>Laatst nieuw: <b>Kluut</b></div><div class="wk-tg"><i><b>54</b>dit jaar</i><i><b>9</b>nieuw in 2026</i></div></div>`],
       ['Nieuw voor jou', 'Een oranje bolletje bij elke vogel die je nog nooit zag. Zo weet je waar je op moet letten.',
         `<div class="wk-mock">${vb}<div class="wk-vogels">${['Baardman', 'Blauwborst', 'Lepelaar'].map((n, i) => `<span class="wk-v"><span class="wk-f">${f(n)}${i < 2 ? '<i class="wk-nw"></i>' : ''}</span><small>${n}</small></span>`).join('')}</div></div>`],
       ['Gebieden die bij jou passen', 'Zie waar je de meeste vogels kunt zien die nog niet op je lijst staan.',
-        `<div class="wk-mock">${vb}${[['Lauwersmeer', 14], ['Biesbosch', 9], ['Kennemerduinen', 6]].map(([g, n]) => `<div class="wk-rij"><span><b>${g}</b></span><em class="wk-or"><i class="wk-nw"></i>${n} nieuwe voor jou</em></div>`).join('')}</div>`],
+        `<div class="wk-mock">${vb}${[['Lauwersmeer', 14, 'Kluut'], ['Biesbosch', 9, 'IJsvogel'], ['Kennemerduinen', 6, 'Kuifmees']].map(([g, n, v]) => `<div class="wk-rij"><span class="wk-dum">${f(v)}</span><span class="wk-tx"><b>${g}</b></span><em class="wk-or"><i class="wk-nw"></i>${n} nieuw</em></div>`).join('')}</div>`],
       ['Waar zag ik hem?', 'Al je waarnemingen op een kaart, en zoek terug waar je een vogel zag.',
         `<div class="wk-mock wk-map">${vb}<img src="ontdek/kaart/start-basis.png" alt="">${[[38, 30], [52, 44], [46, 58], [61, 36], [30, 62]].map(([x, y]) => `<i style="left:${x}%;top:${y}%"></i>`).join('')}</div>`]
     ];
@@ -426,6 +426,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
     <section class="pf-held pf-held-acc">
+      <span class="pf-held-stapel groot">${['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Pimpelmees'].filter(fotoVan).map(f).join('')}</span>
       <h2>${kop}</h2><p>${sub}</p>${knop()}
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>
@@ -437,6 +438,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       <div class="pf-kaart pf-rijen wk-vragen">${vragen.map(([v, a]) => `<div><b>${v}</b><p>${a}</p></div>`).join('')}</div>
     </section>
     <section class="wk-slot">
+      <div class="wk-strook">${['Grutto', 'Blauwborst', 'Kievit', 'Kerkuil'].filter(fotoVan).map(f).join('')}</div>
       <h2>Klaar in een halve minuut</h2>
       <ol><li><b>1</b>Je e-mailadres</li><li><b>2</b>Een wachtwoord</li><li><b>3</b>De code uit je mail</li></ol>
       ${knop(' donker')}
