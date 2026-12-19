@@ -347,8 +347,6 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     if (!D.alle || !D.soortenlijst) return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>`; // data nog niet binnen
     laadExtra();
     const opSlot = !persoonlijk(); // zonder account: dezelfde pagina, maar wazig onder een accountknop (Jidde 19 dec 10:56)
-    // Versie B (Jidde 19 dec 14:00): eigen welkomstpagina met slider, previews en antwoorden op twijfels. Versie A (wazig) via ?jij=a
-    if (opSlot && !/[?&]jij=a/.test(location.search)) return welkom();
     const naam = leesNaam();
     const { eerst, dagen } = gegevens();
     const gezien = new Set(Object.keys(eerst).filter(n => D.alle[n] || D.soortenlijst?.soorten?.[n]));
