@@ -61,7 +61,7 @@ const Daglijst = (() => {
     }
     S.zoekVorig = null;
     const { namen, plek } = verwachtHier();
-    if (!namen.length) return `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">${plek ? 'Vogels rond je plek zoeken…' : 'Gebruik je locatie, dan zie je hier welke vogels je kunt verwachten.'}</div>`;
+    if (!namen.length) return plek ? `<div class="lijstkop">VERWACHT HIER</div><div class="infokaart">Vogels rond je plek zoeken…</div>` : ''; // zonder plek geen leeg kopje: de vraag bovenaan volstaat (tekst 10, Jidde 19 dec)
     const wissel = `<div class="dl-wissel" role="group" aria-label="Weergave"><button data-dl="weergave" data-w="kans" class="${S.weergave === 'kans' ? 'aan' : ''}">Grootste kans</button><button data-dl="weergave" data-w="groep" class="${S.weergave === 'groep' ? 'aan' : ''}">Per groep</button></div>`;
     if (S.weergave === 'kans') {
       return `<div class="lijstkop dl-kop"><span>VERWACHT HIER <span class="lijstkop-klein">top ${Math.min(TOP, namen.length)}</span></span>${wissel}</div>`
@@ -142,7 +142,7 @@ const Daglijst = (() => {
     const totaal = Object.values(m).reduce((a, b) => a + b, 0);
     const af = zien.length ? afgerondOp(vandaagStr()) : null;
     const dagregel = !zien.length
-      ? `<div class="dl-dagregel dl-leeg"><span class="dl-drt"><b>Je daglijst</b><small>Nog niets ingevoerd. Tik op + bij een vogel.</small></span></div>`
+      ? `<div class="dl-dagregel dl-leeg"><span class="dl-drt"><b>Je daglijst</b><small>Zie je een vogel? Tik op + en start je daglijst.</small></span></div>`
       : `<div class="dl-dagblok ${S.open ? 'open' : ''}">
         <button class="dl-dagregel" data-dl="open" aria-expanded="${S.open}"><span class="dl-drt"><small>${af ? `Je daglijst · opgeslagen om ${uur(af)}` : 'Je daglijst'}</small><b><span class="dl-drn">${zien.length}</span> ${zien.length === 1 ? 'vogelsoort' : 'vogelsoorten'} · ${totaal} ${totaal === 1 ? 'vogel' : 'vogels'}</b></span><span class="dl-pijlrond">${PIJL}</span></button>
         ${S.open ? `<div class="dl-paneel">${af ? `<p class="dl-afgerond">Je daglijst is opgeslagen. Tel je vandaag nog een vogel, dan gaat hij vanzelf weer open.</p>` : ''}<div class="dl-paneelknoppen">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>${zien.map(n => `<button class="dl-kort" data-dl="bekijk" data-naam="${esc(n)}"><span>${esc(n)}</span><b>${m[n]} gezien</b></button>`).join('')}
@@ -160,14 +160,6 @@ const Daglijst = (() => {
     <label class="veld">Vogelsoort zoeken<input id="dagzoek" type="search" value="${esc(UI.dq)}" placeholder="Typ een naam, bijv. “kool”" autocomplete="off"></label>
     <div class="dl-lijst">${lijstDeel(m)}</div>
     ${zien.length ? `<div class="dl-paneelknoppen dl-eind">${af ? '<button class="dl-deelknop" data-dl="deel">Deel je daglijst</button>' : '<button class="dl-deelknop" data-dl="opslaandeel">Opslaan en delen</button><button class="dl-afrondknop" data-dl="afronden">Opslaan</button>'}</div>` : ''}
-    <div class="kaartje levens">
-      <strong>Jouw soortenlijst</strong>
-      <span>${(() => { const l = levenslijst(); const n = Object.keys(l.soorten || {}).length;
-        return n ? `${n} vogelsoorten uit je Waarneming-export (ingeladen ${datumKort(l.ingeladen)}). Daarmee weet de app wat nieuw voor jou is.`
-          : 'Laad je export van Waarneming.nl in, dan weet de app welke soorten nieuw voor jou zijn. Het bestand blijft alleen op deze telefoon.'; })()}</span>
-      <label class="knop-wit-rand">${Object.keys(levenslijst().soorten || {}).length ? 'Nieuwe export inladen' : 'Export inladen'}<input id="export" type="file" accept=".csv,text/csv" hidden></label>
-      ${UI.importMelding ? `<span class="import-melding">${esc(UI.importMelding)}</span>` : ''}
-    </div>
     ${GRP && GRP.makers.length && S.weergave === 'groep' ? `<details class="ibron"><summary aria-label="Bronnen"><span class="ib-i">i</span></summary><p>Vogelsilhouetten: PhyloPic. ${esc(GRP.makers.join(' · '))}.</p></details>` : ''}`;
   }
 
