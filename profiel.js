@@ -346,7 +346,9 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
   function scherm() {
     if (!D.alle || !D.soortenlijst) return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>`; // data nog niet binnen
     laadExtra();
-    if (!persoonlijk()) return zonderAccount();
+    const opSlot = !persoonlijk(); // zonder account: dezelfde pagina, maar wazig onder een accountknop (Jidde 19 dec 10:56)
+    // Versie B (Jidde 19 dec 14:00): eigen welkomstpagina met slider, previews en antwoorden op twijfels. Versie A (wazig) via ?jij=a
+    if (opSlot && !/[?&]jij=a/.test(location.search)) return welkom();
     const naam = leesNaam();
     const { eerst, dagen } = gegevens();
     const gezien = new Set(Object.keys(eerst).filter(n => D.alle[n] || D.soortenlijst?.soorten?.[n]));
@@ -354,6 +356,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const kop = `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>${naam ? `Hoi ${esc(naam)}` : 'Jij'}</h1>
       ${dagen.length ? `<p class="sub">Vogelt met de app sinds ${esc(datumLang(dagen[0].dag))}${dagen[0].dag.slice(0, 4) !== vandaagStr().slice(0, 4) ? ' ' + dagen[0].dag.slice(0, 4) : ''}</p>` : ''}</section>`;
     const account = '';
+    if (opSlot && !totaal) return zonderAccount();
     if (!totaal) return kop + account + `<section class="pf-leeg">
         <p>Hier zie je straks alles over jouw vogels: hoeveel soorten je zag, wat nieuw was en wat je nog kunt ontdekken.</p>
         <a class="knop-donker breed" href="#/daglijst">Begin een daglijst</a>
@@ -371,7 +374,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const nieuw = Object.entries(eerst).filter(([n]) => D.alle[n]).sort((a, b) => b[1].dag.localeCompare(a[1].dag)).slice(0, 8);
     const grp = perGroep(gezien);
 
-    return kop + account + `
+    return kop + (opSlot ? accountKaart() + '<div class="pf-opslot" inert><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
     <section class="pf-held${heldIn ? ' pf-held-in' : ''}">
       <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(telNu(totaal))}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
       ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
@@ -387,7 +390,76 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       return `<a class="pf-vk" ${l ? `href="${l}"` : ''}><span class="pf-f">${img(n)}</span><b>${esc(n)}</b><span>${esc(datumKort(e.dag))}${g ? ' · ' + esc(g.naam) : e.bron === 'waarneming' ? ' · Waarneming' : ''}</span></a>`;
     }).join('')}</div></section>` : ''}
     ${grp.length ? `<section><h2 class="pf-h">Jouw lijst vs. vogels per groep</h2><div class="pf-kaart pf-rijen pf-groepen${st.alleGroepen ? ' alle' : ''}${st.balkGetoond ? '' : ' pf-balk-in'}">${grp.map((r, i) => groepRij(r, i, gezien, eerst)).join('')}${grp.length > 6 ? `<button class="pf-link pf-meer" data-actie="pf-groepen" data-n="${grp.length}">${st.alleGroepen ? 'Minder groepen' : `Alle ${grp.length} groepen`}</button>` : ''}</div><p class="bron">Telt de vogels die je in Nederland ieder jaar kunt zien. Tik op een groep om de hele lijst te zien.</p></section>` : ''}
-    ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}`;
+    ${pl.length ? `<section><h2 class="pf-h">Jouw plekken</h2><div class="pf-kaart pf-rijen">${pl.slice(0, 5).map(p => `<a class="pf-plek" href="ontdek/?g=${esc(p.id)}"><b>${esc(p.naam)}</b><span>${p.dagen} dag${p.dagen === 1 ? '' : 'en'} · ${p.soorten.size} soorten</span></a>`).join('')}</div></section>` : ''}` + (opSlot ? '</div>' : '');
+  }
+
+  // ---------- Jij zonder account, versie B: welkom met voorbeelden ----------
+  function welkom() {
+    const ooit = localStorage.getItem('vogelapp.ooitAccount');
+    const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
+    const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const kop = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar` : af.length ? `Je ${af.length} daglijsten staan klaar` : 'Maak Roekoe van jou';
+    const sub = af.length ? 'Maak een gratis account, dan open je hem weer en zie je meteen wat er nieuw voor je was.' : 'Met een gratis account bewaar je elke daglijst en zie je welke vogels nieuw voor je zijn.';
+    const knop = (extra = '') => `<a class="pf-held-knop${extra}" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>`;
+    const f = n => img(n);
+    const vb = '<span class="wk-vb">Voorbeeld</span>';
+    const kaarten = [
+      ['Je eigen cijfers', 'Hoeveel vogelsoorten je zag, en hoeveel daarvan dit jaar nieuw waren.',
+        `<div class="wk-mock wk-blauw">${vb}<b class="wk-groot">86</b><span>vogelsoorten gezien in Nederland</span><div class="wk-tg"><i><b>54</b>dit jaar</i><i><b>9</b>nieuw in 2026</i></div></div>`],
+      ['Al je daglijsten', 'Elke dag terugzien: waar je was, wat je zag en hoeveel.',
+        `<div class="wk-mock">${vb}${[['za 12 dec', 'Kennemerduinen', 31], ['zo 6 dec', 'Lauwersmeer', 44], ['za 28 nov', 'Oostvaardersplassen', 38]].map(([d, g, n]) => `<div class="wk-rij"><span><b>${d}</b><small>${g}</small></span><em>${n} soorten</em></div>`).join('')}</div>`],
+      ['Nieuw voor jou', 'Een oranje bolletje bij elke vogel die je nog nooit zag. Zo weet je waar je op moet letten.',
+        `<div class="wk-mock">${vb}<div class="wk-vogels">${['Baardman', 'Blauwborst', 'Lepelaar'].map((n, i) => `<span class="wk-v"><span class="wk-f">${f(n)}${i < 2 ? '<i class="wk-nw"></i>' : ''}</span><small>${n}</small></span>`).join('')}</div></div>`],
+      ['Gebieden die bij jou passen', 'Zie waar je de meeste vogels kunt zien die nog niet op je lijst staan.',
+        `<div class="wk-mock">${vb}${[['Lauwersmeer', 14], ['Biesbosch', 9], ['Kennemerduinen', 6]].map(([g, n]) => `<div class="wk-rij"><span><b>${g}</b></span><em class="wk-or"><i class="wk-nw"></i>${n} nieuwe voor jou</em></div>`).join('')}</div>`],
+      ['Waar zag ik hem?', 'Al je waarnemingen op een kaart, en zoek terug waar je een vogel zag.',
+        `<div class="wk-mock wk-map">${vb}<img src="ontdek/kaart/start-basis.png" alt="">${[[38, 30], [52, 44], [46, 58], [61, 36], [30, 62]].map(([x, y]) => `<i style="left:${x}%;top:${y}%"></i>`).join('')}</div>`]
+    ];
+    const vragen = [
+      ['Kost het geld?', 'Nee. Een account is gratis, en alle functies in de app zijn gratis.'],
+      ['Hoe lang duurt het?', 'Ongeveer een halve minuut. Je vult je e-mailadres in, kiest een wachtwoord en bevestigt met een code uit je mail.'],
+      ['Wat doen jullie met mijn e-mailadres?', 'We gebruiken het alleen om je te laten inloggen. Je krijgt geen nieuwsbrief en geen reclame.'],
+      ['Raak ik mijn daglijst kwijt?', 'Nee. Alles wat je al telde, staat op je telefoon en gaat mee naar je account.'],
+      ['Kan ik weer stoppen?', 'Ja. Bij Instellingen verwijder je je account en alles wat erin staat.']
+    ];
+    return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
+    <section class="pf-held pf-held-acc">
+      <h2>${kop}</h2><p>${sub}</p>${knop()}
+      ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
+    </section>
+    <section><h2 class="pf-h">Dit krijg je met een account</h2>
+      <div class="wk-slider" id="wkslider">${kaarten.map(([t, u, m]) => `<div class="wk-kaart">${m}<b>${t}</b><p>${u}</p></div>`).join('')}</div>
+      <div class="wk-stip" id="wkstip">${kaarten.map((_, i) => `<i${i ? '' : ' class="aan"'}></i>`).join('')}</div>
+    </section>
+    <section><h2 class="pf-h">Goed om te weten</h2>
+      <div class="pf-kaart pf-rijen wk-vragen">${vragen.map(([v, a]) => `<div><b>${v}</b><p>${a}</p></div>`).join('')}</div>
+    </section>
+    <section class="wk-slot">
+      <h2>Klaar in een halve minuut</h2>
+      <ol><li><b>1</b>Je e-mailadres</li><li><b>2</b>Een wachtwoord</li><li><b>3</b>De code uit je mail</li></ol>
+      ${knop(' donker')}
+    </section>`;
+  }
+  // stipjes onder de slider volgen het schuiven
+  document.addEventListener('scroll', e => {
+    if (e.target.id !== 'wkslider') return;
+    const sl = e.target, w = sl.firstElementChild?.offsetWidth || 1, i = Math.round(sl.scrollLeft / (w + 12));
+    document.querySelectorAll('#wkstip i').forEach((x, j) => x.classList.toggle('aan', j === i));
+  }, true);
+
+  // Accountknop boven de wazige Jij-pagina. Meestal heeft een nieuwe gebruiker hooguit één daglijst (Jidde 19 dec).
+  function accountKaart() {
+    const ooit = localStorage.getItem('vogelapp.ooitAccount');
+    const af = gegevens().dagen.filter(d => afgerondDag(d.dag));
+    const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const kop = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar` : af.length ? `Je ${af.length} daglijsten staan klaar` : 'Je eerste vogels staan klaar';
+    return `<section class="pf-held pf-held-acc pf-slotkaart">
+      <h2>${kop}</h2>
+      <p>Hieronder zie je wat er op je eigen pagina komt. Met een account zie je ook wat erin staat.</p>
+      <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
+      <p class="pf-held-klein">${ooit ? 'Log in met je wachtwoord of met een code uit je mail.' : 'Kost een halve minuut. Gratis en zonder reclame. Je e-mailadres gebruiken we alleen om in te loggen, en je kunt je account altijd verwijderen.'}</p>
+      ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
+    </section>`;
   }
 
   // Jij zonder account (Jidde 19 dec): alleen laten zien wat je met een account krijgt
@@ -402,23 +474,28 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       <p class="bron">Maak een account om je daglijsten te openen.</p></section>` : '';
     const fotos = ['IJsvogel', 'Roodborst', 'Grote bonte specht', 'Koolmees'].filter(fotoVan);
     const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    // Overtuigen (Jidde 19 dec): antwoord op "heb ik het nodig", "vertrouw ik dit" en "is het veel gedoe"
+    // Meestal heeft een nieuwe gebruiker hooguit één daglijst (Jidde 19 dec): die staat klaar en geeft met een account meer vrij
+    const dagLang = iso => new Date(iso + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const kop = af.length === 1 ? `Je daglijst van ${dagLang(af[0].dag)} staat klaar` : af.length ? `Je ${af.length} daglijsten staan klaar` : 'Bewaar elke vogel die je ziet';
+    const sub = af.length ? `Met een account open je ${af.length === 1 ? 'hem' : 'ze'} weer en zie je meteen welke vogels nieuw voor je zijn en welke gebieden bij jou passen.` : 'Met een account bewaar je je daglijsten en zie je welke vogels nieuw voor je zijn.';
     const voordelen = [
-      [ic('<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>'), 'Daglijsten bewaren', 'Elke dag terugzien: wat, waar en hoeveel'],
-      ['<i class="pf-nwbol"></i>', 'Nieuw voor jou', 'Een oranje bolletje bij vogels die je nog nooit zag'],
-      [ic('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'), 'Jouw gebieden', 'Waar jij de meeste nieuwe soorten kunt zien'],
-      [ic('<path d="M5 19V11M12 19V5M19 19v-6"/>'), 'Je eigen cijfers', 'Hoeveel soorten je zag, dit jaar en in totaal']
+      [ic('<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>'), 'Daglijsten terugzien'],
+      ['<i class="pf-nwbol"></i>', 'Nieuwe vogels voor jou'],
+      [ic('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'), 'Gebieden die bij jou passen'],
+      [ic('<path d="M5 19V11M12 19V5M19 19v-6"/>'), 'Je eigen cijfers']
     ];
     return `<section class="pf-kop">${TANDWIEL}<div class="streep"></div><h1>Jij</h1></section>
     <section class="pf-held pf-held-acc">
       ${fotos.length ? `<span class="pf-held-stapel groot">${fotos.map(n => img(n)).join('')}</span>` : ''}
-      <h2>Maak Roekoe van jou</h2>
-      <p>Met een account bewaar je je daglijsten en zie je welke vogels nieuw voor je zijn.</p>
+      <h2>${kop}</h2>
+      <p>${sub}</p>
+      <div class="pf-wazig" aria-hidden="true"><div class="pf-wazig-in"><b>148</b><span>vogelsoorten gezien in Nederland</span><div><i>63</i><i>12</i></div></div><span class="pf-wazig-slot">${slot}Jouw cijfers</span></div>
       <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
+      <p class="pf-held-klein">${ooit ? 'Log in met je wachtwoord of met een code uit je mail.' : 'Kost een halve minuut. Gratis en zonder reclame. Je e-mailadres gebruiken we alleen om in te loggen, en je kunt je account altijd verwijderen.'}</p>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>
-    <section><h2 class="pf-h">Dit krijg je erbij</h2>
-      <div class="pf-voordelen">${voordelen.map(([i, t, u]) => `<div><span class="pf-vic">${i}</span><b>${t}</b><span>${u}</span></div>`).join('')}</div>
-    </section>
+    <div class="pf-voordelen kort">${voordelen.map(([i, t]) => `<div><span class="pf-vic">${i}</span><b>${t}</b></div>`).join('')}</div>
     ${lijst}`;
   }
 
