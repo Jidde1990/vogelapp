@@ -38,6 +38,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none;margin:0;height:100%;font-f
 .kop{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;z-index:2;max-width:560px}
 .logo{font-weight:800;font-size:17px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(22,26,58,.12)}
 .logo span{color:#F28C47}
+.logo-duif{height:.92em;width:auto;margin-left:.1em;vertical-align:-.12em} /* logo: oranje houtduif na het woord (Jidde 18 dec) */
 .zoek{flex:1;min-height:44px;border:none;border-radius:22px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 10px rgba(22,26,58,.12)}
 .tags{position:fixed;left:12px;top:calc(66px + env(safe-area-inset-top));z-index:2;display:flex;gap:6px;flex-wrap:wrap}
 .tag[hidden]{display:none}
@@ -453,7 +454,7 @@ i.goedring.goedring{display:inline-block;flex:none;width:9px!important;height:9p
 <body>
 <div class="laden" id="laden">Kaart laden…</div>
 <div id="kaart" aria-label="Kaart met vogelgebieden"></div>
-<div class="kop"><button class="rond" id="kaartterug" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="logo" id="naarhome" aria-label="Naar het startscherm" style="border:none;cursor:pointer;font-family:inherit">roekoe<span>.</span></button><input class="zoek" id="zoek" type="search" placeholder="Zoek een plaats of gebied" autocomplete="off" aria-label="Zoek een plaats of gebied"></div>
+<div class="kop"><button class="rond" id="kaartterug" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="logo" id="naarhome" aria-label="Naar het startscherm" style="border:none;cursor:pointer;font-family:inherit">roekoe<img class="logo-duif" src="../icons/duifje.svg" alt=""></button><input class="zoek" id="zoek" type="search" placeholder="Zoek een plaats of gebied" autocomplete="off" aria-label="Zoek een plaats of gebied"></div>
 <div class="res" id="res" role="listbox"></div>
 <button class="mijn" id="mijn" aria-label="Vogelgebieden om mij heen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <div class="rondom" id="rondom"><div class="rkop"><b id="rtitel"></b><button id="rdicht" aria-label="Sluiten">×</button></div><div class="rlijst" id="rlijst"></div></div>
@@ -1643,7 +1644,7 @@ function toonHome() {
   const vraag = `<button class="gk hvraag" data-plek="1"><span class="tx"><span class="r1"><b>Waar ben je?</b></span><span class="w">Deel je locatie, dan zie je de vogelgebieden die het dichtst bij jou liggen.</span><span class="c"><span>Gebruik mijn locatie</span></span></span></button>`;
   const lijst = () => tab === 'dichtbij' ? (dichtbij ? dichtbij.map(gk).join('') : vraag) : meestNieuw.map(gk).join('');
   h.innerHTML = `<div class="hw">
-    <div class="hkop"><span class="logo">roekoe<span>.</span></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
+    <div class="hkop"><span class="logo">roekoe<img class="logo-duif" src="../icons/duifje.svg" alt=""></span><span class="hplek" data-plek="1" role="button" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${plekNaam ? esc(plekNaam) : plek ? 'Jouw plek' : 'Bepaal je plek'}</span></div>
     <div><div class="hbalk"></div><h1 class="hh1">Waar kan je nu<br><span>veel vogels zien?</span></h1></div>
     <button class="hzoek" id="hzoek"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#565B7A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek een plaats of gebied</button>
     <section class="hsec"><h2>Vogelgebieden op de kaart</h2><p class="huitleg">Tik op een gebied en zie welke vogels je er nu kunt zien.</p>

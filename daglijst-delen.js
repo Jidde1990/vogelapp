@@ -204,6 +204,9 @@ window.DaglijstDelen = (() => {
 
   // ---------- tekenen ----------
   const laadBeeld = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  // logo: woord + oranje houtduifje (Jidde 18 dec); duifje 86x70, onderkant net onder de grondlijn
+  let DUIF = null; const duifKlaar = () => DUIF ? Promise.resolve(DUIF) : laadBeeld('icons/duifje.svg').then(i => (DUIF = i));
+  function duifje(c, x, y, fs) { if (!DUIF) return; const h = fs * .92, w = h * 86 / 70; c.drawImage(DUIF, x + fs * .1, y + fs * .12 - h, w, h); }
   function kaartBeeld(g, venster, extra = 0) {
     return new Promise(ok => {
       if (!g.punten.length && !g.gebied) return ok(null);
@@ -252,7 +255,7 @@ window.DaglijstDelen = (() => {
     const g2 = gegevens(); Object.assign(g, { gebied: g2.gebied, plekNaam: g2.plekNaam, gebieden: g2.gebieden });
     const veel = g.gebieden.length > 1; // meerdere gebieden: titel en plek per kaartje anders
     const naam = (localStorage.getItem(NAAM) || '').trim();
-    await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})));
+    await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})).concat(duifKlaar()));
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
 
     // indeling bovenpaneel (hoogte hangt af van de titel)
@@ -296,7 +299,7 @@ window.DaglijstDelen = (() => {
 
     // logo bovenin (valt in de story onder Instagram-knoppen; mag)
     schaduw(c, 14, 4, .15); rond(c, 40, 150, 186, 56, 28); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
-    const lw = tekst(c, 'roekoe', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
+    const lw = tekst(c, 'roekoe', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); duifje(c, 58 + lw, 188, 30);
 
     // route en hoogtepunten op de kaart
     // Indeling van de kaartjes bij een bepaalde kaart; geeft ook een lijst met problemen terug (controle, Jidde 14 dec 19:30).
@@ -477,7 +480,7 @@ window.DaglijstDelen = (() => {
 
     // voetbalk
     rond(c, 24, 1560, W - 48, 110, 28); c.fillStyle = INKT; c.fill();
-    const vw = tekst(c, 'roekoe', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); tekst(c, '.', 58 + vw, 1628, `800 42px ${FONT}`, ORANJE);
+    const vw = tekst(c, 'roekoe', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); duifje(c, 58 + vw, 1628, 42);
     tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
     tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
 
@@ -487,16 +490,16 @@ window.DaglijstDelen = (() => {
 
   // ---------- gedeelde stukken voor de lay-outs zonder kaart ----------
   async function canvasMet() {
-    await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})));
+    await Promise.all(['800 62px', '700 30px', '600 22px', '500 19px', '400 19px'].map(f => document.fonts.load(`${f} 'Plus Jakarta Sans'`).catch(() => {})).concat(duifKlaar()));
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
     c.fillStyle = ACHTER; c.fillRect(0, 0, W, H);
     schaduw(c, 14, 4, .15); rond(c, 40, 150, 186, 56, 28); c.fillStyle = '#fff'; c.fill(); geenSchaduw(c);
-    const lw = tekst(c, 'roekoe', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); tekst(c, '.', 58 + lw, 188, `800 30px ${FONT}`, ORANJE);
+    const lw = tekst(c, 'roekoe', 58, 188, `800 30px ${FONT}`, INKT, { ls: '-0.6px' }); duifje(c, 58 + lw, 188, 30);
     return { cv, c };
   }
   function voetbalk(c) {
     rond(c, 24, 1560, W - 48, 110, 28); c.fillStyle = INKT; c.fill();
-    const vw = tekst(c, 'roekoe', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); tekst(c, '.', 58 + vw, 1628, `800 42px ${FONT}`, ORANJE);
+    const vw = tekst(c, 'roekoe', 58, 1628, `800 42px ${FONT}`, '#fff', { ls: '-0.8px' }); duifje(c, 58 + vw, 1628, 42);
     tekst(c, 'Wat zie jij vandaag? Ontdek welke vogels er nu om je heen vliegen.', 290, 1606, `500 21px ${FONT}`, '#D5D8E6');
     tekst(c, (location.host + location.pathname).replace(/\/(test[^/]*\/)?(index\.html)?$/, ''), 290, 1638, `700 21px ${FONT}`, '#fff');
   }
