@@ -125,7 +125,7 @@ const Herken = (() => {
 
   function start() {
     return `<div class="hk">
-      <h1 class="hk-titel">Welke vogel <b>hoor je?</b></h1>
+      <h1 class="hk-titel">Welke vogel zie of <b>hoor je?</b></h1>
       <p class="hk-sub">Kies hoe je hem wilt herkennen.</p>
       <button class="hk-geluid" data-hk="geluid">
         <span class="hk-proef">Proefversie</span>
