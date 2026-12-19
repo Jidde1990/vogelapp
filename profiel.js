@@ -372,7 +372,7 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
     const nieuw = Object.entries(eerst).filter(([n]) => D.alle[n]).sort((a, b) => b[1].dag.localeCompare(a[1].dag)).slice(0, 8);
     const grp = perGroep(gezien);
 
-    return kop + (opSlot ? accountKaart() + '<p class="pf-opregel">Hier komen je daglijsten te staan, met alle vogels die je zag.</p><div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
+    return kop + (opSlot ? accountKaart() + '<div class="pf-opslot" role="link" tabindex="0" aria-label="Maak een gratis account om je pagina te zien"><h2 class="pf-h">Jouw cijfers</h2>' : '') + `
     <section class="pf-held${heldIn ? ' pf-held-in' : ''}">
       <div class="pf-held-getal"><b data-tel="${totaal}">${fmt(telNu(totaal))}</b><span>verschillende vogelsoort${totaal === 1 ? '' : 'en'} gezien in Nederland</span></div>
       ${recentNieuw.length ? `<div class="pf-held-fotos"><span class="pf-held-stapel">${recentNieuw.map(([n]) => img(n)).join('')}</span><span>Laatst nieuw: <b>${esc(recentNieuw[0][0])}</b></span></div>` : ''}
