@@ -260,10 +260,10 @@ const Herken = (() => {
         </div>
         <div class="hk-in">
           <span class="hk-past ${lb[0]}">${lb[1]}</span>
-          <h2><a href="#/soort/${s.slug}">${esc(p.naam)}</a></h2>
+          <h2><a href="#/soort/${s.slug}?van=herken">${esc(p.naam)}</a></h2>
           <div class="hk-meta">${esc(p.status)} · ${kansTekst(s, kh, true)}</div>
           <div class="hk-redenen">${redenen(s).map(([ok, t]) => `<span class="${ok ? '' : 'nee'}">${ok ? '' : 'niet: '}${esc(t)}</span>`).join('')}</div>
-          <div class="hk-knoppen"><button class="hk-knop oranje" data-hk="ishem" data-naam="${esc(p.naam)}">Dit is hem, op mijn daglijst</button><a class="hk-knop rand" href="#/soort/${s.slug}">Bekijk soortpagina</a></div>
+          <div class="hk-knoppen"><button class="hk-knop oranje" data-hk="ishem" data-naam="${esc(p.naam)}">Dit is hem, op mijn daglijst</button><a class="hk-knop rand" href="#/soort/${s.slug}?van=herken">Bekijk soortpagina</a></div>
         </div>
       </div>
       <h3 class="hk-sec">Andere mogelijkheden</h3>
@@ -281,7 +281,7 @@ const Herken = (() => {
   }
   function alleKaarten() {
     const l = alleLijst(), b = st.bl;
-    return (l.length ? '' : '<p class="hk-sub">Geen vogel gevonden.</p>') + `<div class="hk-raster">${l.slice(0, b.n).map(s => { const q = D.soorten[s.slug]; return `<a class="hk-kaart" href="#/soort/${s.slug}"><img src="${q.hero.foto}" alt="" loading="lazy" style="object-position:${q.hero.pos}"><b>${esc(q.naam)}</b><small>${esc(q.status)} · ${s.p >= 1 ? woord(s.p) : 'zelden gezien'}</small></a>`; }).join('')}</div>${l.length > b.n ? `<button class="hk-knop rand" data-hk="meer">Laad meer (${l.length - b.n})</button>` : ''}`;
+    return (l.length ? '' : '<p class="hk-sub">Geen vogel gevonden.</p>') + `<div class="hk-raster">${l.slice(0, b.n).map(s => { const q = D.soorten[s.slug]; return `<a class="hk-kaart" href="#/soort/${s.slug}?van=herken"><img src="${q.hero.foto}" alt="" loading="lazy" style="object-position:${q.hero.pos}"><b>${esc(q.naam)}</b><small>${esc(q.status)} · ${s.p >= 1 ? woord(s.p) : 'zelden gezien'}</small></a>`; }).join('')}</div>${l.length > b.n ? `<button class="hk-knop rand" data-hk="meer">Laad meer (${l.length - b.n})</button>` : ''}`;
   }
   function alle() {
     const b = st.bl || (st.bl = { q: '', g: '', sort: 'kans', n: 40 });

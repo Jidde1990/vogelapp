@@ -248,7 +248,7 @@ body.op-soort .scherm{padding-bottom:180px}
 
 .kop .sub{display:flex;align-items:center;gap:6px}
 .kop .sub .ander{margin-left:auto;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid #D5D8E6;background:#fff;color:var(--inkt);font-weight:600;font-size:12px;display:inline-flex;align-items:center}
-body.op-soort .tabs{display:none}
+body.op-soort:not(.soort-menu) .tabs{display:none}
 body.op-soort .actiebalk{bottom:env(safe-area-inset-bottom)}
 body.op-soort .scherm{padding-bottom:110px}
 .strip-kaart{color:inherit;text-decoration:none}

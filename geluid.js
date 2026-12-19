@@ -273,7 +273,7 @@ const Geluid = (() => {
     const s = st.soorten.get(naam), n = niveau(s), slug = soortSlug(naam), hoor = st.aan && nu() - s.laatst < 4, g = aantal(naam);
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
     return `<li class="gl-rij${hoor ? ' nu' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 4 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}&van=herken">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b><small class="${n === 4 ? 'z' : ''}">${WOORD[n]}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(zeker(s) * 100)}%"></i></span></span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function lijst() {

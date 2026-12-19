@@ -392,6 +392,7 @@ function schermTijdelijk(slug, naamHint) {
   </div>`;
 }
 
+let SOORT_VAN = '';
 function schermSoort(slug, vanGebied, naamHint) {
   const p = D.soorten[slug];
   if (!p) return schermTijdelijk(slug, naamHint);
@@ -428,7 +429,7 @@ function schermSoort(slug, vanGebied, naamHint) {
       </section>
       ${p.lijkt_op.length ? `<section><h3>Lijkt op</h3>
         <div class="strip">${p.lijkt_op.map(l => `
-          <a href="#/soort/${soortSlug(l.naam)}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
+          <a href="#/soort/${soortSlug(l.naam)}${SOORT_VAN ? '?van=' + SOORT_VAN : ''}" class="strip-kaart breed"><img src="${l.foto}" alt="${esc(l.naam)}" loading="lazy" style="object-position:${l.pos}">${nieuwFoto(l.naam)}${(c => c ? `<span class="credit" tabindex="0" role="button" aria-label="Fotobron">©<span>Foto: ${esc(c)}</span></span>` : '')(fotoBronnen(p.lijkt_op_credits)[l.naam])}
             <div class="strip-tekst"><strong>${esc(l.naam)} <span class="pijl-klein">${ICON.pijl}</span></strong><span>${esc(l.tekst)}</span></div></a>`).join('')}</div>
       </section>` : ''}
       ${(p.feitjes || []).length ? `<div>
@@ -598,16 +599,21 @@ function teken(animatie = true) {
   const [, naam = 'vandaag', argQ = ''] = location.hash.split('/');
   // #/soort/<slug>?g=<gebied>: geopend vanuit een gebiedspagina
   const [arg, qs = ''] = argQ.split('?'); const vanGebied = new URLSearchParams(qs).get('g'), naamHint = new URLSearchParams(qs).get('n');
+  // Soortpagina (Jidde 18 dec, regel D3): vanuit daglijst of Herken sta je in het veld -> knop 'Gezien, op mijn daglijst';
+  // van elders (kaart, gebied, Jij) ben je aan het voorbereiden -> gewoon het menu.
+  const van = new URLSearchParams(qs).get('van') || '', inVeld = van === 'daglijst' || van === 'herken'; SOORT_VAN = van; // Lijkt op houdt dezelfde herkomst
   const pn = plekNaam(); $('#gebied-pill').textContent = pn; $('#gebied-pill').hidden = !pn;
   const main = $('#scherm');
   main.innerHTML = naam === 'soort' ? schermSoort(arg, vanGebied, naamHint) : naam === 'daglijst' ? schermDaglijst() : naam === 'doorsturen' ? schermDoorsturen() : naam === 'herken' ? Herken.scherm() : naam === 'jij' ? Profiel.scherm() : schermVandaag();
   if (naam !== 'herken') document.body.classList.remove('hk-bezig'); else Herken.na();
   if (naam === 'jij') Profiel.na();
   document.body.classList.toggle('op-soort', naam === 'soort');
+  document.body.classList.toggle('soort-menu', naam === 'soort' && !inVeld);
+  if (naam === 'soort' && !inVeld) main.querySelectorAll('.actiebalk').forEach(a => a.remove());
   if (naam === 'soort' && typeof Soortkaart !== 'undefined') Soortkaart.vul();
   if (naam === 'soort' && typeof Maandgrafiek !== 'undefined') Maandgrafiek.vul();
   if (animatie) { main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
-  const tab = naam === 'soort' ? 'ontdek' : naam === 'doorsturen' ? 'daglijst' : naam;
+  const tab = naam === 'soort' ? (['daglijst', 'herken', 'jij'].includes(van) ? van : 'ontdek') : naam === 'doorsturen' ? 'daglijst' : naam;
   zetTab(tab);
 }
 

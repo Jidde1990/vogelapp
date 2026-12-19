@@ -70,7 +70,7 @@ const Profiel = (() => {
   const pagina = n => { const s = slugVan(n); return s && D.soorten[s] ? D.soorten[s] : null; };
   const fotoVan = n => { const v = D.soortenlijst?.soorten?.[n] || {}; return v.foto ? { src: v.foto, pos: v.pos || '50% 50%' } : null; };
   const img = (n, cls = '') => { const f = fotoVan(n); return f ? `<img class="${cls}" src="${esc(f.src)}" style="object-position:${esc(f.pos)}" alt="" loading="lazy">` : `<span class="pf-letter ${cls}">${esc(n[0])}</span>`; };
-  const link = n => slugVan(n) ? `#/soort/${slugVan(n)}` : null;
+  const link = n => slugVan(n) ? `#/soort/${slugVan(n)}?van=jij` : null;
 
   function perGroep(gezien) {
     if (!GRP || !GRP.volgorde.length) return [];
