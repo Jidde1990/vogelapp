@@ -39,7 +39,7 @@ const Daglijst = (() => {
     const regel = SoortRegel.binnen({ naam, foto: s.foto, pos: s.pos, nieuw: heeftKijklijst() && !ooitGezien(naam) });
     const n = m[naam] || 0;
     return `<div class="dlrij krij ${n ? 'geteld' : ''}" data-naam="${esc(naam)}">
-      ${slug ? `<a class="krij-link dl-hoofd" href="#/soort/${slug}">${regel}</a>` : `<span class="krij-link dl-hoofd">${regel}</span>`}
+      ${slug ? `<a class="krij-link dl-hoofd" href="#/soort/${slug}?van=daglijst">${regel}</a>` : `<span class="krij-link dl-hoofd">${regel}</span>`}
       ${n ? `<span class="dl-n">${n} gezien</span>` : ''}
       <button class="dl-plus" data-dl="plus" data-naam="${esc(naam)}" aria-label="Waarneming ${esc(naam)} invoeren">+</button></div>`;
   }

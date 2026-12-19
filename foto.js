@@ -121,7 +121,7 @@ const Foto = (() => {
     const a = (D.alle || {})[naam] || {}, h = (D.soorten || {})[slug]?.hero || {}, foto = a.foto || h.foto, pos = a.foto ? a.pos : h.pos;
     const n = r.p >= 0.8 ? 3 : r.p >= 0.5 ? 2 : 1;
     return `<li class="gl-rij${eerste ? ' ft-eerste' : ''}" data-naam="${esc2(naam)}">
-      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b>${eerste ? `<small class="${n === 3 ? 'z' : ''}">${WOORD(r.p)}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(Math.max(0.12, r.p) * 100)}%"></i></span>` : g ? `<small><em>${g} gezien</em></small>` : ''}</span></a>
+      <a class="gl-link" href="#/soort/${slug}?n=${encodeURIComponent(naam)}&van=herken">${duim({ naam, foto, pos }, 'gl-foto')}<span class="gl-nm"><b>${esc2(naam)}</b>${eerste ? `<small class="${n === 3 ? 'z' : ''}">${WOORD(r.p)}${g ? ` · <em>${g} gezien</em>` : ''}</small><span class="gl-zeker n${n}"><i style="width:${Math.round(Math.max(0.12, r.p) * 100)}%"></i></span>` : g ? `<small><em>${g} gezien</em></small>` : ''}</span></a>
       <button class="gl-plus" data-dl="plus" data-naam="${esc2(naam)}" aria-label="${esc2(naam)} tellen in je daglijst">+</button></li>`;
   }
   function uitslag() {
