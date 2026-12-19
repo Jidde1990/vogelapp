@@ -416,10 +416,10 @@ const TANDWIEL = '<a class="pf-tandwiel" href="#/jij/instellingen" aria-label="I
       <a class="pf-held-knop" href="#/jij/instellingen"${ooit ? ' data-acc="inlog"' : ''}>${ooit ? 'Inloggen' : 'Account maken'}</a>
       ${ooit ? '' : '<a class="pf-held-link" href="#/jij/instellingen" data-acc="inlog">Ik heb al een account</a>'}
     </section>
-    ${lijst}
     <section><h2 class="pf-h">Dit krijg je erbij</h2>
       <div class="pf-voordelen">${voordelen.map(([i, t, u]) => `<div><span class="pf-vic">${i}</span><b>${t}</b><span>${u}</span></div>`).join('')}</div>
-    </section>`;
+    </section>
+    ${lijst}`;
   }
 
   // ---------- pagina Instellingen (achter het tandwiel rechtsboven, Jidde 18 dec) ----------
